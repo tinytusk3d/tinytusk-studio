@@ -69,4 +69,327 @@
     }
 
     .val-row {
-      display: flex
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-row span {
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    input[type="file"] {
+      background: #2a2a2a;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #14b8a6;
+    }
+
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    button, .wa-btn {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    #exportBtn {
+      background: var(--primary);
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    #exportBtn:hover:not(:disabled) { background: var(--primary-hover); }
+    #exportBtn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .wa-btn:hover { background: #15803d; }
+
+    /* Mobile Responsive Layout */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #viewport {
+        order: 1;
+        height: 45vh;
+        min-height: 280px;
+        width: 100%;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Studio</a>
+    <h2>Photo to 3D Lithophane</h2>
+    <p class="hint">Upload any image to preview your 3D model. Drag to rotate, pinch to zoom.</p>
+
+    <label>
+      Upload Photo
+      <input type="file" id="imgInput" accept="image/*" />
+    </label>
+
+    <label>
+      <div class="val-row">Width (mm) <span id="wVal">100</span></div>
+      <input type="range" id="widthMM" min="40" max="200" value="100" />
+    </label>
+
+    <label>
+      <div class="val-row">Min Thickness (mm) <span id="minVal">0.8</span></div>
+      <input type="range" id="minThick" min="0.4" max="3.0" step="0.1" value="0.8" />
+    </label>
+
+    <label>
+      <div class="val-row">Max Thickness (mm) <span id="maxVal">3.2</span></div>
+      <input type="range" id="maxThick" min="1.5" max="8.0" step="0.1" value="3.2" />
+    </label>
+
+    <label>
+      <div class="val-row">Detail Resolution <span id="resVal">150</span></div>
+      <input type="range" id="resolution" min="50" max="250" step="10" value="150" />
+    </label>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="invert" checked />
+      Lithophane Mode (dark = thick)
+    </label>
+
+    <button id="exportBtn" disabled>Download Binary STL</button>
+
+    <a
+      class="wa-btn"
+      href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20order%20a%20custom%203D%20Photo%20Lithophane."
+      target="_blank"
+    >
+      Order Print on WhatsApp
+    </a>
+  </div>
+
+  <div id="viewport"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    // 1. Setup Three.js Scene
+    const container = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x181818);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(0, -40, 160);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(60, 80, 120);
+    scene.add(dirLight);
+
+    let loadedImage = null;
+    let currentMesh = null;
+
+    // 2. Watertight Mesh Generator
+    function buildWatertightHeightmap(img, { widthMM, minThick, maxThick, maxCols, invert }) {
+      const aspect = img.height / img.width;
+      const w = maxCols;
+      const h = Math.max(2, Math.round(w * aspect));
+      const heightMM = widthMM * aspect;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const pixels = ctx.getImageData(0, 0, w, h).data;
+
+      const vertexCount = w * h;
+      const positions = new Float32Array(vertexCount * 2 * 3);
+
+      for (let r = 0; r < h; r++) {
+        for (let c = 0; c < w; c++) {
+          const i = r * w + c;
+          const pIdx = i * 4;
+
+          const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
+          const factor = invert ? (1 - lum) : lum;
+          const z = minThick + factor * (maxThick - minThick);
+
+          const x = (c / (w - 1) - 0.5) * widthMM;
+          const y = (0.5 - r / (h - 1)) * heightMM;
+
+          // Front vertex
+          positions[i * 3]     = x;
+          positions[i * 3 + 1] = y;
+          positions[i * 3 + 2] = z;
+
+          // Back vertex (flat Z = 0)
+          const b = (i + vertexCount) * 3;
+          positions[b]     = x;
+          positions[b + 1] = y;
+          positions[b + 2] = 0;
+        }
+      }
+
+      const indices = [];
+      const offset = vertexCount;
+
+      // Front and Back faces
+      for (let r = 0; r < h - 1; r++) {
+        for (let c = 0; c < w - 1; c++) {
+          const a = r * w + c;
+          const b = a + 1;
+          const d = (r + 1) * w + c;
+          const e = d + 1;
+
+          indices.push(a, d, b, b, d, e);
+          indices.push(a + offset, b + offset, d + offset, b + offset, e + offset, d + offset);
+        }
+      }
+
+      // Top and Bottom side walls
+      for (let c = 0; c < w - 1; c++) {
+        const tA = c, tB = c + 1;
+        indices.push(tA, tB, tB + offset, tA, tB + offset, tA + offset);
+
+        const bA = (h - 1) * w + c, bB = bA + 1;
+        indices.push(bA, bB + offset, bB, bA, bA + offset, bB + offset);
+      }
+
+      // Left and Right side walls
+      for (let r = 0; r < h - 1; r++) {
+        const lA = r * w, lD = (r + 1) * w;
+        indices.push(lA, lA + offset, lD, lA + offset, lD + offset, lD);
+
+        const rA = r * w + (w - 1), rD = (r + 1) * w + (w - 1);
+        indices.push(rA, rD, rA + offset, rA + offset, rD, rD + offset);
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      return geometry;
+    }
+
+    // 3. Rebuild Mesh on Input Change
+    function regenerate() {
+      if (!loadedImage) return;
+
+      const params = {
+        widthMM: parseFloat(document.getElementById('widthMM').value),
+        minThick: parseFloat(document.getElementById('minThick').value),
+        maxThick: parseFloat(document.getElementById('maxThick').value),
+        maxCols: parseInt(document.getElementById('resolution').value, 10),
+        invert: document.getElementById('invert').checked,
+      };
+
+      document.getElementById('wVal').textContent = params.widthMM;
+      document.getElementById('minVal').textContent = params.minThick;
+      document.getElementById('maxVal').textContent = params.maxThick;
+      document.getElementById('resVal').textContent = params.maxCols;
+
+      if (currentMesh) {
+        scene.remove(currentMesh);
+        currentMesh.geometry.dispose();
+      }
+
+      const geometry = buildWatertightHeightmap(loadedImage, params);
+      const material = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.6 });
+      currentMesh = new THREE.Mesh(geometry, material);
+      scene.add(currentMesh);
+      document.getElementById('exportBtn').disabled = false;
+    }
+
+    // 4. Event Listeners & Binary STL Export
+    document.getElementById('imgInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { loadedImage = img; regenerate(); };
+      img.src = URL.createObjectURL(file);
+    });
+
+    ['widthMM', 'minThick', 'maxThick', 'resolution', 'invert'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', regenerate);
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!currentMesh) return;
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(currentMesh, { binary: true });
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'tinytusk-lithophane.stl';
+      link.click();
+    });
+
+    function handleResize() {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+    window.addEventListener('resize', handleResize);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
