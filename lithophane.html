@@ -27,7 +27,7 @@
     }
 
     #sidebar {
-      width: 310px;
+      width: 320px;
       padding: 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
@@ -54,6 +54,17 @@
 
     h2 { font-size: 1.25rem; letter-spacing: -0.3px; }
 
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #5eead4;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 2px;
+    }
+
     .hint {
       font-size: 0.8rem;
       color: var(--muted);
@@ -79,13 +90,14 @@
       font-weight: 600;
     }
 
-    input[type="file"] {
+    input[type="file"], select {
       background: #2a2a2a;
-      padding: 8px;
+      padding: 9px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
-      color: #e2e8f0;
+      font-size: 0.88rem;
+      color: #f8fafc;
       border: 1px solid var(--border);
+      width: 100%;
     }
 
     input[type="range"] {
@@ -98,6 +110,28 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
+    }
+
+    .frame-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    .dims-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(30, 30, 30, 0.85);
+      color: #e2e8f0;
+      border: 1px solid #3f3f46;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      z-index: 10;
+      pointer-events: none;
     }
 
     button, .wa-btn {
@@ -128,7 +162,6 @@
 
     .wa-btn:hover { background: #15803d; }
 
-    /* Mobile Responsive Layout */
     @media (max-width: 768px) {
       body {
         flex-direction: column;
@@ -173,7 +206,7 @@
     </label>
 
     <label>
-      <div class="val-row">Width (mm) <span id="wVal">100</span></div>
+      <div class="val-row">Total Width (mm) <span id="wVal">100</span></div>
       <input type="range" id="widthMM" min="40" max="200" value="100" />
     </label>
 
@@ -189,7 +222,7 @@
 
     <label>
       <div class="val-row">Detail Resolution <span id="resVal">150</span></div>
-      <input type="range" id="resolution" min="50" max="250" step="10" value="150" />
+      <input type="range" id="resolution" min="50" max="500" step="10" value="150" />
     </label>
 
     <label class="checkbox-row">
@@ -197,9 +230,35 @@
       Lithophane Mode (dark = thick)
     </label>
 
+    <!-- FRAME DESIGN SECTION -->
+    <div class="section-title">Frame Design</div>
+
+    <label>
+      Frame Style
+      <select id="frameStyle">
+        <option value="flat" selected>Flat Border Frame</option>
+        <option value="bevel">Beveled Frame</option>
+        <option value="stepped">Stepped Classic Frame</option>
+        <option value="none">No Frame</option>
+      </select>
+    </label>
+
+    <div id="frameOpts" class="frame-opts">
+      <label>
+        <div class="val-row">Frame Width (mm) <span id="fwVal">4.0</span></div>
+        <input type="range" id="frameWidth" min="2" max="15" step="0.5" value="4.0" />
+      </label>
+
+      <label>
+        <div class="val-row">Frame Extra Height (mm) <span id="fhVal">1.2</span></div>
+        <input type="range" id="frameExtra" min="0" max="4.0" step="0.2" value="1.2" />
+      </label>
+    </div>
+
     <button id="exportBtn" disabled>Download Binary STL</button>
 
     <a
+      id="waBtn"
       class="wa-btn"
       href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20order%20a%20custom%203D%20Photo%20Lithophane."
       target="_blank"
@@ -208,14 +267,15 @@
     </a>
   </div>
 
-  <div id="viewport"></div>
+  <div id="viewport">
+    <div class="dims-badge" id="dimsBadge">Upload a photo to start</div>
+  </div>
 
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
-    // 1. Setup Three.js Scene
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181818);
@@ -238,42 +298,80 @@
 
     let loadedImage = null;
     let currentMesh = null;
+    let rebuildTimer = null;
 
-    // 2. Watertight Mesh Generator
-    function buildWatertightHeightmap(img, { widthMM, minThick, maxThick, maxCols, invert }) {
-      const aspect = img.height / img.width;
+    function buildWatertightHeightmap(img, params) {
+      const { widthMM, minThick, maxThick, maxCols, invert, frameStyle, frameWidth, frameExtra } = params;
+      const hasFrame = frameStyle !== 'none';
+      const fw = hasFrame ? Math.min(frameWidth, widthMM * 0.25) : 0;
+
+      // Calculate total dimensions so the inner photo keeps its exact aspect ratio
+      const imgAspect = img.height / img.width;
+      const innerWidthMM = Math.max(10, widthMM - fw * 2);
+      const innerHeightMM = innerWidthMM * imgAspect;
+      const heightMM = innerHeightMM + fw * 2;
+      const totalAspect = heightMM / widthMM;
+
       const w = maxCols;
-      const h = Math.max(2, Math.round(w * aspect));
-      const heightMM = widthMM * aspect;
+      const h = Math.max(2, Math.round(w * totalAspect));
+
+      // Draw image inside the inner photo rectangle so the frame never crops the picture
+      const padX = Math.round((fw / widthMM) * w);
+      const padY = Math.round((fw / heightMM) * h);
+      const innerWpx = Math.max(1, w - padX * 2);
+      const innerHpx = Math.max(1, h - padY * 2);
 
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, padX, padY, innerWpx, innerHpx);
       const pixels = ctx.getImageData(0, 0, w, h).data;
 
       const vertexCount = w * h;
       const positions = new Float32Array(vertexCount * 2 * 3);
+      const frameTopZ = maxThick + frameExtra;
 
       for (let r = 0; r < h; r++) {
         for (let c = 0; c < w; c++) {
           const i = r * w + c;
           const pIdx = i * 4;
 
-          const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-          const factor = invert ? (1 - lum) : lum;
-          const z = minThick + factor * (maxThick - minThick);
-
           const x = (c / (w - 1) - 0.5) * widthMM;
           const y = (0.5 - r / (h - 1)) * heightMM;
 
-          // Front vertex
+          // Distance from the nearest outer edge in mm
+          const distEdge = Math.min(
+            x + widthMM / 2,
+            widthMM / 2 - x,
+            y + heightMM / 2,
+            heightMM / 2 - y
+          );
+
+          let z;
+          if (hasFrame && distEdge < fw) {
+            const t = distEdge / fw; // 0 at outer edge -> 1 at inner photo edge
+            if (frameStyle === 'flat') {
+              z = frameTopZ;
+            } else if (frameStyle === 'bevel') {
+              // Flat outer rim, then slopes down toward the photo
+              z = t < 0.35 ? frameTopZ : frameTopZ - ((t - 0.35) / 0.65) * (frameTopZ - maxThick);
+            } else if (frameStyle === 'stepped') {
+              // Two-tier classic picture frame
+              z = t < 0.55 ? frameTopZ : maxThick + frameExtra * 0.45;
+            }
+          } else {
+            const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
+            const factor = invert ? (1 - lum) : lum;
+            z = minThick + factor * (maxThick - minThick);
+          }
+
           positions[i * 3]     = x;
           positions[i * 3 + 1] = y;
           positions[i * 3 + 2] = z;
 
-          // Back vertex (flat Z = 0)
           const b = (i + vertexCount) * 3;
           positions[b]     = x;
           positions[b + 1] = y;
@@ -284,7 +382,6 @@
       const indices = [];
       const offset = vertexCount;
 
-      // Front and Back faces
       for (let r = 0; r < h - 1; r++) {
         for (let c = 0; c < w - 1; c++) {
           const a = r * w + c;
@@ -297,7 +394,6 @@
         }
       }
 
-      // Top and Bottom side walls
       for (let c = 0; c < w - 1; c++) {
         const tA = c, tB = c + 1;
         indices.push(tA, tB, tB + offset, tA, tB + offset, tA + offset);
@@ -306,7 +402,6 @@
         indices.push(bA, bB + offset, bB, bA, bA + offset, bB + offset);
       }
 
-      // Left and Right side walls
       for (let r = 0; r < h - 1; r++) {
         const lA = r * w, lD = (r + 1) * w;
         indices.push(lA, lA + offset, lD, lA + offset, lD + offset, lD);
@@ -319,11 +414,22 @@
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       geometry.setIndex(indices);
       geometry.computeVertexNormals();
-      return geometry;
+      return { geometry, heightMM, totalZ: hasFrame ? frameTopZ : maxThick };
     }
 
-    // 3. Rebuild Mesh on Input Change
+    function updateLabels() {
+      const style = document.getElementById('frameStyle').value;
+      document.getElementById('frameOpts').classList.toggle('hidden', style === 'none');
+      document.getElementById('wVal').textContent = document.getElementById('widthMM').value;
+      document.getElementById('minVal').textContent = document.getElementById('minThick').value;
+      document.getElementById('maxVal').textContent = document.getElementById('maxThick').value;
+      document.getElementById('resVal').textContent = document.getElementById('resolution').value;
+      document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
+      document.getElementById('fhVal').textContent = document.getElementById('frameExtra').value;
+    }
+
     function regenerate() {
+      updateLabels();
       if (!loadedImage) return;
 
       const params = {
@@ -332,26 +438,35 @@
         maxThick: parseFloat(document.getElementById('maxThick').value),
         maxCols: parseInt(document.getElementById('resolution').value, 10),
         invert: document.getElementById('invert').checked,
+        frameStyle: document.getElementById('frameStyle').value,
+        frameWidth: parseFloat(document.getElementById('frameWidth').value),
+        frameExtra: parseFloat(document.getElementById('frameExtra').value),
       };
-
-      document.getElementById('wVal').textContent = params.widthMM;
-      document.getElementById('minVal').textContent = params.minThick;
-      document.getElementById('maxVal').textContent = params.maxThick;
-      document.getElementById('resVal').textContent = params.maxCols;
 
       if (currentMesh) {
         scene.remove(currentMesh);
         currentMesh.geometry.dispose();
       }
 
-      const geometry = buildWatertightHeightmap(loadedImage, params);
+      const { geometry, heightMM, totalZ } = buildWatertightHeightmap(loadedImage, params);
       const material = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.6 });
       currentMesh = new THREE.Mesh(geometry, material);
       scene.add(currentMesh);
+
+      document.getElementById('dimsBadge').textContent =
+        `Size: ${params.widthMM} × ${heightMM.toFixed(1)} × ${totalZ.toFixed(1)} mm`;
       document.getElementById('exportBtn').disabled = false;
+
+      const waMsg = `Hi TinyTusk! I would like to order a custom 3D Photo Lithophane:\n• Size: ${params.widthMM}x${heightMM.toFixed(0)}mm\n• Frame: ${params.frameStyle} (${params.frameWidth}mm)`;
+      document.getElementById('waBtn').href = `https://wa.me/919021170724?text=${encodeURIComponent(waMsg)}`;
     }
 
-    // 4. Event Listeners & Binary STL Export
+    function scheduleRegenerate() {
+      updateLabels();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 250);
+    }
+
     document.getElementById('imgInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -360,8 +475,12 @@
       img.src = URL.createObjectURL(file);
     });
 
-    ['widthMM', 'minThick', 'maxThick', 'resolution', 'invert'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', regenerate);
+    [
+      'widthMM', 'minThick', 'maxThick', 'resolution', 'invert',
+      'frameStyle', 'frameWidth', 'frameExtra'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
     });
 
     document.getElementById('exportBtn').addEventListener('click', () => {
@@ -371,18 +490,17 @@
       const blob = new Blob([stlData], { type: 'application/octet-stream' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'tinytusk-lithophane.stl';
+      link.download = 'tinytusk-framed-lithophane.stl';
       link.click();
     });
 
-    function handleResize() {
+    window.addEventListener('resize', () => {
       const width = container.clientWidth;
       const height = container.clientHeight;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
-    }
-    window.addEventListener('resize', handleResize);
+    });
 
     function animate() {
       requestAnimationFrame(animate);
