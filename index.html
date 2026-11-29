@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyTusk | Custom 3D Printing & Parametric Studio</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --accent: #f59e0b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span { color: var(--primary); }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--primary); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 800px;
+      margin: 56px auto 36px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.8px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    /* Tools Grid */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: #ccfbf1;
+      color: var(--primary);
+    }
+
+    .badge.soon {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 12px 18px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn.disabled {
+      background: #e2e8f0;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">🐘 Tiny<span>Tusk</span></a>
+      <nav>
+        <a href="index.html" class="active">All Tools</a>
+        <a href="lithophane.html">Photo to 3D</a>
+        <a href="magnet.html">Fridge Magnets</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="hero-tag">TinyTusk Custom 3D Studio</span>
+    <h1>Personalize Your Own 3D Gifts &amp; Magnets</h1>
+    <p>Customize text, upload photos, preview your 3D model live in your browser, and download ready-to-print STL files—or order a finished print from TinyTusk.</p>
+  </section>
+
+  <!-- Generator Cards Grid -->
+  <main>
+    <div class="grid">
+
+      <!-- TOOL 1: Photo-to-3D Lithophane -->
+      <article class="card">
+        <span class="badge">Live Tool</span>
+        <h2>Photo to 3D Lithophane</h2>
+        <p>Turn your favorite photo into a 3D-printable backlit lithophane or raised relief plaque with custom thickness and dimensions.</p>
+        <a href="lithophane.html" class="btn">Customize Photo 3D &rarr;</a>
+      </article>
+
+      <!-- TOOL 2: Parametric Fridge Magnet -->
+      <article class="card">
+        <span class="badge">Parametric</span>
+        <h2>Custom Fridge Magnet</h2>
+        <p>Design personalized name or quote fridge magnets with clean rounded bases and built-in neodymium magnet cutouts.</p>
+        <a href="magnet.html" class="btn">Create Magnet &rarr;</a>
+      </article>
+
+      <!-- TOOL 3: Name Keychains & Return Gifts -->
+      <article class="card">
+        <span class="badge soon">Coming Soon</span>
+        <h2>Name Keychains &amp; Tags</h2>
+        <p>Generate two-tone personalized name keychains and party return gifts with built-in keyring loops for multi-color 3D printing.</p>
+        <a href="#" class="btn disabled">Coming Soon</a>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
+      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20designed%20a%20custom%203D%20model%20and%20would%20like%20to%20order." target="_blank">Order on WhatsApp</a>
+    </div>
+    <p>&copy; 2026 TinyTusk. Custom 3D Printing &amp; Personalized Gifting.</p>
+  </footer>
+
+</body>
+</html>
