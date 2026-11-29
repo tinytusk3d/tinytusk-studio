@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo to 3D Lithophane | TinyTusk</title>
+  <title>Photo to 3D Lithophane &amp; Frame | TinyTusk</title>
   <style>
     :root {
       --bg: #121212;
@@ -12,6 +12,7 @@
       --muted: #94a3b8;
       --primary: #0f766e;
       --primary-hover: #115e59;
+      --secondary: #334155;
       --border: #2e2e2e;
     }
 
@@ -27,13 +28,13 @@
     }
 
     #sidebar {
-      width: 320px;
+      width: 340px;
       padding: 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       overflow-y: auto;
     }
 
@@ -49,20 +50,19 @@
       font-size: 0.85rem;
       font-weight: 600;
       display: inline-block;
-      margin-bottom: 4px;
     }
 
     h2 { font-size: 1.25rem; letter-spacing: -0.3px; }
 
     .section-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #5eead4;
       font-weight: 700;
       border-top: 1px solid var(--border);
       padding-top: 12px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .hint {
@@ -74,8 +74,8 @@
     label {
       display: flex;
       flex-direction: column;
-      font-size: 0.85rem;
-      gap: 6px;
+      font-size: 0.84rem;
+      gap: 5px;
       color: #e2e8f0;
     }
 
@@ -90,7 +90,7 @@
       font-weight: 600;
     }
 
-    input[type="file"], select {
+    input[type="file"], input[type="text"], textarea, select {
       background: #2a2a2a;
       padding: 9px 10px;
       border-radius: 6px;
@@ -98,6 +98,18 @@
       color: #f8fafc;
       border: 1px solid var(--border);
       width: 100%;
+      font-family: inherit;
+    }
+
+    textarea { resize: vertical; min-height: 62px; }
+
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #2a2a2a;
+      cursor: pointer;
     }
 
     input[type="range"] {
@@ -115,7 +127,7 @@
     .frame-opts {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .hidden { display: none !important; }
@@ -124,7 +136,7 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(30, 30, 30, 0.85);
+      background: rgba(30, 30, 30, 0.88);
       color: #e2e8f0;
       border: 1px solid #3f3f46;
       padding: 6px 10px;
@@ -134,33 +146,81 @@
       pointer-events: none;
     }
 
-    button, .wa-btn {
-      padding: 12px;
+    .admin-box {
+      border: 1px dashed #0f766e;
+      background: rgba(15, 118, 110, 0.12);
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-label {
+      font-size: 0.72rem;
+      color: #5eead4;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    button {
+      padding: 11px 10px;
       border: none;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
       text-align: center;
-      text-decoration: none;
       transition: background 0.2s;
     }
 
-    #exportBtn {
-      background: var(--primary);
-      color: #fff;
-      margin-top: 4px;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 
-    #exportBtn:hover:not(:disabled) { background: var(--primary-hover); }
-    #exportBtn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover:not(:disabled) { background: #475569; }
+
+    button:disabled { background: #292e36; color: #64748b; cursor: not-allowed; }
 
     .wa-btn {
       background: #16a34a;
       color: #fff;
+      padding: 13px;
+      font-size: 0.95rem;
+      width: 100%;
     }
 
     .wa-btn:hover { background: #15803d; }
+
+    .note-box {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      color: #bbf7d0;
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .admin-trigger {
+      background: none;
+      border: none;
+      color: #475569;
+      font-size: 0.75rem;
+      padding: 6px 0;
+      margin-top: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .admin-trigger:hover { color: #94a3b8; }
 
     @media (max-width: 768px) {
       body {
@@ -171,8 +231,8 @@
       }
       #viewport {
         order: 1;
-        height: 45vh;
-        min-height: 280px;
+        height: 44vh;
+        min-height: 270px;
         width: 100%;
       }
       #sidebar {
@@ -197,8 +257,8 @@
 
   <div id="sidebar">
     <a href="index.html" class="back-link">&larr; Back to TinyTusk Studio</a>
-    <h2>Photo to 3D Lithophane</h2>
-    <p class="hint">Upload any image to preview your 3D model. Drag to rotate, pinch to zoom.</p>
+    <h2>Photo Lithophane + Frame</h2>
+    <p class="hint">Upload your photo to preview your custom 3D lithophane &amp; frame, then order your finished print below.</p>
 
     <label>
       Upload Photo
@@ -206,8 +266,8 @@
     </label>
 
     <label>
-      <div class="val-row">Total Width (mm) <span id="wVal">100</span></div>
-      <input type="range" id="widthMM" min="40" max="200" value="100" />
+      <div class="val-row">Photo Width (mm) <span id="wVal">100</span></div>
+      <input type="range" id="widthMM" min="50" max="200" value="100" />
     </label>
 
     <label>
@@ -217,7 +277,7 @@
 
     <label>
       <div class="val-row">Max Thickness (mm) <span id="maxVal">3.2</span></div>
-      <input type="range" id="maxThick" min="1.5" max="8.0" step="0.1" value="3.2" />
+      <input type="range" id="maxThick" min="1.5" max="6.0" step="0.1" value="3.2" />
     </label>
 
     <label>
@@ -230,41 +290,74 @@
       Lithophane Mode (dark = thick)
     </label>
 
-    <!-- FRAME DESIGN SECTION -->
-    <div class="section-title">Frame Design</div>
+    <!-- SEPARATE FRAME DESIGN -->
+    <div class="section-title">Separate 3D Frame Design</div>
 
     <label>
-      Frame Style
-      <select id="frameStyle">
-        <option value="flat" selected>Flat Border Frame</option>
-        <option value="bevel">Beveled Frame</option>
-        <option value="stepped">Stepped Classic Frame</option>
-        <option value="none">No Frame</option>
+      Frame Type
+      <select id="frameType">
+        <option value="stand" selected>Slide-In Frame with Desk Stand</option>
+        <option value="slotted">Slide-In Frame (Wall / Flat)</option>
+        <option value="none">No Frame (Lithophane Only)</option>
       </select>
     </label>
 
     <div id="frameOpts" class="frame-opts">
       <label>
-        <div class="val-row">Frame Width (mm) <span id="fwVal">4.0</span></div>
-        <input type="range" id="frameWidth" min="2" max="15" step="0.5" value="4.0" />
+        <div class="val-row">Frame Border Width (mm) <span id="fwVal">8</span></div>
+        <input type="range" id="frameWidth" min="5" max="18" step="1" value="8" />
       </label>
 
       <label>
-        <div class="val-row">Frame Extra Height (mm) <span id="fhVal">1.2</span></div>
-        <input type="range" id="frameExtra" min="0" max="4.0" step="0.2" value="1.2" />
+        Frame Color (Preview)
+        <input type="color" id="frameColor" value="#262626" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="explodeView" />
+        Slide Out Preview (Inspect Fit)
       </label>
     </div>
 
-    <button id="exportBtn" disabled>Download Binary STL</button>
+    <!-- WHATSAPP ORDER FORM -->
+    <div class="section-title">Order Physical Print from TinyTusk</div>
 
-    <a
-      id="waBtn"
-      class="wa-btn"
-      href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20order%20a%20custom%203D%20Photo%20Lithophane."
-      target="_blank"
-    >
-      Order Print on WhatsApp
-    </a>
+    <label>
+      Your Name *
+      <input type="text" id="custName" placeholder="Enter your full name" />
+    </label>
+
+    <label>
+      Delivery Address *
+      <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+    </label>
+
+    <label>
+      Pincode *
+      <input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" />
+    </label>
+
+    <label>
+      Extra Notes (Optional)
+      <input type="text" id="custNotes" placeholder="e.g. Gift wrap, warm white LED, etc." />
+    </label>
+
+    <div class="note-box">
+      After tapping Order on WhatsApp, please attach your photo directly in the WhatsApp chat.
+    </div>
+
+    <button id="waOrderBtn" class="wa-btn">Order Print on WhatsApp</button>
+
+    <!-- HIDDEN ADMIN STL DOWNLOAD PANEL -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-label">Admin Mode Unlocked (STL Downloads)</div>
+      <div class="btn-group">
+        <button id="exportLithoBtn" class="btn-primary" disabled>Download Lithophane</button>
+        <button id="exportFrameBtn" class="btn-secondary" disabled>Download Frame STL</button>
+      </div>
+    </div>
+
+    <button id="adminLoginBtn" class="admin-trigger">🔒 Admin</button>
   </div>
 
   <div id="viewport">
@@ -276,12 +369,38 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
+    // CHANGE THIS PIN TO YOUR OWN SECRET CODE
+    const ADMIN_PIN = '2026';
+
+    const adminPanel = document.getElementById('adminPanel');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+
+    function unlockAdmin() {
+      adminPanel.classList.remove('hidden');
+      adminLoginBtn.classList.add('hidden');
+    }
+
+    // Auto-unlock if opened via secret bookmark (?admin=2026)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN) {
+      unlockAdmin();
+    }
+
+    adminLoginBtn.addEventListener('click', () => {
+      const entered = prompt('Enter TinyTusk Admin PIN to unlock STL downloads:');
+      if (entered === ADMIN_PIN) {
+        unlockAdmin();
+      } else if (entered !== null) {
+        alert('Incorrect PIN.');
+      }
+    });
+
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181818);
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, -40, 160);
+    camera.position.set(0, -35, 175);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -291,82 +410,49 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
     dirLight.position.set(60, 80, 120);
     scene.add(dirLight);
 
+    const backLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    backLight.position.set(-60, -40, -100);
+    scene.add(backLight);
+
     let loadedImage = null;
-    let currentMesh = null;
+    let uploadedFileName = 'Not uploaded yet';
+    let lithoMesh = null;
+    let frameGroup = null;
+    let currentHeightMM = 0;
     let rebuildTimer = null;
 
-    function buildWatertightHeightmap(img, params) {
-      const { widthMM, minThick, maxThick, maxCols, invert, frameStyle, frameWidth, frameExtra } = params;
-      const hasFrame = frameStyle !== 'none';
-      const fw = hasFrame ? Math.min(frameWidth, widthMM * 0.25) : 0;
-
-      // Calculate total dimensions so the inner photo keeps its exact aspect ratio
-      const imgAspect = img.height / img.width;
-      const innerWidthMM = Math.max(10, widthMM - fw * 2);
-      const innerHeightMM = innerWidthMM * imgAspect;
-      const heightMM = innerHeightMM + fw * 2;
-      const totalAspect = heightMM / widthMM;
-
+    // 1. Build Pure Watertight Lithophane Mesh
+    function buildLithophaneMesh(img, { widthMM, minThick, maxThick, maxCols, invert }) {
+      const aspect = img.height / img.width;
       const w = maxCols;
-      const h = Math.max(2, Math.round(w * totalAspect));
-
-      // Draw image inside the inner photo rectangle so the frame never crops the picture
-      const padX = Math.round((fw / widthMM) * w);
-      const padY = Math.round((fw / heightMM) * h);
-      const innerWpx = Math.max(1, w - padX * 2);
-      const innerHpx = Math.max(1, h - padY * 2);
+      const h = Math.max(2, Math.round(w * aspect));
+      const heightMM = widthMM * aspect;
 
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, padX, padY, innerWpx, innerHpx);
+      ctx.drawImage(img, 0, 0, w, h);
       const pixels = ctx.getImageData(0, 0, w, h).data;
 
       const vertexCount = w * h;
       const positions = new Float32Array(vertexCount * 2 * 3);
-      const frameTopZ = maxThick + frameExtra;
 
       for (let r = 0; r < h; r++) {
         for (let c = 0; c < w; c++) {
           const i = r * w + c;
           const pIdx = i * 4;
+          const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
+          const factor = invert ? (1 - lum) : lum;
+          const z = minThick + factor * (maxThick - minThick);
 
           const x = (c / (w - 1) - 0.5) * widthMM;
           const y = (0.5 - r / (h - 1)) * heightMM;
-
-          // Distance from the nearest outer edge in mm
-          const distEdge = Math.min(
-            x + widthMM / 2,
-            widthMM / 2 - x,
-            y + heightMM / 2,
-            heightMM / 2 - y
-          );
-
-          let z;
-          if (hasFrame && distEdge < fw) {
-            const t = distEdge / fw; // 0 at outer edge -> 1 at inner photo edge
-            if (frameStyle === 'flat') {
-              z = frameTopZ;
-            } else if (frameStyle === 'bevel') {
-              // Flat outer rim, then slopes down toward the photo
-              z = t < 0.35 ? frameTopZ : frameTopZ - ((t - 0.35) / 0.65) * (frameTopZ - maxThick);
-            } else if (frameStyle === 'stepped') {
-              // Two-tier classic picture frame
-              z = t < 0.55 ? frameTopZ : maxThick + frameExtra * 0.45;
-            }
-          } else {
-            const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-            const factor = invert ? (1 - lum) : lum;
-            z = minThick + factor * (maxThick - minThick);
-          }
 
           positions[i * 3]     = x;
           positions[i * 3 + 1] = y;
@@ -384,11 +470,7 @@
 
       for (let r = 0; r < h - 1; r++) {
         for (let c = 0; c < w - 1; c++) {
-          const a = r * w + c;
-          const b = a + 1;
-          const d = (r + 1) * w + c;
-          const e = d + 1;
-
+          const a = r * w + c, b = a + 1, d = (r + 1) * w + c, e = d + 1;
           indices.push(a, d, b, b, d, e);
           indices.push(a + offset, b + offset, d + offset, b + offset, e + offset, d + offset);
         }
@@ -397,7 +479,6 @@
       for (let c = 0; c < w - 1; c++) {
         const tA = c, tB = c + 1;
         indices.push(tA, tB, tB + offset, tA, tB + offset, tA + offset);
-
         const bA = (h - 1) * w + c, bB = bA + 1;
         indices.push(bA, bB + offset, bB, bA, bA + offset, bB + offset);
       }
@@ -405,109 +486,4 @@
       for (let r = 0; r < h - 1; r++) {
         const lA = r * w, lD = (r + 1) * w;
         indices.push(lA, lA + offset, lD, lA + offset, lD + offset, lD);
-
         const rA = r * w + (w - 1), rD = (r + 1) * w + (w - 1);
-        indices.push(rA, rD, rA + offset, rA + offset, rD, rD + offset);
-      }
-
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setIndex(indices);
-      geometry.computeVertexNormals();
-      return { geometry, heightMM, totalZ: hasFrame ? frameTopZ : maxThick };
-    }
-
-    function updateLabels() {
-      const style = document.getElementById('frameStyle').value;
-      document.getElementById('frameOpts').classList.toggle('hidden', style === 'none');
-      document.getElementById('wVal').textContent = document.getElementById('widthMM').value;
-      document.getElementById('minVal').textContent = document.getElementById('minThick').value;
-      document.getElementById('maxVal').textContent = document.getElementById('maxThick').value;
-      document.getElementById('resVal').textContent = document.getElementById('resolution').value;
-      document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
-      document.getElementById('fhVal').textContent = document.getElementById('frameExtra').value;
-    }
-
-    function regenerate() {
-      updateLabels();
-      if (!loadedImage) return;
-
-      const params = {
-        widthMM: parseFloat(document.getElementById('widthMM').value),
-        minThick: parseFloat(document.getElementById('minThick').value),
-        maxThick: parseFloat(document.getElementById('maxThick').value),
-        maxCols: parseInt(document.getElementById('resolution').value, 10),
-        invert: document.getElementById('invert').checked,
-        frameStyle: document.getElementById('frameStyle').value,
-        frameWidth: parseFloat(document.getElementById('frameWidth').value),
-        frameExtra: parseFloat(document.getElementById('frameExtra').value),
-      };
-
-      if (currentMesh) {
-        scene.remove(currentMesh);
-        currentMesh.geometry.dispose();
-      }
-
-      const { geometry, heightMM, totalZ } = buildWatertightHeightmap(loadedImage, params);
-      const material = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.6 });
-      currentMesh = new THREE.Mesh(geometry, material);
-      scene.add(currentMesh);
-
-      document.getElementById('dimsBadge').textContent =
-        `Size: ${params.widthMM} × ${heightMM.toFixed(1)} × ${totalZ.toFixed(1)} mm`;
-      document.getElementById('exportBtn').disabled = false;
-
-      const waMsg = `Hi TinyTusk! I would like to order a custom 3D Photo Lithophane:\n• Size: ${params.widthMM}x${heightMM.toFixed(0)}mm\n• Frame: ${params.frameStyle} (${params.frameWidth}mm)`;
-      document.getElementById('waBtn').href = `https://wa.me/919021170724?text=${encodeURIComponent(waMsg)}`;
-    }
-
-    function scheduleRegenerate() {
-      updateLabels();
-      clearTimeout(rebuildTimer);
-      rebuildTimer = setTimeout(regenerate, 250);
-    }
-
-    document.getElementById('imgInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => { loadedImage = img; regenerate(); };
-      img.src = URL.createObjectURL(file);
-    });
-
-    [
-      'widthMM', 'minThick', 'maxThick', 'resolution', 'invert',
-      'frameStyle', 'frameWidth', 'frameExtra'
-    ].forEach((id) => {
-      document.getElementById(id).addEventListener('input', scheduleRegenerate);
-      document.getElementById(id).addEventListener('change', scheduleRegenerate);
-    });
-
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      if (!currentMesh) return;
-      const exporter = new STLExporter();
-      const stlData = exporter.parse(currentMesh, { binary: true });
-      const blob = new Blob([stlData], { type: 'application/octet-stream' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'tinytusk-framed-lithophane.stl';
-      link.click();
-    });
-
-    window.addEventListener('resize', () => {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    });
-
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
