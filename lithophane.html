@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo to 3D Lithophane &amp; Frame | TinyTusk</title>
+  <title>Photo to 3D Lithophane Lightbox | TinyTusk</title>
   <style>
     :root {
       --bg: #121212;
@@ -28,13 +28,13 @@
     }
 
     #sidebar {
-      width: 340px;
+      width: 345px;
       padding: 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       overflow-y: auto;
     }
 
@@ -101,7 +101,7 @@
       font-family: inherit;
     }
 
-    textarea { resize: vertical; min-height: 62px; }
+    textarea { resize: vertical; min-height: 60px; }
 
     input[type="color"] {
       width: 100%;
@@ -127,7 +127,7 @@
     .frame-opts {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
 
     .hidden { display: none !important; }
@@ -136,7 +136,7 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(20, 20, 24, 0.85);
+      background: rgba(20, 20, 24, 0.88);
       color: #e2e8f0;
       border: 1px solid #3f3f46;
       padding: 6px 10px;
@@ -146,7 +146,6 @@
       pointer-events: none;
     }
 
-    /* Floating Preview Mode Bar */
     .preview-bar {
       position: absolute;
       bottom: 14px;
@@ -154,7 +153,7 @@
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
-      background: rgba(20, 20, 24, 0.88);
+      background: rgba(20, 20, 24, 0.9);
       border: 1px solid #3f3f46;
       padding: 5px;
       border-radius: 10px;
@@ -290,8 +289,8 @@
 
   <div id="sidebar">
     <a href="index.html" class="back-link">&larr; Back to TinyTusk Studio</a>
-    <h2>Photo Lithophane + Frame</h2>
-    <p class="hint">Upload your photo to preview the backlit LED glow and 3D frame, then order your finished print below.</p>
+    <h2>3D Lithophane Lightbox</h2>
+    <p class="hint">Choose Flat, Curved, or Round shape, preview the LED glow, and order your custom 3D print.</p>
 
     <label>
       Upload Photo
@@ -299,8 +298,17 @@
     </label>
 
     <label>
-      <div class="val-row">Photo Width (mm) <span id="wVal">100</span></div>
-      <input type="range" id="widthMM" min="50" max="200" value="100" />
+      Lithophane Shape
+      <select id="lithoShape">
+        <option value="flat" selected>Flat Rectangle</option>
+        <option value="curved">Curved Arc (Freestanding Lamp)</option>
+        <option value="round">Round Circle</option>
+      </select>
+    </label>
+
+    <label>
+      <div class="val-row"><span id="sizeLabel" style="color:#e2e8f0;font-weight:400;">Width (mm)</span> <span id="wVal">100</span></div>
+      <input type="range" id="widthMM" min="60" max="200" value="100" />
     </label>
 
     <label>
@@ -323,22 +331,23 @@
       Lithophane Mode (dark = thick)
     </label>
 
-    <!-- SEPARATE FRAME DESIGN -->
-    <div class="section-title">Separate 3D Frame Design</div>
+    <!-- LED LIGHTBOX FRAME DESIGN -->
+    <div class="section-title">LED Lightbox Frame Design</div>
 
-    <label>
-      Frame Type
-      <select id="frameType">
-        <option value="stand" selected>Slide-In Frame with Desk Stand</option>
-        <option value="slotted">Slide-In Frame (Wall / Flat)</option>
-        <option value="none">No Frame (Lithophane Only)</option>
-      </select>
+    <label class="checkbox-row">
+      <input type="checkbox" id="enableFrame" checked />
+      Include Separate LED Lightbox Frame
     </label>
 
     <div id="frameOpts" class="frame-opts">
       <label>
+        <div class="val-row">Lightbox Cavity Depth (mm) <span id="fdVal">25</span></div>
+        <input type="range" id="boxDepth" min="15" max="45" step="1" value="25" />
+      </label>
+
+      <label>
         <div class="val-row">Frame Border Width (mm) <span id="fwVal">8</span></div>
-        <input type="range" id="frameWidth" min="5" max="18" step="1" value="8" />
+        <input type="range" id="frameWidth" min="5" max="16" step="1" value="8" />
       </label>
 
       <label>
@@ -346,9 +355,19 @@
         <input type="color" id="frameColor" value="#262626" />
       </label>
 
+      <label class="checkbox-row" id="hookRow">
+        <input type="checkbox" id="addHook" checked />
+        Add Wall Hanging Hook (Top)
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="addWire" checked />
+        Add LED Power Wire Cutout (Bottom)
+      </label>
+
       <label class="checkbox-row">
         <input type="checkbox" id="explodeView" />
-        Slide Out Preview (Inspect Fit)
+        Slide Out Preview (Inspect Inside)
       </label>
     </div>
 
@@ -372,7 +391,7 @@
 
     <label>
       Extra Notes (Optional)
-      <input type="text" id="custNotes" placeholder="e.g. Gift wrap, warm white LED, etc." />
+      <input type="text" id="custNotes" placeholder="e.g. Warm white LED strip, gift wrap" />
     </label>
 
     <div class="note-box">
@@ -417,8 +436,7 @@
       adminLoginBtn.classList.add('hidden');
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('admin') === ADMIN_PIN) unlockAdmin();
+    if (new URLSearchParams(window.location.search).get('admin') === ADMIN_PIN) unlockAdmin();
 
     adminLoginBtn.addEventListener('click', () => {
       const entered = prompt('Enter TinyTusk Admin PIN to unlock STL downloads:');
@@ -431,7 +449,7 @@
     scene.background = new THREE.Color(0x09090b);
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, -30, 175);
+    camera.position.set(0, -25, 185);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -446,7 +464,7 @@
     const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
     dirLight.position.set(60, 80, 120);
     scene.add(dirLight);
-    const backLight = new THREE.DirectionalLight(0xffffff, 0.4);
+    const backLight = new THREE.DirectionalLight(0xffffff, 0.45);
     backLight.position.set(-60, -40, -100);
     scene.add(backLight);
 
@@ -456,12 +474,24 @@
     let frameGroup = null;
     let currentHeightMM = 0;
     let rebuildTimer = null;
-    let previewMode = 'warm'; // 'warm' | 'cool' | 'plastic'
+    let previewMode = 'warm';
     let cachedWarmColors = null;
     let cachedCoolColors = null;
 
-    // 1. Build Watertight Lithophane Mesh + Precompute LED Glow Colors
-    function buildLithophaneMesh(img, { widthMM, minThick, maxThick, maxCols, invert }) {
+    // Helper: Fill Warm & Cool LED vertex colors from thickness
+    function setGlowColors(warmArr, coolArr, idxF, idxB, z, minT, rangeT) {
+      const norm = (z - minT) / rangeT;
+      const glow = Math.pow(1 - norm, 1.35) * 0.92 + 0.06;
+
+      warmArr[idxF] = glow * 1.0; warmArr[idxF + 1] = glow * 0.90; warmArr[idxF + 2] = glow * 0.72;
+      warmArr[idxB] = warmArr[idxF]; warmArr[idxB + 1] = warmArr[idxF + 1]; warmArr[idxB + 2] = warmArr[idxF + 2];
+
+      coolArr[idxF] = glow * 0.94; coolArr[idxF + 1] = glow * 0.97; coolArr[idxF + 2] = glow * 1.0;
+      coolArr[idxB] = coolArr[idxF]; coolArr[idxB + 1] = coolArr[idxF + 1]; coolArr[idxB + 2] = coolArr[idxF + 2];
+    }
+
+    // 1A. Build Flat or Curved Lithophane Mesh
+    function buildRectOrCurvedLitho(img, { widthMM, minThick, maxThick, maxCols, invert, shape }) {
       const aspect = img.height / img.width;
       const w = maxCols;
       const h = Math.max(2, Math.round(w * aspect));
@@ -478,8 +508,10 @@
       const positions = new Float32Array(vertexCount * 2 * 3);
       const warmColors = new Float32Array(vertexCount * 2 * 3);
       const coolColors = new Float32Array(vertexCount * 2 * 3);
-
       const thickRange = Math.max(0.01, maxThick - minThick);
+
+      const arcAngle = (120 * Math.PI) / 180; // 120 deg arc
+      const arcRadius = widthMM / arcAngle;
 
       for (let r = 0; r < h; r++) {
         for (let c = 0; c < w; c++) {
@@ -489,43 +521,34 @@
           const factor = invert ? (1 - lum) : lum;
           const z = minThick + factor * thickRange;
 
-          // Simulated light transmission (thinner = brighter glow)
-          const normThick = (z - minThick) / thickRange;
-          const glow = Math.pow(1 - normThick, 1.35) * 0.92 + 0.06;
-
-          const x = (c / (w - 1) - 0.5) * widthMM;
+          const u = c / (w - 1) - 0.5;
           const y = (0.5 - r / (h - 1)) * heightMM;
-
-          positions[i * 3]     = x;
-          positions[i * 3 + 1] = y;
-          positions[i * 3 + 2] = z;
-
           const b = (i + vertexCount) * 3;
-          positions[b]     = x;
-          positions[b + 1] = y;
-          positions[b + 2] = 0;
 
-          // Warm White LED tint
-          warmColors[i * 3]     = glow * 1.0;
-          warmColors[i * 3 + 1] = glow * 0.90;
-          warmColors[i * 3 + 2] = glow * 0.72;
-          warmColors[b]         = warmColors[i * 3];
-          warmColors[b + 1]     = warmColors[i * 3 + 1];
-          warmColors[b + 2]     = warmColors[i * 3 + 2];
+          if (shape === 'curved') {
+            const theta = u * arcAngle;
+            const sinT = Math.sin(theta);
+            const cosT = Math.cos(theta);
+            // Front (outer curve) & Back (inner curve)
+            positions[i * 3]     = (arcRadius + z) * sinT;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = (arcRadius + z) * cosT - arcRadius;
 
-          // Cool White LED tint
-          coolColors[i * 3]     = glow * 0.94;
-          coolColors[i * 3 + 1] = glow * 0.97;
-          coolColors[i * 3 + 2] = glow * 1.0;
-          coolColors[b]         = coolColors[i * 3];
-          coolColors[b + 1]     = coolColors[i * 3 + 1];
-          coolColors[b + 2]     = coolColors[i * 3 + 2];
+            positions[b]     = arcRadius * sinT;
+            positions[b + 1] = y;
+            positions[b + 2] = arcRadius * cosT - arcRadius;
+          } else {
+            const x = u * widthMM;
+            positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
+            positions[b]     = x; positions[b + 1] = y; positions[b + 2] = 0;
+          }
+
+          setGlowColors(warmColors, coolColors, i * 3, b, z, minThick, thickRange);
         }
       }
 
       const indices = [];
       const offset = vertexCount;
-
       for (let r = 0; r < h - 1; r++) {
         for (let c = 0; c < w - 1; c++) {
           const a = r * w + c, b = a + 1, d = (r + 1) * w + c, e = d + 1;
@@ -533,14 +556,12 @@
           indices.push(a + offset, b + offset, d + offset, b + offset, e + offset, d + offset);
         }
       }
-
       for (let c = 0; c < w - 1; c++) {
         const tA = c, tB = c + 1;
         indices.push(tA, tB, tB + offset, tA, tB + offset, tA + offset);
         const bA = (h - 1) * w + c, bB = bA + 1;
         indices.push(bA, bB + offset, bB, bA, bA + offset, bB + offset);
       }
-
       for (let r = 0; r < h - 1; r++) {
         const lA = r * w, lD = (r + 1) * w;
         indices.push(lA, lA + offset, lD, lA + offset, lD + offset, lD);
@@ -556,11 +577,301 @@
       cachedWarmColors = new THREE.BufferAttribute(warmColors, 3);
       cachedCoolColors = new THREE.BufferAttribute(coolColors, 3);
 
-      const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
-      return { mesh, heightMM };
+      return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM, arcRadius, arcAngle };
     }
 
-    // Apply Preview Mode Instantly (No Mesh Rebuild Needed)
+    // 1B. Build Watertight Round (Polar Disc) Lithophane Mesh
+    function buildRoundLitho(img, { widthMM, minThick, maxThick, maxCols, invert }) {
+      const diameter = widthMM;
+      const radius = diameter / 2;
+      const rings = Math.max(20, Math.round(maxCols / 2));
+      const sectors = Math.max(48, Math.round(maxCols * 1.4));
+
+      // Center-crop image into a square canvas
+      const size = maxCols;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const pixels = ctx.getImageData(0, 0, size, size).data;
+
+      function sampleZ(nx, ny) {
+        const px = Math.min(size - 1, Math.max(0, Math.round((nx * 0.5 + 0.5) * (size - 1))));
+        const py = Math.min(size - 1, Math.max(0, Math.round((0.5 - ny * 0.5) * (size - 1))));
+        const pIdx = (py * size + px) * 4;
+        const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
+        const factor = invert ? (1 - lum) : lum;
+        return minThick + factor * Math.max(0.01, maxThick - minThick);
+      }
+
+      const vPerFace = 1 + rings * sectors;
+      const positions = new Float32Array(vPerFace * 2 * 3);
+      const warmColors = new Float32Array(vPerFace * 2 * 3);
+      const coolColors = new Float32Array(vPerFace * 2 * 3);
+      const thickRange = Math.max(0.01, maxThick - minThick);
+
+      // Center vertex (index 0)
+      const z0 = sampleZ(0, 0);
+      positions[0] = 0; positions[1] = 0; positions[2] = z0;
+      const b0 = vPerFace * 3;
+      positions[b0] = 0; positions[b0 + 1] = 0; positions[b0 + 2] = 0;
+      setGlowColors(warmColors, coolColors, 0, b0, z0, minThick, thickRange);
+
+      for (let r = 1; r <= rings; r++) {
+        const frac = r / rings;
+        for (let s = 0; s < sectors; s++) {
+          const idx = 1 + (r - 1) * sectors + s;
+          const angle = (s / sectors) * Math.PI * 2;
+          const nx = Math.cos(angle) * frac;
+          const ny = Math.sin(angle) * frac;
+          const x = nx * radius;
+          const y = ny * radius;
+          const z = sampleZ(nx, ny);
+
+          positions[idx * 3] = x; positions[idx * 3 + 1] = y; positions[idx * 3 + 2] = z;
+          const b = (idx + vPerFace) * 3;
+          positions[b] = x; positions[b + 1] = y; positions[b + 2] = 0;
+          setGlowColors(warmColors, coolColors, idx * 3, b, z, minThick, thickRange);
+        }
+      }
+
+      const indices = [];
+      const off = vPerFace;
+
+      // Inner fan
+      for (let s = 0; s < sectors; s++) {
+        const sNext = (s + 1) % sectors;
+        const v1 = 1 + s, v2 = 1 + sNext;
+        indices.push(0, v1, v2);
+        indices.push(off, v2 + off, v1 + off);
+      }
+
+      // Rings
+      for (let r = 1; r < rings; r++) {
+        for (let s = 0; s < sectors; s++) {
+          const sNext = (s + 1) % sectors;
+          const a = 1 + (r - 1) * sectors + s;
+          const b = 1 + (r - 1) * sectors + sNext;
+          const c = 1 + r * sectors + s;
+          const d = 1 + r * sectors + sNext;
+          indices.push(a, c, b, b, c, d);
+          indices.push(a + off, b + off, c + off, b + off, d + off, c + off);
+        }
+      }
+
+      // Outer rim wall
+      const outerStart = 1 + (rings - 1) * sectors;
+      for (let s = 0; s < sectors; s++) {
+        const sNext = (s + 1) % sectors;
+        const a = outerStart + s, b = outerStart + sNext;
+        indices.push(a, a + off, b, b, a + off, b + off);
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+
+      cachedWarmColors = new THREE.BufferAttribute(warmColors, 3);
+      cachedCoolColors = new THREE.BufferAttribute(coolColors, 3);
+
+      return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM: diameter };
+    }
+
+    // Helper: Build Wall Hanging Hook Loop
+    function createWallHook(mat) {
+      const hookShape = new THREE.Shape();
+      hookShape.absarc(0, 0, 8, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, 4.2, 0, Math.PI * 2, true);
+      hookShape.holes.push(hole);
+      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: false, curveSegments: 24 });
+      return new THREE.Mesh(geo, mat);
+    }
+
+    // 2. Build Separate LED Lightbox Frame (Flat, Round, or Curved Stand)
+    function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, { boxDepth, frameWidth, frameColor, addHook, addWire, arcRadius, arcAngle }) {
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color: frameColor, roughness: 0.6 });
+      const tol = 0.4;
+      const wall = 3.0;
+      const lip = 3.0;
+      const backThick = 2.5;
+      const slotDepth = lithoMaxZ + tol;
+      const wireW = 8.0;
+      const wireH = 6.0;
+
+      if (shape === 'flat') {
+        const outerW = lithoW + tol * 2 + Math.max(wall, frameWidth - lip) * 2;
+        const outerH = lithoH + tol * 2 + Math.max(wall, frameWidth - lip) * 2;
+        const winW = Math.max(10, lithoW - lip * 2);
+        const winH = Math.max(10, lithoH - lip * 2);
+        const sideW = (outerW - (lithoW + tol * 2)) / 2;
+        const botH = (outerH - (lithoH + tol * 2)) / 2;
+
+        // Front Bezel (at Z = slotDepth)
+        const bezelShape = new THREE.Shape();
+        bezelShape.moveTo(-outerW / 2, -outerH / 2);
+        bezelShape.lineTo(outerW / 2, -outerH / 2);
+        bezelShape.lineTo(outerW / 2, outerH / 2);
+        bezelShape.lineTo(-outerW / 2, outerH / 2);
+        bezelShape.closePath();
+        const winHole = new THREE.Path();
+        winHole.moveTo(-winW / 2, -winH / 2);
+        winHole.lineTo(winW / 2, -winH / 2);
+        winHole.lineTo(winW / 2, winH / 2);
+        winHole.lineTo(-winW / 2, winH / 2);
+        winHole.closePath();
+        bezelShape.holes.push(winHole);
+        const bezelMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(bezelShape, { depth: 2.0, bevelEnabled: false }), mat);
+        bezelMesh.position.z = slotDepth;
+        group.add(bezelMesh);
+
+        // Deep Hollow Lightbox Walls (extending behind Z=0 to -boxDepth)
+        const fullD = slotDepth + boxDepth;
+        const midZ = (slotDepth - boxDepth) / 2;
+
+        // Left & Right Walls
+        const lrGeo = new THREE.BoxGeometry(sideW, outerH, fullD);
+        const leftWall = new THREE.Mesh(lrGeo, mat);
+        leftWall.position.set(-outerW / 2 + sideW / 2, 0, midZ);
+        group.add(leftWall);
+
+        const rightWall = new THREE.Mesh(lrGeo.clone(), mat);
+        rightWall.position.set(outerW / 2 - sideW / 2, 0, midZ);
+        group.add(rightWall);
+
+        // Top Wall (behind the lithophane slot so lithophane slides in from top)
+        const topWall = new THREE.Mesh(new THREE.BoxGeometry(outerW, botH, boxDepth), mat);
+        topWall.position.set(0, outerH / 2 - botH / 2, -boxDepth / 2);
+        group.add(topWall);
+
+        // Bottom Wall (with optional wire cutout at back-center)
+        if (addWire) {
+          const segW = (outerW - wireW) / 2;
+          const bLeft = new THREE.Mesh(new THREE.BoxGeometry(segW, botH, fullD), mat);
+          bLeft.position.set(-outerW / 2 + segW / 2, -outerH / 2 + botH / 2, midZ);
+          group.add(bLeft);
+
+          const bRight = new THREE.Mesh(new THREE.BoxGeometry(segW, botH, fullD), mat);
+          bRight.position.set(outerW / 2 - segW / 2, -outerH / 2 + botH / 2, midZ);
+          group.add(bRight);
+
+          // Front portion of bottom wall stays solid under the lithophane
+          const frontBotD = fullD - wireH;
+          if (frontBotD > 1) {
+            const bMid = new THREE.Mesh(new THREE.BoxGeometry(wireW + 0.2, botH, frontBotD), mat);
+            bMid.position.set(0, -outerH / 2 + botH / 2, slotDepth - frontBotD / 2);
+            group.add(bMid);
+          }
+        } else {
+          const botWall = new THREE.Mesh(new THREE.BoxGeometry(outerW, botH, fullD), mat);
+          botWall.position.set(0, -outerH / 2 + botH / 2, midZ);
+          group.add(botWall);
+        }
+
+        // Solid Back Plate (Reflector wall for sticking LED strips)
+        const backPlate = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, backThick), mat);
+        backPlate.position.set(0, 0, -boxDepth - backThick / 2);
+        group.add(backPlate);
+
+        // Optional Wall Hanging Hook at top-center
+        if (addHook) {
+          const hook = createWallHook(mat);
+          hook.position.set(0, outerH / 2 + 4, -boxDepth - backThick);
+          group.add(hook);
+        }
+
+        return { group, label: `Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 2).toFixed(0)}mm` };
+      }
+
+      if (shape === 'round') {
+        const rLitho = lithoW / 2 + tol;
+        const rOuter = rLitho + Math.max(wall, frameWidth - lip);
+        const rWin = Math.max(8, lithoW / 2 - lip);
+
+        // Front Circular Bezel
+        const frontRing = new THREE.Shape();
+        frontRing.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+        const frontHole = new THREE.Path();
+        frontHole.absarc(0, 0, rWin, 0, Math.PI * 2, true);
+        frontRing.holes.push(frontHole);
+        const bezelMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(frontRing, { depth: 2.0, bevelEnabled: false, curveSegments: 64 }), mat);
+        bezelMesh.position.z = slotDepth;
+        group.add(bezelMesh);
+
+        // Hollow Drum Wall (with optional wire notch at bottom)
+        const drumD = slotDepth + boxDepth;
+        const notchAngle = addWire ? Math.asin(Math.min(0.4, (wireW / 2) / rOuter)) : 0;
+        const startA = -Math.PI / 2 + notchAngle;
+        const endA = Math.PI * 1.5 - notchAngle;
+
+        if (addWire) {
+          // C-shaped outer wall leaving bottom wire gap
+          const cShape = new THREE.Shape();
+          cShape.absarc(0, 0, rOuter, startA, endA, false);
+          cShape.absarc(0, 0, rLitho, endA, startA, true);
+          cShape.closePath();
+          const cMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(cShape, { depth: drumD, bevelEnabled: false, curveSegments: 64 }), mat);
+          cMesh.position.z = -boxDepth;
+          group.add(cMesh);
+        } else {
+          const ringShape = new THREE.Shape();
+          ringShape.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+          const ringHole = new THREE.Path();
+          ringHole.absarc(0, 0, rLitho, 0, Math.PI * 2, true);
+          ringShape.holes.push(ringHole);
+          const drumMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape, { depth: drumD, bevelEnabled: false, curveSegments: 64 }), mat);
+          drumMesh.position.z = -boxDepth;
+          group.add(drumMesh);
+        }
+
+        // Solid Circular Back Plate
+        const backDisc = new THREE.Shape();
+        backDisc.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+        const backMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: false, curveSegments: 64 }), mat);
+        backMesh.position.z = -boxDepth - backThick;
+        group.add(backMesh);
+
+        if (addHook) {
+          const hook = createWallHook(mat);
+          hook.position.set(0, rOuter + 3, -boxDepth - backThick);
+          group.add(hook);
+        }
+
+        return { group, label: `Round Lightbox: Ø${(rOuter * 2).toFixed(0)} × ${(drumD + backThick + 2).toFixed(0)}mm` };
+      }
+
+      // Curved Lithophane: Matching Curved Base Stand + LED Back Pillar + Wire Slot
+      const baseH = 10;
+      const rIn = Math.max(8, arcRadius - 12);
+      const rOut = arcRadius + lithoMaxZ + 5;
+      const halfA = arcAngle / 2 + 0.08;
+
+      const baseShape = new THREE.Shape();
+      baseShape.absarc(0, 0, rOut, Math.PI / 2 - halfA, Math.PI / 2 + halfA, false);
+      baseShape.absarc(0, 0, rIn, Math.PI / 2 + halfA, Math.PI / 2 - halfA, true);
+      baseShape.closePath();
+
+      const baseGeo = new THREE.ExtrudeGeometry(baseShape, { depth: baseH, bevelEnabled: false, curveSegments: 48 });
+      baseGeo.rotateX(Math.PI / 2);
+      const baseMesh = new THREE.Mesh(baseGeo, mat);
+      baseMesh.position.set(0, -lithoH / 2 + 2, -arcRadius);
+      group.add(baseMesh);
+
+      // Center LED Mounting Pillar behind the curved lithophane
+      const pillarH = lithoH * 0.75;
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(8, 10, pillarH, 24), mat);
+      pillar.position.set(0, -lithoH / 2 + pillarH / 2 + 2, -boxDepth * 0.85);
+      group.add(pillar);
+
+      return { group, label: `Curved Lamp: ${lithoW}×${lithoH.toFixed(0)}mm + LED Base` };
+    }
+
     function applyPreviewMode() {
       document.querySelectorAll('.preview-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mode === previewMode);
@@ -577,7 +888,6 @@
       }
 
       if (!lithoMesh) return;
-
       if (lithoMesh.material) lithoMesh.material.dispose();
 
       if (previewMode === 'plastic') {
@@ -589,83 +899,18 @@
       }
     }
 
-    // 2. Build Separate Slotted 3D Frame
-    function buildSeparateFrame(lithoW, lithoH, lithoMaxZ, frameWidth, frameType, frameColor) {
-      const group = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: frameColor, roughness: 0.6 });
-
-      const tol = 0.4;
-      const lip = 3.0;
-      const rimThick = 2.0;
-      const slotDepth = lithoMaxZ + tol;
-      const totalDepth = slotDepth + rimThick * 2;
-
-      const outerW = lithoW + tol * 2 + (frameWidth - lip) * 2;
-      const outerH = lithoH + tol * 2 + (frameWidth - lip) * 2;
-      const winW = Math.max(10, lithoW - lip * 2);
-      const winH = Math.max(10, lithoH - lip * 2);
-
-      function makeRim(zPos) {
-        const shape = new THREE.Shape();
-        shape.moveTo(-outerW / 2, -outerH / 2);
-        shape.lineTo(outerW / 2, -outerH / 2);
-        shape.lineTo(outerW / 2, outerH / 2);
-        shape.lineTo(-outerW / 2, outerH / 2);
-        shape.closePath();
-
-        const hole = new THREE.Path();
-        hole.moveTo(-winW / 2, -winH / 2);
-        hole.lineTo(winW / 2, -winH / 2);
-        hole.lineTo(winW / 2, winH / 2);
-        hole.lineTo(-winW / 2, winH / 2);
-        hole.closePath();
-        shape.holes.push(hole);
-
-        const geo = new THREE.ExtrudeGeometry(shape, { depth: rimThick, bevelEnabled: false });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.z = zPos;
-        return mesh;
-      }
-
-      group.add(makeRim(-rimThick));
-      group.add(makeRim(slotDepth));
-
-      const sideWallW = (outerW - (lithoW + tol * 2)) / 2;
-      const bottomWallH = (outerH - (lithoH + tol * 2)) / 2;
-
-      const leftGeo = new THREE.BoxGeometry(sideWallW, outerH, slotDepth + 0.1);
-      const leftWall = new THREE.Mesh(leftGeo, mat);
-      leftWall.position.set(-outerW / 2 + sideWallW / 2, 0, slotDepth / 2);
-      group.add(leftWall);
-
-      const rightWall = new THREE.Mesh(leftGeo.clone(), mat);
-      rightWall.position.set(outerW / 2 - sideWallW / 2, 0, slotDepth / 2);
-      group.add(rightWall);
-
-      const botGeo = new THREE.BoxGeometry(outerW, bottomWallH, slotDepth + 0.1);
-      const botWall = new THREE.Mesh(botGeo, mat);
-      botWall.position.set(0, -outerH / 2 + bottomWallH / 2, slotDepth / 2);
-      group.add(botWall);
-
-      if (frameType === 'stand') {
-        const standDepth = 32;
-        const standThick = 4.0;
-        const standGeo = new THREE.BoxGeometry(outerW + 6, standThick, standDepth);
-        const standMesh = new THREE.Mesh(standGeo, mat);
-        standMesh.position.set(0, -outerH / 2 - standThick / 2 + 0.2, slotDepth / 2);
-        group.add(standMesh);
-      }
-
-      return { group, outerW, outerH, totalDepth };
-    }
-
     function updateLabels() {
-      const fType = document.getElementById('frameType').value;
-      document.getElementById('frameOpts').classList.toggle('hidden', fType === 'none');
+      const shape = document.getElementById('lithoShape').value;
+      const enFrame = document.getElementById('enableFrame').checked;
+      document.getElementById('frameOpts').classList.toggle('hidden', !enFrame);
+      document.getElementById('hookRow').classList.toggle('hidden', shape === 'curved');
+      document.getElementById('sizeLabel').textContent = shape === 'round' ? 'Diameter (mm)' : 'Width (mm)';
+
       document.getElementById('wVal').textContent = document.getElementById('widthMM').value;
       document.getElementById('minVal').textContent = document.getElementById('minThick').value;
       document.getElementById('maxVal').textContent = document.getElementById('maxThick').value;
       document.getElementById('resVal').textContent = document.getElementById('resolution').value;
+      document.getElementById('fdVal').textContent = document.getElementById('boxDepth').value;
       document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
     }
 
@@ -673,14 +918,18 @@
       updateLabels();
       if (!loadedImage) return;
 
+      const shape = document.getElementById('lithoShape').value;
       const widthMM = parseFloat(document.getElementById('widthMM').value);
       const minThick = parseFloat(document.getElementById('minThick').value);
       const maxThick = parseFloat(document.getElementById('maxThick').value);
       const maxCols = parseInt(document.getElementById('resolution').value, 10);
       const invert = document.getElementById('invert').checked;
-      const frameType = document.getElementById('frameType').value;
+      const enableFrame = document.getElementById('enableFrame').checked;
+      const boxDepth = parseFloat(document.getElementById('boxDepth').value);
       const frameWidth = parseFloat(document.getElementById('frameWidth').value);
       const frameColor = document.getElementById('frameColor').value;
+      const addHook = document.getElementById('addHook').checked;
+      const addWire = document.getElementById('addWire').checked;
       const explode = document.getElementById('explodeView').checked;
 
       if (lithoMesh) {
@@ -697,28 +946,33 @@
         frameGroup = null;
       }
 
-      const litho = buildLithophaneMesh(loadedImage, { widthMM, minThick, maxThick, maxCols, invert });
+      const litho = shape === 'round'
+        ? buildRoundLitho(loadedImage, { widthMM, minThick, maxThick, maxCols, invert })
+        : buildRectOrCurvedLitho(loadedImage, { widthMM, minThick, maxThick, maxCols, invert, shape });
+
       lithoMesh = litho.mesh;
       currentHeightMM = litho.heightMM;
-      lithoMesh.position.z = 0.2;
-      if (explode && frameType !== 'none') {
-        lithoMesh.position.y = currentHeightMM * 0.45;
+      if (shape !== 'curved') lithoMesh.position.z = 0.2;
+      if (explode && enableFrame) {
+        if (shape === 'round') lithoMesh.position.z = boxDepth + 15;
+        else lithoMesh.position.y = currentHeightMM * 0.45;
       }
       scene.add(lithoMesh);
       applyPreviewMode();
       document.getElementById('exportLithoBtn').disabled = false;
 
-      if (frameType !== 'none') {
-        const frame = buildSeparateFrame(widthMM, currentHeightMM, maxThick, frameWidth, frameType, frameColor);
+      if (enableFrame) {
+        const frame = buildLightboxFrame(shape, widthMM, currentHeightMM, maxThick, {
+          boxDepth, frameWidth, frameColor, addHook, addWire,
+          arcRadius: litho.arcRadius, arcAngle: litho.arcAngle
+        });
         frameGroup = frame.group;
         scene.add(frameGroup);
         document.getElementById('exportFrameBtn').disabled = false;
-        document.getElementById('dimsBadge').textContent =
-          `Litho: ${widthMM}×${currentHeightMM.toFixed(0)}mm | Frame: ${frame.outerW.toFixed(0)}×${frame.outerH.toFixed(0)}mm`;
+        document.getElementById('dimsBadge').textContent = frame.label;
       } else {
         document.getElementById('exportFrameBtn').disabled = true;
-        document.getElementById('dimsBadge').textContent =
-          `Lithophane: ${widthMM} × ${currentHeightMM.toFixed(1)} × ${maxThick} mm`;
+        document.getElementById('dimsBadge').textContent = `Lithophane: ${widthMM} × ${currentHeightMM.toFixed(0)} × ${maxThick} mm`;
       }
     }
 
@@ -728,7 +982,6 @@
       rebuildTimer = setTimeout(regenerate, 250);
     }
 
-    // Preview Bar Click Listeners
     document.querySelectorAll('.preview-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         previewMode = btn.dataset.mode;
@@ -757,18 +1010,17 @@
 
     document.getElementById('exportLithoBtn').addEventListener('click', () => {
       if (!lithoMesh) return;
-      const origY = lithoMesh.position.y;
-      lithoMesh.position.y = 0;
-      downloadSTL(lithoMesh, 'tinytusk-lithophane.stl');
-      lithoMesh.position.y = origY;
+      const oy = lithoMesh.position.y, oz = lithoMesh.position.z;
+      lithoMesh.position.set(0, 0, 0);
+      downloadSTL(lithoMesh, `tinytusk-${document.getElementById('lithoShape').value}-lithophane.stl`);
+      lithoMesh.position.set(0, oy, oz);
     });
 
     document.getElementById('exportFrameBtn').addEventListener('click', () => {
       if (!frameGroup) return;
-      downloadSTL(frameGroup, 'tinytusk-separate-frame.stl');
+      downloadSTL(frameGroup, `tinytusk-${document.getElementById('lithoShape').value}-lightbox-frame.stl`);
     });
 
-    // Full WhatsApp Order Handler
     document.getElementById('waOrderBtn').addEventListener('click', () => {
       const name = document.getElementById('custName').value.trim();
       const address = document.getElementById('custAddress').value.trim();
@@ -780,23 +1032,25 @@
         return;
       }
 
+      const shapeEl = document.getElementById('lithoShape');
+      const shapeLabel = shapeEl.options[shapeEl.selectedIndex].text;
       const widthMM = document.getElementById('widthMM').value;
       const heightStr = currentHeightMM ? currentHeightMM.toFixed(0) : 'Auto';
-      const minT = document.getElementById('minThick').value;
-      const maxT = document.getElementById('maxThick').value;
-      const frameTypeEl = document.getElementById('frameType');
-      const frameLabel = frameTypeEl.options[frameTypeEl.selectedIndex].text;
-      const frameWidth = document.getElementById('frameWidth').value;
+      const enFrame = document.getElementById('enableFrame').checked;
+      const boxDepth = document.getElementById('boxDepth').value;
       const frameColor = document.getElementById('frameColor').value;
+      const addHook = document.getElementById('addHook').checked ? 'Yes' : 'No';
+      const addWire = document.getElementById('addWire').checked ? 'Yes' : 'No';
 
       const msg = [
         'Hi TinyTusk! I want to order a Custom 3D Photo Lithophane:',
         '',
         '*PRODUCT DETAILS*',
         `• Photo File: ${uploadedFileName}`,
-        `• Lithophane Size: ${widthMM} x ${heightStr} mm`,
-        `• Thickness: ${minT} - ${maxT} mm`,
-        `• Separate Frame: ${frameLabel}` + (frameTypeEl.value !== 'none' ? ` (${frameWidth}mm border, Color: ${frameColor})` : ''),
+        `• Shape: ${shapeLabel}`,
+        `• Size: ${widthMM} x ${heightStr} mm`,
+        enFrame ? `• LED Lightbox Frame: Yes (Depth: ${boxDepth}mm, Color: ${frameColor})` : '• Frame: None (Lithophane Only)',
+        enFrame && shapeEl.value !== 'curved' ? `• Wall Hook: ${addHook} | Wire Cutout: ${addWire}` : '',
         notes ? `• Notes: ${notes}` : '',
         '',
         '*DELIVERY DETAILS*',
@@ -811,8 +1065,8 @@
     });
 
     [
-      'widthMM', 'minThick', 'maxThick', 'resolution', 'invert',
-      'frameType', 'frameWidth', 'frameColor', 'explodeView'
+      'lithoShape', 'widthMM', 'minThick', 'maxThick', 'resolution', 'invert',
+      'enableFrame', 'boxDepth', 'frameWidth', 'frameColor', 'addHook', 'addWire', 'explodeView'
     ].forEach((id) => {
       document.getElementById(id).addEventListener('input', scheduleRegenerate);
       document.getElementById(id).addEventListener('change', scheduleRegenerate);
