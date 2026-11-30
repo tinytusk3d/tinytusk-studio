@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo to 3D Lithophane Lightbox | TinyTusk</title>
+  <title>Photo &amp; Text 3D Lithophane Lightbox | TinyTusk</title>
   <style>
     :root {
       --bg: #121212;
@@ -28,7 +28,7 @@
     }
 
     #sidebar {
-      width: 355px;
+      width: 360px;
       padding: 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
@@ -111,7 +111,7 @@
       font-family: inherit;
     }
 
-    textarea { resize: vertical; min-height: 60px; }
+    textarea { resize: vertical; min-height: 58px; }
 
     input[type="color"] {
       width: 100%;
@@ -343,10 +343,10 @@
   <div id="sidebar">
     <a href="index.html" class="back-link">&larr; Back to TinyTusk Studio</a>
     <h2>3D Lithophane Lightbox</h2>
-    <p class="hint">Choose Flat, Full 360° Lamp, or Round shape, crop your photo(s), and preview the LED glow.</p>
+    <p class="hint">Design a Photo or Custom Text lithophane with a rounded finished frame and live LED glow preview.</p>
 
     <div id="loadedBanner" class="loaded-banner hidden">
-      Customer design settings loaded! Upload the customer's photo(s) below to generate their exact 3D model.
+      Customer design settings loaded! Upload the customer's photo(s) (if Photo mode) to generate their exact 3D model.
     </div>
 
     <label>
@@ -359,35 +359,68 @@
     </label>
 
     <label>
-      Upload Photo 1 (Front Side)
-      <input type="file" id="imgInput" accept="image/*" />
+      Lithophane Content
+      <select id="lithoContent">
+        <option value="photo" selected>Photo Lithophane (Upload Picture)</option>
+        <option value="text">Text Lithophane (Custom Name / Quote)</option>
+      </select>
     </label>
 
-    <!-- FULL 360 CYLINDER OPTIONS -->
-    <div id="cylOpts" class="sub-group hidden">
+    <!-- PHOTO CONTENT INPUTS -->
+    <div id="photoInputs" class="sub-group">
       <label>
-        Other Side (Back 180°)
-        <select id="cylBackMode">
-          <option value="repeat" selected>Repeat Same Photo</option>
-          <option value="second">Upload 2nd Photo for Other Side</option>
+        Upload Photo 1 (Front Side)
+        <input type="file" id="imgInput" accept="image/*" />
+      </label>
+
+      <div id="cylPhotoOpts" class="sub-group hidden">
+        <label>
+          Other Side (Back 180°)
+          <select id="cylBackMode">
+            <option value="repeat" selected>Repeat Same Photo</option>
+            <option value="second">Upload 2nd Photo for Other Side</option>
+          </select>
+        </label>
+
+        <label id="img2Row" class="hidden">
+          Upload Photo 2 (Other Side)
+          <input type="file" id="imgInput2" accept="image/*" />
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoFitCyl" checked />
+          Auto-Fit Height &amp; Diameter to Photo
+        </label>
+      </div>
+    </div>
+
+    <!-- TEXT CONTENT INPUTS -->
+    <div id="textInputs" class="sub-group hidden">
+      <label>
+        Lithophane Text (Multi-line supported)
+        <textarea id="lithoText" placeholder="e.g. Happy Birthday&#10;TinyTusk">Happy&#10;Birthday!</textarea>
+      </label>
+
+      <label>
+        Text Font Style
+        <select id="lithoTextFont">
+          <option value="sans" selected>Modern Bold (Sans-Serif)</option>
+          <option value="serif">Classic Elegant (Serif)</option>
+          <option value="cursive">Handwritten Script</option>
         </select>
       </label>
 
-      <label id="img2Row" class="hidden">
-        Upload Photo 2 (Other Side)
-        <input type="file" id="imgInput2" accept="image/*" />
-      </label>
-
-      <label class="checkbox-row">
-        <input type="checkbox" id="autoFitCyl" checked />
-        Auto-Fit Height &amp; Diameter to Photo
-      </label>
-
       <label>
-        <div class="val-row">Lamp Height (mm) <span id="chVal">110</span></div>
-        <input type="range" id="cylHeight" min="70" max="180" step="2" value="110" />
+        <div class="val-row">Text Size <span id="ltSizeVal">100%</span></div>
+        <input type="range" id="lithoTextSize" min="50" max="150" step="5" value="100" />
       </label>
     </div>
+
+    <!-- SIZE CONTROLS -->
+    <label id="cylHeightRow" class="hidden">
+      <div class="val-row">Lamp Height (mm) <span id="chVal">110</span></div>
+      <input type="range" id="cylHeight" min="70" max="180" step="2" value="110" />
+    </label>
 
     <label>
       <div class="val-row"><span id="sizeLabel" style="color:#e2e8f0;font-weight:400;">Width (mm)</span> <span id="wVal">100</span></div>
@@ -395,40 +428,42 @@
     </label>
 
     <!-- PHOTO CROP & ADJUSTMENT -->
-    <div class="section-title">Photo Crop &amp; Adjustment</div>
+    <div id="cropSection" class="sub-group">
+      <div class="section-title">Photo Crop &amp; Adjustment</div>
 
-    <div class="crop-card">
-      <div class="crop-card-title" id="crop1Title">Photo 1 Position</div>
-      <label>
-        <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
-        <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-      </label>
-      <label>
-        <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
-        <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
-      </label>
-      <label>
-        <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
-        <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
-      </label>
-      <button id="resetCropBtn" class="btn-reset" type="button">Reset Photo 1</button>
-    </div>
+      <div class="crop-card">
+        <div class="crop-card-title" id="crop1Title">Photo 1 Position</div>
+        <label>
+          <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
+          <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+        </label>
+        <label>
+          <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
+          <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
+        </label>
+        <label>
+          <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
+          <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
+        </label>
+        <button id="resetCropBtn" class="btn-reset" type="button">Reset Photo 1</button>
+      </div>
 
-    <div id="crop2Card" class="crop-card hidden">
-      <div class="crop-card-title">Photo 2 Position (Other Side)</div>
-      <label>
-        <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
-        <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-      </label>
-      <label>
-        <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
-        <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
-      </label>
-      <label>
-        <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
-        <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
-      </label>
-      <button id="resetCrop2Btn" class="btn-reset" type="button">Reset Photo 2</button>
+      <div id="crop2Card" class="crop-card hidden">
+        <div class="crop-card-title">Photo 2 Position (Other Side)</div>
+        <label>
+          <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
+          <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+        </label>
+        <label>
+          <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
+          <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
+        </label>
+        <label>
+          <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
+          <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
+        </label>
+        <button id="resetCrop2Btn" class="btn-reset" type="button">Reset Photo 2</button>
+      </div>
     </div>
 
     <!-- THICKNESS & DETAIL -->
@@ -455,7 +490,7 @@
     </label>
 
     <!-- LED LIGHTBOX / DESK HOLDER FRAME DESIGN -->
-    <div class="section-title">Frame &amp; Light Provision</div>
+    <div class="section-title">Rounded Frame &amp; Text</div>
 
     <label class="checkbox-row">
       <input type="checkbox" id="enableFrame" checked />
@@ -463,6 +498,27 @@
     </label>
 
     <div id="frameOpts" class="sub-group">
+      <!-- 3D TEXT ON OR ABOVE FRAME -->
+      <div class="crop-card">
+        <div class="crop-card-title">3D Frame Text (Optional)</div>
+        <label>
+          Text on / above Frame
+          <input type="text" id="frameText" maxlength="22" placeholder="e.g. Forever Yours, 2026" />
+        </label>
+        <label>
+          Text Placement
+          <select id="frameTextPos">
+            <option value="above" selected>Above Frame (3D Topper Plaque)</option>
+            <option value="bottom">On Bottom Border / Base</option>
+            <option value="top">On Top Border</option>
+          </select>
+        </label>
+        <label>
+          <div class="val-row">Frame Text Size (mm) <span id="ftsVal">6.0</span></div>
+          <input type="range" id="frameTextSize" min="3.5" max="11.0" step="0.5" value="6.0" />
+        </label>
+      </div>
+
       <label id="topCoverRow" class="hidden">
         Top Cover Style
         <select id="topCoverStyle">
@@ -477,8 +533,8 @@
       </label>
 
       <label id="borderRow">
-        <div class="val-row">Frame Border Width (mm) <span id="fwVal">8</span></div>
-        <input type="range" id="frameWidth" min="5" max="16" step="1" value="8" />
+        <div class="val-row">Frame Border Width (mm) <span id="fwVal">9</span></div>
+        <input type="range" id="frameWidth" min="6" max="18" step="1" value="9" />
       </label>
 
       <label id="lightHoleRow" class="hidden">
@@ -562,7 +618,7 @@
   </div>
 
   <div id="viewport">
-    <div class="dims-badge" id="dimsBadge">Upload a photo to preview</div>
+    <div class="dims-badge" id="dimsBadge">Upload a photo or switch to Text mode</div>
     <div class="preview-bar">
       <button class="preview-btn active" data-mode="warm">💡 Warm LED</button>
       <button class="preview-btn" data-mode="cool">❄️ Cool LED</button>
@@ -573,6 +629,8 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
     const ADMIN_PIN = '6039';
@@ -618,6 +676,10 @@
       const setChk = (id, key) => { if (urlParams.has(key)) document.getElementById(id).checked = urlParams.get(key) === '1'; };
 
       setVal('lithoShape', 's');
+      setVal('lithoContent', 'ct');
+      setVal('lithoText', 'lt');
+      setVal('lithoTextFont', 'lf');
+      setVal('lithoTextSize', 'ls');
       setVal('widthMM', 'w');
       setVal('cylHeight', 'ch');
       setVal('cylBackMode', 'bm');
@@ -632,6 +694,9 @@
       setVal('resolution', 'res');
       setChk('invert', 'inv');
       setChk('enableFrame', 'fr');
+      setVal('frameText', 'ft');
+      setVal('frameTextPos', 'fp');
+      setVal('frameTextSize', 'fs');
       setVal('topCoverStyle', 'tc');
       setVal('boxDepth', 'bd');
       setVal('frameWidth', 'fw');
@@ -648,6 +713,12 @@
     function buildConfigURL() {
       const q = new URLSearchParams();
       q.set('s', document.getElementById('lithoShape').value);
+      q.set('ct', document.getElementById('lithoContent').value);
+      if (document.getElementById('lithoContent').value === 'text') {
+        q.set('lt', document.getElementById('lithoText').value);
+        q.set('lf', document.getElementById('lithoTextFont').value);
+        q.set('ls', document.getElementById('lithoTextSize').value);
+      }
       q.set('w', document.getElementById('widthMM').value);
       q.set('ch', document.getElementById('cylHeight').value);
       q.set('bm', document.getElementById('cylBackMode').value);
@@ -662,6 +733,11 @@
       q.set('res', document.getElementById('resolution').value);
       q.set('inv', document.getElementById('invert').checked ? '1' : '0');
       q.set('fr', document.getElementById('enableFrame').checked ? '1' : '0');
+      if (document.getElementById('frameText').value.trim()) {
+        q.set('ft', document.getElementById('frameText').value.trim());
+        q.set('fp', document.getElementById('frameTextPos').value);
+        q.set('fs', document.getElementById('frameTextSize').value);
+      }
       q.set('tc', document.getElementById('topCoverStyle').value);
       q.set('bd', document.getElementById('boxDepth').value);
       q.set('fw', document.getElementById('frameWidth').value);
@@ -680,7 +756,7 @@
     scene.background = new THREE.Color(0x09090b);
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, -25, 200);
+    camera.position.set(0, -25, 205);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -690,15 +766,16 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
 
-    const ambLight = new THREE.AmbientLight(0xffffff, 0.35);
+    const ambLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambLight);
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
     dirLight.position.set(60, 80, 120);
     scene.add(dirLight);
     const backLight = new THREE.DirectionalLight(0xffffff, 0.45);
     backLight.position.set(-60, -40, -100);
     scene.add(backLight);
 
+    let loadedFont = null;
     let loadedImage = null;
     let loadedImage2 = null;
     let uploadedFileName = 'Not uploaded yet';
@@ -711,6 +788,100 @@
     let previewMode = 'warm';
     let cachedWarmColors = null;
     let cachedCoolColors = null;
+
+    // Load 3D Font for Frame Text
+    const fontLoader = new FontLoader();
+    fontLoader.load(
+      'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/fonts/helvetiker_bold.typeface.json',
+      (font) => {
+        loadedFont = font;
+        if (loadedImage || document.getElementById('lithoContent').value === 'text') {
+          regenerate();
+        }
+      }
+    );
+
+    // Helper: Render Custom Text onto a Canvas Image for Text Lithophane Mode
+    function createTextSourceCanvas(textStr, fontStyle, sizePct, shape) {
+      const cw = 800;
+      const ch = shape === 'flat' ? 600 : 800;
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+
+      // Dark background so text glows brightly when backlit
+      ctx.fillStyle = '#181818';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const lines = (textStr || 'TinyTusk').split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) lines.push('TinyTusk');
+
+      const fontMap = {
+        sans: 'bold {S}px system-ui, -apple-system, sans-serif',
+        serif: 'bold {S}px Georgia, "Times New Roman", serif',
+        cursive: 'italic bold {S}px "Brush Script MT", "Segoe Script", cursive, serif'
+      };
+      const template = fontMap[fontStyle] || fontMap.sans;
+      const basePx = Math.round((ch / (lines.length + 1.4)) * (sizePct / 100));
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = template.replace('{S}', basePx);
+
+      // Auto-scale down if any line is wider than canvas
+      const maxLineW = Math.max(...lines.map(l => ctx.measureText(l).width));
+      const maxAllowedW = cw * 0.84;
+      const finalPx = maxLineW > maxAllowedW ? Math.floor(basePx * (maxAllowedW / maxLineW)) : basePx;
+      ctx.font = template.replace('{S}', finalPx);
+
+      const lineH = finalPx * 1.25;
+      const startY = ch / 2 - ((lines.length - 1) * lineH) / 2;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, cw / 2, startY + idx * lineH);
+      });
+
+      return canvas;
+    }
+
+    // Helper: Create Smooth Rounded Rectangle Shape
+    function createRoundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+
+    // Helper: Rounded-Corner U-Shape (open at top so lithophane slides in cleanly)
+    function createRoundedUWallShape(outerW, outerH, innerW, innerH, r) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, outerW / 2 - 0.1, outerH / 2 - 0.1);
+      const ox = outerW / 2, oy = outerH / 2;
+      const ix = innerW / 2, iy = innerH / 2;
+
+      s.moveTo(-ox, oy);
+      s.lineTo(-ox, -oy + rad);
+      s.quadraticCurveTo(-ox, -oy, -ox + rad, -oy);
+      s.lineTo(ox - rad, -oy);
+      s.quadraticCurveTo(ox, -oy, ox, -oy + rad);
+      s.lineTo(ox, oy);
+      s.lineTo(ix, oy);
+      s.lineTo(ix, -iy);
+      s.lineTo(-ix, -iy);
+      s.lineTo(-ix, oy);
+      s.closePath();
+      return s;
+    }
 
     function autoFitCylinderDimensions(img, lockDiameter = false) {
       if (!img) return;
@@ -848,7 +1019,7 @@
       const ctx = canvas.getContext('2d');
 
       const halfW = Math.floor(w / 2);
-      const useSecond = p.cylBackMode === 'second' && img2;
+      const useSecond = p.content === 'photo' && p.cylBackMode === 'second' && img2;
       const secondImg = useSecond ? img2 : img1;
 
       drawCroppedPhoto(ctx, img1, 0, 0, halfW, h, p.zoom, p.offX, p.offY);
@@ -1006,13 +1177,9 @@
     // Helper: Add Breakaway Side Stabilizer Fins + Bed Adhesion Pads for Vertical Printing
     function addVerticalPrintStabilizers(targetGroup, widthMM, heightMM, maxThick) {
       const mat = new THREE.MeshBasicMaterial();
-      const finThick = 1.2;
-      const botHalf = 14.0; // 28mm total front-to-back depth at bottom
-      const topHalf = 4.0;  // 8mm total depth at top
-      const overlap = 0.25; // Light 0.25mm contact so it holds during print and snaps off cleanly
+      const finThick = 1.2, botHalf = 14.0, topHalf = 4.0, overlap = 0.25;
       const midZ = maxThick / 2;
 
-      // Tapered vertical fin shape
       const finShape = new THREE.Shape();
       finShape.moveTo(-botHalf, -heightMM / 2);
       finShape.lineTo(botHalf, -heightMM / 2);
@@ -1023,7 +1190,6 @@
       const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
       finGeo.rotateY(Math.PI / 2);
 
-      // Left & Right Fins
       const leftFin = new THREE.Mesh(finGeo, mat);
       leftFin.position.set(-widthMM / 2 - finThick + overlap, 0, midZ);
       targetGroup.add(leftFin);
@@ -1032,7 +1198,6 @@
       rightFin.position.set(widthMM / 2 - overlap, 0, midZ);
       targetGroup.add(rightFin);
 
-      // Flat Bed Adhesion Pads (0.6mm tall at bottom of each fin)
       const padGeo = new THREE.BoxGeometry(12.0, 0.6, botHalf * 2 + 4.0);
       const leftPad = new THREE.Mesh(padGeo, mat);
       leftPad.position.set(-widthMM / 2 - 4.0, -heightMM / 2 + 0.3, midZ);
@@ -1043,17 +1208,67 @@
       targetGroup.add(rightPad);
     }
 
+    // Helper: Add 3D Raised Frame Text (On Top/Bottom Border OR Above Frame as a Plaque)
+    function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo) {
+      if (!loadedFont || !textStr) return;
+
+      const textGeo = new TextGeometry(textStr, {
+        font: loadedFont,
+        size: fontSize,
+        depth: 1.6,
+        curveSegments: 8,
+        bevelEnabled: true,
+        bevelThickness: 0.2,
+        bevelSize: 0.15,
+        bevelSegments: 2
+      });
+      textGeo.computeBoundingBox();
+      const bb = textGeo.boundingBox;
+      const tw = bb.max.x - bb.min.x;
+      const th = bb.max.y - bb.min.y;
+      textGeo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, 0);
+
+      const textMesh = new THREE.Mesh(textGeo, accentMat);
+
+      if (posType === 'above') {
+        const plaqueW = Math.max(tw + 14, 36);
+        const plaqueH = th + 8;
+        const plaqueD = 4.2;
+        const pShape = createRoundedRectShape(plaqueW, plaqueH, 4.0);
+        const pGeo = new THREE.ExtrudeGeometry(pShape, {
+          depth: plaqueD,
+          bevelEnabled: true,
+          bevelThickness: 0.8,
+          bevelSize: 0.7,
+          bevelSegments: 3
+        });
+        const plaqueMesh = new THREE.Mesh(pGeo, mat);
+        plaqueMesh.position.set(0, geomInfo.aboveY + plaqueH / 2 - 2.0, geomInfo.plaqueZ - plaqueD);
+        targetGroup.add(plaqueMesh);
+
+        textMesh.position.set(0, geomInfo.aboveY + plaqueH / 2 - 2.0, geomInfo.plaqueZ + 0.6);
+        targetGroup.add(textMesh);
+      } else if (posType === 'top') {
+        textMesh.position.set(0, geomInfo.topTextY, geomInfo.frontZ);
+        targetGroup.add(textMesh);
+      } else {
+        textMesh.position.set(0, geomInfo.botTextY, geomInfo.frontZ);
+        targetGroup.add(textMesh);
+      }
+    }
+
     function createTopHook(mat) {
       const hookShape = new THREE.Shape();
       hookShape.absarc(0, 0, 8, 0, Math.PI * 2, false);
       const hole = new THREE.Path();
       hole.absarc(0, 0, 4.2, 0, Math.PI * 2, true);
       hookShape.holes.push(hole);
-      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: false, curveSegments: 24 });
+      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.3, bevelSegments: 2, curveSegments: 24 });
       return new THREE.Mesh(geo, mat);
     }
 
     function addDeskStand(group, mat, standW, standH, standD, centerY, centerZ, addWire, wireW) {
+      const r = 4.0;
       if (addWire) {
         const sideW = (standW - wireW) / 2;
         const leftFoot = new THREE.Mesh(new THREE.BoxGeometry(sideW, standH, standD), mat);
@@ -1069,35 +1284,36 @@
         frontBridge.position.set(0, centerY, centerZ + standD / 2 - frontD / 2);
         group.add(frontBridge);
       } else {
-        const stand = new THREE.Mesh(new THREE.BoxGeometry(standW, standH, standD), mat);
-        stand.position.set(0, centerY, centerZ);
+        const sShape = createRoundedRectShape(standW, standD, r);
+        const sGeo = new THREE.ExtrudeGeometry(sShape, { depth: standH, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 2 });
+        sGeo.rotateX(Math.PI / 2);
+        const stand = new THREE.Mesh(sGeo, mat);
+        stand.position.set(0, centerY + standH / 2, centerZ);
         group.add(stand);
       }
     }
 
-    // 2. Build Separate Frame (Flat, 2-Part Round Lightbox, or 360° Desk Holder + Top Cover)
+    // 2. Build Finished Rounded & Beveled Frame
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
       let topGroup = null;
-      const mat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.6 });
-      const tol = 0.4, wall = 3.0, lip = 3.0, backThick = 2.5;
+      const mat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.45, metalness: 0.08 });
+      const textAccentMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+      const tol = 0.4, wall = 3.2, lip = 3.0, backThick = 2.6;
       const slotDepth = lithoMaxZ + tol;
       const wireW = 8.0, wireH = 6.0;
+      const cornerR = 7.0;
 
       if (shape === 'flat') {
         const outerW = lithoW + tol * 2 + Math.max(wall, p.frameWidth - lip) * 2;
         const outerH = lithoH + tol * 2 + Math.max(wall, p.frameWidth - lip) * 2;
         const winW = Math.max(10, lithoW - lip * 2);
         const winH = Math.max(10, lithoH - lip * 2);
-        const sideW = (outerW - (lithoW + tol * 2)) / 2;
-        const botH = (outerH - (lithoH + tol * 2)) / 2;
+        const fullD = slotDepth + p.boxDepth;
+        const midZ = (slotDepth - p.boxDepth) / 2;
 
-        const bezelShape = new THREE.Shape();
-        bezelShape.moveTo(-outerW / 2, -outerH / 2);
-        bezelShape.lineTo(outerW / 2, -outerH / 2);
-        bezelShape.lineTo(outerW / 2, outerH / 2);
-        bezelShape.lineTo(-outerW / 2, outerH / 2);
-        bezelShape.closePath();
+        // 1. Beveled Rounded Front Bezel
+        const bezelShape = createRoundedRectShape(outerW, outerH, cornerR);
         const winHole = new THREE.Path();
         winHole.moveTo(-winW / 2, -winH / 2);
         winHole.lineTo(winW / 2, -winH / 2);
@@ -1105,55 +1321,65 @@
         winHole.lineTo(-winW / 2, winH / 2);
         winHole.closePath();
         bezelShape.holes.push(winHole);
-        const bezelMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(bezelShape, { depth: 2.0, bevelEnabled: false }), mat);
+        const bezelMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(bezelShape, { depth: 2.2, bevelEnabled: true, bevelThickness: 1.0, bevelSize: 0.8, bevelSegments: 3 }),
+          mat
+        );
         bezelMesh.position.z = slotDepth;
         group.add(bezelMesh);
 
-        const fullD = slotDepth + p.boxDepth;
-        const midZ = (slotDepth - p.boxDepth) / 2;
+        // 2. Rounded U-Shaped Slot Walls (open at top so lithophane slides in)
+        const uShape = createRoundedUWallShape(outerW, outerH, lithoW + tol * 2, lithoH + tol * 2, cornerR);
+        const uMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(uShape, { depth: slotDepth + 0.1, bevelEnabled: false }), mat);
+        uMesh.position.z = 0;
+        group.add(uMesh);
 
-        const lrGeo = new THREE.BoxGeometry(sideW, outerH, fullD);
-        const leftWall = new THREE.Mesh(lrGeo, mat);
-        leftWall.position.set(-outerW / 2 + sideW / 2, 0, midZ);
-        group.add(leftWall);
-        const rightWall = new THREE.Mesh(lrGeo.clone(), mat);
-        rightWall.position.set(outerW / 2 - sideW / 2, 0, midZ);
-        group.add(rightWall);
-
-        const topWall = new THREE.Mesh(new THREE.BoxGeometry(outerW, botH, p.boxDepth), mat);
-        topWall.position.set(0, outerH / 2 - botH / 2, -p.boxDepth / 2);
-        group.add(topWall);
+        // 3. Rounded Rear Lightbox Cavity Walls
+        const cavShape = createRoundedRectShape(outerW, outerH, cornerR);
+        const cavHole = new THREE.Path();
+        cavHole.moveTo(-winW / 2, -winH / 2);
+        cavHole.lineTo(winW / 2, -winH / 2);
+        cavHole.lineTo(winW / 2, winH / 2);
+        cavHole.lineTo(-winW / 2, winH / 2);
+        cavHole.closePath();
+        cavShape.holes.push(cavHole);
 
         if (p.addWire) {
-          const segW = (outerW - wireW) / 2;
-          const bLeft = new THREE.Mesh(new THREE.BoxGeometry(segW, botH, fullD), mat);
-          bLeft.position.set(-outerW / 2 + segW / 2, -outerH / 2 + botH / 2, midZ);
-          group.add(bLeft);
-          const bRight = new THREE.Mesh(new THREE.BoxGeometry(segW, botH, fullD), mat);
-          bRight.position.set(outerW / 2 - segW / 2, -outerH / 2 + botH / 2, midZ);
-          group.add(bRight);
-          const frontBotD = fullD - wireH;
-          if (frontBotD > 1) {
-            const bMid = new THREE.Mesh(new THREE.BoxGeometry(wireW + 0.2, botH, frontBotD), mat);
-            bMid.position.set(0, -outerH / 2 + botH / 2, slotDepth - frontBotD / 2);
-            group.add(bMid);
-          }
+          // Front portion of cavity stays full ring; rear 6mm has wire notch via bottom split
+          const solidCavD = Math.max(2, p.boxDepth - wireH);
+          const cavFront = new THREE.Mesh(new THREE.ExtrudeGeometry(cavShape, { depth: solidCavD + 0.1, bevelEnabled: false }), mat);
+          cavFront.position.z = -solidCavD;
+          group.add(cavFront);
+
+          // Rear wire-notched ring (U-shape inverted on bottom)
+          const rearRing = createRoundedUWallShape(outerW, outerH, winW, winH, cornerR);
+          const rearMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rearRing, { depth: wireH + 0.1, bevelEnabled: false }), mat);
+          rearMesh.rotation.z = Math.PI; // Open notch at bottom for wire
+          rearMesh.position.z = -p.boxDepth;
+          group.add(rearMesh);
         } else {
-          const botWall = new THREE.Mesh(new THREE.BoxGeometry(outerW, botH, fullD), mat);
-          botWall.position.set(0, -outerH / 2 + botH / 2, midZ);
-          group.add(botWall);
+          const cavMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(cavShape, { depth: p.boxDepth + 0.1, bevelEnabled: false }), mat);
+          cavMesh.position.z = -p.boxDepth;
+          group.add(cavMesh);
         }
 
-        const backPlate = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, backThick), mat);
-        backPlate.position.set(0, 0, -p.boxDepth - backThick / 2);
+        // 4. Rounded Back Plate
+        const backShape = createRoundedRectShape(outerW, outerH, cornerR);
+        const backPlate = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(backShape, { depth: backThick, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 2 }),
+          mat
+        );
+        backPlate.position.z = -p.boxDepth - backThick;
         group.add(backPlate);
 
+        // 5. Top Wall Hanging Hook
         if (p.addHook) {
           const hook = createTopHook(mat);
           hook.position.set(0, outerH / 2 + 4, -p.boxDepth - backThick);
           group.add(hook);
         }
 
+        // 6. Desk Stand Base
         if (p.addStand) {
           const standW = outerW + 10;
           const standH = 4.5;
@@ -1161,7 +1387,19 @@
           addDeskStand(group, mat, standW, standH, standD, -outerH / 2 - standH / 2 + 0.3, midZ, p.addWire, wireW);
         }
 
-        return { group, topGroup, label: `Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 2).toFixed(0)}mm` };
+        // 7. 3D Text On or Above Frame
+        if (p.frameText) {
+          const borderCenterOffset = (outerH / 2 + winH / 2) / 2;
+          add3DFrameText(group, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
+            aboveY: outerH / 2,
+            plaqueZ: slotDepth + 2.6,
+            topTextY: borderCenterOffset,
+            botTextY: -borderCenterOffset,
+            frontZ: slotDepth + 3.0
+          });
+        }
+
+        return { group, topGroup, label: `Rounded Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 3).toFixed(0)}mm` };
       }
 
       if (shape === 'round') {
@@ -1196,7 +1434,10 @@
 
         const backDisc = new THREE.Shape();
         backDisc.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
-        const backMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: false, curveSegments: 64 }), mat);
+        const backMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 2, curveSegments: 64 }),
+          mat
+        );
         backMesh.position.z = -p.boxDepth - backThick;
         group.add(backMesh);
 
@@ -1216,6 +1457,7 @@
           addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, midZ, p.addWire, wireW);
         }
 
+        // Separate Beveled Snap-On Front Bezel Ring
         topGroup = new THREE.Group();
         const rCapOuter = rOuter + 2.4;
         const rCapInnerFit = rOuter + 0.25;
@@ -1225,7 +1467,10 @@
         const capHole = new THREE.Path();
         capHole.absarc(0, 0, rWin, 0, Math.PI * 2, true);
         capFace.holes.push(capHole);
-        const capFaceMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(capFace, { depth: 2.4, bevelEnabled: false, curveSegments: 64 }), mat);
+        const capFaceMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(capFace, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.9, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 }),
+          mat
+        );
         capFaceMesh.position.z = 0;
         topGroup.add(capFaceMesh);
 
@@ -1238,15 +1483,32 @@
         capSkirtMesh.position.z = -6.0;
         topGroup.add(capSkirtMesh);
 
+        // 3D Text on or above Round Frame
+        if (p.frameText) {
+          if (p.frameTextPos === 'above') {
+            add3DFrameText(group, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
+              aboveY: rOuter + 1,
+              plaqueZ: slotDepth + 2.2
+            });
+          } else {
+            const borderMid = (rCapOuter + rWin) / 2;
+            add3DFrameText(topGroup, p.frameText, Math.min(p.frameTextSize, 5.5), p.frameTextPos, mat, textAccentMat, {
+              topTextY: borderMid,
+              botTextY: -borderMid,
+              frontZ: 2.9
+            });
+          }
+        }
+
         topGroup.position.z = slotDepth + (p.explode ? 38 : 0);
 
-        return { group, topGroup, label: `Round Lightbox: Ø${(rCapOuter * 2).toFixed(0)} × ${(drumD + backThick + 2.4).toFixed(0)}mm` };
+        return { group, topGroup, label: `Round Lightbox: Ø${(rCapOuter * 2).toFixed(0)} × ${(drumD + backThick + 3).toFixed(0)}mm` };
       }
 
-      // 3. Full 360° Cylinder Desk Holder Base + Separate Closed/Open Top Cover
+      // 3. Full 360° Cylinder Desk Holder Base + Separate Beveled Top Cover
       const rInnerCyl = lithoW / 2;
       const rOuterCyl = rInnerCyl + lithoMaxZ + tol;
-      const rBaseOuter = rOuterCyl + 7.0;
+      const rBaseOuter = rOuterCyl + 7.5;
       const rLightHole = Math.min(rInnerCyl - 4, p.lightHoleDia / 2);
 
       const baseBotH = 6.0;
@@ -1294,14 +1556,14 @@
       const collarHole = new THREE.Path();
       collarHole.absarc(0, 0, rOuterCyl, 0, Math.PI * 2, true);
       collar.holes.push(collarHole);
-      const collarGeo = new THREE.ExtrudeGeometry(collar, { depth: 6.0, bevelEnabled: false, curveSegments: 64 });
+      const collarGeo = new THREE.ExtrudeGeometry(collar, { depth: 6.0, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 3, curveSegments: 64 });
       collarGeo.rotateX(Math.PI / 2);
       const collarMesh = new THREE.Mesh(collarGeo, mat);
       collarMesh.position.y = yBottom + 6.5;
       group.add(collarMesh);
 
       topGroup = new THREE.Group();
-      const rLidOuter = rOuterCyl + 4.5;
+      const rLidOuter = rOuterCyl + 4.8;
 
       const lidLip = new THREE.Shape();
       lidLip.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
@@ -1317,7 +1579,7 @@
       if (p.topCoverStyle === 'closed') {
         const closedDisc = new THREE.Shape();
         closedDisc.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
-        const discGeo = new THREE.ExtrudeGeometry(closedDisc, { depth: 3.2, bevelEnabled: false, curveSegments: 64 });
+        const discGeo = new THREE.ExtrudeGeometry(closedDisc, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
         discGeo.rotateX(Math.PI / 2);
         const discMesh = new THREE.Mesh(discGeo, mat);
         discMesh.position.y = 3.2;
@@ -1328,11 +1590,26 @@
         const openHole = new THREE.Path();
         openHole.absarc(0, 0, Math.max(10, rInnerCyl - 3.5), 0, Math.PI * 2, true);
         openRing.holes.push(openHole);
-        const ringGeo = new THREE.ExtrudeGeometry(openRing, { depth: 3.2, bevelEnabled: false, curveSegments: 64 });
+        const ringGeo = new THREE.ExtrudeGeometry(openRing, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
         ringGeo.rotateX(Math.PI / 2);
         const ringMesh = new THREE.Mesh(ringGeo, mat);
         ringMesh.position.y = 3.2;
         topGroup.add(ringMesh);
+      }
+
+      // 3D Text on Top Cover or Base Front of 360° Lamp
+      if (p.frameText) {
+        if (p.frameTextPos === 'above') {
+          add3DFrameText(topGroup, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
+            aboveY: 3.2,
+            plaqueZ: 2.0
+          });
+        } else {
+          add3DFrameText(group, p.frameText, Math.min(p.frameTextSize, 5.5), 'bottom', mat, textAccentMat, {
+            botTextY: yBottom + 1.5,
+            frontZ: rBaseOuter - 0.5
+          });
+        }
       }
 
       topGroup.position.y = lithoH / 2 + (p.explode ? 24 : 0);
@@ -1351,8 +1628,8 @@
         dirLight.intensity = 1.2;
       } else {
         scene.background = new THREE.Color(0x09090b);
-        ambLight.intensity = 0.35;
-        dirLight.intensity = 0.85;
+        ambLight.intensity = 0.4;
+        dirLight.intensity = 0.95;
       }
 
       if (!lithoMesh) return;
@@ -1369,13 +1646,20 @@
 
     function updateLabels() {
       const shape = document.getElementById('lithoShape').value;
+      const content = document.getElementById('lithoContent').value;
       const isCyl = shape === 'cylinder';
       const isRound = shape === 'round';
+      const isPhoto = content === 'photo';
       const enFrame = document.getElementById('enableFrame').checked;
       const backMode = document.getElementById('cylBackMode').value;
-      const showImg2 = isCyl && backMode === 'second';
+      const showImg2 = isPhoto && isCyl && backMode === 'second';
 
-      document.getElementById('cylOpts').classList.toggle('hidden', !isCyl);
+      document.getElementById('photoInputs').classList.toggle('hidden', !isPhoto);
+      document.getElementById('textInputs').classList.toggle('hidden', isPhoto);
+      document.getElementById('cropSection').classList.toggle('hidden', !isPhoto);
+
+      document.getElementById('cylPhotoOpts').classList.toggle('hidden', !(isPhoto && isCyl));
+      document.getElementById('cylHeightRow').classList.toggle('hidden', !isCyl);
       document.getElementById('img2Row').classList.toggle('hidden', !showImg2);
       document.getElementById('crop2Card').classList.toggle('hidden', !showImg2);
       document.getElementById('crop1Title').textContent = showImg2 ? 'Photo 1 Position (Front Side)' : 'Photo Position';
@@ -1400,12 +1684,14 @@
       }
 
       document.getElementById('frameCheckLabel').textContent = isCyl
-        ? 'Include Desk Holder Base & Top Cover'
-        : (isRound ? 'Include 2-Part LED Lightbox & Front Bezel' : 'Include Separate LED Lightbox Frame');
+        ? 'Include Rounded Desk Base & Top Cover'
+        : (isRound ? 'Include 2-Part Rounded Lightbox & Bezel' : 'Include Rounded LED Lightbox Frame');
       document.getElementById('sizeLabel').textContent = shape === 'flat' ? 'Width (mm)' : 'Diameter (mm)';
 
       document.getElementById('wVal').textContent = document.getElementById('widthMM').value;
       document.getElementById('chVal').textContent = document.getElementById('cylHeight').value;
+      document.getElementById('ltSizeVal').textContent = document.getElementById('lithoTextSize').value + '%';
+      document.getElementById('ftsVal').textContent = parseFloat(document.getElementById('frameTextSize').value).toFixed(1);
       document.getElementById('zoomVal').textContent = Math.round(parseFloat(document.getElementById('photoZoom').value) * 100) + '%';
       document.getElementById('offXVal').textContent = document.getElementById('photoOffX').value + '%';
       document.getElementById('offYVal').textContent = document.getElementById('photoOffY').value + '%';
@@ -1430,16 +1716,29 @@
 
     function regenerate() {
       updateLabels();
-      if (!loadedImage) return;
-
       const shape = document.getElementById('lithoShape').value;
+      const content = document.getElementById('lithoContent').value;
+
+      let sourceImg = loadedImage;
+      if (content === 'text') {
+        sourceImg = createTextSourceCanvas(
+          document.getElementById('lithoText').value,
+          document.getElementById('lithoTextFont').value,
+          parseFloat(document.getElementById('lithoTextSize').value),
+          shape
+        );
+      }
+
+      if (!sourceImg) return;
+
       const p = {
+        content,
         widthMM: parseFloat(document.getElementById('widthMM').value),
         cylHeight: parseFloat(document.getElementById('cylHeight').value),
         cylBackMode: document.getElementById('cylBackMode').value,
-        zoom: parseFloat(document.getElementById('photoZoom').value),
-        offX: parseFloat(document.getElementById('photoOffX').value),
-        offY: parseFloat(document.getElementById('photoOffY').value),
+        zoom: content === 'text' ? 1.0 : parseFloat(document.getElementById('photoZoom').value),
+        offX: content === 'text' ? 0 : parseFloat(document.getElementById('photoOffX').value),
+        offY: content === 'text' ? 0 : parseFloat(document.getElementById('photoOffY').value),
         zoom2: parseFloat(document.getElementById('photo2Zoom').value),
         offX2: parseFloat(document.getElementById('photo2OffX').value),
         offY2: parseFloat(document.getElementById('photo2OffY').value),
@@ -1448,6 +1747,9 @@
         maxCols: parseInt(document.getElementById('resolution').value, 10),
         invert: document.getElementById('invert').checked,
         enableFrame: document.getElementById('enableFrame').checked,
+        frameText: document.getElementById('frameText').value.trim(),
+        frameTextPos: document.getElementById('frameTextPos').value,
+        frameTextSize: parseFloat(document.getElementById('frameTextSize').value),
         topCoverStyle: document.getElementById('topCoverStyle').value,
         boxDepth: parseFloat(document.getElementById('boxDepth').value),
         frameWidth: parseFloat(document.getElementById('frameWidth').value),
@@ -1464,9 +1766,9 @@
       disposeObj(topCoverGroup); topCoverGroup = null;
 
       let litho;
-      if (shape === 'round') litho = buildRoundLitho(loadedImage, p);
-      else if (shape === 'cylinder') litho = buildCylinderLitho(loadedImage, loadedImage2, p);
-      else litho = buildFlatLitho(loadedImage, p);
+      if (shape === 'round') litho = buildRoundLitho(sourceImg, p);
+      else if (shape === 'cylinder') litho = buildCylinderLitho(sourceImg, loadedImage2, p);
+      else litho = buildFlatLitho(sourceImg, p);
 
       lithoMesh = litho.mesh;
       currentHeightMM = litho.heightMM;
@@ -1532,6 +1834,7 @@
 
     document.getElementById('lithoShape').addEventListener('change', () => {
       if (document.getElementById('lithoShape').value === 'cylinder' &&
+          document.getElementById('lithoContent').value === 'photo' &&
           document.getElementById('autoFitCyl').checked && loadedImage) {
         autoFitCylinderDimensions(loadedImage, false);
       }
@@ -1540,6 +1843,7 @@
 
     document.getElementById('widthMM').addEventListener('input', () => {
       if (document.getElementById('lithoShape').value === 'cylinder' &&
+          document.getElementById('lithoContent').value === 'photo' &&
           document.getElementById('autoFitCyl').checked && loadedImage) {
         autoFitCylinderDimensions(loadedImage, true);
       }
@@ -1594,7 +1898,6 @@
       link.click();
     }
 
-    // Export Lithophane Standing Upright (Z-Up) + Breakaway Stabilizers
     document.getElementById('exportLithoBtn').addEventListener('click', () => {
       if (!lithoMesh) return;
       const shape = document.getElementById('lithoShape').value;
@@ -1610,14 +1913,12 @@
         if (shape === 'flat') {
           addVerticalPrintStabilizers(exportGroup, widthMM, currentHeightMM, maxThick);
         }
-        // Rotate +90° around X so Y-Up becomes Z-Up for 3D slicers, resting cleanly on Z = 0
         exportGroup.rotation.x = Math.PI / 2;
         exportGroup.position.z = currentHeightMM / 2;
       }
 
       downloadSTL(exportGroup, `tinytusk-${shape}-lithophane.stl`);
 
-      // Clean up temporary stabilizer geometries (keep main lithoMesh geometry intact)
       exportGroup.traverse((c) => {
         if (c.isMesh && c !== lithoClone) {
           c.geometry.dispose();
@@ -1666,10 +1967,13 @@
       const shapeEl = document.getElementById('lithoShape');
       const shapeVal = shapeEl.value;
       const shapeLabel = shapeEl.options[shapeEl.selectedIndex].text;
+      const content = document.getElementById('lithoContent').value;
       const widthMM = document.getElementById('widthMM').value;
       const heightStr = currentHeightMM ? currentHeightMM.toFixed(0) : 'Auto';
       const enFrame = document.getElementById('enableFrame').checked;
       const frameColor = document.getElementById('frameColor').value;
+      const frameText = document.getElementById('frameText').value.trim();
+      const frameTextPos = document.getElementById('frameTextPos').value;
       const addStand = document.getElementById('addStand').checked ? 'Yes' : 'No';
       const addHook = document.getElementById('addHook').checked ? 'Yes' : 'No';
       const addWire = document.getElementById('addWire').checked ? 'Yes' : 'No';
@@ -1678,19 +1982,22 @@
       const configLink = buildConfigURL();
 
       const msg = [
-        'Hi TinyTusk! I want to order a Custom 3D Photo Lithophane:',
+        'Hi TinyTusk! I want to order a Custom 3D Lithophane:',
         '',
         '*PRODUCT DETAILS*',
-        `• Photo 1: ${uploadedFileName}`,
-        (shapeVal === 'cylinder' && backMode === 'second' && uploadedFileName2) ? `• Photo 2 (Other Side): ${uploadedFileName2}` : '',
-        (shapeVal === 'cylinder' && backMode === 'repeat') ? '• Back Side: Repeat Same Photo' : '',
+        content === 'text'
+          ? `• Lithophane Text: "${document.getElementById('lithoText').value.replace(/\n/g, ' / ')}"`
+          : `• Photo 1: ${uploadedFileName}`,
+        (content === 'photo' && shapeVal === 'cylinder' && backMode === 'second' && uploadedFileName2) ? `• Photo 2 (Other Side): ${uploadedFileName2}` : '',
+        (content === 'photo' && shapeVal === 'cylinder' && backMode === 'repeat') ? '• Back Side: Repeat Same Photo' : '',
         `• Shape: ${shapeLabel}`,
         `• Size: ${widthMM} x ${heightStr} mm`,
         enFrame
           ? (shapeVal === 'cylinder'
-              ? `• Desk Holder Base + ${topStyle}: Yes (Light Hole: ${document.getElementById('lightHoleDia').value}mm, Wire Slot: ${addWire}, Color: ${frameColor})`
-              : `• LED Lightbox Frame: Yes (Depth: ${document.getElementById('boxDepth').value}mm, Desk Stand: ${addStand}, Top Hook: ${addHook}, Wire Slot: ${addWire}, Color: ${frameColor})`)
+              ? `• Rounded Desk Base + ${topStyle}: Yes (Light Hole: ${document.getElementById('lightHoleDia').value}mm, Wire Slot: ${addWire}, Color: ${frameColor})`
+              : `• Rounded LED Lightbox Frame: Yes (Depth: ${document.getElementById('boxDepth').value}mm, Desk Stand: ${addStand}, Top Hook: ${addHook}, Wire Slot: ${addWire}, Color: ${frameColor})`)
           : '• Frame: None (Lithophane Only)',
+        (enFrame && frameText) ? `• 3D Frame Text: "${frameText}" (${frameTextPos})` : '',
         notes ? `• Notes: ${notes}` : '',
         '',
         '*DESIGN SETTINGS LINK (For TinyTusk)*',
@@ -1701,17 +2008,19 @@
         `• Address: ${address}`,
         `• Pincode: ${pincode}`,
         '',
-        '_(I am attaching my photo(s) below in this chat)_'
+        content === 'photo' ? '_(I am attaching my photo(s) below in this chat)_' : ''
       ].filter(Boolean).join('\n');
 
       window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
     [
+      'lithoContent', 'lithoText', 'lithoTextFont', 'lithoTextSize',
       'cylBackMode', 'photoZoom', 'photoOffX', 'photoOffY',
       'photo2Zoom', 'photo2OffX', 'photo2OffY',
       'minThick', 'maxThick', 'resolution', 'invert',
-      'enableFrame', 'topCoverStyle', 'boxDepth', 'frameWidth',
+      'enableFrame', 'frameText', 'frameTextPos', 'frameTextSize',
+      'topCoverStyle', 'boxDepth', 'frameWidth',
       'lightHoleDia', 'frameColor', 'addStand', 'addHook', 'addWire', 'explodeView'
     ].forEach((id) => {
       document.getElementById(id).addEventListener('input', scheduleRegenerate);
@@ -1719,6 +2028,7 @@
     });
 
     updateLabels();
+    if (document.getElementById('lithoContent').value === 'text') regenerate();
 
     window.addEventListener('resize', () => {
       const width = container.clientWidth;
