@@ -550,14 +550,25 @@
           <label>
             Text Placement
             <select id="frameTextPos">
-              <option value="above" selected>Above Frame (3D Topper Plaque)</option>
+              <option value="top" selected>On Top Border</option>
               <option value="bottom">On Bottom Border / Base</option>
-              <option value="top">On Top Border</option>
+              <option value="above">Above Frame (3D Topper Plaque)</option>
+              <option value="below">Below Frame (3D Bottom Plaque)</option>
+              <option value="left">On Left Border (Vertical)</option>
+              <option value="right">On Right Border (Vertical)</option>
             </select>
           </label>
           <label>
             <div class="val-row">Frame Text Size (mm) <span id="ftsVal">6.0</span></div>
-            <input type="range" id="frameTextSize" min="3.5" max="11.0" step="0.5" value="6.0" />
+            <input type="range" id="frameTextSize" min="3.0" max="12.0" step="0.5" value="6.0" />
+          </label>
+          <label>
+            <div class="val-row">Move Text Left / Right (mm) <span id="ftxVal">0</span></div>
+            <input type="range" id="frameTextOffX" min="-40" max="40" step="1" value="0" />
+          </label>
+          <label>
+            <div class="val-row">Move Text Up / Down (mm) <span id="ftyVal">0</span></div>
+            <input type="range" id="frameTextOffY" min="-40" max="40" step="1" value="0" />
           </label>
         </div>
 
@@ -758,6 +769,8 @@
       setVal('frameText', 'ft');
       setVal('frameTextPos', 'fp');
       setVal('frameTextSize', 'fs');
+      setVal('frameTextOffX', 'fx');
+      setVal('frameTextOffY', 'fy');
       setVal('topCoverStyle', 'tc');
       setVal('boxDepth', 'bd');
       setVal('frameWidth', 'fw');
@@ -810,6 +823,8 @@
         q.set('ft', document.getElementById('frameText').value.trim());
         q.set('fp', document.getElementById('frameTextPos').value);
         q.set('fs', document.getElementById('frameTextSize').value);
+        q.set('fx', document.getElementById('frameTextOffX').value);
+        q.set('fy', document.getElementById('frameTextOffY').value);
       }
       q.set('tc', document.getElementById('topCoverStyle').value);
       q.set('bd', document.getElementById('boxDepth').value);
@@ -863,16 +878,27 @@
     let cachedWarmColors = null;
     let cachedCoolColors = null;
 
+    // Reliable 3D Font Loader with Fallback CDNs
     const fontLoader = new FontLoader();
-    fontLoader.load(
-      'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/fonts/helvetiker_bold.typeface.json',
-      (font) => {
-        loadedFont = font;
-        if (loadedImage || document.getElementById('lithoContent').value === 'text') {
-          regenerate();
-        }
-      }
-    );
+    const fontUrls = [
+      'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
+      'https://unpkg.com/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json'
+    ];
+    function loadFontWithFallback(idx = 0) {
+      if (idx >= fontUrls.length) return;
+      fontLoader.load(
+        fontUrls[idx],
+        (font) => {
+          loadedFont = font;
+          if (loadedImage || document.getElementById('lithoContent').value === 'text') {
+            regenerate();
+          }
+        },
+        undefined,
+        () => loadFontWithFallback(idx + 1)
+      );
+    }
+    loadFontWithFallback(0);
 
     function createTextSourceCanvas(textStr, fontStyle, sizePct, shape) {
       const cw = 800;
@@ -1505,16 +1531,17 @@
       }
     }
 
-    function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo) {
+    // 3D Raised Frame Text with Full Placement & Offset Controls
+    function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo, offX = 0, offY = 0) {
       if (!loadedFont || !textStr) return;
 
       const textGeo = new TextGeometry(textStr, {
         font: loadedFont,
         size: fontSize,
-        depth: 1.6,
+        depth: 2.0,
         curveSegments: 8,
         bevelEnabled: true,
-        bevelThickness: 0.2,
+        bevelThickness: 0.25,
         bevelSize: 0.15,
         bevelSegments: 2
       });
@@ -1525,8 +1552,9 @@
       textGeo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, 0);
 
       const textMesh = new THREE.Mesh(textGeo, accentMat);
+      const frontZ = (geomInfo.frontZ ?? 3.2) + 0.35;
 
-      if (posType === 'above') {
+      if (posType === 'above' || posType === 'below') {
         const plaqueW = Math.max(tw + 14, 36);
         const plaqueH = th + 8;
         const plaqueD = 4.2;
@@ -1539,16 +1567,28 @@
           bevelSegments: 3
         });
         const plaqueMesh = new THREE.Mesh(pGeo, mat);
-        plaqueMesh.position.set(0, geomInfo.aboveY + plaqueH / 2 - 2.0, geomInfo.plaqueZ - plaqueD);
+        const baseY = posType === 'above'
+          ? (geomInfo.aboveY + plaqueH / 2 - 2.0)
+          : ((geomInfo.belowY ?? -geomInfo.aboveY) - plaqueH / 2 + 2.0);
+
+        plaqueMesh.position.set(offX, baseY + offY, geomInfo.plaqueZ - plaqueD);
         targetGroup.add(plaqueMesh);
 
-        textMesh.position.set(0, geomInfo.aboveY + plaqueH / 2 - 2.0, geomInfo.plaqueZ + 0.6);
+        textMesh.position.set(offX, baseY + offY, geomInfo.plaqueZ + 0.8);
         targetGroup.add(textMesh);
       } else if (posType === 'top') {
-        textMesh.position.set(0, geomInfo.topTextY, geomInfo.frontZ);
+        textMesh.position.set(offX, (geomInfo.topTextY ?? 0) + offY, frontZ);
         targetGroup.add(textMesh);
-      } else {
-        textMesh.position.set(0, geomInfo.botTextY, geomInfo.frontZ);
+      } else if (posType === 'bottom') {
+        textMesh.position.set(offX, (geomInfo.botTextY ?? 0) + offY, frontZ);
+        targetGroup.add(textMesh);
+      } else if (posType === 'left') {
+        textMesh.rotation.z = Math.PI / 2;
+        textMesh.position.set((geomInfo.leftTextX ?? -geomInfo.topTextY) + offX, offY, frontZ);
+        targetGroup.add(textMesh);
+      } else if (posType === 'right') {
+        textMesh.rotation.z = -Math.PI / 2;
+        textMesh.position.set((geomInfo.rightTextX ?? geomInfo.topTextY) + offX, offY, frontZ);
         targetGroup.add(textMesh);
       }
     }
@@ -1589,7 +1629,7 @@
       }
     }
 
-    // 2. Build Separate Frame (Flat, Night Light Curved Frame, Full-Round 2-Part Lightbox, or 360° Desk Holder)
+    // 2. Build Separate Frame
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
       let topGroup = null;
@@ -1599,7 +1639,6 @@
       const slotDepth = lithoMaxZ + tol;
       const wireW = 8.0, wireH = 6.0;
 
-      // NIGHT LIGHT SEPARATE CURVED FRAME + PLUG-IN ADAPTER
       if (shape === 'nightlight') {
         const radius = Math.max(lithoW / 2.6, p.nlRadius);
         const arcAngle = lithoW / radius;
@@ -1628,11 +1667,14 @@
         if (p.frameText) {
           add3DFrameText(group, p.frameText, Math.min(p.frameTextSize, 6.0), p.frameTextPos, mat, textAccentMat, {
             aboveY: lithoH / 2 + 3.5,
+            belowY: -lithoH / 2 - 3.5,
             plaqueZ: lithoMaxZ + 2.4,
             topTextY: lithoH / 2 + 1.5,
             botTextY: -lithoH / 2 - 1.2,
+            leftTextX: -lithoW / 2 - 2.0,
+            rightTextX: lithoW / 2 + 2.0,
             frontZ: lithoMaxZ + 2.6
-          });
+          }, p.frameTextOffX, p.frameTextOffY);
         }
 
         return { group, topGroup, label: `Night Light + Frame: ${lithoW} × ${lithoH} mm | Slot: ${p.nlSlotWidth}mm` };
@@ -1717,20 +1759,23 @@
         }
 
         if (p.frameText) {
-          const borderCenterOffset = (outerH / 2 + winH / 2) / 2;
+          const borderY = (outerH / 2 + winH / 2) / 2;
+          const borderX = (outerW / 2 + winW / 2) / 2;
           add3DFrameText(group, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
             aboveY: outerH / 2,
-            plaqueZ: slotDepth + 2.4,
-            topTextY: borderCenterOffset,
-            botTextY: -borderCenterOffset,
-            frontZ: slotDepth + 2.7
-          });
+            belowY: -outerH / 2,
+            plaqueZ: slotDepth + 2.8,
+            topTextY: borderY,
+            botTextY: -borderY,
+            leftTextX: -borderX,
+            rightTextX: borderX,
+            frontZ: slotDepth + 2.85
+          }, p.frameTextOffX, p.frameTextOffY);
         }
 
         return { group, topGroup, label: `Rounded Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 3).toFixed(0)}mm` };
       }
 
-      // ROUND CIRCLE: Full 360° Round Body + Non-Overlapping Desk Stand + Snap-On Front Bezel
       if (shape === 'round') {
         const rLitho = lithoW / 2 + tol;
         const rOuter = rLitho + Math.max(wall, p.frameWidth - lip);
@@ -1760,7 +1805,6 @@
           }
         }
 
-        // 1. Solid Round Back Plate
         const backDisc = new THREE.Shape();
         backDisc.absarc(0, 0, rOuter - 0.5, 0, Math.PI * 2, false);
         const backMesh = new THREE.Mesh(
@@ -1770,7 +1814,6 @@
         backMesh.position.z = -p.boxDepth - backThick;
         group.add(backMesh);
 
-        // 2. Full 360° Round Cavity Wall (only rear 6mm has the wire notch so the shelf stays 100% full round!)
         if (p.addWire) {
           const solidCavD = Math.max(2, p.boxDepth - wireH);
           group.add(makeRoundWall(rOuter, rWin, wireH + 0.05, -p.boxDepth, true));
@@ -1779,7 +1822,6 @@
           group.add(makeRoundWall(rOuter, rWin, p.boxDepth + 0.05, -p.boxDepth, false));
         }
 
-        // 3. Full 360° Front Lithophane Pocket Wall
         group.add(makeRoundWall(rOuter, rLitho, slotDepth, 0, false));
 
         if (p.addHook) {
@@ -1788,18 +1830,16 @@
           group.add(hook);
         }
 
-        // 4. Desk Stand Base (positioned strictly behind the Front Bezel's skirt -> ZERO overlap!)
         if (p.addStand) {
           const standW = rOuter * 1.15;
           const standH = 10.0;
-          const bezelSkirtBackZ = slotDepth - 6.8; // Leave clear gap behind snap-on bezel skirt
+          const bezelSkirtBackZ = slotDepth - 6.8;
           const standBackZ = -p.boxDepth - backThick - 4.0;
           const standD = Math.max(18, bezelSkirtBackZ - standBackZ);
           const standCenterZ = (bezelSkirtBackZ + standBackZ) / 2;
           addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, standCenterZ, p.addWire, wireW);
         }
 
-        // 5. Separate Full-Round Snap-On Front Bezel Ring
         topGroup = new THREE.Group();
         const rCapOuter = rOuter + 2.4;
         const rCapInnerFit = rOuter + 0.25;
@@ -1826,18 +1866,21 @@
         topGroup.add(capSkirtMesh);
 
         if (p.frameText) {
-          if (p.frameTextPos === 'above') {
-            add3DFrameText(group, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
+          if (p.frameTextPos === 'above' || p.frameTextPos === 'below') {
+            add3DFrameText(group, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
               aboveY: rOuter + 1,
+              belowY: -rOuter - 1,
               plaqueZ: slotDepth + 2.2
-            });
+            }, p.frameTextOffX, p.frameTextOffY);
           } else {
             const borderMid = (rCapOuter + rWin) / 2;
             add3DFrameText(topGroup, p.frameText, Math.min(p.frameTextSize, 5.5), p.frameTextPos, mat, textAccentMat, {
               topTextY: borderMid,
               botTextY: -borderMid,
-              frontZ: 2.9
-            });
+              leftTextX: -borderMid,
+              rightTextX: borderMid,
+              frontZ: 3.0
+            }, p.frameTextOffX, p.frameTextOffY);
           }
         }
 
@@ -1943,12 +1986,12 @@
           add3DFrameText(topGroup, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
             aboveY: 3.2,
             plaqueZ: 2.0
-          });
+          }, p.frameTextOffX, p.frameTextOffY);
         } else {
           add3DFrameText(group, p.frameText, Math.min(p.frameTextSize, 5.5), 'bottom', mat, textAccentMat, {
             botTextY: yBottom + 1.5,
-            frontZ: rBaseOuter - 0.5
-          });
+            frontZ: rBaseOuter - 0.2
+          }, p.frameTextOffX, p.frameTextOffY);
         }
       }
 
@@ -2047,6 +2090,8 @@
       document.getElementById('nlatVal').textContent = parseFloat(document.getElementById('nlAdapterThick').value).toFixed(1);
       document.getElementById('ltSizeVal').textContent = document.getElementById('lithoTextSize').value + '%';
       document.getElementById('ftsVal').textContent = parseFloat(document.getElementById('frameTextSize').value).toFixed(1);
+      document.getElementById('ftxVal').textContent = document.getElementById('frameTextOffX').value;
+      document.getElementById('ftyVal').textContent = document.getElementById('frameTextOffY').value;
       document.getElementById('zoomVal').textContent = Math.round(parseFloat(document.getElementById('photoZoom').value) * 100) + '%';
       document.getElementById('offXVal').textContent = document.getElementById('photoOffX').value + '%';
       document.getElementById('offYVal').textContent = document.getElementById('photoOffY').value + '%';
@@ -2097,6 +2142,8 @@
         frameText: document.getElementById('frameText').value.trim(),
         frameTextPos: document.getElementById('frameTextPos').value,
         frameTextSize: parseFloat(document.getElementById('frameTextSize').value),
+        frameTextOffX: parseFloat(document.getElementById('frameTextOffX').value),
+        frameTextOffY: parseFloat(document.getElementById('frameTextOffY').value),
         topCoverStyle: document.getElementById('topCoverStyle').value,
         boxDepth: parseFloat(document.getElementById('boxDepth').value),
         frameWidth: parseFloat(document.getElementById('frameWidth').value),
@@ -2430,7 +2477,7 @@
       'cylBackMode', 'photoZoom', 'photoOffX', 'photoOffY',
       'photo2Zoom', 'photo2OffX', 'photo2OffY',
       'minThick', 'maxThick', 'resolution', 'invert',
-      'enableFrame', 'frameText', 'frameTextPos', 'frameTextSize',
+      'enableFrame', 'frameText', 'frameTextPos', 'frameTextSize', 'frameTextOffX', 'frameTextOffY',
       'topCoverStyle', 'boxDepth', 'frameWidth',
       'lightHoleDia', 'frameColor', 'addStand', 'addHook', 'addWire', 'explodeView'
     ].forEach((id) => {
