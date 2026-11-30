@@ -1599,7 +1599,7 @@
       const hole = new THREE.Path();
       hole.absarc(0, 0, 4.2, 0, Math.PI * 2, true);
       hookShape.holes.push(hole);
-      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.3, bevelSegments: 2, curveSegments: 24 });
+      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: false, curveSegments: 24 });
       return new THREE.Mesh(geo, mat);
     }
 
@@ -1805,10 +1805,11 @@
           }
         }
 
+        // Completely Flat Round Back Plate (zero rear bevel for flush bed adhesion)
         const backDisc = new THREE.Shape();
-        backDisc.absarc(0, 0, rOuter - 0.5, 0, Math.PI * 2, false);
+        backDisc.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
         const backMesh = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelSegments: 2, curveSegments: 64 }),
+          new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: false, curveSegments: 64 }),
           mat
         );
         backMesh.position.z = -p.boxDepth - backThick;
