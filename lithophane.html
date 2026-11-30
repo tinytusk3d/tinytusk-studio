@@ -605,7 +605,7 @@
       </div>
       <label class="checkbox-row" style="font-size:0.78rem; color:#ccfbf1;">
         <input type="checkbox" id="printUpright" checked />
-        Stand Upright + Breakaway Stabilizers (Z-Up)
+        Stand Upright + Breakaway Stabilizers (STL Only)
       </label>
       <div class="btn-group">
         <button id="exportLithoBtn" class="btn-primary" disabled>Download Lithophane</button>
@@ -789,7 +789,6 @@
     let cachedWarmColors = null;
     let cachedCoolColors = null;
 
-    // Load 3D Font for Frame Text
     const fontLoader = new FontLoader();
     fontLoader.load(
       'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/fonts/helvetiker_bold.typeface.json',
@@ -801,7 +800,6 @@
       }
     );
 
-    // Helper: Render Custom Text onto a Canvas Image for Text Lithophane Mode
     function createTextSourceCanvas(textStr, fontStyle, sizePct, shape) {
       const cw = 800;
       const ch = shape === 'flat' ? 600 : 800;
@@ -810,7 +808,6 @@
       canvas.height = ch;
       const ctx = canvas.getContext('2d');
 
-      // Dark background so text glows brightly when backlit
       ctx.fillStyle = '#181818';
       ctx.fillRect(0, 0, cw, ch);
 
@@ -830,7 +827,6 @@
       ctx.textBaseline = 'middle';
       ctx.font = template.replace('{S}', basePx);
 
-      // Auto-scale down if any line is wider than canvas
       const maxLineW = Math.max(...lines.map(l => ctx.measureText(l).width));
       const maxAllowedW = cw * 0.84;
       const finalPx = maxLineW > maxAllowedW ? Math.floor(basePx * (maxAllowedW / maxLineW)) : basePx;
@@ -845,7 +841,7 @@
       return canvas;
     }
 
-    // Helper: Create Smooth Rounded Rectangle Shape
+    // Smooth 4-corner Rounded Rectangle Shape
     function createRoundedRectShape(w, h, r) {
       const s = new THREE.Shape();
       const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
@@ -862,23 +858,53 @@
       return s;
     }
 
-    // Helper: Rounded-Corner U-Shape (open at top so lithophane slides in cleanly)
-    function createRoundedUWallShape(outerW, outerH, innerW, innerH, r) {
+    // 4-Corner Rounded Wall with Top Slide-In Slot (zero protruding corners!)
+    function createFlushTopSlotWall(outerW, outerH, innerW, innerH, r) {
       const s = new THREE.Shape();
-      const rad = Math.min(r, outerW / 2 - 0.1, outerH / 2 - 0.1);
       const ox = outerW / 2, oy = outerH / 2;
       const ix = innerW / 2, iy = innerH / 2;
+      const rad = Math.min(r, ox - ix - 0.15, oy - iy - 0.15);
 
-      s.moveTo(-ox, oy);
+      s.moveTo(-ix, oy);
+      s.lineTo(-ox + rad, oy);
+      s.quadraticCurveTo(-ox, oy, -ox, oy - rad);
       s.lineTo(-ox, -oy + rad);
       s.quadraticCurveTo(-ox, -oy, -ox + rad, -oy);
       s.lineTo(ox - rad, -oy);
       s.quadraticCurveTo(ox, -oy, ox, -oy + rad);
-      s.lineTo(ox, oy);
+      s.lineTo(ox, oy - rad);
+      s.quadraticCurveTo(ox, oy, ox - rad, oy);
       s.lineTo(ix, oy);
       s.lineTo(ix, -iy);
       s.lineTo(-ix, -iy);
-      s.lineTo(-ix, oy);
+      s.closePath();
+      return s;
+    }
+
+    // 4-Corner Rounded Wall with Centered Bottom Wire Slot (zero protruding corners!)
+    function createFlushWireNotchWall(outerW, outerH, innerW, innerH, r, wireW) {
+      const s = new THREE.Shape();
+      const ox = outerW / 2, oy = outerH / 2;
+      const ix = innerW / 2, iy = innerH / 2;
+      const hw = Math.min(wireW / 2, ix - 1.0);
+      const rad = Math.min(r, ox - hw - 0.5, oy - iy - 0.15);
+
+      s.moveTo(-hw, -oy);
+      s.lineTo(-ox + rad, -oy);
+      s.quadraticCurveTo(-ox, -oy, -ox, -oy + rad);
+      s.lineTo(-ox, oy - rad);
+      s.quadraticCurveTo(-ox, oy, -ox + rad, oy);
+      s.lineTo(ox - rad, oy);
+      s.quadraticCurveTo(ox, oy, ox, oy - rad);
+      s.lineTo(ox, -oy + rad);
+      s.quadraticCurveTo(ox, -oy, ox - rad, -oy);
+      s.lineTo(hw, -oy);
+      s.lineTo(hw, -iy);
+      s.lineTo(ix, -iy);
+      s.lineTo(ix, iy);
+      s.lineTo(-ix, iy);
+      s.lineTo(-ix, -iy);
+      s.lineTo(-hw, -iy);
       s.closePath();
       return s;
     }
@@ -1174,41 +1200,71 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM: diameter };
     }
 
-    // Helper: Add Breakaway Side Stabilizer Fins + Bed Adhesion Pads for Vertical Printing
-    function addVerticalPrintStabilizers(targetGroup, widthMM, heightMM, maxThick) {
+    // Helper: Add Breakaway Side Stabilizer Fins + Bed Adhesion Pads (STL Export Only)
+    function addVerticalPrintStabilizers(targetGroup, shape, widthMM, heightMM, maxThick) {
       const mat = new THREE.MeshBasicMaterial();
       const finThick = 1.2, botHalf = 14.0, topHalf = 4.0, overlap = 0.25;
       const midZ = maxThick / 2;
 
-      const finShape = new THREE.Shape();
-      finShape.moveTo(-botHalf, -heightMM / 2);
-      finShape.lineTo(botHalf, -heightMM / 2);
-      finShape.lineTo(topHalf, heightMM / 2);
-      finShape.lineTo(-topHalf, heightMM / 2);
-      finShape.closePath();
+      if (shape === 'flat') {
+        const finShape = new THREE.Shape();
+        finShape.moveTo(-botHalf, -heightMM / 2);
+        finShape.lineTo(botHalf, -heightMM / 2);
+        finShape.lineTo(topHalf, heightMM / 2);
+        finShape.lineTo(-topHalf, heightMM / 2);
+        finShape.closePath();
 
-      const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
-      finGeo.rotateY(Math.PI / 2);
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
+        finGeo.rotateY(Math.PI / 2);
 
-      const leftFin = new THREE.Mesh(finGeo, mat);
-      leftFin.position.set(-widthMM / 2 - finThick + overlap, 0, midZ);
-      targetGroup.add(leftFin);
+        const leftFin = new THREE.Mesh(finGeo, mat);
+        leftFin.position.set(-widthMM / 2 - finThick + overlap, 0, midZ);
+        targetGroup.add(leftFin);
 
-      const rightFin = new THREE.Mesh(finGeo.clone(), mat);
-      rightFin.position.set(widthMM / 2 - overlap, 0, midZ);
-      targetGroup.add(rightFin);
+        const rightFin = new THREE.Mesh(finGeo.clone(), mat);
+        rightFin.position.set(widthMM / 2 - overlap, 0, midZ);
+        targetGroup.add(rightFin);
 
-      const padGeo = new THREE.BoxGeometry(12.0, 0.6, botHalf * 2 + 4.0);
-      const leftPad = new THREE.Mesh(padGeo, mat);
-      leftPad.position.set(-widthMM / 2 - 4.0, -heightMM / 2 + 0.3, midZ);
-      targetGroup.add(leftPad);
+        const padGeo = new THREE.BoxGeometry(12.0, 0.6, botHalf * 2 + 4.0);
+        const leftPad = new THREE.Mesh(padGeo, mat);
+        leftPad.position.set(-widthMM / 2 - 4.0, -heightMM / 2 + 0.3, midZ);
+        targetGroup.add(leftPad);
 
-      const rightPad = new THREE.Mesh(padGeo.clone(), mat);
-      rightPad.position.set(widthMM / 2 + 4.0, -heightMM / 2 + 0.3, midZ);
-      targetGroup.add(rightPad);
+        const rightPad = new THREE.Mesh(padGeo.clone(), mat);
+        rightPad.position.set(widthMM / 2 + 4.0, -heightMM / 2 + 0.3, midZ);
+        targetGroup.add(rightPad);
+      } else if (shape === 'round') {
+        // Upright Breakaway Cradle Stabilizers for Round Circle Lithophane
+        const r = widthMM / 2;
+        const finH = r * 0.55;
+        const xTouch = Math.sqrt(Math.max(1, r * r - (r - finH) * (r - finH))) - overlap;
+
+        const finShape = new THREE.Shape();
+        finShape.moveTo(-botHalf, -r);
+        finShape.lineTo(botHalf, -r);
+        finShape.lineTo(topHalf, -r + finH);
+        finShape.lineTo(-topHalf, -r + finH);
+        finShape.closePath();
+
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
+        finGeo.rotateY(Math.PI / 2);
+
+        const leftFin = new THREE.Mesh(finGeo, mat);
+        leftFin.position.set(-xTouch - finThick, 0, midZ);
+        targetGroup.add(leftFin);
+
+        const rightFin = new THREE.Mesh(finGeo.clone(), mat);
+        rightFin.position.set(xTouch, 0, midZ);
+        targetGroup.add(rightFin);
+
+        // Flat base adhesion bar linking both fins under the bottom of the circle
+        const padGeo = new THREE.BoxGeometry(xTouch * 2 + 12, 0.6, botHalf * 2 + 4.0);
+        const basePad = new THREE.Mesh(padGeo, mat);
+        basePad.position.set(0, -r + 0.3, midZ);
+        targetGroup.add(basePad);
+      }
     }
 
-    // Helper: Add 3D Raised Frame Text (On Top/Bottom Border OR Above Frame as a Plaque)
     function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo) {
       if (!loadedFont || !textStr) return;
 
@@ -1293,7 +1349,7 @@
       }
     }
 
-    // 2. Build Finished Rounded & Beveled Frame
+    // 2. Build Flush Rounded & Beveled Frame
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
       let topGroup = null;
@@ -1302,18 +1358,22 @@
       const tol = 0.4, wall = 3.2, lip = 3.0, backThick = 2.6;
       const slotDepth = lithoMaxZ + tol;
       const wireW = 8.0, wireH = 6.0;
-      const cornerR = 7.0;
 
       if (shape === 'flat') {
-        const outerW = lithoW + tol * 2 + Math.max(wall, p.frameWidth - lip) * 2;
-        const outerH = lithoH + tol * 2 + Math.max(wall, p.frameWidth - lip) * 2;
+        const sideMargin = Math.max(wall, p.frameWidth - lip);
+        const outerW = lithoW + tol * 2 + sideMargin * 2;
+        const outerH = lithoH + tol * 2 + sideMargin * 2;
         const winW = Math.max(10, lithoW - lip * 2);
         const winH = Math.max(10, lithoH - lip * 2);
         const fullD = slotDepth + p.boxDepth;
         const midZ = (slotDepth - p.boxDepth) / 2;
 
-        // 1. Beveled Rounded Front Bezel
-        const bezelShape = createRoundedRectShape(outerW, outerH, cornerR);
+        // Keep corner radius strictly smaller than sideMargin so every layer aligns 100% flush
+        const cornerR = Math.min(6.0, sideMargin - 0.3);
+
+        // 1. Beveled Rounded Front Bezel (inset by bevelSize so outer profile is flush with walls)
+        const bSize = 0.7;
+        const bezelShape = createRoundedRectShape(outerW - bSize * 2, outerH - bSize * 2, Math.max(1, cornerR - bSize));
         const winHole = new THREE.Path();
         winHole.moveTo(-winW / 2, -winH / 2);
         winHole.lineTo(winW / 2, -winH / 2);
@@ -1322,19 +1382,19 @@
         winHole.closePath();
         bezelShape.holes.push(winHole);
         const bezelMesh = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(bezelShape, { depth: 2.2, bevelEnabled: true, bevelThickness: 1.0, bevelSize: 0.8, bevelSegments: 3 }),
+          new THREE.ExtrudeGeometry(bezelShape, { depth: 2.0, bevelEnabled: true, bevelThickness: 0.8, bevelSize: bSize, bevelSegments: 3 }),
           mat
         );
         bezelMesh.position.z = slotDepth;
         group.add(bezelMesh);
 
-        // 2. Rounded U-Shaped Slot Walls (open at top so lithophane slides in)
-        const uShape = createRoundedUWallShape(outerW, outerH, lithoW + tol * 2, lithoH + tol * 2, cornerR);
+        // 2. Flush 4-Corner Rounded Slot Walls (open at top so lithophane slides in)
+        const uShape = createFlushTopSlotWall(outerW, outerH, lithoW + tol * 2, lithoH + tol * 2, cornerR);
         const uMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(uShape, { depth: slotDepth + 0.1, bevelEnabled: false }), mat);
         uMesh.position.z = 0;
         group.add(uMesh);
 
-        // 3. Rounded Rear Lightbox Cavity Walls
+        // 3. Flush 4-Corner Rounded Rear Lightbox Cavity Walls
         const cavShape = createRoundedRectShape(outerW, outerH, cornerR);
         const cavHole = new THREE.Path();
         cavHole.moveTo(-winW / 2, -winH / 2);
@@ -1345,16 +1405,14 @@
         cavShape.holes.push(cavHole);
 
         if (p.addWire) {
-          // Front portion of cavity stays full ring; rear 6mm has wire notch via bottom split
           const solidCavD = Math.max(2, p.boxDepth - wireH);
           const cavFront = new THREE.Mesh(new THREE.ExtrudeGeometry(cavShape, { depth: solidCavD + 0.1, bevelEnabled: false }), mat);
           cavFront.position.z = -solidCavD;
           group.add(cavFront);
 
-          // Rear wire-notched ring (U-shape inverted on bottom)
-          const rearRing = createRoundedUWallShape(outerW, outerH, winW, winH, cornerR);
+          // Flush 4-Corner Rounded Ring with ONLY a centered 8mm bottom wire slot
+          const rearRing = createFlushWireNotchWall(outerW, outerH, winW, winH, cornerR, wireW);
           const rearMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rearRing, { depth: wireH + 0.1, bevelEnabled: false }), mat);
-          rearMesh.rotation.z = Math.PI; // Open notch at bottom for wire
           rearMesh.position.z = -p.boxDepth;
           group.add(rearMesh);
         } else {
@@ -1363,10 +1421,11 @@
           group.add(cavMesh);
         }
 
-        // 4. Rounded Back Plate
-        const backShape = createRoundedRectShape(outerW, outerH, cornerR);
+        // 4. Flush Rounded Back Plate
+        const backB = 0.5;
+        const backShape = createRoundedRectShape(outerW - backB * 2, outerH - backB * 2, Math.max(1, cornerR - backB));
         const backPlate = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(backShape, { depth: backThick, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 2 }),
+          new THREE.ExtrudeGeometry(backShape, { depth: backThick, bevelEnabled: true, bevelThickness: 0.5, bevelSize: backB, bevelSegments: 2 }),
           mat
         );
         backPlate.position.z = -p.boxDepth - backThick;
@@ -1392,10 +1451,10 @@
           const borderCenterOffset = (outerH / 2 + winH / 2) / 2;
           add3DFrameText(group, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
             aboveY: outerH / 2,
-            plaqueZ: slotDepth + 2.6,
+            plaqueZ: slotDepth + 2.4,
             topTextY: borderCenterOffset,
             botTextY: -borderCenterOffset,
-            frontZ: slotDepth + 3.0
+            frontZ: slotDepth + 2.7
           });
         }
 
@@ -1433,9 +1492,9 @@
         }
 
         const backDisc = new THREE.Shape();
-        backDisc.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+        backDisc.absarc(0, 0, rOuter - 0.5, 0, Math.PI * 2, false);
         const backMesh = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 2, curveSegments: 64 }),
+          new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelSegments: 2, curveSegments: 64 }),
           mat
         );
         backMesh.position.z = -p.boxDepth - backThick;
@@ -1457,18 +1516,17 @@
           addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, midZ, p.addWire, wireW);
         }
 
-        // Separate Beveled Snap-On Front Bezel Ring
         topGroup = new THREE.Group();
         const rCapOuter = rOuter + 2.4;
         const rCapInnerFit = rOuter + 0.25;
 
         const capFace = new THREE.Shape();
-        capFace.absarc(0, 0, rCapOuter, 0, Math.PI * 2, false);
+        capFace.absarc(0, 0, rCapOuter - 0.7, 0, Math.PI * 2, false);
         const capHole = new THREE.Path();
         capHole.absarc(0, 0, rWin, 0, Math.PI * 2, true);
         capFace.holes.push(capHole);
         const capFaceMesh = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(capFace, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.9, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 }),
+          new THREE.ExtrudeGeometry(capFace, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 }),
           mat
         );
         capFaceMesh.position.z = 0;
@@ -1483,7 +1541,6 @@
         capSkirtMesh.position.z = -6.0;
         topGroup.add(capSkirtMesh);
 
-        // 3D Text on or above Round Frame
         if (p.frameText) {
           if (p.frameTextPos === 'above') {
             add3DFrameText(group, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
@@ -1552,11 +1609,11 @@
       group.add(m2);
 
       const collar = new THREE.Shape();
-      collar.absarc(0, 0, rBaseOuter, 0, Math.PI * 2, false);
+      collar.absarc(0, 0, rBaseOuter - 0.6, 0, Math.PI * 2, false);
       const collarHole = new THREE.Path();
       collarHole.absarc(0, 0, rOuterCyl, 0, Math.PI * 2, true);
       collar.holes.push(collarHole);
-      const collarGeo = new THREE.ExtrudeGeometry(collar, { depth: 6.0, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 3, curveSegments: 64 });
+      const collarGeo = new THREE.ExtrudeGeometry(collar, { depth: 6.0, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 3, curveSegments: 64 });
       collarGeo.rotateX(Math.PI / 2);
       const collarMesh = new THREE.Mesh(collarGeo, mat);
       collarMesh.position.y = yBottom + 6.5;
@@ -1578,26 +1635,25 @@
 
       if (p.topCoverStyle === 'closed') {
         const closedDisc = new THREE.Shape();
-        closedDisc.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
-        const discGeo = new THREE.ExtrudeGeometry(closedDisc, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
+        closedDisc.absarc(0, 0, rLidOuter - 0.7, 0, Math.PI * 2, false);
+        const discGeo = new THREE.ExtrudeGeometry(closedDisc, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
         discGeo.rotateX(Math.PI / 2);
         const discMesh = new THREE.Mesh(discGeo, mat);
         discMesh.position.y = 3.2;
         topGroup.add(discMesh);
       } else {
         const openRing = new THREE.Shape();
-        openRing.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
+        openRing.absarc(0, 0, rLidOuter - 0.7, 0, Math.PI * 2, false);
         const openHole = new THREE.Path();
         openHole.absarc(0, 0, Math.max(10, rInnerCyl - 3.5), 0, Math.PI * 2, true);
         openRing.holes.push(openHole);
-        const ringGeo = new THREE.ExtrudeGeometry(openRing, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
+        const ringGeo = new THREE.ExtrudeGeometry(openRing, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.7, bevelSegments: 3, curveSegments: 64 });
         ringGeo.rotateX(Math.PI / 2);
         const ringMesh = new THREE.Mesh(ringGeo, mat);
         ringMesh.position.y = 3.2;
         topGroup.add(ringMesh);
       }
 
-      // 3D Text on Top Cover or Base Front of 360° Lamp
       if (p.frameText) {
         if (p.frameTextPos === 'above') {
           add3DFrameText(topGroup, p.frameText, p.frameTextSize, 'above', mat, textAccentMat, {
@@ -1898,6 +1954,7 @@
       link.click();
     }
 
+    // Export Lithophane Standing Upright (Z-Up) + Breakaway Stabilizers (STL Only)
     document.getElementById('exportLithoBtn').addEventListener('click', () => {
       if (!lithoMesh) return;
       const shape = document.getElementById('lithoShape').value;
@@ -1910,8 +1967,8 @@
       exportGroup.add(lithoClone);
 
       if (upright) {
-        if (shape === 'flat') {
-          addVerticalPrintStabilizers(exportGroup, widthMM, currentHeightMM, maxThick);
+        if (shape === 'flat' || shape === 'round') {
+          addVerticalPrintStabilizers(exportGroup, shape, widthMM, currentHeightMM, maxThick);
         }
         exportGroup.rotation.x = Math.PI / 2;
         exportGroup.position.z = currentHeightMM / 2;
