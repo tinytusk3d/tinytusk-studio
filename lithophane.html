@@ -417,7 +417,7 @@
       </label>
     </div>
 
-    <!-- NIGHT LIGHT OPTIONS (LithophaneMaker Parameters) -->
+    <!-- NIGHT LIGHT OPTIONS -->
     <div id="nlOpts" class="sub-group hidden">
       <div class="section-title">Night Light Settings</div>
 
@@ -432,7 +432,7 @@
       </label>
 
       <label>
-        <div class="val-row">Built-In Frame Width (mm) <span id="nlfVal">5.0</span></div>
+        <div class="val-row">Built-In Border Width (mm) <span id="nlfVal">5.0</span></div>
         <input type="range" id="nlFrameWidth" min="3" max="12" step="0.5" value="5.0" />
       </label>
 
@@ -523,7 +523,7 @@
 
     <label>
       <div class="val-row">Preview Resolution <span id="resVal">160</span></div>
-      <input type="range" id="resolution" min="60" max="400" step="10" value="160" />
+      <input type="range" id="resolution" min="60" max="5000" step="10" value="160" />
     </label>
 
     <label class="checkbox-row">
@@ -531,9 +531,9 @@
       Lithophane Mode (dark = thick)
     </label>
 
-    <!-- SEPARATE FRAME DESIGN (Hidden for Night Light which has built-in frame + adapter) -->
+    <!-- SEPARATE FRAME DESIGN -->
     <div id="frameSectionWrap" class="sub-group">
-      <div class="section-title">Rounded Frame &amp; Text</div>
+      <div class="section-title">Separate Frame &amp; Text</div>
 
       <label class="checkbox-row">
         <input type="checkbox" id="enableFrame" checked />
@@ -599,14 +599,14 @@
           Add Wall Hanging Hook (Top)
         </label>
 
-        <label class="checkbox-row">
+        <label class="checkbox-row" id="wireRow">
           <input type="checkbox" id="addWire" checked />
           Add LED Power Wire Slot (Bottom)
         </label>
 
         <label class="checkbox-row">
           <input type="checkbox" id="explodeView" />
-          Slide Out Preview (Inspect Inside)
+          Slide Out Preview (Inspect Fit)
         </label>
       </div>
     </div>
@@ -650,10 +650,11 @@
         STL Export Resolution (Ultra-HD)
         <select id="stlExportRes" style="padding:6px 8px; font-size:0.82rem;">
           <option value="0">Same as Preview</option>
-          <option value="400">High Detail (400 px)</option>
-          <option value="600" selected>Ultra HD (600 px — Best for 0.4mm)</option>
-          <option value="800">Extreme HD (800 px — Desktop)</option>
-          <option value="1000">Max HD (1000 px — Slow)</option>
+          <option value="600">Ultra HD (600 px — Best for 0.4mm)</option>
+          <option value="1000" selected>Super HD (1000 px)</option>
+          <option value="2000">Extreme (2000 px — Desktop)</option>
+          <option value="3500">Insane (3500 px — High RAM)</option>
+          <option value="5000">Max (5000 px — Experimental)</option>
         </select>
       </label>
       <label class="checkbox-row" style="font-size:0.78rem; color:#ccfbf1;">
@@ -1102,18 +1103,17 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: saveColors })), heightMM };
     }
 
-    // 1B. Build Night Light Lithophane (Curved Panel with Built-In Frame + Plug-In Adapter Base)
+    // 1B. Build Night Light Lithophane
     function buildNightLightLitho(img, p, saveColors = true) {
       const widthMM = p.widthMM;
       const heightMM = p.nlHeight;
-      const fw = Math.min(p.nlFrameWidth, widthMM * 0.2, heightMM * 0.2);
+      const fw = p.enableFrame ? 0 : Math.min(p.nlFrameWidth, widthMM * 0.2, heightMM * 0.2);
       const radius = Math.max(widthMM / 2.6, p.nlRadius);
       const arcAngle = widthMM / radius;
 
       const w = p.maxCols;
       const h = Math.max(24, Math.round(w * (heightMM / widthMM)));
 
-      // Draw photo inside the built-in frame border
       const padX = Math.round((fw / widthMM) * w);
       const padY = Math.round((fw / heightMM) * h);
       const innerWpx = Math.max(2, w - padX * 2);
@@ -1143,8 +1143,7 @@
           const distX = (0.5 - Math.abs(u)) * widthMM;
 
           let z;
-          if (distX < fw || distY < fw) {
-            // Solid built-in border frame
+          if (fw > 0 && (distX < fw || distY < fw)) {
             z = p.maxThick;
           } else {
             const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
@@ -1157,7 +1156,6 @@
           const cosT = Math.cos(theta);
           const b = (i + vertexCount) * 3;
 
-          // Outer curve faces +Z, center of inner curve touches Z = 0
           positions[i * 3]     = (radius + z) * sinT;
           positions[i * 3 + 1] = y;
           positions[i * 3 + 2] = (radius + z) * cosT - radius;
@@ -1201,54 +1199,74 @@
         cachedCoolColors = new THREE.BufferAttribute(coolColors, 3);
       }
 
-      // Build Integrated Plug-In Night Light Adapter Base (sits flat at y = -heightMM/2)
-      const adapterMesh = buildNightLightAdapter(radius, arcAngle, p.maxThick, heightMM, p);
+      const adapterMesh = p.enableFrame
+        ? null
+        : buildNightLightAdapter(radius, arcAngle, p.maxThick, heightMM, p, new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55 }));
+
       return {
         mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: saveColors })),
         adapterMesh,
-        heightMM
+        heightMM,
+        radius,
+        arcAngle
       };
     }
 
-    function buildNightLightAdapter(radius, arcAngle, maxThick, heightMM, p) {
+    function buildNightLightAdapter(radius, arcAngle, maxThick, heightMM, p, mat) {
       const halfA = arcAngle / 2;
       const rOut = radius + maxThick + 0.6;
       const slotW = p.nlSlotWidth;
       const slotD = p.nlSlotDepth;
       const tabW = Math.max(slotW + 10, 28);
-      const backZ = -(p.nlSpacing + slotD * 0.5);
-      const slotFrontZ = backZ + slotD;
 
-      // Draw adapter base in 2D (X = X, Y = -Z so after rotateX(PI/2), Y maps to +Z)
+      const backY = p.nlSpacing + slotD * 0.5;
+      const slotFrontY = Math.max(6, backY - slotD);
+
       const shape = new THREE.Shape();
       const steps = 32;
       for (let i = 0; i <= steps; i++) {
         const th = -halfA + (i / steps) * arcAngle;
         const px = rOut * Math.sin(th);
-        const pz = rOut * Math.cos(th) - radius;
-        if (i === 0) shape.moveTo(px, pz);
-        else shape.lineTo(px, pz);
+        const py = -(rOut * Math.cos(th) - radius);
+        if (i === 0) shape.moveTo(px, py);
+        else shape.lineTo(px, py);
       }
 
-      // Right side tapering back to plug-in adapter tab
-      shape.lineTo(tabW / 2, backZ);
-      // Right side of U-slot
-      shape.lineTo(slotW / 2, backZ);
-      shape.lineTo(slotW / 2, slotFrontZ);
-      // Rounded inner end of nightlight D-slot
-      shape.absarc(0, slotFrontZ, slotW / 2, 0, Math.PI, false);
-      // Left side of U-slot
-      shape.lineTo(-slotW / 2, backZ);
-      shape.lineTo(-tabW / 2, backZ);
+      shape.lineTo(tabW / 2, backY);
+      shape.lineTo(slotW / 2, backY);
+      shape.lineTo(slotW / 2, slotFrontY);
+      shape.absarc(0, slotFrontY, slotW / 2, 0, -Math.PI, true);
+      shape.lineTo(-slotW / 2, backY);
+      shape.lineTo(-tabW / 2, backY);
       shape.closePath();
 
       const geo = new THREE.ExtrudeGeometry(shape, { depth: p.nlAdapterThick, bevelEnabled: false });
-      // Rotate so shape's +Y becomes +Z, and extrusion depth goes +Y (upward from bottom edge)
       geo.rotateX(-Math.PI / 2);
-      const mat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55 });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.y = -heightMM / 2;
       return mesh;
+    }
+
+    function createCurvedArcStrip(rIn, rOut, aStart, aEnd, height, yCenter, centerZ, mat) {
+      const s = new THREE.Shape();
+      const steps = 36;
+      for (let i = 0; i <= steps; i++) {
+        const th = aStart + (i / steps) * (aEnd - aStart);
+        const x = rOut * Math.sin(th);
+        const y = -rOut * Math.cos(th);
+        if (i === 0) s.moveTo(x, y);
+        else s.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const th = aStart + (i / steps) * (aEnd - aStart);
+        s.lineTo(rIn * Math.sin(th), -rIn * Math.cos(th));
+      }
+      s.closePath();
+      const geo = new THREE.ExtrudeGeometry(s, { depth: height, bevelEnabled: false });
+      geo.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(0, yCenter - height / 2, centerZ);
+      return m;
     }
 
     // 1C. Build Seamless Full 360° Cylinder Lamp
@@ -1425,7 +1443,6 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: saveColors })), heightMM: diameter };
     }
 
-    // Breakaway Side Stabilizer Fins + Bed Adhesion Pads (STL Export Only)
     function addVerticalPrintStabilizers(targetGroup, shape, widthMM, heightMM, maxThick) {
       const mat = new THREE.MeshBasicMaterial();
       const finThick = 1.2, botHalf = 14.0, topHalf = 4.0, overlap = 0.25;
@@ -1572,7 +1589,7 @@
       }
     }
 
-    // 2. Build Flush Rounded & Beveled Frame
+    // 2. Build Separate Frame (Flat, Night Light Curved Frame, Full-Round 2-Part Lightbox, or 360° Desk Holder)
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
       let topGroup = null;
@@ -1581,6 +1598,45 @@
       const tol = 0.4, wall = 3.2, lip = 3.0, backThick = 2.6;
       const slotDepth = lithoMaxZ + tol;
       const wireW = 8.0, wireH = 6.0;
+
+      // NIGHT LIGHT SEPARATE CURVED FRAME + PLUG-IN ADAPTER
+      if (shape === 'nightlight') {
+        const radius = Math.max(lithoW / 2.6, p.nlRadius);
+        const arcAngle = lithoW / radius;
+        const halfA = arcAngle / 2;
+        const padAngle = 4.5 / radius;
+        const lipAngle = 3.0 / radius;
+        const rIn = radius - 2.0;
+        const rSlotIn = radius - 0.25;
+        const rSlotOut = radius + lithoMaxZ + 0.45;
+        const rOut = rSlotOut + 2.0;
+        const fullH = lithoH + 7.0;
+        const centerZ = -radius;
+
+        group.add(createCurvedArcStrip(rIn, rOut, -halfA - padAngle, halfA + padAngle, 4.5, -lithoH / 2 - 1.25, centerZ, mat));
+        group.add(createCurvedArcStrip(rIn, rOut, -halfA - padAngle, -halfA - 0.005, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rIn, rOut, halfA + 0.005, halfA + padAngle, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rSlotOut, rOut, -halfA - padAngle, -halfA + lipAngle, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rSlotOut, rOut, halfA - lipAngle, halfA + padAngle, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rIn, rSlotIn, -halfA - padAngle, -halfA + lipAngle, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rIn, rSlotIn, halfA - lipAngle, halfA + padAngle, fullH, 0.5, centerZ, mat));
+        group.add(createCurvedArcStrip(rSlotOut, rOut, -halfA - padAngle, halfA + padAngle, 4.5, lithoH / 2 + 1.5, centerZ, mat));
+
+        const adapter = buildNightLightAdapter(radius, arcAngle + padAngle * 2, lithoMaxZ + 2.4, lithoH + 6.5, p, mat);
+        group.add(adapter);
+
+        if (p.frameText) {
+          add3DFrameText(group, p.frameText, Math.min(p.frameTextSize, 6.0), p.frameTextPos, mat, textAccentMat, {
+            aboveY: lithoH / 2 + 3.5,
+            plaqueZ: lithoMaxZ + 2.4,
+            topTextY: lithoH / 2 + 1.5,
+            botTextY: -lithoH / 2 - 1.2,
+            frontZ: lithoMaxZ + 2.6
+          });
+        }
+
+        return { group, topGroup, label: `Night Light + Frame: ${lithoW} × ${lithoH} mm | Slot: ${p.nlSlotWidth}mm` };
+      }
 
       if (shape === 'flat') {
         const sideMargin = Math.max(wall, p.frameWidth - lip);
@@ -1674,12 +1730,12 @@
         return { group, topGroup, label: `Rounded Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 3).toFixed(0)}mm` };
       }
 
+      // ROUND CIRCLE: Full 360° Round Body + Non-Overlapping Desk Stand + Snap-On Front Bezel
       if (shape === 'round') {
         const rLitho = lithoW / 2 + tol;
         const rOuter = rLitho + Math.max(wall, p.frameWidth - lip);
         const rWin = Math.max(8, lithoW / 2 - lip);
         const drumD = slotDepth + p.boxDepth;
-        const midZ = (slotDepth - p.boxDepth) / 2;
 
         function makeRoundWall(rOut, rIn, depth, zStart, withWireNotch) {
           if (withWireNotch) {
@@ -1704,6 +1760,7 @@
           }
         }
 
+        // 1. Solid Round Back Plate
         const backDisc = new THREE.Shape();
         backDisc.absarc(0, 0, rOuter - 0.5, 0, Math.PI * 2, false);
         const backMesh = new THREE.Mesh(
@@ -1713,7 +1770,16 @@
         backMesh.position.z = -p.boxDepth - backThick;
         group.add(backMesh);
 
-        group.add(makeRoundWall(rOuter, rWin, p.boxDepth + 0.05, -p.boxDepth, p.addWire));
+        // 2. Full 360° Round Cavity Wall (only rear 6mm has the wire notch so the shelf stays 100% full round!)
+        if (p.addWire) {
+          const solidCavD = Math.max(2, p.boxDepth - wireH);
+          group.add(makeRoundWall(rOuter, rWin, wireH + 0.05, -p.boxDepth, true));
+          group.add(makeRoundWall(rOuter, rWin, solidCavD + 0.05, -solidCavD, false));
+        } else {
+          group.add(makeRoundWall(rOuter, rWin, p.boxDepth + 0.05, -p.boxDepth, false));
+        }
+
+        // 3. Full 360° Front Lithophane Pocket Wall
         group.add(makeRoundWall(rOuter, rLitho, slotDepth, 0, false));
 
         if (p.addHook) {
@@ -1722,13 +1788,18 @@
           group.add(hook);
         }
 
+        // 4. Desk Stand Base (positioned strictly behind the Front Bezel's skirt -> ZERO overlap!)
         if (p.addStand) {
           const standW = rOuter * 1.15;
           const standH = 10.0;
-          const standD = Math.max(38, drumD + 14);
-          addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, midZ, p.addWire, wireW);
+          const bezelSkirtBackZ = slotDepth - 6.8; // Leave clear gap behind snap-on bezel skirt
+          const standBackZ = -p.boxDepth - backThick - 4.0;
+          const standD = Math.max(18, bezelSkirtBackZ - standBackZ);
+          const standCenterZ = (bezelSkirtBackZ + standBackZ) / 2;
+          addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, standCenterZ, p.addWire, wireW);
         }
 
+        // 5. Separate Full-Round Snap-On Front Bezel Ring
         topGroup = new THREE.Group();
         const rCapOuter = rOuter + 2.4;
         const rCapInnerFit = rOuter + 0.25;
@@ -1931,21 +2002,21 @@
       document.getElementById('cylPhotoOpts').classList.toggle('hidden', !(isPhoto && isCyl));
       document.getElementById('cylHeightRow').classList.toggle('hidden', !isCyl);
       document.getElementById('nlOpts').classList.toggle('hidden', !isNL);
-      document.getElementById('frameSectionWrap').classList.toggle('hidden', isNL);
 
       document.getElementById('img2Row').classList.toggle('hidden', !showImg2);
       document.getElementById('crop2Card').classList.toggle('hidden', !showImg2);
       document.getElementById('crop1Title').textContent = showImg2 ? 'Photo 1 Position (Front Side)' : 'Photo Position';
 
       document.getElementById('frameOpts').classList.toggle('hidden', !enFrame);
-      document.getElementById('depthRow').classList.toggle('hidden', isCyl);
-      document.getElementById('borderRow').classList.toggle('hidden', isCyl);
-      document.getElementById('standRow').classList.toggle('hidden', isCyl);
-      document.getElementById('hookRow').classList.toggle('hidden', isCyl);
+      document.getElementById('depthRow').classList.toggle('hidden', isCyl || isNL);
+      document.getElementById('borderRow').classList.toggle('hidden', isCyl || isNL);
+      document.getElementById('standRow').classList.toggle('hidden', isCyl || isNL);
+      document.getElementById('hookRow').classList.toggle('hidden', isCyl || isNL);
+      document.getElementById('wireRow').classList.toggle('hidden', isNL);
       document.getElementById('lightHoleRow').classList.toggle('hidden', !isCyl);
       document.getElementById('topCoverRow').classList.toggle('hidden', !isCyl);
 
-      const showExtraBtn = (isCyl || isRound) && enFrame && !isNL;
+      const showExtraBtn = (isCyl || isRound) && enFrame;
       const topBtn = document.getElementById('exportTopBtn');
       topBtn.classList.toggle('hidden', !showExtraBtn);
       if (isRound) {
@@ -1958,7 +2029,9 @@
 
       document.getElementById('frameCheckLabel').textContent = isCyl
         ? 'Include Rounded Desk Base & Top Cover'
-        : (isRound ? 'Include 2-Part Rounded Lightbox & Bezel' : 'Include Rounded LED Lightbox Frame');
+        : (isRound
+            ? 'Include 2-Part Rounded Lightbox & Bezel'
+            : (isNL ? 'Include Separate Curved Night Light Frame' : 'Include Rounded LED Lightbox Frame'));
       document.getElementById('sizeLabel').textContent = isNL
         ? 'Night Light Width (mm)'
         : (shape === 'flat' ? 'Width (mm)' : 'Diameter (mm)');
@@ -2073,9 +2146,9 @@
       if (shape === 'flat') lithoMesh.position.z = 0.2;
       else if (shape === 'round') lithoMesh.position.z = 0.1;
 
-      if (p.explode && p.enableFrame && shape !== 'nightlight') {
+      if (p.explode && p.enableFrame) {
         if (shape === 'round') lithoMesh.position.z = 18;
-        else if (shape === 'flat') lithoMesh.position.y = currentHeightMM * 0.45;
+        else if (shape === 'flat' || shape === 'nightlight') lithoMesh.position.y = currentHeightMM * 0.45;
       }
       scene.add(lithoMesh);
 
@@ -2087,12 +2160,7 @@
       applyPreviewMode();
       document.getElementById('exportLithoBtn').disabled = false;
 
-      if (shape === 'nightlight') {
-        document.getElementById('exportFrameBtn').disabled = true;
-        document.getElementById('exportTopBtn').disabled = true;
-        document.getElementById('dimsBadge').textContent =
-          `Night Light: ${p.widthMM} × ${p.nlHeight} mm | Slot: ${p.nlSlotWidth}mm`;
-      } else if (p.enableFrame) {
+      if (p.enableFrame) {
         const frame = buildLightboxFrame(shape, p.widthMM, currentHeightMM, p.maxThick, p);
         frameGroup = frame.group;
         scene.add(frameGroup);
@@ -2110,7 +2178,9 @@
       } else {
         document.getElementById('exportFrameBtn').disabled = true;
         document.getElementById('exportTopBtn').disabled = true;
-        document.getElementById('dimsBadge').textContent = `Lithophane: ${p.widthMM} × ${currentHeightMM.toFixed(0)} × ${p.maxThick} mm`;
+        document.getElementById('dimsBadge').textContent = shape === 'nightlight'
+          ? `Night Light: ${p.widthMM} × ${p.nlHeight} mm | Slot: ${p.nlSlotWidth}mm`
+          : `Lithophane: ${p.widthMM} × ${currentHeightMM.toFixed(0)} × ${p.maxThick} mm`;
       }
     }
 
@@ -2210,7 +2280,6 @@
       link.click();
     }
 
-    // Export High-Resolution Lithophane Standing Upright (Z-Up) + Breakaway Stabilizers
     document.getElementById('exportLithoBtn').addEventListener('click', () => {
       const shape = document.getElementById('lithoShape').value;
       const sourceImg = getSourceImage(shape);
@@ -2265,10 +2334,10 @@
     document.getElementById('exportFrameBtn').addEventListener('click', () => {
       if (!frameGroup) return;
       const shape = document.getElementById('lithoShape').value;
-      if (shape === 'cylinder') {
+      if (shape === 'cylinder' || shape === 'nightlight') {
         const origRot = frameGroup.rotation.x;
         frameGroup.rotation.x = Math.PI / 2;
-        downloadSTL(frameGroup, `tinytusk-${shape}-base-frame.stl`);
+        downloadSTL(frameGroup, `tinytusk-${shape}-frame.stl`);
         frameGroup.rotation.x = origRot;
       } else {
         downloadSTL(frameGroup, `tinytusk-${shape}-base-frame.stl`);
@@ -2317,7 +2386,9 @@
 
       let frameLine = '• Frame: None (Lithophane Only)';
       if (shapeVal === 'nightlight') {
-        frameLine = `• Plug-In Night Light Adapter: Slot ${document.getElementById('nlSlotWidth').value}×${document.getElementById('nlSlotDepth').value}mm, Radius ${document.getElementById('nlRadius').value}mm, Spacing ${document.getElementById('nlSpacing').value}mm`;
+        frameLine = enFrame
+          ? `• Separate Curved Night Light Frame: Yes (Color: ${frameColor}, Slot: ${document.getElementById('nlSlotWidth').value}×${document.getElementById('nlSlotDepth').value}mm)`
+          : `• All-in-One Night Light Adapter: Slot ${document.getElementById('nlSlotWidth').value}×${document.getElementById('nlSlotDepth').value}mm, Radius ${document.getElementById('nlRadius').value}mm`;
       } else if (enFrame) {
         frameLine = shapeVal === 'cylinder'
           ? `• Rounded Desk Base + ${topStyle}: Yes (Light Hole: ${document.getElementById('lightHoleDia').value}mm, Wire Slot: ${addWire}, Color: ${frameColor})`
@@ -2336,7 +2407,7 @@
         `• Shape: ${shapeLabel}`,
         `• Size: ${widthMM} x ${heightStr} mm`,
         frameLine,
-        (shapeVal !== 'nightlight' && enFrame && frameText) ? `• 3D Frame Text: "${frameText}" (${frameTextPos})` : '',
+        (enFrame && frameText) ? `• 3D Frame Text: "${frameText}" (${frameTextPos})` : '',
         notes ? `• Notes: ${notes}` : '',
         '',
         '*DESIGN SETTINGS LINK (For TinyTusk)*',
