@@ -547,10 +547,14 @@
         <span class="admin-label">Admin Mode (STL Downloads)</span>
         <button id="adminLockBtn" class="admin-lock-btn" type="button">Lock</button>
       </div>
+      <label class="checkbox-row" style="font-size:0.78rem; color:#ccfbf1;">
+        <input type="checkbox" id="printUpright" checked />
+        Stand Upright + Breakaway Stabilizers (Z-Up)
+      </label>
       <div class="btn-group">
         <button id="exportLithoBtn" class="btn-primary" disabled>Download Lithophane</button>
         <button id="exportFrameBtn" class="btn-secondary" disabled>Download Frame/Base</button>
-        <button id="exportTopBtn" class="btn-secondary full-width hidden" disabled>Download Closed Top Cover STL</button>
+        <button id="exportTopBtn" class="btn-secondary full-width hidden" disabled>Download Cover / Bezel STL</button>
       </div>
     </div>
 
@@ -999,7 +1003,46 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM: diameter };
     }
 
-    // Helper: Top Wall Hanging Hook Loop
+    // Helper: Add Breakaway Side Stabilizer Fins + Bed Adhesion Pads for Vertical Printing
+    function addVerticalPrintStabilizers(targetGroup, widthMM, heightMM, maxThick) {
+      const mat = new THREE.MeshBasicMaterial();
+      const finThick = 1.2;
+      const botHalf = 14.0; // 28mm total front-to-back depth at bottom
+      const topHalf = 4.0;  // 8mm total depth at top
+      const overlap = 0.25; // Light 0.25mm contact so it holds during print and snaps off cleanly
+      const midZ = maxThick / 2;
+
+      // Tapered vertical fin shape
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-botHalf, -heightMM / 2);
+      finShape.lineTo(botHalf, -heightMM / 2);
+      finShape.lineTo(topHalf, heightMM / 2);
+      finShape.lineTo(-topHalf, heightMM / 2);
+      finShape.closePath();
+
+      const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
+      finGeo.rotateY(Math.PI / 2);
+
+      // Left & Right Fins
+      const leftFin = new THREE.Mesh(finGeo, mat);
+      leftFin.position.set(-widthMM / 2 - finThick + overlap, 0, midZ);
+      targetGroup.add(leftFin);
+
+      const rightFin = new THREE.Mesh(finGeo.clone(), mat);
+      rightFin.position.set(widthMM / 2 - overlap, 0, midZ);
+      targetGroup.add(rightFin);
+
+      // Flat Bed Adhesion Pads (0.6mm tall at bottom of each fin)
+      const padGeo = new THREE.BoxGeometry(12.0, 0.6, botHalf * 2 + 4.0);
+      const leftPad = new THREE.Mesh(padGeo, mat);
+      leftPad.position.set(-widthMM / 2 - 4.0, -heightMM / 2 + 0.3, midZ);
+      targetGroup.add(leftPad);
+
+      const rightPad = new THREE.Mesh(padGeo.clone(), mat);
+      rightPad.position.set(widthMM / 2 + 4.0, -heightMM / 2 + 0.3, midZ);
+      targetGroup.add(rightPad);
+    }
+
     function createTopHook(mat) {
       const hookShape = new THREE.Shape();
       hookShape.absarc(0, 0, 8, 0, Math.PI * 2, false);
@@ -1010,7 +1053,6 @@
       return new THREE.Mesh(geo, mat);
     }
 
-    // Helper: Desk Stand Base with Optional Rear Wire Channel
     function addDeskStand(group, mat, standW, standH, standD, centerY, centerZ, addWire, wireW) {
       if (addWire) {
         const sideW = (standW - wireW) / 2;
@@ -1022,7 +1064,6 @@
         rightFoot.position.set(standW / 2 - sideW / 2, centerY, centerZ);
         group.add(rightFoot);
 
-        // Front bridge connecting both feet while leaving rear center open for wire
         const frontD = standD * 0.45;
         const frontBridge = new THREE.Mesh(new THREE.BoxGeometry(wireW + 0.4, standH, frontD), mat);
         frontBridge.position.set(0, centerY, centerZ + standD / 2 - frontD / 2);
@@ -1034,7 +1075,7 @@
       }
     }
 
-    // 2. Build Separate Frame (Flat, Round, or 360° Desk Holder + Top Cover)
+    // 2. Build Separate Frame (Flat, 2-Part Round Lightbox, or 360° Desk Holder + Top Cover)
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
       let topGroup = null;
@@ -1107,14 +1148,12 @@
         backPlate.position.set(0, 0, -p.boxDepth - backThick / 2);
         group.add(backPlate);
 
-        // Top Wall Hanging Hook
         if (p.addHook) {
           const hook = createTopHook(mat);
           hook.position.set(0, outerH / 2 + 4, -p.boxDepth - backThick);
           group.add(hook);
         }
 
-        // Desk Stand Base
         if (p.addStand) {
           const standW = outerW + 10;
           const standH = 4.5;
@@ -1129,39 +1168,30 @@
         const rLitho = lithoW / 2 + tol;
         const rOuter = rLitho + Math.max(wall, p.frameWidth - lip);
         const rWin = Math.max(8, lithoW / 2 - lip);
-
-        const frontRing = new THREE.Shape();
-        frontRing.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
-        const frontHole = new THREE.Path();
-        frontHole.absarc(0, 0, rWin, 0, Math.PI * 2, true);
-        frontRing.holes.push(frontHole);
-        const bezelMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(frontRing, { depth: 2.0, bevelEnabled: false, curveSegments: 64 }), mat);
-        bezelMesh.position.z = slotDepth;
-        group.add(bezelMesh);
-
         const drumD = slotDepth + p.boxDepth;
         const midZ = (slotDepth - p.boxDepth) / 2;
-        const notchAngle = p.addWire ? Math.asin(Math.min(0.4, (wireW / 2) / rOuter)) : 0;
-        const startA = -Math.PI / 2 + notchAngle;
-        const endA = Math.PI * 1.5 - notchAngle;
 
-        if (p.addWire) {
-          const cShape = new THREE.Shape();
-          cShape.absarc(0, 0, rOuter, startA, endA, false);
-          cShape.absarc(0, 0, rLitho, endA, startA, true);
-          cShape.closePath();
-          const cMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(cShape, { depth: drumD, bevelEnabled: false, curveSegments: 64 }), mat);
-          cMesh.position.z = -p.boxDepth;
-          group.add(cMesh);
-        } else {
-          const ringShape = new THREE.Shape();
-          ringShape.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
-          const ringHole = new THREE.Path();
-          ringHole.absarc(0, 0, rLitho, 0, Math.PI * 2, true);
-          ringShape.holes.push(ringHole);
-          const drumMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape, { depth: drumD, bevelEnabled: false, curveSegments: 64 }), mat);
-          drumMesh.position.z = -p.boxDepth;
-          group.add(drumMesh);
+        function makeRoundWall(rOut, rIn, depth, zStart, withWireNotch) {
+          if (withWireNotch) {
+            const notchOutA = Math.asin(Math.min(0.45, (wireW / 2) / rOut));
+            const notchInA = Math.asin(Math.min(0.45, (wireW / 2) / rIn));
+            const cShape = new THREE.Shape();
+            cShape.absarc(0, 0, rOut, -Math.PI / 2 + notchOutA, Math.PI * 1.5 - notchOutA, false);
+            cShape.absarc(0, 0, rIn, Math.PI * 1.5 - notchInA, -Math.PI / 2 + notchInA, true);
+            cShape.closePath();
+            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(cShape, { depth, bevelEnabled: false, curveSegments: 64 }), mat);
+            m.position.z = zStart;
+            return m;
+          } else {
+            const ring = new THREE.Shape();
+            ring.absarc(0, 0, rOut, 0, Math.PI * 2, false);
+            const hole = new THREE.Path();
+            hole.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+            ring.holes.push(hole);
+            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth, bevelEnabled: false, curveSegments: 64 }), mat);
+            m.position.z = zStart;
+            return m;
+          }
         }
 
         const backDisc = new THREE.Shape();
@@ -1170,23 +1200,47 @@
         backMesh.position.z = -p.boxDepth - backThick;
         group.add(backMesh);
 
-        // Top Wall Hanging Hook
+        group.add(makeRoundWall(rOuter, rWin, p.boxDepth + 0.05, -p.boxDepth, p.addWire));
+        group.add(makeRoundWall(rOuter, rLitho, slotDepth, 0, false));
+
         if (p.addHook) {
           const hook = createTopHook(mat);
           hook.position.set(0, rOuter + 3, -p.boxDepth - backThick);
           group.add(hook);
         }
 
-        // Desk Stand Cradle Base for Round Lightbox
         if (p.addStand) {
           const standW = rOuter * 1.15;
           const standH = 10.0;
           const standD = Math.max(38, drumD + 14);
-          // Overlaps bottom edge slightly so round frame sits flat & stable
           addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, midZ, p.addWire, wireW);
         }
 
-        return { group, topGroup, label: `Round Lightbox: Ø${(rOuter * 2).toFixed(0)} × ${(drumD + backThick + 2).toFixed(0)}mm` };
+        topGroup = new THREE.Group();
+        const rCapOuter = rOuter + 2.4;
+        const rCapInnerFit = rOuter + 0.25;
+
+        const capFace = new THREE.Shape();
+        capFace.absarc(0, 0, rCapOuter, 0, Math.PI * 2, false);
+        const capHole = new THREE.Path();
+        capHole.absarc(0, 0, rWin, 0, Math.PI * 2, true);
+        capFace.holes.push(capHole);
+        const capFaceMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(capFace, { depth: 2.4, bevelEnabled: false, curveSegments: 64 }), mat);
+        capFaceMesh.position.z = 0;
+        topGroup.add(capFaceMesh);
+
+        const capSkirt = new THREE.Shape();
+        capSkirt.absarc(0, 0, rCapOuter, 0, Math.PI * 2, false);
+        const capSkirtHole = new THREE.Path();
+        capSkirtHole.absarc(0, 0, rCapInnerFit, 0, Math.PI * 2, true);
+        capSkirt.holes.push(capSkirtHole);
+        const capSkirtMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(capSkirt, { depth: 6.2, bevelEnabled: false, curveSegments: 64 }), mat);
+        capSkirtMesh.position.z = -6.0;
+        topGroup.add(capSkirtMesh);
+
+        topGroup.position.z = slotDepth + (p.explode ? 38 : 0);
+
+        return { group, topGroup, label: `Round Lightbox: Ø${(rCapOuter * 2).toFixed(0)} × ${(drumD + backThick + 2.4).toFixed(0)}mm` };
       }
 
       // 3. Full 360° Cylinder Desk Holder Base + Separate Closed/Open Top Cover
@@ -1316,6 +1370,7 @@
     function updateLabels() {
       const shape = document.getElementById('lithoShape').value;
       const isCyl = shape === 'cylinder';
+      const isRound = shape === 'round';
       const enFrame = document.getElementById('enableFrame').checked;
       const backMode = document.getElementById('cylBackMode').value;
       const showImg2 = isCyl && backMode === 'second';
@@ -1333,15 +1388,20 @@
       document.getElementById('lightHoleRow').classList.toggle('hidden', !isCyl);
       document.getElementById('topCoverRow').classList.toggle('hidden', !isCyl);
 
-      document.getElementById('exportTopBtn').classList.toggle('hidden', !(isCyl && enFrame));
-      document.getElementById('exportTopBtn').textContent =
-        document.getElementById('topCoverStyle').value === 'closed'
+      const showExtraBtn = (isCyl || isRound) && enFrame;
+      const topBtn = document.getElementById('exportTopBtn');
+      topBtn.classList.toggle('hidden', !showExtraBtn);
+      if (isRound) {
+        topBtn.textContent = 'Download Front Bezel Ring STL';
+      } else {
+        topBtn.textContent = document.getElementById('topCoverStyle').value === 'closed'
           ? 'Download Closed Top Cover STL'
           : 'Download Open Top Ring STL';
+      }
 
       document.getElementById('frameCheckLabel').textContent = isCyl
         ? 'Include Desk Holder Base & Top Cover'
-        : 'Include Separate LED Lightbox Frame';
+        : (isRound ? 'Include 2-Part LED Lightbox & Front Bezel' : 'Include Separate LED Lightbox Frame');
       document.getElementById('sizeLabel').textContent = shape === 'flat' ? 'Width (mm)' : 'Diameter (mm)';
 
       document.getElementById('wVal').textContent = document.getElementById('widthMM').value;
@@ -1410,9 +1470,11 @@
 
       lithoMesh = litho.mesh;
       currentHeightMM = litho.heightMM;
-      if (shape !== 'cylinder') lithoMesh.position.z = 0.2;
+      if (shape === 'flat') lithoMesh.position.z = 0.2;
+      else if (shape === 'round') lithoMesh.position.z = 0.1;
+
       if (p.explode && p.enableFrame) {
-        if (shape === 'round') lithoMesh.position.z = p.boxDepth + 15;
+        if (shape === 'round') lithoMesh.position.z = 18;
         else if (shape === 'flat') lithoMesh.position.y = currentHeightMM * 0.45;
       }
       scene.add(lithoMesh);
@@ -1522,6 +1584,7 @@
     });
 
     function downloadSTL(object3D, filename) {
+      object3D.updateMatrixWorld(true);
       const exporter = new STLExporter();
       const stlData = exporter.parse(object3D, { binary: true });
       const blob = new Blob([stlData], { type: 'application/octet-stream' });
@@ -1531,25 +1594,62 @@
       link.click();
     }
 
+    // Export Lithophane Standing Upright (Z-Up) + Breakaway Stabilizers
     document.getElementById('exportLithoBtn').addEventListener('click', () => {
       if (!lithoMesh) return;
-      const oy = lithoMesh.position.y, oz = lithoMesh.position.z;
-      lithoMesh.position.set(0, 0, 0);
-      downloadSTL(lithoMesh, `tinytusk-${document.getElementById('lithoShape').value}-lithophane.stl`);
-      lithoMesh.position.set(0, oy, oz);
+      const shape = document.getElementById('lithoShape').value;
+      const upright = document.getElementById('printUpright').checked;
+      const widthMM = parseFloat(document.getElementById('widthMM').value);
+      const maxThick = parseFloat(document.getElementById('maxThick').value);
+
+      const exportGroup = new THREE.Group();
+      const lithoClone = new THREE.Mesh(lithoMesh.geometry, new THREE.MeshBasicMaterial());
+      exportGroup.add(lithoClone);
+
+      if (upright) {
+        if (shape === 'flat') {
+          addVerticalPrintStabilizers(exportGroup, widthMM, currentHeightMM, maxThick);
+        }
+        // Rotate +90° around X so Y-Up becomes Z-Up for 3D slicers, resting cleanly on Z = 0
+        exportGroup.rotation.x = Math.PI / 2;
+        exportGroup.position.z = currentHeightMM / 2;
+      }
+
+      downloadSTL(exportGroup, `tinytusk-${shape}-lithophane.stl`);
+
+      // Clean up temporary stabilizer geometries (keep main lithoMesh geometry intact)
+      exportGroup.traverse((c) => {
+        if (c.isMesh && c !== lithoClone) {
+          c.geometry.dispose();
+          c.material.dispose();
+        }
+      });
+      lithoClone.material.dispose();
     });
 
     document.getElementById('exportFrameBtn').addEventListener('click', () => {
       if (!frameGroup) return;
-      downloadSTL(frameGroup, `tinytusk-${document.getElementById('lithoShape').value}-base-frame.stl`);
+      const shape = document.getElementById('lithoShape').value;
+      if (shape === 'cylinder') {
+        const origRot = frameGroup.rotation.x;
+        frameGroup.rotation.x = Math.PI / 2;
+        downloadSTL(frameGroup, `tinytusk-${shape}-base-frame.stl`);
+        frameGroup.rotation.x = origRot;
+      } else {
+        downloadSTL(frameGroup, `tinytusk-${shape}-base-frame.stl`);
+      }
     });
 
     document.getElementById('exportTopBtn').addEventListener('click', () => {
       if (!topCoverGroup) return;
-      const oy = topCoverGroup.position.y;
-      topCoverGroup.position.y = 0;
-      downloadSTL(topCoverGroup, `tinytusk-360-top-cover.stl`);
-      topCoverGroup.position.y = oy;
+      const shape = document.getElementById('lithoShape').value;
+      const oy = topCoverGroup.position.y, oz = topCoverGroup.position.z, orx = topCoverGroup.rotation.x;
+      topCoverGroup.position.set(0, 0, 0);
+      if (shape === 'cylinder') topCoverGroup.rotation.x = Math.PI / 2;
+      const fname = shape === 'round' ? 'tinytusk-round-front-bezel.stl' : 'tinytusk-360-top-cover.stl';
+      downloadSTL(topCoverGroup, fname);
+      topCoverGroup.position.set(0, oy, oz);
+      topCoverGroup.rotation.x = orx;
     });
 
     document.getElementById('waOrderBtn').addEventListener('click', () => {
