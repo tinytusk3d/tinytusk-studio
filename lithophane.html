@@ -28,7 +28,7 @@
     }
 
     #sidebar {
-      width: 350px;
+      width: 355px;
       padding: 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
@@ -68,6 +68,16 @@
     .hint {
       font-size: 0.8rem;
       color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .loaded-banner {
+      background: rgba(15, 118, 110, 0.22);
+      border: 1px solid #14b8a6;
+      color: #ccfbf1;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       line-height: 1.4;
     }
 
@@ -127,7 +137,25 @@
     .sub-group {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
+    }
+
+    .crop-card {
+      background: #171717;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .crop-card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #99f6e4;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .hidden { display: none !important; }
@@ -188,6 +216,12 @@
       gap: 8px;
     }
 
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .admin-label {
       font-size: 0.72rem;
       color: #5eead4;
@@ -196,18 +230,29 @@
       letter-spacing: 0.6px;
     }
 
+    .admin-lock-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
+    .full-width { grid-column: 1 / -1; }
+
     button {
       padding: 11px 10px;
       border: none;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       text-align: center;
       transition: background 0.2s;
@@ -223,8 +268,8 @@
       background: #2a2a2a;
       color: #cbd5e1;
       border: 1px solid var(--border);
-      padding: 7px;
-      font-size: 0.78rem;
+      padding: 6px;
+      font-size: 0.76rem;
     }
 
     button:disabled { background: #292e36; color: #64748b; cursor: not-allowed; }
@@ -298,7 +343,11 @@
   <div id="sidebar">
     <a href="index.html" class="back-link">&larr; Back to TinyTusk Studio</a>
     <h2>3D Lithophane Lightbox</h2>
-    <p class="hint">Choose Flat, Full 360° Lamp, or Round shape, adjust your photo crop, and preview the LED glow.</p>
+    <p class="hint">Choose Flat, Full 360° Lamp, or Round shape, crop your photo(s), and preview the LED glow.</p>
+
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer design settings loaded! Upload the customer's photo(s) below to generate their exact 3D model.
+    </div>
 
     <label>
       Lithophane Shape
@@ -310,7 +359,7 @@
     </label>
 
     <label>
-      Upload Photo (Side 1)
+      Upload Photo 1 (Front Side)
       <input type="file" id="imgInput" accept="image/*" />
     </label>
 
@@ -325,13 +374,18 @@
       </label>
 
       <label id="img2Row" class="hidden">
-        Upload 2nd Photo (Side 2)
+        Upload Photo 2 (Other Side)
         <input type="file" id="imgInput2" accept="image/*" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoFitCyl" checked />
+        Auto-Fit Height &amp; Diameter to Photo
       </label>
 
       <label>
         <div class="val-row">Lamp Height (mm) <span id="chVal">110</span></div>
-        <input type="range" id="cylHeight" min="70" max="180" step="5" value="110" />
+        <input type="range" id="cylHeight" min="70" max="180" step="2" value="110" />
       </label>
     </div>
 
@@ -343,22 +397,39 @@
     <!-- PHOTO CROP & ADJUSTMENT -->
     <div class="section-title">Photo Crop &amp; Adjustment</div>
 
-    <label>
-      <div class="val-row">Photo Zoom <span id="zoomVal">100%</span></div>
-      <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-    </label>
+    <div class="crop-card">
+      <div class="crop-card-title" id="crop1Title">Photo 1 Position</div>
+      <label>
+        <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
+        <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+      </label>
+      <label>
+        <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
+        <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
+      </label>
+      <label>
+        <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
+        <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
+      </label>
+      <button id="resetCropBtn" class="btn-reset" type="button">Reset Photo 1</button>
+    </div>
 
-    <label>
-      <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
-      <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
-    </label>
-
-    <label>
-      <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
-      <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
-    </label>
-
-    <button id="resetCropBtn" class="btn-reset" type="button">Reset Photo Position</button>
+    <div id="crop2Card" class="crop-card hidden">
+      <div class="crop-card-title">Photo 2 Position (Other Side)</div>
+      <label>
+        <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
+        <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+      </label>
+      <label>
+        <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
+        <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
+      </label>
+      <label>
+        <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
+        <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
+      </label>
+      <button id="resetCrop2Btn" class="btn-reset" type="button">Reset Photo 2</button>
+    </div>
 
     <!-- THICKNESS & DETAIL -->
     <div class="section-title">3D Thickness &amp; Detail</div>
@@ -392,6 +463,14 @@
     </label>
 
     <div id="frameOpts" class="sub-group">
+      <label id="topCoverRow" class="hidden">
+        Top Cover Style
+        <select id="topCoverStyle">
+          <option value="closed" selected>Closed Solid Top Cover</option>
+          <option value="open">Open Ring Top Cover</option>
+        </select>
+      </label>
+
       <label id="depthRow">
         <div class="val-row">Lightbox Cavity Depth (mm) <span id="fdVal">25</span></div>
         <input type="range" id="boxDepth" min="15" max="45" step="1" value="25" />
@@ -412,9 +491,14 @@
         <input type="color" id="frameColor" value="#262626" />
       </label>
 
+      <label class="checkbox-row" id="standRow">
+        <input type="checkbox" id="addStand" />
+        Add Desk Stand Base
+      </label>
+
       <label class="checkbox-row" id="hookRow">
         <input type="checkbox" id="addHook" checked />
-        Add Backside Wall Hanging Hook
+        Add Wall Hanging Hook (Top)
       </label>
 
       <label class="checkbox-row">
@@ -452,17 +536,21 @@
     </label>
 
     <div class="note-box">
-      After tapping Order on WhatsApp, please attach your photo(s) directly in the WhatsApp chat.
+      Your exact design settings link is sent automatically with your order. Just attach your photo(s) in WhatsApp!
     </div>
 
     <button id="waOrderBtn" class="wa-btn">Order Print on WhatsApp</button>
 
     <!-- HIDDEN ADMIN STL DOWNLOAD PANEL -->
     <div id="adminPanel" class="admin-box hidden">
-      <div class="admin-label">Admin Mode Unlocked (STL Downloads)</div>
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (STL Downloads)</span>
+        <button id="adminLockBtn" class="admin-lock-btn" type="button">Lock</button>
+      </div>
       <div class="btn-group">
         <button id="exportLithoBtn" class="btn-primary" disabled>Download Lithophane</button>
-        <button id="exportFrameBtn" class="btn-secondary" disabled>Download Frame STL</button>
+        <button id="exportFrameBtn" class="btn-secondary" disabled>Download Frame/Base</button>
+        <button id="exportTopBtn" class="btn-secondary full-width hidden" disabled>Download Closed Top Cover STL</button>
       </div>
     </div>
 
@@ -484,29 +572,111 @@
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
     const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_admin_unlocked';
 
     const adminPanel = document.getElementById('adminPanel');
     const adminLoginBtn = document.getElementById('adminLoginBtn');
 
-    function unlockAdmin() {
+    function unlockAdmin(save = true) {
       adminPanel.classList.remove('hidden');
       adminLoginBtn.classList.add('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
     }
 
-    if (new URLSearchParams(window.location.search).get('admin') === ADMIN_PIN) unlockAdmin();
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      adminLoginBtn.classList.remove('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
 
     adminLoginBtn.addEventListener('click', () => {
       const entered = prompt('Enter TinyTusk Admin PIN to unlock STL downloads:');
-      if (entered === ADMIN_PIN) unlockAdmin();
+      if (entered === ADMIN_PIN) unlockAdmin(true);
       else if (entered !== null) alert('Incorrect PIN.');
     });
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    function applyURLConfig() {
+      if (!urlParams.has('s')) return;
+      const setVal = (id, key) => { if (urlParams.has(key)) document.getElementById(id).value = urlParams.get(key); };
+      const setChk = (id, key) => { if (urlParams.has(key)) document.getElementById(id).checked = urlParams.get(key) === '1'; };
+
+      setVal('lithoShape', 's');
+      setVal('widthMM', 'w');
+      setVal('cylHeight', 'ch');
+      setVal('cylBackMode', 'bm');
+      setVal('photoZoom', 'z1');
+      setVal('photoOffX', 'x1');
+      setVal('photoOffY', 'y1');
+      setVal('photo2Zoom', 'z2');
+      setVal('photo2OffX', 'x2');
+      setVal('photo2OffY', 'y2');
+      setVal('minThick', 'min');
+      setVal('maxThick', 'max');
+      setVal('resolution', 'res');
+      setChk('invert', 'inv');
+      setChk('enableFrame', 'fr');
+      setVal('topCoverStyle', 'tc');
+      setVal('boxDepth', 'bd');
+      setVal('frameWidth', 'fw');
+      setVal('lightHoleDia', 'lh');
+      if (urlParams.has('fc')) document.getElementById('frameColor').value = '#' + urlParams.get('fc').replace('#', '');
+      setChk('addStand', 'st');
+      setChk('addHook', 'hk');
+      setChk('addWire', 'wr');
+
+      document.getElementById('autoFitCyl').checked = false;
+      document.getElementById('loadedBanner').classList.remove('hidden');
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('s', document.getElementById('lithoShape').value);
+      q.set('w', document.getElementById('widthMM').value);
+      q.set('ch', document.getElementById('cylHeight').value);
+      q.set('bm', document.getElementById('cylBackMode').value);
+      q.set('z1', document.getElementById('photoZoom').value);
+      q.set('x1', document.getElementById('photoOffX').value);
+      q.set('y1', document.getElementById('photoOffY').value);
+      q.set('z2', document.getElementById('photo2Zoom').value);
+      q.set('x2', document.getElementById('photo2OffX').value);
+      q.set('y2', document.getElementById('photo2OffY').value);
+      q.set('min', document.getElementById('minThick').value);
+      q.set('max', document.getElementById('maxThick').value);
+      q.set('res', document.getElementById('resolution').value);
+      q.set('inv', document.getElementById('invert').checked ? '1' : '0');
+      q.set('fr', document.getElementById('enableFrame').checked ? '1' : '0');
+      q.set('tc', document.getElementById('topCoverStyle').value);
+      q.set('bd', document.getElementById('boxDepth').value);
+      q.set('fw', document.getElementById('frameWidth').value);
+      q.set('lh', document.getElementById('lightHoleDia').value);
+      q.set('fc', document.getElementById('frameColor').value.replace('#', ''));
+      q.set('st', document.getElementById('addStand').checked ? '1' : '0');
+      q.set('hk', document.getElementById('addHook').checked ? '1' : '0');
+      q.set('wr', document.getElementById('addWire').checked ? '1' : '0');
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
 
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x09090b);
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, -25, 195);
+    camera.position.set(0, -25, 200);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -531,13 +701,30 @@
     let uploadedFileName2 = '';
     let lithoMesh = null;
     let frameGroup = null;
+    let topCoverGroup = null;
     let currentHeightMM = 0;
     let rebuildTimer = null;
     let previewMode = 'warm';
     let cachedWarmColors = null;
     let cachedCoolColors = null;
 
-    // Helper: Draw photo onto a target rectangle with Zoom + Pan (Crop)
+    function autoFitCylinderDimensions(img, lockDiameter = false) {
+      if (!img) return;
+      const imgAspect = img.height / img.width;
+      let dia = parseFloat(document.getElementById('widthMM').value);
+
+      if (!lockDiameter) {
+        const targetH = imgAspect > 1.15 ? 140 : (imgAspect < 0.85 ? 95 : 120);
+        dia = Math.round((targetH / imgAspect) * (2 / Math.PI));
+        dia = Math.min(150, Math.max(70, dia));
+        document.getElementById('widthMM').value = dia;
+      }
+
+      let idealH = Math.round(((Math.PI * dia) / 2) * imgAspect);
+      idealH = Math.min(180, Math.max(70, Math.round(idealH / 2) * 2));
+      document.getElementById('cylHeight').value = idealH;
+    }
+
     function drawCroppedPhoto(ctx, img, dx, dy, dw, dh, zoom, offXPct, offYPct) {
       ctx.save();
       ctx.beginPath();
@@ -642,7 +829,7 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM };
     }
 
-    // 1B. Build Seamless Full 360° Cylinder Lamp Lithophane (2-sided: Repeat or 2nd Photo)
+    // 1B. Build Seamless Full 360° Cylinder Lamp
     function buildCylinderLitho(img1, img2, p) {
       const diameter = p.widthMM;
       const radius = diameter / 2;
@@ -657,11 +844,15 @@
       const ctx = canvas.getContext('2d');
 
       const halfW = Math.floor(w / 2);
-      const secondImg = (p.cylBackMode === 'second' && img2) ? img2 : img1;
+      const useSecond = p.cylBackMode === 'second' && img2;
+      const secondImg = useSecond ? img2 : img1;
 
-      // Side 1 (Front 180°) & Side 2 (Back 180°)
       drawCroppedPhoto(ctx, img1, 0, 0, halfW, h, p.zoom, p.offX, p.offY);
-      drawCroppedPhoto(ctx, secondImg, halfW, 0, w - halfW, h, p.zoom, p.offX, p.offY);
+      if (useSecond) {
+        drawCroppedPhoto(ctx, secondImg, halfW, 0, w - halfW, h, p.zoom2, p.offX2, p.offY2);
+      } else {
+        drawCroppedPhoto(ctx, secondImg, halfW, 0, w - halfW, h, p.zoom, p.offX, p.offY);
+      }
 
       const pixels = ctx.getImageData(0, 0, w, h).data;
       const vertexCount = w * h;
@@ -679,18 +870,15 @@
           const factor = p.invert ? (1 - lum) : lum;
           const z = p.minThick + factor * thickRange;
 
-          // Center Side 1 facing +Z
           const theta = (c / w) * Math.PI * 2 - Math.PI / 2;
           const sinT = Math.sin(theta);
           const cosT = Math.cos(theta);
           const b = (i + vertexCount) * 3;
 
-          // Outer surface (displaced)
           positions[i * 3]     = (radius + z) * sinT;
           positions[i * 3 + 1] = y;
           positions[i * 3 + 2] = (radius + z) * cosT;
 
-          // Inner surface (smooth cylinder)
           positions[b]     = radius * sinT;
           positions[b + 1] = y;
           positions[b + 2] = radius * cosT;
@@ -701,8 +889,6 @@
 
       const indices = [];
       const off = vertexCount;
-
-      // Wrap around seamlessly (cNext = (c + 1) % w)
       for (let r = 0; r < h - 1; r++) {
         for (let c = 0; c < w; c++) {
           const cNext = (c + 1) % w;
@@ -712,13 +898,9 @@
           indices.push(a + off, b + off, d + off, b + off, e + off, d + off);
         }
       }
-
-      // Stitch Top and Bottom circular rims
       for (let c = 0; c < w; c++) {
         const cNext = (c + 1) % w;
-        const tA = c, tB = cNext;
-        indices.push(tA, tB, tB + off, tA, tB + off, tA + off);
-
+        indices.push(c, cNext, cNext + off, c, cNext + off, c + off);
         const bA = (h - 1) * w + c, bB = (h - 1) * w + cNext;
         indices.push(bA, bB + off, bB, bA, bA + off, bB + off);
       }
@@ -732,7 +914,7 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM };
     }
 
-    // 1C. Build Round Circle Lithophane (with Crop/Pan/Zoom)
+    // 1C. Build Round Circle Lithophane
     function buildRoundLitho(img, p) {
       const diameter = p.widthMM;
       const radius = diameter / 2;
@@ -817,54 +999,49 @@
       return { mesh: new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true })), heightMM: diameter };
     }
 
-    // Helper: Backside Wall Hanging Keyhole Bracket (sits on the back face, not on top)
-    function createBacksideHook(mat) {
-      const hookGroup = new THREE.Group();
-      const standOff = 4.5; // Space behind backplate for nail head
-      const plateW = 18, plateH = 22, plateT = 2.5;
-
-      // Left & Right side standoffs
-      const postGeo = new THREE.BoxGeometry(3.2, plateH, standOff);
-      const leftPost = new THREE.Mesh(postGeo, mat);
-      leftPost.position.set(-plateW / 2 + 1.6, 0, -standOff / 2);
-      hookGroup.add(leftPost);
-
-      const rightPost = new THREE.Mesh(postGeo.clone(), mat);
-      rightPost.position.set(plateW / 2 - 1.6, 0, -standOff / 2);
-      hookGroup.add(rightPost);
-
-      // Rear Keyhole Plate
-      const kShape = new THREE.Shape();
-      kShape.moveTo(-plateW / 2, -plateH / 2);
-      kShape.lineTo(plateW / 2, -plateH / 2);
-      kShape.lineTo(plateW / 2, plateH / 2);
-      kShape.lineTo(-plateW / 2, plateH / 2);
-      kShape.closePath();
-
-      // Keyhole slot (wide circle at bottom for nail head, narrow slot at top)
-      const slot = new THREE.Path();
-      slot.absarc(0, -3, 4.2, 0, Math.PI * 2, true);
-      kShape.holes.push(slot);
-
-      const plateGeo = new THREE.ExtrudeGeometry(kShape, { depth: plateT, bevelEnabled: false, curveSegments: 20 });
-      const plateMesh = new THREE.Mesh(plateGeo, mat);
-      plateMesh.position.z = -standOff - plateT;
-      hookGroup.add(plateMesh);
-
-      return hookGroup;
+    // Helper: Top Wall Hanging Hook Loop
+    function createTopHook(mat) {
+      const hookShape = new THREE.Shape();
+      hookShape.absarc(0, 0, 8, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, 4.2, 0, Math.PI * 2, true);
+      hookShape.holes.push(hole);
+      const geo = new THREE.ExtrudeGeometry(hookShape, { depth: 3.0, bevelEnabled: false, curveSegments: 24 });
+      return new THREE.Mesh(geo, mat);
     }
 
-    // 2. Build Separate Frame (Flat Lightbox, Round Lightbox, or Full 360° Desk Holder)
+    // Helper: Desk Stand Base with Optional Rear Wire Channel
+    function addDeskStand(group, mat, standW, standH, standD, centerY, centerZ, addWire, wireW) {
+      if (addWire) {
+        const sideW = (standW - wireW) / 2;
+        const leftFoot = new THREE.Mesh(new THREE.BoxGeometry(sideW, standH, standD), mat);
+        leftFoot.position.set(-standW / 2 + sideW / 2, centerY, centerZ);
+        group.add(leftFoot);
+
+        const rightFoot = new THREE.Mesh(new THREE.BoxGeometry(sideW, standH, standD), mat);
+        rightFoot.position.set(standW / 2 - sideW / 2, centerY, centerZ);
+        group.add(rightFoot);
+
+        // Front bridge connecting both feet while leaving rear center open for wire
+        const frontD = standD * 0.45;
+        const frontBridge = new THREE.Mesh(new THREE.BoxGeometry(wireW + 0.4, standH, frontD), mat);
+        frontBridge.position.set(0, centerY, centerZ + standD / 2 - frontD / 2);
+        group.add(frontBridge);
+      } else {
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(standW, standH, standD), mat);
+        stand.position.set(0, centerY, centerZ);
+        group.add(stand);
+      }
+    }
+
+    // 2. Build Separate Frame (Flat, Round, or 360° Desk Holder + Top Cover)
     function buildLightboxFrame(shape, lithoW, lithoH, lithoMaxZ, p) {
       const group = new THREE.Group();
+      let topGroup = null;
       const mat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.6 });
-      const tol = 0.4;
-      const wall = 3.0;
-      const lip = 3.0;
-      const backThick = 2.5;
+      const tol = 0.4, wall = 3.0, lip = 3.0, backThick = 2.5;
       const slotDepth = lithoMaxZ + tol;
-      const wireW = 8.0;
-      const wireH = 6.0;
+      const wireW = 8.0, wireH = 6.0;
 
       if (shape === 'flat') {
         const outerW = lithoW + tol * 2 + Math.max(wall, p.frameWidth - lip) * 2;
@@ -898,7 +1075,6 @@
         const leftWall = new THREE.Mesh(lrGeo, mat);
         leftWall.position.set(-outerW / 2 + sideW / 2, 0, midZ);
         group.add(leftWall);
-
         const rightWall = new THREE.Mesh(lrGeo.clone(), mat);
         rightWall.position.set(outerW / 2 - sideW / 2, 0, midZ);
         group.add(rightWall);
@@ -931,14 +1107,22 @@
         backPlate.position.set(0, 0, -p.boxDepth - backThick / 2);
         group.add(backPlate);
 
-        // Backside Wall Hanging Hook (upper-center on the back plate)
+        // Top Wall Hanging Hook
         if (p.addHook) {
-          const hook = createBacksideHook(mat);
-          hook.position.set(0, outerH * 0.28, -p.boxDepth - backThick);
+          const hook = createTopHook(mat);
+          hook.position.set(0, outerH / 2 + 4, -p.boxDepth - backThick);
           group.add(hook);
         }
 
-        return { group, label: `Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 2).toFixed(0)}mm` };
+        // Desk Stand Base
+        if (p.addStand) {
+          const standW = outerW + 10;
+          const standH = 4.5;
+          const standD = Math.max(38, fullD + 14);
+          addDeskStand(group, mat, standW, standH, standD, -outerH / 2 - standH / 2 + 0.3, midZ, p.addWire, wireW);
+        }
+
+        return { group, topGroup, label: `Lightbox: ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${(fullD + backThick + 2).toFixed(0)}mm` };
       }
 
       if (shape === 'round') {
@@ -956,6 +1140,7 @@
         group.add(bezelMesh);
 
         const drumD = slotDepth + p.boxDepth;
+        const midZ = (slotDepth - p.boxDepth) / 2;
         const notchAngle = p.addWire ? Math.asin(Math.min(0.4, (wireW / 2) / rOuter)) : 0;
         const startA = -Math.PI / 2 + notchAngle;
         const endA = Math.PI * 1.5 - notchAngle;
@@ -985,23 +1170,31 @@
         backMesh.position.z = -p.boxDepth - backThick;
         group.add(backMesh);
 
-        // Backside Wall Hanging Hook (upper-center on back disc)
+        // Top Wall Hanging Hook
         if (p.addHook) {
-          const hook = createBacksideHook(mat);
-          hook.position.set(0, rOuter * 0.45, -p.boxDepth - backThick);
+          const hook = createTopHook(mat);
+          hook.position.set(0, rOuter + 3, -p.boxDepth - backThick);
           group.add(hook);
         }
 
-        return { group, label: `Round Lightbox: Ø${(rOuter * 2).toFixed(0)} × ${(drumD + backThick + 2).toFixed(0)}mm` };
+        // Desk Stand Cradle Base for Round Lightbox
+        if (p.addStand) {
+          const standW = rOuter * 1.15;
+          const standH = 10.0;
+          const standD = Math.max(38, drumD + 14);
+          // Overlaps bottom edge slightly so round frame sits flat & stable
+          addDeskStand(group, mat, standW, standH, standD, -rOuter - standH / 2 + 4.5, midZ, p.addWire, wireW);
+        }
+
+        return { group, topGroup, label: `Round Lightbox: Ø${(rOuter * 2).toFixed(0)} × ${(drumD + backThick + 2).toFixed(0)}mm` };
       }
 
-      // 3. Full 360° Cylinder Lamp: Desk Holder Base (Bottom Light Insert + Wire Slot) + Top Ring Cap
+      // 3. Full 360° Cylinder Desk Holder Base + Separate Closed/Open Top Cover
       const rInnerCyl = lithoW / 2;
       const rOuterCyl = rInnerCyl + lithoMaxZ + tol;
       const rBaseOuter = rOuterCyl + 7.0;
       const rLightHole = Math.min(rInnerCyl - 4, p.lightHoleDia / 2);
 
-      // Bottom Desk Base Layer 1 (with wire channel from center light hole to back edge)
       const baseBotH = 6.0;
       const baseTopH = 8.0;
       const yBottom = -lithoH / 2;
@@ -1031,7 +1224,6 @@
         group.add(m1);
       }
 
-      // Base Upper Layer (bridges over wire slot + holds center light insert hole)
       const s2 = new THREE.Shape();
       s2.absarc(0, 0, rBaseOuter, 0, Math.PI * 2, false);
       const h2 = new THREE.Path();
@@ -1043,7 +1235,6 @@
       m2.position.y = yBottom + 1.0;
       group.add(m2);
 
-      // Outer Retaining Collar around bottom of cylinder
       const collar = new THREE.Shape();
       collar.absarc(0, 0, rBaseOuter, 0, Math.PI * 2, false);
       const collarHole = new THREE.Path();
@@ -1055,19 +1246,44 @@
       collarMesh.position.y = yBottom + 6.5;
       group.add(collarMesh);
 
-      // Matching Top Ring Frame Cap (sits cleanly on top of the 360° cylinder)
-      const topRing = new THREE.Shape();
-      topRing.absarc(0, 0, rBaseOuter - 2, 0, Math.PI * 2, false);
-      const topHole = new THREE.Path();
-      topHole.absarc(0, 0, Math.max(10, rInnerCyl - 3.5), 0, Math.PI * 2, true);
-      topRing.holes.push(topHole);
-      const topGeo = new THREE.ExtrudeGeometry(topRing, { depth: 5.0, bevelEnabled: false, curveSegments: 64 });
-      topGeo.rotateX(Math.PI / 2);
-      const topMesh = new THREE.Mesh(topGeo, mat);
-      topMesh.position.y = lithoH / 2 + 3.5;
-      group.add(topMesh);
+      topGroup = new THREE.Group();
+      const rLidOuter = rOuterCyl + 4.5;
 
-      return { group, label: `360° Lamp: Ø${(rBaseOuter * 2).toFixed(0)} × ${(lithoH + 14).toFixed(0)}mm` };
+      const lidLip = new THREE.Shape();
+      lidLip.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
+      const lidLipHole = new THREE.Path();
+      lidLipHole.absarc(0, 0, rOuterCyl, 0, Math.PI * 2, true);
+      lidLip.holes.push(lidLipHole);
+      const lidLipGeo = new THREE.ExtrudeGeometry(lidLip, { depth: 6.0, bevelEnabled: false, curveSegments: 64 });
+      lidLipGeo.rotateX(Math.PI / 2);
+      const lidLipMesh = new THREE.Mesh(lidLipGeo, mat);
+      lidLipMesh.position.y = 0.2;
+      topGroup.add(lidLipMesh);
+
+      if (p.topCoverStyle === 'closed') {
+        const closedDisc = new THREE.Shape();
+        closedDisc.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
+        const discGeo = new THREE.ExtrudeGeometry(closedDisc, { depth: 3.2, bevelEnabled: false, curveSegments: 64 });
+        discGeo.rotateX(Math.PI / 2);
+        const discMesh = new THREE.Mesh(discGeo, mat);
+        discMesh.position.y = 3.2;
+        topGroup.add(discMesh);
+      } else {
+        const openRing = new THREE.Shape();
+        openRing.absarc(0, 0, rLidOuter, 0, Math.PI * 2, false);
+        const openHole = new THREE.Path();
+        openHole.absarc(0, 0, Math.max(10, rInnerCyl - 3.5), 0, Math.PI * 2, true);
+        openRing.holes.push(openHole);
+        const ringGeo = new THREE.ExtrudeGeometry(openRing, { depth: 3.2, bevelEnabled: false, curveSegments: 64 });
+        ringGeo.rotateX(Math.PI / 2);
+        const ringMesh = new THREE.Mesh(ringGeo, mat);
+        ringMesh.position.y = 3.2;
+        topGroup.add(ringMesh);
+      }
+
+      topGroup.position.y = lithoH / 2 + (p.explode ? 24 : 0);
+
+      return { group, topGroup, label: `360° Lamp: Ø${(rBaseOuter * 2).toFixed(0)} × ${(lithoH + 14).toFixed(0)}mm` };
     }
 
     function applyPreviewMode() {
@@ -1102,18 +1318,29 @@
       const isCyl = shape === 'cylinder';
       const enFrame = document.getElementById('enableFrame').checked;
       const backMode = document.getElementById('cylBackMode').value;
+      const showImg2 = isCyl && backMode === 'second';
 
       document.getElementById('cylOpts').classList.toggle('hidden', !isCyl);
-      document.getElementById('img2Row').classList.toggle('hidden', !(isCyl && backMode === 'second'));
-      document.getElementById('frameOpts').classList.toggle('hidden', !enFrame);
+      document.getElementById('img2Row').classList.toggle('hidden', !showImg2);
+      document.getElementById('crop2Card').classList.toggle('hidden', !showImg2);
+      document.getElementById('crop1Title').textContent = showImg2 ? 'Photo 1 Position (Front Side)' : 'Photo Position';
 
+      document.getElementById('frameOpts').classList.toggle('hidden', !enFrame);
       document.getElementById('depthRow').classList.toggle('hidden', isCyl);
       document.getElementById('borderRow').classList.toggle('hidden', isCyl);
+      document.getElementById('standRow').classList.toggle('hidden', isCyl);
       document.getElementById('hookRow').classList.toggle('hidden', isCyl);
       document.getElementById('lightHoleRow').classList.toggle('hidden', !isCyl);
+      document.getElementById('topCoverRow').classList.toggle('hidden', !isCyl);
+
+      document.getElementById('exportTopBtn').classList.toggle('hidden', !(isCyl && enFrame));
+      document.getElementById('exportTopBtn').textContent =
+        document.getElementById('topCoverStyle').value === 'closed'
+          ? 'Download Closed Top Cover STL'
+          : 'Download Open Top Ring STL';
 
       document.getElementById('frameCheckLabel').textContent = isCyl
-        ? 'Include Desk Holder Base & Top Ring'
+        ? 'Include Desk Holder Base & Top Cover'
         : 'Include Separate LED Lightbox Frame';
       document.getElementById('sizeLabel').textContent = shape === 'flat' ? 'Width (mm)' : 'Diameter (mm)';
 
@@ -1122,12 +1349,23 @@
       document.getElementById('zoomVal').textContent = Math.round(parseFloat(document.getElementById('photoZoom').value) * 100) + '%';
       document.getElementById('offXVal').textContent = document.getElementById('photoOffX').value + '%';
       document.getElementById('offYVal').textContent = document.getElementById('photoOffY').value + '%';
+      document.getElementById('zoom2Val').textContent = Math.round(parseFloat(document.getElementById('photo2Zoom').value) * 100) + '%';
+      document.getElementById('offX2Val').textContent = document.getElementById('photo2OffX').value + '%';
+      document.getElementById('offY2Val').textContent = document.getElementById('photo2OffY').value + '%';
       document.getElementById('minVal').textContent = document.getElementById('minThick').value;
       document.getElementById('maxVal').textContent = document.getElementById('maxThick').value;
       document.getElementById('resVal').textContent = document.getElementById('resolution').value;
       document.getElementById('fdVal').textContent = document.getElementById('boxDepth').value;
       document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
       document.getElementById('lhVal').textContent = document.getElementById('lightHoleDia').value;
+    }
+
+    function disposeObj(obj) {
+      if (!obj) return;
+      scene.remove(obj);
+      obj.traverse((c) => {
+        if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); }
+      });
     }
 
     function regenerate() {
@@ -1142,33 +1380,28 @@
         zoom: parseFloat(document.getElementById('photoZoom').value),
         offX: parseFloat(document.getElementById('photoOffX').value),
         offY: parseFloat(document.getElementById('photoOffY').value),
+        zoom2: parseFloat(document.getElementById('photo2Zoom').value),
+        offX2: parseFloat(document.getElementById('photo2OffX').value),
+        offY2: parseFloat(document.getElementById('photo2OffY').value),
         minThick: parseFloat(document.getElementById('minThick').value),
         maxThick: parseFloat(document.getElementById('maxThick').value),
         maxCols: parseInt(document.getElementById('resolution').value, 10),
         invert: document.getElementById('invert').checked,
         enableFrame: document.getElementById('enableFrame').checked,
+        topCoverStyle: document.getElementById('topCoverStyle').value,
         boxDepth: parseFloat(document.getElementById('boxDepth').value),
         frameWidth: parseFloat(document.getElementById('frameWidth').value),
         lightHoleDia: parseFloat(document.getElementById('lightHoleDia').value),
         frameColor: document.getElementById('frameColor').value,
+        addStand: document.getElementById('addStand').checked,
         addHook: document.getElementById('addHook').checked,
         addWire: document.getElementById('addWire').checked,
         explode: document.getElementById('explodeView').checked,
       };
 
-      if (lithoMesh) {
-        scene.remove(lithoMesh);
-        lithoMesh.geometry.dispose();
-        lithoMesh.material.dispose();
-        lithoMesh = null;
-      }
-      if (frameGroup) {
-        scene.remove(frameGroup);
-        frameGroup.traverse((c) => {
-          if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); }
-        });
-        frameGroup = null;
-      }
+      disposeObj(lithoMesh); lithoMesh = null;
+      disposeObj(frameGroup); frameGroup = null;
+      disposeObj(topCoverGroup); topCoverGroup = null;
 
       let litho;
       if (shape === 'round') litho = buildRoundLitho(loadedImage, p);
@@ -1180,7 +1413,7 @@
       if (shape !== 'cylinder') lithoMesh.position.z = 0.2;
       if (p.explode && p.enableFrame) {
         if (shape === 'round') lithoMesh.position.z = p.boxDepth + 15;
-        else lithoMesh.position.y = currentHeightMM * 0.45;
+        else if (shape === 'flat') lithoMesh.position.y = currentHeightMM * 0.45;
       }
       scene.add(lithoMesh);
       applyPreviewMode();
@@ -1191,9 +1424,19 @@
         frameGroup = frame.group;
         scene.add(frameGroup);
         document.getElementById('exportFrameBtn').disabled = false;
+
+        if (frame.topGroup) {
+          topCoverGroup = frame.topGroup;
+          scene.add(topCoverGroup);
+          document.getElementById('exportTopBtn').disabled = false;
+        } else {
+          document.getElementById('exportTopBtn').disabled = true;
+        }
+
         document.getElementById('dimsBadge').textContent = frame.label;
       } else {
         document.getElementById('exportFrameBtn').disabled = true;
+        document.getElementById('exportTopBtn').disabled = true;
         document.getElementById('dimsBadge').textContent = `Lithophane: ${p.widthMM} × ${currentHeightMM.toFixed(0)} × ${p.maxThick} mm`;
       }
     }
@@ -1218,12 +1461,54 @@
       regenerate();
     });
 
+    document.getElementById('resetCrop2Btn').addEventListener('click', () => {
+      document.getElementById('photo2Zoom').value = '1.0';
+      document.getElementById('photo2OffX').value = '0';
+      document.getElementById('photo2OffY').value = '0';
+      regenerate();
+    });
+
+    document.getElementById('lithoShape').addEventListener('change', () => {
+      if (document.getElementById('lithoShape').value === 'cylinder' &&
+          document.getElementById('autoFitCyl').checked && loadedImage) {
+        autoFitCylinderDimensions(loadedImage, false);
+      }
+      scheduleRegenerate();
+    });
+
+    document.getElementById('widthMM').addEventListener('input', () => {
+      if (document.getElementById('lithoShape').value === 'cylinder' &&
+          document.getElementById('autoFitCyl').checked && loadedImage) {
+        autoFitCylinderDimensions(loadedImage, true);
+      }
+      scheduleRegenerate();
+    });
+
+    document.getElementById('cylHeight').addEventListener('input', () => {
+      document.getElementById('autoFitCyl').checked = false;
+      scheduleRegenerate();
+    });
+
+    document.getElementById('autoFitCyl').addEventListener('change', () => {
+      if (document.getElementById('autoFitCyl').checked && loadedImage) {
+        autoFitCylinderDimensions(loadedImage, false);
+      }
+      scheduleRegenerate();
+    });
+
     document.getElementById('imgInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       uploadedFileName = file.name;
       const img = new Image();
-      img.onload = () => { loadedImage = img; regenerate(); };
+      img.onload = () => {
+        loadedImage = img;
+        if (document.getElementById('lithoShape').value === 'cylinder' &&
+            document.getElementById('autoFitCyl').checked) {
+          autoFitCylinderDimensions(loadedImage, false);
+        }
+        regenerate();
+      };
       img.src = URL.createObjectURL(file);
     });
 
@@ -1256,7 +1541,15 @@
 
     document.getElementById('exportFrameBtn').addEventListener('click', () => {
       if (!frameGroup) return;
-      downloadSTL(frameGroup, `tinytusk-${document.getElementById('lithoShape').value}-frame.stl`);
+      downloadSTL(frameGroup, `tinytusk-${document.getElementById('lithoShape').value}-base-frame.stl`);
+    });
+
+    document.getElementById('exportTopBtn').addEventListener('click', () => {
+      if (!topCoverGroup) return;
+      const oy = topCoverGroup.position.y;
+      topCoverGroup.position.y = 0;
+      downloadSTL(topCoverGroup, `tinytusk-360-top-cover.stl`);
+      topCoverGroup.position.y = oy;
     });
 
     document.getElementById('waOrderBtn').addEventListener('click', () => {
@@ -1277,9 +1570,12 @@
       const heightStr = currentHeightMM ? currentHeightMM.toFixed(0) : 'Auto';
       const enFrame = document.getElementById('enableFrame').checked;
       const frameColor = document.getElementById('frameColor').value;
+      const addStand = document.getElementById('addStand').checked ? 'Yes' : 'No';
       const addHook = document.getElementById('addHook').checked ? 'Yes' : 'No';
       const addWire = document.getElementById('addWire').checked ? 'Yes' : 'No';
       const backMode = document.getElementById('cylBackMode').value;
+      const topStyle = document.getElementById('topCoverStyle').value === 'closed' ? 'Closed Solid Cover' : 'Open Ring';
+      const configLink = buildConfigURL();
 
       const msg = [
         'Hi TinyTusk! I want to order a Custom 3D Photo Lithophane:',
@@ -1292,10 +1588,13 @@
         `• Size: ${widthMM} x ${heightStr} mm`,
         enFrame
           ? (shapeVal === 'cylinder'
-              ? `• Desk Holder Base + Top Ring: Yes (Light Hole: ${document.getElementById('lightHoleDia').value}mm, Wire Slot: ${addWire}, Color: ${frameColor})`
-              : `• LED Lightbox Frame: Yes (Depth: ${document.getElementById('boxDepth').value}mm, Back Hook: ${addHook}, Wire Slot: ${addWire}, Color: ${frameColor})`)
+              ? `• Desk Holder Base + ${topStyle}: Yes (Light Hole: ${document.getElementById('lightHoleDia').value}mm, Wire Slot: ${addWire}, Color: ${frameColor})`
+              : `• LED Lightbox Frame: Yes (Depth: ${document.getElementById('boxDepth').value}mm, Desk Stand: ${addStand}, Top Hook: ${addHook}, Wire Slot: ${addWire}, Color: ${frameColor})`)
           : '• Frame: None (Lithophane Only)',
         notes ? `• Notes: ${notes}` : '',
+        '',
+        '*DESIGN SETTINGS LINK (For TinyTusk)*',
+        configLink,
         '',
         '*DELIVERY DETAILS*',
         `• Name: ${name}`,
@@ -1309,15 +1608,17 @@
     });
 
     [
-      'lithoShape', 'cylBackMode', 'cylHeight', 'widthMM',
-      'photoZoom', 'photoOffX', 'photoOffY',
+      'cylBackMode', 'photoZoom', 'photoOffX', 'photoOffY',
+      'photo2Zoom', 'photo2OffX', 'photo2OffY',
       'minThick', 'maxThick', 'resolution', 'invert',
-      'enableFrame', 'boxDepth', 'frameWidth', 'lightHoleDia',
-      'frameColor', 'addHook', 'addWire', 'explodeView'
+      'enableFrame', 'topCoverStyle', 'boxDepth', 'frameWidth',
+      'lightHoleDia', 'frameColor', 'addStand', 'addHook', 'addWire', 'explodeView'
     ].forEach((id) => {
       document.getElementById(id).addEventListener('input', scheduleRegenerate);
       document.getElementById(id).addEventListener('change', scheduleRegenerate);
     });
+
+    updateLabels();
 
     window.addEventListener('resize', () => {
       const width = container.clientWidth;
