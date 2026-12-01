@@ -977,4 +977,391 @@
         <text x="250" y="242" text-anchor="middle" font-size="94">${emoji}</text>
         <text x="250" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
       </svg>`;
-      return 'data:
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // DEFAULT_PRODUCTS_START
+    const DEFAULT_PRODUCTS = [
+      {
+        title: 'Glowing Photo Lightbox Frame',
+        price: '₹699',
+        category: 'lithophanes',
+        badge: 'Bestseller',
+        desc: 'Your favorite memories in a rounded LED lightbox frame with optional 3D frame text.',
+        buyAction: 'lithophane.html?s=flat',
+        img: makeProductSvg('#f3e3cc', '#435038', '🖼️', 'Photo Lightbox')
+      },
+      {
+        title: 'Curved Lithophane Night Light',
+        price: '₹499',
+        category: 'nightlights',
+        badge: 'Customizable',
+        desc: 'A gentle glowing curved photo shield with a built-in wall plug-in adapter.',
+        buyAction: 'lithophane.html?s=nightlight&w=80',
+        img: makeProductSvg('#efe5d6', '#b1653c', '🌙', 'Plug-In Night Light')
+      },
+      {
+        title: '360° Cylindrical Photo Lamp',
+        price: '₹899',
+        category: 'lamps',
+        badge: 'Customizable',
+        desc: 'Wrap-around 360° desk lamp displaying 1 or 2 custom photos from every angle.',
+        buyAction: 'lithophane.html?s=cylinder',
+        img: makeProductSvg('#eadbc8', '#435038', '🏮', '360° Photo Lamp')
+      },
+      {
+        title: 'Custom 3D Fridge Magnet',
+        price: '₹199',
+        category: 'magnets',
+        badge: 'Customizable',
+        desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
+        buyAction: 'magnet.html',
+        img: makeProductSvg('#e6eef5', '#345573', '🧲', '3D Fridge Magnet')
+      },
+      {
+        title: 'Round Circle LED Lightbox',
+        price: '₹749',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
+        buyAction: 'lithophane.html?s=round',
+        img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
+      },
+      {
+        title: 'Custom Name Keychain',
+        price: '₹149',
+        category: 'keychains',
+        badge: 'Available Now',
+        desc: 'Two-tone 3D printed name keychain—ideal for daily use and birthday return gifts.',
+        buyAction: 'direct',
+        img: makeProductSvg('#e9efe5', '#435038', '🔑', '3D Name Keychain')
+      }
+    ];
+    // DEFAULT_PRODUCTS_END
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_index_admin';
+    const STORAGE_KEY = 'tinytusk_catalog_v3';
+
+    let isAdmin = false;
+    let currentFilter = 'all';
+    let searchTerm = '';
+    let uploadedCompressedDataUrl = '';
+    let activeDirectProduct = null;
+    let products = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      products = saved ? JSON.parse(saved) : [...DEFAULT_PRODUCTS];
+    } catch (_) {
+      products = [...DEFAULT_PRODUCTS];
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (_) {
+        alert('Browser storage is full. Tap "Copy Updated index.html for GitHub" to save permanently.');
+      }
+    }
+
+    function getBadgeClass(badgeText, category) {
+      const b = (badgeText || '').toLowerCase();
+      if (b.includes('best')) return 'badge-bestseller';
+      if (category === 'lamps') return 'badge-lamp';
+      if (category === 'magnets') return 'badge-magnet';
+      if (b.includes('custom')) return 'badge-custom';
+      return 'badge-new';
+    }
+
+    function openImgZoom(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').classList.remove('hidden');
+    }
+
+    function openDirectOrder(idx) {
+      activeDirectProduct = products[idx];
+      if (!activeDirectProduct) return;
+      document.getElementById('orderProdName').textContent = activeDirectProduct.title;
+      document.getElementById('orderProdPrice').textContent = activeDirectProduct.price;
+      document.getElementById('directOrderModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeOrderModal').addEventListener('click', () => {
+      document.getElementById('directOrderModal').classList.add('hidden');
+    });
+
+    document.getElementById('submitDirectOrderBtn').addEventListener('click', () => {
+      if (!activeDirectProduct) return;
+      const name = document.getElementById('directCustName').value.trim();
+      const address = document.getElementById('directCustAddress').value.trim();
+      const pincode = document.getElementById('directCustPincode').value.trim();
+      const notes = document.getElementById('directNotes').value.trim();
+
+      if (!name || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode.');
+        return;
+      }
+
+      const msg = [
+        'Hi TinyTusk! I would like to place an order:',
+        '',
+        '*PRODUCT DETAILS*',
+        `• Product: ${activeDirectProduct.title}`,
+        `• Price: ${activeDirectProduct.price}`,
+        notes ? `• Custom Notes: ${notes}` : '',
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${name}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+      document.getElementById('directOrderModal').classList.add('hidden');
+    });
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
+
+      let shownCount = 0;
+
+      products.forEach((item, index) => {
+        if (currentFilter !== 'all' && item.category !== currentFilter) return;
+        if (searchTerm) {
+          const hay = `${item.title} ${item.desc} ${item.category}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return;
+        }
+        shownCount++;
+
+        const card = document.createElement('article');
+        card.className = 'prod-card';
+
+        const is3D = item.buyAction && item.buyAction !== 'direct';
+        const badgeClass = getBadgeClass(item.badge, item.category);
+
+        const adminControls = isAdmin ? `
+          <div class="admin-card-bar">
+            <button type="button" class="admin-mini-btn" onclick="editPrice(${index})" title="Edit Price">₹ Edit</button>
+            ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
+            ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
+            <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${index})" title="Delete">✕</button>
+          </div>
+        ` : '';
+
+        const buyBtnHtml = is3D
+          ? `<a href="${item.buyAction}" class="buy-btn">Buy Now &rarr;</a>`
+          : `<button type="button" class="buy-btn" onclick="openDirectOrder(${index})">Buy Now &rarr;</button>`;
+
+        card.innerHTML = `
+          ${adminControls}
+          <div class="prod-img-wrap" onclick="openImgZoom('${item.img.replace(/'/g, "\\'")}')">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          </div>
+          <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
+          <h3 class="prod-title">${item.title}</h3>
+          <p class="prod-desc">${item.desc || ''}</p>
+          <div class="prod-price-row">
+            <span class="prod-price">${item.price}</span>
+            <span class="prod-step-hint">${is3D ? 'Personalize in 3D' : 'Ready to Order'}</span>
+          </div>
+          ${buyBtnHtml}
+        `;
+        grid.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        grid.innerHTML = '<div class="empty-state">No products found in this category yet.</div>';
+      }
+    }
+
+    // Compress uploaded product photo cleanly
+    document.getElementById('prodImgFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 650;
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        uploadedCompressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    window.editPrice = function(idx) {
+      const current = products[idx].price;
+      const updated = prompt(`Enter new price for "${products[idx].title}":`, current);
+      if (updated === null || !updated.trim()) return;
+      const clean = updated.trim();
+      products[idx].price = clean.startsWith('₹') ? clean : '₹' + clean;
+      saveProducts();
+      renderCatalog();
+    };
+
+    window.deleteProduct = function(idx) {
+      if (!confirm(`Remove "${products[idx].title}" from Our Products?`)) return;
+      products.splice(idx, 1);
+      saveProducts();
+      renderCatalog();
+    };
+
+    window.moveProduct = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= products.length) return;
+      const temp = products[idx];
+      products[idx] = products[target];
+      products[target] = temp;
+      saveProducts();
+      renderCatalog();
+    };
+
+    document.getElementById('addProdBtn').addEventListener('click', () => {
+      const title = document.getElementById('prodTitle').value.trim();
+      const priceRaw = document.getElementById('prodPrice').value.trim();
+      const category = document.getElementById('prodCat').value;
+      const buyAction = document.getElementById('prodAction').value;
+      const badge = document.getElementById('prodBadge').value;
+      const desc = document.getElementById('prodDesc').value.trim();
+      const urlInput = document.getElementById('prodImgUrl').value.trim();
+
+      if (!title || !priceRaw) {
+        alert('Please enter both Product Name and Price (₹).');
+        return;
+      }
+
+      const finalImg = uploadedCompressedDataUrl || urlInput || makeProductSvg('#f3e3cc', '#435038', '🎁', title);
+
+      products.unshift({
+        title,
+        price: priceRaw.startsWith('₹') ? priceRaw : '₹' + priceRaw,
+        category,
+        badge,
+        desc,
+        buyAction,
+        img: finalImg
+      });
+
+      saveProducts();
+      renderCatalog();
+
+      document.getElementById('prodTitle').value = '';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodImgUrl').value = '';
+      document.getElementById('prodImgFile').value = '';
+      uploadedCompressedDataUrl = '';
+    });
+
+    document.getElementById('resetProdBtn').addEventListener('click', () => {
+      if (!confirm('Reset products back to the default catalog?')) return;
+      products = [...DEFAULT_PRODUCTS];
+      saveProducts();
+      renderCatalog();
+    });
+
+    document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(products, null, 2);
+      let updatedDoc = fullDoc.replace(
+        /\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/,
+        `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${serialized};\n    // DEFAULT_PRODUCTS_END`
+      );
+      updatedDoc = updatedDoc.replace('id="adminStudio" class="admin-studio"', 'id="adminStudio" class="admin-studio hidden"');
+
+      try {
+        await navigator.clipboard.writeText(updatedDoc);
+        alert('Updated index.html copied! Open index.html on GitHub, Select All, Paste, and Commit changes.');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = updatedDoc;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('Updated index.html copied! Paste it into index.html on GitHub.');
+      }
+    });
+
+    // Category filters
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    // Search toggle
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    // Completely Invisible Admin Unlock (?admin=6039 OR 5 quick taps on copyright text)
+    const adminStudio = document.getElementById('adminStudio');
+
+    function unlockAdmin(save = true) {
+      isAdmin = true;
+      adminStudio.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+      renderCatalog();
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      adminStudio.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+      renderCatalog();
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
+
+    // Secret 5-tap trigger on copyright line
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('copyrightTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    renderCatalog();
+  </script>
+
+</body>
+</html>
