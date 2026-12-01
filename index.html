@@ -11,20 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f2;
-      --bg-soft: #f2ece2;
+      --bg: #faf6ee;
+      --bg-header: #f5eee2;
+      --bg-soft: #f0e7d8;
       --surface: #ffffff;
-      --text: #272d22;
-      --muted: #626b5c;
-      --olive: #4a5842;
-      --olive-dark: #384432;
-      --sage: #e8efe4;
-      --terra: #b5653b;
-      --terra-soft: #f9ebe3;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --border: #e6dfd3;
-      --shadow: 0 14px 36px -14px rgba(45, 52, 38, 0.14);
+      --text: #2e3528;
+      --muted: #687061;
+      --olive: #566649;
+      --olive-dark: #435038;
+      --terra: #b1653c;
+      --terra-dark: #94512d;
+      --border: #e5dccb;
+      --shadow: 0 12px 30px -12px rgba(46, 53, 40, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +32,7 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
@@ -47,10 +45,9 @@
 
     .hidden { display: none !important; }
 
-    /* Sticky Navbar */
+    /* Top Navigation Bar (Concept 1) */
     header {
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(12px);
+      background: var(--bg-header);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -58,24 +55,24 @@
     }
 
     .nav-container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: var(--olive);
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.4px;
     }
@@ -83,405 +80,202 @@
     .brand span { color: var(--terra); }
 
     .brand-logo {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       object-fit: contain;
       padding: 2px;
-      border: 2px solid rgba(74, 88, 66, 0.25);
       background: #faf7f2;
-      box-shadow: 0 3px 10px rgba(39, 45, 34, 0.08);
+      border: 1.5px solid rgba(86, 102, 73, 0.25);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
-    nav a:hover { color: var(--olive); }
+    nav a:hover, nav a.active { color: var(--terra); }
 
-    .nav-cta {
-      background: var(--olive);
-      color: #fff !important;
-      padding: 9px 17px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .nav-cta:hover { background: var(--olive-dark); transform: translateY(-1px); }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 40px 20px 42px;
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 38px;
-      align-items: center;
-    }
-
-    .hero-brand-row {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .hero-emblem {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: contain;
-      padding: 4px;
-      background: #ffffff;
-      border: 2px solid var(--border);
-      box-shadow: 0 10px 25px -8px rgba(74, 88, 66, 0.22);
-      flex-shrink: 0;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--terra-soft);
-      color: var(--terra);
-      border: 1px solid rgba(181, 101, 59, 0.22);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-      line-height: 1.12;
-      letter-spacing: -0.8px;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .hero h1 span { color: var(--terra); }
-
-    .hero-sub {
-      font-size: 1.04rem;
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.93rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.16s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .btn-sm {
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      border-radius: 10px;
-    }
-
-    .btn-primary {
-      background: var(--olive);
-      color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(74, 88, 66, 0.45);
-    }
-
-    .btn-primary:hover {
-      background: var(--olive-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
+    .nav-pill-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--text);
+      border-radius: 999px;
       color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .search-toggle {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+      padding: 6px;
+    }
+
+    .search-bar-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 14px;
+    }
+
+    .search-bar-wrap input {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-radius: 999px;
       border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
     }
 
-    .btn-secondary:hover {
-      background: var(--bg-soft);
-      transform: translateY(-2px);
+    .search-bar-wrap input:focus { border-color: var(--olive); }
+
+    /* Main Content Wrapper */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 22px 72px;
+      position: relative;
     }
 
-    .btn-terra {
-      background: var(--terra);
-      color: #fff;
-    }
-
-    .btn-terra:hover {
-      background: #9d542f;
-      transform: translateY(-2px);
-    }
-
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
-    }
-
-    .btn-wa:hover { background: var(--wa-dark); transform: translateY(-2px); }
-
-    .btn.disabled {
-      background: var(--bg-soft);
-      color: #939b8e;
+    /* Decorative Botanical Leaves */
+    .botanical-left, .botanical-right {
+      position: absolute;
+      top: 16px;
+      width: 96px;
+      opacity: 0.72;
       pointer-events: none;
     }
 
-    .trust-mini {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .botanical-left { left: 4px; }
+    .botanical-right { right: 4px; transform: scaleX(-1); }
 
-    /* Interactive Glow Demo Card */
-    .demo-stage {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+    /* Section Heading */
+    .shop-header {
       text-align: center;
+      margin-bottom: 24px;
       position: relative;
-      overflow: hidden;
-      transition: background 0.45s ease, border-color 0.45s ease;
+      z-index: 2;
     }
 
-    .demo-stage.lit {
-      background: #171513;
-      border-color: rgba(245, 190, 110, 0.4);
+    .shop-header h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--olive-dark);
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
     }
 
-    .demo-frame {
-      width: 215px;
-      height: 215px;
-      margin: 6px auto 18px;
-      border-radius: 26px;
-      padding: 12px;
-      background: #2b2926;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: box-shadow 0.45s ease, transform 0.35s ease;
-    }
-
-    .demo-stage.lit .demo-frame {
-      box-shadow: 0 0 48px rgba(255, 198, 112, 0.52), 0 12px 30px rgba(0, 0, 0, 0.55);
-      transform: scale(1.02);
-    }
-
-    .demo-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #efece6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.45s ease;
-    }
-
-    .demo-screen svg {
-      width: 100%;
-      height: 100%;
-      opacity: 0.35;
-      filter: grayscale(100%);
-      transition: all 0.45s ease;
-    }
-
-    .demo-stage.lit .demo-screen {
-      background: radial-gradient(circle, #fff5dc 0%, #f7d698 72%, #dfaa59 100%);
-    }
-
-    .demo-stage.lit .demo-screen svg {
-      opacity: 0.96;
-      filter: sepia(35%) contrast(112%);
-    }
-
-    .demo-caption {
-      font-size: 0.84rem;
+    .shop-header p {
       color: var(--muted);
-      margin-bottom: 14px;
-      transition: color 0.35s ease;
-    }
-
-    .demo-stage.lit .demo-caption { color: #e8dcc8; }
-
-    .glow-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .demo-stage.lit .glow-toggle {
-      background: #f5b95b;
-      color: #21180a;
-      border-color: #f5b95b;
-      box-shadow: 0 0 18px rgba(245, 185, 91, 0.5);
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 20px;
-      margin-bottom: 56px;
-    }
-
-    .trust-grid {
-      max-width: 1140px;
+      font-size: 0.96rem;
+      max-width: 560px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      text-align: center;
     }
 
-    .trust-item {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--olive);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    /* Main Container */
-    main {
-      flex: 1;
-      max-width: 1140px;
-      width: 100%;
-      margin: 0 auto 72px;
-      padding: 0 20px;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
-
-    .section-head .eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--terra);
-      margin-bottom: 6px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      margin-bottom: 8px;
-      letter-spacing: -0.4px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Category Filter Pills */
+    /* Category Filter Pills (Concept 1) */
     .filter-bar {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      margin: 24px 0 34px;
+      position: relative;
+      z-index: 2;
     }
 
     .filter-btn {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 16px;
+      border: 1px solid #d6cbb8;
+      color: var(--text);
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--olive);
-      color: #fff;
-      border-color: var(--olive);
+    .filter-btn:hover {
+      border-color: var(--terra);
+      color: var(--terra);
     }
 
-    /* Available Products Catalog Grid */
+    .filter-btn.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(177, 101, 60, 0.55);
+    }
+
+    /* Product Cards Grid (4 Columns on Desktop like Concept 1) */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 22px;
       margin-bottom: 72px;
+      position: relative;
+      z-index: 2;
     }
 
     .prod-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       position: relative;
-      transition: transform 0.22s, box-shadow 0.22s;
+      box-shadow: 0 8px 24px -12px rgba(46, 53, 40, 0.1);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .prod-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
+      border-color: rgba(177, 101, 60, 0.35);
     }
 
     .prod-img-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
       background: var(--bg-soft);
       position: relative;
-      overflow: hidden;
+      margin-bottom: 14px;
       cursor: zoom-in;
     }
 
@@ -496,91 +290,125 @@
       transform: scale(1.04);
     }
 
-    .prod-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--olive);
+    .prod-badge {
+      display: inline-block;
+      align-self: flex-start;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 8px;
     }
 
-    .prod-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    .badge-bestseller { background: #fce694; color: #5b4506; }
+    .badge-custom { background: #cfeecb; color: #245721; }
+    .badge-lamp { background: #f4d3f2; color: #5d245a; }
+    .badge-magnet { background: #cfe4fa; color: #1f4870; }
+    .badge-new { background: #f8ddd0; color: #7a3817; }
 
-    .prod-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+    .prod-title {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
-    .prod-title-row h3 {
-      font-size: 1.12rem;
-      line-height: 1.25;
-      color: var(--text);
+    .prod-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .prod-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
 
     .prod-price {
-      font-weight: 800;
-      font-size: 1.05rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+    }
+
+    .prod-step-hint {
+      font-size: 0.72rem;
       color: var(--terra);
-      white-space: nowrap;
+      font-weight: 600;
     }
 
-    .prod-desc {
-      font-size: 0.87rem;
+    .buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .buy-btn:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
       color: var(--muted);
-      margin-bottom: 16px;
-      flex: 1;
-      line-height: 1.45;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
     }
 
-    .prod-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
+    /* Admin Controls on Cards */
     .admin-card-bar {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 20px;
+      right: 20px;
       display: flex;
       gap: 5px;
-      z-index: 5;
+      z-index: 6;
     }
 
     .admin-mini-btn {
-      background: rgba(23, 25, 30, 0.88);
+      background: rgba(34, 40, 30, 0.9);
       color: #fff;
       border: none;
       border-radius: 8px;
       padding: 5px 8px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .admin-mini-btn.del { background: #dc2626; }
 
-    /* Admin Product Uploader Drawer */
+    /* Admin Product Manager Panel */
     .admin-studio {
-      background: #1c211a;
+      background: #232a1f;
       color: #f8fafc;
-      border: 2px dashed #84a98c;
+      border: 2px dashed #93a884;
       border-radius: 20px;
       padding: 24px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .admin-studio-head {
@@ -593,7 +421,7 @@
     }
 
     .admin-studio-head h3 {
-      color: #a3b18a;
+      color: #d7e3ce;
       font-size: 1.25rem;
     }
 
@@ -612,9 +440,9 @@
       color: #dce4d8;
     }
 
-    .admin-field input, .admin-field select, .admin-field textarea {
-      background: #283025;
-      border: 1px solid #3f4a3c;
+    .admin-field input, .admin-field select {
+      background: #2f382a;
+      border: 1px solid #485641;
       color: #fff;
       padding: 9px 11px;
       border-radius: 8px;
@@ -626,8 +454,21 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
     }
+
+    .btn-admin {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-admin-terra { background: var(--terra); }
+    .btn-admin-green { background: #16a34a; }
+    .btn-admin-muted { background: #475569; }
 
     .admin-tip {
       font-size: 0.8rem;
@@ -636,113 +477,40 @@
       line-height: 1.45;
     }
 
-    /* Customizer Tools Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-bottom: 72px;
+    /* How It Works & Story Sections */
+    .info-section {
+      margin-bottom: 64px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-      border-color: rgba(74, 88, 66, 0.35);
-    }
-
-    .card.featured {
-      border: 2px solid rgba(181, 101, 59, 0.45);
-      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: var(--sage);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-    }
-
-    .card.featured .icon-box { background: var(--terra-soft); }
-
-    .badge {
-      font-size: 0.72rem;
+    .section-head .eyebrow {
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--sage);
-      color: var(--olive);
-    }
-
-    .badge.hot {
-      background: var(--terra-soft);
+      letter-spacing: 1px;
       color: var(--terra);
+      margin-bottom: 6px;
     }
 
-    .badge.soon {
-      background: var(--bg-soft);
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
       color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    .card h3 {
-      font-size: 1.32rem;
-      margin-bottom: 10px;
-      letter-spacing: -0.3px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 18px;
-      flex: 1;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 22px;
-    }
-
-    .chip {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--olive);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    /* How It Works */
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-bottom: 72px;
     }
 
     .step-card {
@@ -750,121 +518,156 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
+      text-align: center;
     }
 
     .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--olive);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--terra);
       color: #fff;
       font-weight: 700;
-      font-size: 0.92rem;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .step-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
-    .step-card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* FAQ Accordion */
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .step-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--olive-dark);
     }
 
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      transition: border-color 0.2s;
-    }
-
-    details[open] { border-color: rgba(74, 88, 66, 0.45); }
-
-    summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.96rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: '+';
-      font-size: 1.25rem;
-      color: var(--terra);
-      font-weight: 700;
-    }
-
-    details[open] summary::after { content: '−'; }
-
-    details p {
-      margin-top: 10px;
-      font-size: 0.9rem;
+    .step-card p {
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.55;
     }
 
-    /* Bulk / Custom Banner */
-    .cta-banner {
-      background: linear-gradient(135deg, #4a5842 0%, #34402e 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 40px 26px;
-      text-align: center;
-      box-shadow: var(--shadow);
+    .story-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
     }
 
-    .cta-banner h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      margin-bottom: 10px;
+    .story-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 4px;
+      background: #fff;
+      border: 2px solid var(--border);
     }
 
-    .cta-banner p {
-      color: #dce4d8;
-      font-size: 0.96rem;
-      max-width: 560px;
-      margin: 0 auto 24px;
+    .story-box h2 {
+      font-size: 1.6rem;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
     }
 
-    /* Image Zoom Lightbox Modal */
-    .img-modal {
+    .story-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Modals (Image Zoom & Direct Order Form) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 14, 0.85);
+      background: rgba(25, 30, 22, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 200;
-      cursor: zoom-out;
     }
 
-    .img-modal img {
+    .img-zoom-box img {
       max-width: 92vw;
       max-height: 85vh;
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
       background: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
+
+    .order-modal {
+      background: var(--surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .order-modal-head h3 {
+      color: var(--olive-dark);
+      font-size: 1.25rem;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .order-summary-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .order-summary-pill span:last-child { color: var(--terra); }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-field input, .modal-field textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fdfbf7;
+      color: var(--text);
+    }
+
+    .modal-field textarea { resize: vertical; min-height: 64px; }
 
     /* Footer */
     footer {
-      background: var(--surface);
+      background: var(--bg-header);
       border-top: 1px solid var(--border);
-      padding: 32px 20px;
+      padding: 32px 22px;
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
@@ -874,10 +677,10 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-family: 'Fraunces', Georgia, serif;
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--olive);
     }
 
@@ -887,12 +690,12 @@
       display: flex;
       justify-content: center;
       gap: 22px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .footer-links a {
-      color: var(--olive);
+      color: var(--olive-dark);
       text-decoration: none;
       font-weight: 600;
     }
@@ -902,7 +705,7 @@
     .admin-footer-btn {
       background: none;
       border: none;
-      color: #9aa294;
+      color: #9ba394;
       font-size: 0.78rem;
       margin-top: 10px;
       cursor: pointer;
@@ -910,46 +713,21 @@
 
     .admin-footer-btn:hover { color: var(--olive); }
 
-    /* Floating WhatsApp Button */
-    .wa-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--wa);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 90;
-      transition: transform 0.2s, background 0.2s;
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .wa-float:hover { background: var(--wa-dark); transform: translateY(-2px); }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 28px;
-        gap: 28px;
-      }
-      .hero-brand-row { justify-content: center; flex-direction: column; gap: 10px; }
-      .hero-sub { margin-left: auto; margin-right: auto; }
-      .hero-actions, .trust-mini { justify-content: center; }
-    }
-
-    @media (max-width: 540px) {
+    @media (max-width: 760px) {
+      .botanical-left, .botanical-right { display: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .story-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .nav-container { justify-content: center; }
-      nav { justify-content: center; gap: 14px; }
-      .demo-frame { width: 190px; height: 190px; }
-      .wa-float span { display: none; }
-      .wa-float { padding: 14px; border-radius: 50%; font-size: 1.2rem; }
+      nav { justify-content: center; gap: 16px; }
+    }
+
+    @media (max-width: 520px) {
+      .catalog-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -963,80 +741,47 @@
         Tiny<span>Tusk</span>
       </a>
       <nav>
-        <a href="#products">Available Products</a>
-        <a href="#studio">3D Studio</a>
-        <a href="lithophane.html">Lithophanes</a>
-        <a href="magnet.html">Magnets</a>
-        <a href="#faq">FAQ</a>
-        <a href="lithophane.html" class="nav-cta">Customize Now &rarr;</a>
+        <a href="#products" class="active">Shop</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#our-story">Our Story</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <div class="nav-right">
+        <a href="#contact" class="nav-pill-btn">Get in Touch</a>
+        <button type="button" class="search-toggle" id="searchToggleBtn" title="Search products" aria-label="Search products">🔍</button>
+      </div>
+    </div>
+    <div id="searchWrap" class="search-bar-wrap hidden">
+      <input type="text" id="searchInput" placeholder="Search lithophanes, night lights, magnets..." />
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div>
-      <div class="hero-brand-row">
-        <img src="logo.jpg" alt="TinyTusk Custom 3D Gifting" class="hero-emblem" onerror="handleLogoFallback(this)" />
-        <div class="hero-pill">✨ Handcrafted 3D Printed Gifting</div>
-      </div>
-      <h1>Turn Your Memories Into <span>Glowing 3D Art</span></h1>
-      <p class="hero-sub">
-        Browse our ready-to-order 3D gifts or customize your own photo lithophane and fridge magnets live in your browser—and order directly on WhatsApp.
-      </p>
-      <div class="hero-actions">
-        <a href="lithophane.html" class="btn btn-primary">Customize Lithophane &rarr;</a>
-        <a href="#products" class="btn btn-secondary">View Available Products</a>
-      </div>
-      <div class="trust-mini">
-        <span>✅ Free Live 3D Preview</span>
-        <span>💡 Warm / Cool LED Ready</span>
-        <span>📦 Pan-India Shipping</span>
-      </div>
-    </div>
-
-    <!-- Interactive "Tap to Glow" Sample Lithophane Preview -->
-    <div class="demo-stage lit" id="demoStage">
-      <div class="demo-frame">
-        <div class="demo-screen">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="100" cy="100" r="88" fill="none" stroke="#8c6239" stroke-width="2" stroke-dasharray="4 4"/>
-            <circle cx="78" cy="76" r="18" fill="#6b4423"/>
-            <path d="M52 138 C52 112, 104 112, 104 138 Z" fill="#6b4423"/>
-            <circle cx="124" cy="82" r="16" fill="#7c522d"/>
-            <path d="M98 138 C98 115, 148 115, 148 138 Z" fill="#7c522d"/>
-            <path d="M100 54 C94 44, 80 48, 86 60 L100 72 L114 60 C120 48, 106 44, 100 54 Z" fill="#b5653b"/>
-            <text x="100" y="164" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#5c3a1d">Forever Together</text>
-          </svg>
-        </div>
-      </div>
-      <p class="demo-caption" id="demoCaption">
-        Backlit with LED: Your hidden 3D photo comes alive in crisp detail!
-      </p>
-      <button type="button" class="glow-toggle" id="glowToggle">
-        💡 Switch LED Off
-      </button>
-    </div>
-  </section>
-
-  <!-- Trust Strip -->
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item">🎨 Custom Frame Colors &amp; 3D Text</div>
-      <div class="trust-item">⚡ High-Detail 3D Printing</div>
-      <div class="trust-item">🎁 Birthdays, Anniversaries &amp; Return Gifts</div>
-      <div class="trust-item">💬 Direct WhatsApp Support</div>
-    </div>
-  </div>
-
-  <!-- Main Content -->
+  <!-- Main Storefront -->
   <main>
 
-    <!-- HIDDEN ADMIN PRODUCT UPLOADER (Unlock with PIN 6039) -->
+    <!-- Subtle Botanical Accents (Concept 1) -->
+    <svg class="botanical-left" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 170 C24 120, 42 75, 92 18" stroke="#566649" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="118" rx="16" ry="7" transform="rotate(-35 42 118)" fill="#8fa080"/>
+      <ellipse cx="26" cy="96" rx="14" ry="6" transform="rotate(28 26 96)" fill="#b1653c" opacity="0.65"/>
+      <ellipse cx="62" cy="76" rx="16" ry="7" transform="rotate(-40 62 76)" fill="#566649" opacity="0.8"/>
+      <ellipse cx="46" cy="54" rx="13" ry="6" transform="rotate(20 46 54)" fill="#8fa080"/>
+      <ellipse cx="82" cy="36" rx="14" ry="6" transform="rotate(-30 82 36)" fill="#b1653c" opacity="0.7"/>
+    </svg>
+    <svg class="botanical-right" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 170 C24 120, 42 75, 92 18" stroke="#566649" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="118" rx="16" ry="7" transform="rotate(-35 42 118)" fill="#8fa080"/>
+      <ellipse cx="26" cy="96" rx="14" ry="6" transform="rotate(28 26 96)" fill="#b1653c" opacity="0.65"/>
+      <ellipse cx="62" cy="76" rx="16" ry="7" transform="rotate(-40 62 76)" fill="#566649" opacity="0.8"/>
+      <ellipse cx="46" cy="54" rx="13" ry="6" transform="rotate(20 46 54)" fill="#8fa080"/>
+      <ellipse cx="82" cy="36" rx="14" ry="6" transform="rotate(-30 82 36)" fill="#b1653c" opacity="0.7"/>
+    </svg>
+
+    <!-- HIDDEN ADMIN PRODUCT MANAGER (Unlock with PIN 6039) -->
     <section id="adminStudio" class="admin-studio hidden">
       <div class="admin-studio-head">
-        <h3>🛠️ Admin Product Manager (Add / Upload Available Products)</h3>
-        <button type="button" id="adminLockBtn" class="btn btn-sm btn-secondary">Lock Admin</button>
+        <h3>🛠️ Admin Product Manager (Add Products &amp; Prices)</h3>
+        <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock Admin</button>
       </div>
 
       <div class="admin-form-grid">
@@ -1046,215 +791,176 @@
         </label>
         <label class="admin-field">
           OR GitHub Image Filename (Optional)
-          <input type="text" id="prodImgUrl" placeholder="e.g. lamp1.jpg" />
+          <input type="text" id="prodImgUrl" placeholder="e.g. lightbox.jpg" />
         </label>
         <label class="admin-field">
           Product Name *
-          <input type="text" id="prodTitle" placeholder="e.g. 3D Couple LED Lamp" />
+          <input type="text" id="prodTitle" placeholder="e.g. Glowing Photo Lightbox Frame" />
         </label>
         <label class="admin-field">
           Price (₹) *
-          <input type="text" id="prodPrice" placeholder="e.g. ₹799" />
+          <input type="text" id="prodPrice" placeholder="e.g. ₹699" />
         </label>
         <label class="admin-field">
-          Category
+          Category Filter
           <select id="prodCat">
-            <option value="lithophane">Lithophanes &amp; Lamps</option>
-            <option value="magnet">Magnets &amp; Keychains</option>
-            <option value="gift">Ready-Made 3D Gifts</option>
+            <option value="lithophanes">Lithophanes</option>
+            <option value="nightlights">Night Lights</option>
+            <option value="lamps">360° Lamps</option>
+            <option value="magnets">Magnets</option>
+            <option value="keychains">Keychains</option>
           </select>
         </label>
         <label class="admin-field">
-          Status Badge
+          Buy Now Destination
+          <select id="prodAction">
+            <option value="lithophane.html?s=flat">3D Studio: Flat Lithophane</option>
+            <option value="lithophane.html?s=nightlight&w=80">3D Studio: Night Light</option>
+            <option value="lithophane.html?s=cylinder">3D Studio: 360° Lamp</option>
+            <option value="lithophane.html?s=round">3D Studio: Round Lithophane</option>
+            <option value="magnet.html">3D Studio: Fridge Magnet</option>
+            <option value="direct">Direct Order Form (No 3D Customizer)</option>
+          </select>
+        </label>
+        <label class="admin-field">
+          Badge Label
           <select id="prodBadge">
-            <option value="Available Now">Available Now</option>
             <option value="Bestseller">Bestseller</option>
-            <option value="Made to Order">Made to Order</option>
+            <option value="Customizable">Customizable</option>
+            <option value="Available Now">Available Now</option>
             <option value="Limited Stock">Limited Stock</option>
           </select>
         </label>
-        <label class="admin-field" style="grid-column: 1 / -1;">
+        <label class="admin-field">
           Short Description
-          <input type="text" id="prodDesc" placeholder="e.g. Warm white LED, custom photo + 3D name plaque, size 120x90mm" />
+          <input type="text" id="prodDesc" placeholder="e.g. Your memories in a custom glowing lightbox." />
         </label>
       </div>
 
       <div class="admin-bar-actions">
-        <button type="button" id="addProdBtn" class="btn btn-sm btn-terra">+ Add Product to Catalog</button>
-        <button type="button" id="copyHtmlBtn" class="btn btn-sm btn-wa">📋 Copy Updated index.html for GitHub</button>
-        <button type="button" id="resetProdBtn" class="btn btn-sm btn-secondary">Reset Defaults</button>
+        <button type="button" id="addProdBtn" class="btn-admin btn-admin-terra">+ Add Product</button>
+        <button type="button" id="copyHtmlBtn" class="btn-admin btn-admin-green">📋 Copy Updated index.html for GitHub</button>
+        <button type="button" id="resetProdBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
       </div>
       <p class="admin-tip">
-        <strong>How to make uploaded products visible to all customers:</strong> Add your product(s) above, tap <strong>Copy Updated index.html for GitHub</strong>, open <code>index.html</code> on GitHub, paste &amp; commit!
+        <strong>Tip:</strong> You can also tap <strong>₹ Edit</strong> on any product card below to quickly change its price. When finished, tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit so all customers see your updated catalog.
       </p>
     </section>
 
-    <!-- AVAILABLE PRODUCTS CATALOG -->
+    <!-- OUR PRODUCTS SECTION (Concept 1 Centerpiece) -->
     <section id="products">
-      <div class="section-head">
-        <div class="eyebrow">Ready to Order &amp; Customize</div>
-        <h2>Available Products</h2>
-        <p>Tap any product photo to zoom in, or tap Order on WhatsApp to book yours right away.</p>
+      <div class="shop-header">
+        <h1>Our Products</h1>
+        <p>Handcrafted 3D-printed gifts personalized with your favorite photos &amp; names. Tap <strong>Buy Now</strong> to personalize yours in 3D and place your order.</p>
       </div>
 
       <div class="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all">All Products</button>
-        <button type="button" class="filter-btn" data-filter="lithophane">Lithophanes &amp; Lamps</button>
-        <button type="button" class="filter-btn" data-filter="magnet">Magnets &amp; Keychains</button>
-        <button type="button" class="filter-btn" data-filter="gift">Ready-Made 3D Gifts</button>
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="lithophanes">Lithophanes</button>
+        <button type="button" class="filter-btn" data-filter="nightlights">Night Lights</button>
+        <button type="button" class="filter-btn" data-filter="lamps">360° Lamps</button>
+        <button type="button" class="filter-btn" data-filter="magnets">Magnets</button>
+        <button type="button" class="filter-btn" data-filter="keychains">Keychains</button>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
     </section>
 
-    <!-- INTERACTIVE 3D CUSTOMIZER STUDIO CARDS -->
-    <div id="studio" class="section-head">
-      <div class="eyebrow">Design It Yourself</div>
-      <h2>Live 3D Customizer Studio</h2>
-      <p>Upload your photo or type your text, rotate in 3D, and see the final look before ordering.</p>
-    </div>
-
-    <div class="product-grid">
-
-      <!-- Card 1: Lithophanes -->
-      <article class="card featured">
-        <div class="card-top">
-          <div class="icon-box">💡</div>
-          <span class="badge hot">Most Popular</span>
-        </div>
-        <h3>3D Photo &amp; Text Lithophanes</h3>
-        <p>Transform favorite photos or quotes into magical backlit 3D frames, plug-in night lights, or 360° desk lamps with optional 3D text on the frame.</p>
-        <div class="chips">
-          <span class="chip">Flat Lightbox</span>
-          <span class="chip">Plug-In Night Light</span>
-          <span class="chip">360° Lamp</span>
-          <span class="chip">Round Circle</span>
-        </div>
-        <a href="lithophane.html" class="btn btn-terra">Design Lithophane &rarr;</a>
-      </article>
-
-      <!-- Card 2: Fridge Magnets -->
-      <article class="card">
-        <div class="card-top">
-          <div class="icon-box">🧲</div>
-          <span class="badge">Live Studio</span>
-        </div>
-        <h3>Custom 3D Fridge Magnets</h3>
-        <p>Create bold 3D raised-letter name, couple, or kitchen quote magnets with smooth rounded shapes and strong embedded neodymium magnets.</p>
-        <div class="chips">
-          <span class="chip">3D Raised Text</span>
-          <span class="chip">Custom Colors</span>
-          <span class="chip">Strong Magnet</span>
-        </div>
-        <a href="magnet.html" class="btn btn-primary">Design Magnet &rarr;</a>
-      </article>
-
-      <!-- Card 3: Name Keychains -->
-      <article class="card">
-        <div class="card-top">
-          <div class="icon-box">🔑</div>
-          <span class="badge soon">Coming Soon</span>
-        </div>
-        <h3>Custom Name Keychains</h3>
-        <p>Two-tone personalized name tags and birthday party return gifts with durable keyring loops—launching soon in our 3D studio.</p>
-        <div class="chips">
-          <span class="chip">Two-Tone 3D</span>
-          <span class="chip">Return Gifts</span>
-          <span class="chip">Custom Fonts</span>
-        </div>
-        <a href="#" class="btn disabled">Launching Soon</a>
-      </article>
-
-    </div>
-
-    <!-- How Ordering Works -->
-    <div id="how-it-works" class="section-head">
-      <div class="eyebrow">Simple &amp; Transparent</div>
-      <h2>How Ordering Works</h2>
-      <p>From your screen to your doorstep in 3 simple steps.</p>
-    </div>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Pick or Personalize in 3D</h3>
-        <p>Choose an available product above or open our 3D studio to upload your photo, crop it, and preview the LED glow.</p>
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="info-section">
+      <div class="section-head">
+        <div class="eyebrow">Easy 3-Step Process</div>
+        <h2>How It Works</h2>
+        <p>Pick a product, personalize it live in 3D, and complete your order in minutes.</p>
       </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Send Order on WhatsApp</h3>
-        <p>Tap Order on WhatsApp—your chosen product or exact 3D design settings link is sent to TinyTusk automatically.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Choose &amp; Tap Buy Now</h3>
+          <p>Select your favorite 3D gift from our catalog above and tap Buy Now to launch its interactive customizer.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Personalize Live in 3D</h3>
+          <p>Upload your photo or type your custom name, adjust the crop and frame color, and preview the LED glow live.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Place Order &amp; Receive</h3>
+          <p>Enter your delivery details to finalize your order. We 3D-print your custom piece in high detail and ship it straight to you.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Printed &amp; Shipped</h3>
-        <p>We confirm your order on WhatsApp, 3D print your custom piece in ultra-fine detail, pack it safely, and deliver it to your door.</p>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="our-story" class="info-section">
+      <div class="story-box">
+        <img src="logo.jpg" alt="TinyTusk Logo" class="story-logo" onerror="handleLogoFallback(this)" />
+        <div>
+          <h2>Crafted with Care by TinyTusk</h2>
+          <p>
+            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes and cozy plug-in night lights to vibrant personalized fridge magnets and party return gifts. Every piece is printed to order with crisp detail and finished by hand.
+          </p>
+        </div>
       </div>
-    </div>
-
-    <!-- Quick FAQ -->
-    <div id="faq" class="section-head">
-      <div class="eyebrow">Questions?</div>
-      <h2>Frequently Asked Questions</h2>
-    </div>
-
-    <div class="faq-list">
-      <details>
-        <summary>What is a 3D Lithophane?</summary>
-        <p>A lithophane is a 3D-printed photo etched in varying thicknesses of white filament. In normal light it looks like a subtle white relief sculpture, and the moment the LED turns on behind it, your photo appears with lifelike depth and shading.</p>
-      </details>
-      <details>
-        <summary>Do I have to pay on the website before seeing my preview?</summary>
-        <p>No! You can upload your photo, crop it, test the Warm/Cool LED preview, and customize the frame 100% free. Payment is only confirmed after you send your order on WhatsApp.</p>
-      </details>
-      <details>
-        <summary>Are the LED light and frame included?</summary>
-        <p>Yes—when you keep the Frame option checked in the studio, we print the complete frame and assemble the LED lighting so it arrives ready to plug in and gift.</p>
-      </details>
-      <details>
-        <summary>Do you accept bulk orders for birthday return gifts or weddings?</summary>
-        <p>Absolutely! We offer special bulk pricing for custom name magnets, keychains, and mini lithophanes for birthdays, weddings, and corporate gifting. Just tap WhatsApp to chat with us.</p>
-      </details>
-    </div>
-
-    <!-- Bulk / Custom CTA -->
-    <section class="cta-banner">
-      <h2>Planning Return Gifts or a Custom 3D Idea?</h2>
-      <p>Have a unique idea, company logo, or bulk birthday return-gift requirement? Message TinyTusk directly on WhatsApp and we will bring it to life.</p>
-      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%20%2F%20bulk%203D%20printed%20gifts." target="_blank" class="btn btn-wa">💬 Chat on WhatsApp &rarr;</a>
     </section>
 
   </main>
 
   <!-- Image Zoom Modal -->
-  <div id="imgModal" class="img-modal hidden" onclick="this.classList.add('hidden')">
-    <img id="modalImg" src="" alt="Product Preview" />
+  <div id="imgModal" class="modal-backdrop img-zoom-box hidden" onclick="this.classList.add('hidden')">
+    <img id="modalImg" src="" alt="Product Zoom" />
   </div>
 
-  <!-- Footer -->
-  <footer>
+  <!-- Direct Order Modal (Used only for non-3D / ready-made products) -->
+  <div id="directOrderModal" class="modal-backdrop hidden">
+    <div class="order-modal">
+      <div class="order-modal-head">
+        <h3>Complete Your Order</h3>
+        <button type="button" class="close-x" id="closeOrderModal">&times;</button>
+      </div>
+      <div class="order-summary-pill">
+        <span id="orderProdName">Product</span>
+        <span id="orderProdPrice">₹0</span>
+      </div>
+      <label class="modal-field">
+        Custom Name / Notes (Optional)
+        <input type="text" id="directNotes" placeholder="e.g. Name on keychain, preferred color" />
+      </label>
+      <label class="modal-field">
+        Your Name *
+        <input type="text" id="directCustName" placeholder="Enter your full name" />
+      </label>
+      <label class="modal-field">
+        Delivery Address *
+        <textarea id="directCustAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+      </label>
+      <label class="modal-field">
+        Pincode *
+        <input type="text" id="directCustPincode" placeholder="e.g. 411015" maxlength="10" />
+      </label>
+      <button type="button" id="submitDirectOrderBtn" class="buy-btn">Confirm &amp; Proceed to Order &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
     <div class="footer-brand">
-      <img src="logo.jpg" alt="TinyTusk" class="brand-logo" style="width:40px;height:40px;" onerror="handleLogoFallback(this)" />
+      <img src="logo.jpg" alt="TinyTusk" class="brand-logo" style="width:38px;height:38px;" onerror="handleLogoFallback(this)" />
       Tiny<span>Tusk</span>
     </div>
     <div class="footer-links">
-      <a href="#products">Available Products</a>
-      <a href="lithophane.html">Lithophane Studio</a>
-      <a href="magnet.html">Fridge Magnets</a>
+      <a href="#products">Shop Products</a>
+      <a href="#how-it-works">How It Works</a>
       <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
-      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20visited%20tinytusk.in%20and%20have%20a%20question." target="_blank">WhatsApp +91 90211 70724</a>
+      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20have%20a%20question%20about%20your%203D%20gifts." target="_blank">Contact +91 90211 70724</a>
     </div>
-    <p>&copy; 2026 TinyTusk. Personalized 3D Printing &amp; Gifting.</p>
+    <p>&copy; 2026 TinyTusk. Custom 3D Printing &amp; Personalized Gifting.</p>
     <button type="button" id="adminLoginBtn" class="admin-footer-btn">🔒 Admin</button>
   </footer>
 
-  <!-- Floating WhatsApp Quick Chat -->
-  <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20need%20help%20customizing%20a%203D%20gift." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
-    💬 <span>Chat on WhatsApp</span>
-  </a>
-
   <script>
-    // Logo filename fallback if uploaded as .png or capitalized in GitHub
+    // Logo filename fallback
     const logoCandidates = ['logo.jpg', 'logo.png', 'Logo.jpg', 'logo.jpeg', 'Logo.png'];
     function handleLogoFallback(imgEl) {
       const idx = parseInt(imgEl.dataset.tryIdx || '0', 10) + 1;
@@ -1264,26 +970,19 @@
       }
     }
 
-    // Hero Interactive Glow Toggle
-    const stage = document.getElementById('demoStage');
-    const toggle = document.getElementById('glowToggle');
-    const caption = document.getElementById('demoCaption');
-
-    toggle.addEventListener('click', () => {
-      const isLit = stage.classList.toggle('lit');
-      toggle.textContent = isLit ? '💡 Switch LED Off' : '💡 Switch LED On';
-      caption.textContent = isLit
-        ? 'Backlit with LED: Your hidden 3D photo comes alive in crisp detail!'
-        : 'LED Off: Looks like a minimal textured white 3D plaque.';
-    });
-
-    // Helper: Clean SVG Placeholder Data URL for starter products
+    // Crisp placeholder illustrations until you upload real photos via Admin Mode
     function makeProductSvg(bg, accent, emoji, subtitle) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
-        <rect width="500" height="500" fill="${bg}"/>
-        <circle cx="250" cy="215" r="115" fill="#ffffff" opacity="0.72"/>
-        <text x="250" y="242" text-anchor="middle" font-size="96">${emoji}</text>
-        <text x="250" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
+        <defs>
+          <radialGradient id="g" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="${bg}" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="500" fill="url(#g)"/>
+        <circle cx="250" cy="215" r="110" fill="#ffffff" opacity="0.65"/>
+        <text x="250" y="242" text-anchor="middle" font-size="94">${emoji}</text>
+        <text x="250" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -1291,51 +990,71 @@
     // DEFAULT_PRODUCTS_START
     const DEFAULT_PRODUCTS = [
       {
-        title: 'Custom LED Photo Lightbox Frame',
-        price: '₹',
-        category: 'lithophane',
+        title: 'Glowing Photo Lightbox Frame',
+        price: '₹699',
+        category: 'lithophanes',
         badge: 'Bestseller',
-        desc: 'Rounded 3D printed lightbox frame with Warm/Cool LED, custom photo & optional 3D name plaque.',
-        customLink: 'lithophane.html',
-        img: makeProductSvg('#f5ebe0', '#4a5842', '🖼️', 'LED Photo Lightbox')
+        desc: 'Your favorite memories in a rounded LED lightbox frame with optional 3D frame text.',
+        buyAction: 'lithophane.html?s=flat',
+        img: makeProductSvg('#f3e3cc', '#435038', '🖼️', 'Photo Lightbox')
       },
       {
-        title: 'Plug-In Night Light Lithophane',
-        price: '₹',
-        category: 'lithophane',
+        title: 'Curved Lithophane Night Light',
+        price: '₹499',
+        category: 'nightlights',
+        badge: 'Customizable',
+        desc: 'A gentle glowing curved photo shield with a built-in wall plug-in adapter.',
+        buyAction: 'lithophane.html?s=nightlight&w=80',
+        img: makeProductSvg('#efe5d6', '#b1653c', '🌙', 'Plug-In Night Light')
+      },
+      {
+        title: '360° Cylindrical Photo Lamp',
+        price: '₹899',
+        category: 'lamps',
+        badge: 'Customizable',
+        desc: 'Wrap-around 360° desk lamp displaying 1 or 2 custom photos from every angle.',
+        buyAction: 'lithophane.html?s=cylinder',
+        img: makeProductSvg('#eadbc8', '#435038', '🏮', '360° Photo Lamp')
+      },
+      {
+        title: 'Custom 3D Fridge Magnet',
+        price: '₹199',
+        category: 'magnets',
+        badge: 'Customizable',
+        desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
+        buyAction: 'magnet.html',
+        img: makeProductSvg('#e6eef5', '#345573', '🧲', '3D Fridge Magnet')
+      },
+      {
+        title: 'Round Circle LED Lightbox',
+        price: '₹749',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
+        buyAction: 'lithophane.html?s=round',
+        img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
+      },
+      {
+        title: 'Custom Name Keychain',
+        price: '₹149',
+        category: 'keychains',
         badge: 'Available Now',
-        desc: 'Curved 3D photo shield with built-in plug-in adapter—cozy warm glow for bedrooms & hallways.',
-        customLink: 'lithophane.html',
-        img: makeProductSvg('#efe6d8', '#b5653b', '🌙', 'Plug-In Night Light')
-      },
-      {
-        title: '360° Two-Photo Desk Lamp',
-        price: '₹',
-        category: 'lithophane',
-        badge: 'Made to Order',
-        desc: 'Full 360-degree cylindrical lithophane lamp featuring 2 photos back-to-back with closed top cover.',
-        customLink: 'lithophane.html',
-        img: makeProductSvg('#e8efe4', '#4a5842', '🏮', '360° Photo Desk Lamp')
-      },
-      {
-        title: '3D Raised-Name Fridge Magnet',
-        price: '₹',
-        category: 'magnet',
-        badge: 'Available Now',
-        desc: 'Two-color 3D raised lettering on a rounded base with strong embedded neodymium magnet.',
-        customLink: 'magnet.html',
-        img: makeProductSvg('#f9ebe3', '#b5653b', '🧲', '3D Name Magnet')
+        desc: 'Two-tone 3D printed name keychain—ideal for daily use and birthday return gifts.',
+        buyAction: 'direct',
+        img: makeProductSvg('#e9efe5', '#435038', '🔑', '3D Name Keychain')
       }
     ];
     // DEFAULT_PRODUCTS_END
 
     const ADMIN_PIN = '6039';
     const ADMIN_KEY = 'tinytusk_index_admin';
-    const STORAGE_KEY = 'tinytusk_catalog_v1';
+    const STORAGE_KEY = 'tinytusk_catalog_v3';
 
     let isAdmin = false;
     let currentFilter = 'all';
+    let searchTerm = '';
     let uploadedCompressedDataUrl = '';
+    let activeDirectProduct = null;
     let products = [];
 
     try {
@@ -1348,12 +1067,123 @@
     function saveProducts() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-      } catch (e) {
-        alert('Browser storage is full. Use "Copy Updated index.html for GitHub" to save permanently.');
+      } catch (_) {
+        alert('Browser storage is full. Tap "Copy Updated index.html for GitHub" to save permanently.');
       }
     }
 
-    // Compress uploaded product image to crisp 650x650 JPEG
+    function getBadgeClass(badgeText, category) {
+      const b = (badgeText || '').toLowerCase();
+      if (b.includes('best')) return 'badge-bestseller';
+      if (category === 'lamps') return 'badge-lamp';
+      if (category === 'magnets') return 'badge-magnet';
+      if (b.includes('custom')) return 'badge-custom';
+      return 'badge-new';
+    }
+
+    function openImgZoom(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').classList.remove('hidden');
+    }
+
+    function openDirectOrder(idx) {
+      activeDirectProduct = products[idx];
+      if (!activeDirectProduct) return;
+      document.getElementById('orderProdName').textContent = activeDirectProduct.title;
+      document.getElementById('orderProdPrice').textContent = activeDirectProduct.price;
+      document.getElementById('directOrderModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeOrderModal').addEventListener('click', () => {
+      document.getElementById('directOrderModal').classList.add('hidden');
+    });
+
+    document.getElementById('submitDirectOrderBtn').addEventListener('click', () => {
+      if (!activeDirectProduct) return;
+      const name = document.getElementById('directCustName').value.trim();
+      const address = document.getElementById('directCustAddress').value.trim();
+      const pincode = document.getElementById('directCustPincode').value.trim();
+      const notes = document.getElementById('directNotes').value.trim();
+
+      if (!name || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode.');
+        return;
+      }
+
+      const msg = [
+        'Hi TinyTusk! I would like to place an order:',
+        '',
+        '*PRODUCT DETAILS*',
+        `• Product: ${activeDirectProduct.title}`,
+        `• Price: ${activeDirectProduct.price}`,
+        notes ? `• Custom Notes: ${notes}` : '',
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${name}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+      document.getElementById('directOrderModal').classList.add('hidden');
+    });
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
+
+      let shownCount = 0;
+
+      products.forEach((item, index) => {
+        if (currentFilter !== 'all' && item.category !== currentFilter) return;
+        if (searchTerm) {
+          const hay = `${item.title} ${item.desc} ${item.category}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return;
+        }
+        shownCount++;
+
+        const card = document.createElement('article');
+        card.className = 'prod-card';
+
+        const is3D = item.buyAction && item.buyAction !== 'direct';
+        const badgeClass = getBadgeClass(item.badge, item.category);
+
+        const adminControls = isAdmin ? `
+          <div class="admin-card-bar">
+            <button type="button" class="admin-mini-btn" onclick="editPrice(${index})" title="Edit Price">₹ Edit</button>
+            ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
+            ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
+            <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${index})" title="Delete">✕</button>
+          </div>
+        ` : '';
+
+        const buyBtnHtml = is3D
+          ? `<a href="${item.buyAction}" class="buy-btn">Buy Now &rarr;</a>`
+          : `<button type="button" class="buy-btn" onclick="openDirectOrder(${index})">Buy Now &rarr;</button>`;
+
+        card.innerHTML = `
+          ${adminControls}
+          <div class="prod-img-wrap" onclick="openImgZoom('${item.img.replace(/'/g, "\\'")}')">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          </div>
+          <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
+          <h3 class="prod-title">${item.title}</h3>
+          <p class="prod-desc">${item.desc || ''}</p>
+          <div class="prod-price-row">
+            <span class="prod-price">${item.price}</span>
+            <span class="prod-step-hint">${is3D ? 'Personalize in 3D' : 'Ready to Order'}</span>
+          </div>
+          ${buyBtnHtml}
+        `;
+        grid.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        grid.innerHTML = '<div class="empty-state">No products found in this category yet.</div>';
+      }
+    }
+
+    // Compress uploaded product photo cleanly
     document.getElementById('prodImgFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1366,8 +1196,7 @@
           else { w = Math.round(w * (maxSide / h)); h = maxSide; }
         }
         const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
+        canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
@@ -1377,61 +1206,18 @@
       img.src = URL.createObjectURL(file);
     });
 
-    function openImgZoom(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('imgModal').classList.remove('hidden');
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      grid.innerHTML = '';
-
-      products.forEach((item, index) => {
-        if (currentFilter !== 'all' && item.category !== currentFilter) return;
-
-        const card = document.createElement('article');
-        card.className = 'prod-card';
-
-        const waText = encodeURIComponent(
-          `Hi TinyTusk! I want to order this available product:\n\n• Product: ${item.title}\n• Price: ${item.price}\n\nPlease share payment & delivery details.`
-        );
-
-        const adminControls = isAdmin ? `
-          <div class="admin-card-bar">
-            ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
-            ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
-            <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${index})" title="Delete">✕</button>
-          </div>
-        ` : '';
-
-        const customBtnHtml = item.customLink
-          ? `<a href="${item.customLink}" class="btn btn-sm btn-secondary" title="Customize in 3D">Customize</a>`
-          : '';
-
-        card.innerHTML = `
-          ${adminControls}
-          <div class="prod-img-wrap" onclick="openImgZoom('${item.img.replace(/'/g, "\\'")}')">
-            <span class="prod-tag">${item.badge || 'Available Now'}</span>
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
-          </div>
-          <div class="prod-body">
-            <div class="prod-title-row">
-              <h3>${item.title}</h3>
-              <span class="prod-price">${item.price}</span>
-            </div>
-            <p class="prod-desc">${item.desc || ''}</p>
-            <div class="prod-actions">
-              <a href="https://wa.me/919021170724?text=${waText}" target="_blank" class="btn btn-sm btn-wa">Order on WhatsApp</a>
-              ${customBtnHtml}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
+    window.editPrice = function(idx) {
+      const current = products[idx].price;
+      const updated = prompt(`Enter new price for "${products[idx].title}":`, current);
+      if (updated === null || !updated.trim()) return;
+      const clean = updated.trim();
+      products[idx].price = clean.startsWith('₹') ? clean : '₹' + clean;
+      saveProducts();
+      renderCatalog();
+    };
 
     window.deleteProduct = function(idx) {
-      if (!confirm(`Remove "${products[idx].title}" from Available Products?`)) return;
+      if (!confirm(`Remove "${products[idx].title}" from Our Products?`)) return;
       products.splice(idx, 1);
       saveProducts();
       renderCatalog();
@@ -1449,34 +1235,33 @@
 
     document.getElementById('addProdBtn').addEventListener('click', () => {
       const title = document.getElementById('prodTitle').value.trim();
-      const price = document.getElementById('prodPrice').value.trim();
+      const priceRaw = document.getElementById('prodPrice').value.trim();
       const category = document.getElementById('prodCat').value;
+      const buyAction = document.getElementById('prodAction').value;
       const badge = document.getElementById('prodBadge').value;
       const desc = document.getElementById('prodDesc').value.trim();
       const urlInput = document.getElementById('prodImgUrl').value.trim();
 
-      if (!title || !price) {
-        alert('Please enter at least the Product Name and Price (₹).');
+      if (!title || !priceRaw) {
+        alert('Please enter both Product Name and Price (₹).');
         return;
       }
 
-      const finalImg = uploadedCompressedDataUrl || urlInput || makeProductSvg('#f5ebe0', '#4a5842', '🎁', title);
-      const customLink = category === 'lithophane' ? 'lithophane.html' : (category === 'magnet' ? 'magnet.html' : '');
+      const finalImg = uploadedCompressedDataUrl || urlInput || makeProductSvg('#f3e3cc', '#435038', '🎁', title);
 
       products.unshift({
         title,
-        price: price.startsWith('₹') ? price : '₹' + price,
+        price: priceRaw.startsWith('₹') ? priceRaw : '₹' + priceRaw,
         category,
         badge,
         desc,
-        customLink,
+        buyAction,
         img: finalImg
       });
 
       saveProducts();
       renderCatalog();
 
-      // Clear form inputs
       document.getElementById('prodTitle').value = '';
       document.getElementById('prodPrice').value = '';
       document.getElementById('prodDesc').value = '';
@@ -1486,23 +1271,26 @@
     });
 
     document.getElementById('resetProdBtn').addEventListener('click', () => {
-      if (!confirm('Reset Available Products back to the 4 default items?')) return;
+      if (!confirm('Reset products back to the default catalog?')) return;
       products = [...DEFAULT_PRODUCTS];
       saveProducts();
       renderCatalog();
     });
 
-    // Generate complete updated index.html with uploaded products embedded for GitHub
     document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
       const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const serialized = JSON.stringify(products, null, 2);
-      const updatedDoc = fullDoc.replace(
+      let updatedDoc = fullDoc.replace(
         /\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/,
         `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${serialized};\n    // DEFAULT_PRODUCTS_END`
       );
+      updatedDoc = updatedDoc
+        .replace('id="adminStudio" class="admin-studio"', 'id="adminStudio" class="admin-studio hidden"')
+        .replace('id="adminLoginBtn" class="admin-footer-btn hidden"', 'id="adminLoginBtn" class="admin-footer-btn"');
+
       try {
         await navigator.clipboard.writeText(updatedDoc);
-        alert('Updated index.html copied! Open index.html on GitHub, Select All, Paste, and Commit changes so all customers see your new products.');
+        alert('Updated index.html copied! Open index.html on GitHub, Select All, Paste, and Commit changes.');
       } catch (_) {
         const ta = document.createElement('textarea');
         ta.value = updatedDoc;
@@ -1514,7 +1302,7 @@
       }
     });
 
-    // Category filter buttons
+    // Category filters
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
@@ -1522,6 +1310,18 @@
         currentFilter = btn.dataset.filter;
         renderCatalog();
       });
+    });
+
+    // Search toggle
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderCatalog();
     });
 
     // Admin Mode Unlock / Lock
@@ -1556,7 +1356,7 @@
     }
 
     adminLoginBtn.addEventListener('click', () => {
-      const entered = prompt('Enter TinyTusk Admin PIN to manage Available Products:');
+      const entered = prompt('Enter TinyTusk Admin PIN to manage Products & Prices:');
       if (entered === ADMIN_PIN) unlockAdmin(true);
       else if (entered !== null) alert('Incorrect PIN.');
     });
