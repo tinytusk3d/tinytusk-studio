@@ -363,24 +363,8 @@
       font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.45;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex: 1;
-    }
-
-    .prod-price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-start;
-      margin-bottom: 12px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .prod-price {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: var(--olive-dark);
     }
 
     .buy-btn {
@@ -693,10 +677,6 @@
     }
 
     .choice-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
       margin-bottom: 6px;
     }
 
@@ -706,19 +686,22 @@
       line-height: 1.22;
     }
 
-    .choice-price {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--terra);
-      white-space: nowrap;
-    }
-
     .choice-desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       line-height: 1.5;
+    }
+
+    .choice-note {
+      font-size: 0.8rem;
+      color: var(--terra);
+      background: #f9efe7;
+      border: 1px solid rgba(177, 101, 60, 0.22);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
 
     .choice-prompt {
@@ -899,7 +882,7 @@
     <!-- INVISIBLE ADMIN MANAGER (Unlock via ?admin=6039, #admin=6039, or 5 taps on copyright) -->
     <section id="adminStudio" class="admin-studio hidden">
       <div class="admin-studio-head">
-        <h3>🛠️ Admin Store Manager (Upload Real Print Photos, Logo &amp; Prices)</h3>
+        <h3>🛠️ Admin Store Manager (Upload Real Print Photos &amp; Logo)</h3>
         <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock Admin</button>
       </div>
 
@@ -923,10 +906,6 @@
         <label class="admin-field">
           Product Type / Name *
           <input type="text" id="prodTitle" placeholder="e.g. Custom 3D Piggy Bank" />
-        </label>
-        <label class="admin-field">
-          Price (₹) *
-          <input type="text" id="prodPrice" placeholder="e.g. ₹649" />
         </label>
         <label class="admin-field">
           Category Filter
@@ -959,7 +938,7 @@
             <option value="Available Now">Available Now</option>
           </select>
         </label>
-        <label class="admin-field">
+        <label class="admin-field" style="grid-column: 1 / -1;">
           Short Description
           <input type="text" id="prodDesc" placeholder="e.g. Personalized 3D gift printed to order." />
         </label>
@@ -971,7 +950,7 @@
         <button type="button" id="resetProdBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
       </div>
       <p class="admin-tip">
-        <strong>Tip:</strong> Tap <strong>📷</strong> on any product card below to upload a real photo of what you 3D printed, or tap <strong>₹ Edit</strong> to update its price. Then tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit.
+        <strong>Tip:</strong> Tap <strong>📷</strong> on any product card below to upload a real photo of what you 3D printed. Then tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit.
       </p>
     </section>
 
@@ -1015,7 +994,7 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <h3>3D Printed &amp; Delivered</h3>
-          <p>We confirm everything with you, 3D-print your custom gift in fine detail, and ship it safely to your doorstep.</p>
+          <p>We confirm pricing and details with you based on size and design, 3D-print your gift, and ship it safely to your doorstep.</p>
         </div>
       </div>
     </section>
@@ -1045,9 +1024,9 @@
       <div class="choice-body">
         <div class="choice-title-row">
           <h3 id="choiceTitle">Product Name</h3>
-          <span class="choice-price" id="choicePrice">₹0</span>
         </div>
         <p class="choice-desc" id="choiceDesc"></p>
+        <div class="choice-note">Pricing varies based on your chosen size, colors &amp; custom design.</div>
 
         <div class="choice-prompt">How would you like to proceed?</div>
         <div class="choice-actions">
@@ -1112,7 +1091,6 @@
     const DEFAULT_PRODUCTS = [
       {
         title: 'Glowing Photo Lightbox Frame',
-        price: '₹699',
         category: 'lithophanes',
         badge: 'Bestseller',
         desc: 'Your favorite memories in a rounded LED lightbox frame with optional 3D frame text.',
@@ -1121,7 +1099,6 @@
       },
       {
         title: 'Curved Lithophane Night Light',
-        price: '₹499',
         category: 'lithophanes',
         badge: 'Customizable',
         desc: 'A gentle glowing curved photo shield with a built-in wall plug-in adapter.',
@@ -1130,7 +1107,6 @@
       },
       {
         title: '360° Cylindrical Photo Lamp',
-        price: '₹899',
         category: 'lithophanes',
         badge: 'Customizable',
         desc: 'Wrap-around 360° desk lamp displaying 1 or 2 custom photos from every angle.',
@@ -1139,7 +1115,6 @@
       },
       {
         title: 'Round Circle LED Lightbox',
-        price: '₹749',
         category: 'lithophanes',
         badge: 'Customizable',
         desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
@@ -1148,7 +1123,6 @@
       },
       {
         title: 'Custom 3D Name Keychain',
-        price: '₹149',
         category: 'keychains',
         badge: 'Bestseller',
         desc: 'Puffy cloud, cursive script, locking flexi hinged, bubble pop & cutout charm styles.',
@@ -1157,7 +1131,6 @@
       },
       {
         title: 'Personalized 3D Piggy Bank',
-        price: '₹649',
         category: 'piggybanks',
         badge: 'New Arrival',
         desc: 'Custom Alphabet Letter, Baby Elephant, Piggy, or House coin bank with 3D name & rear plug.',
@@ -1166,7 +1139,6 @@
       },
       {
         title: 'Custom 3D Fridge Magnet',
-        price: '₹199',
         category: 'magnets',
         badge: 'Customizable',
         desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
@@ -1268,7 +1240,6 @@
 
       document.getElementById('choiceImg').src = item.img;
       document.getElementById('choiceTitle').textContent = item.title;
-      document.getElementById('choicePrice').textContent = item.price;
       document.getElementById('choiceDesc').textContent = item.desc || '';
 
       const hasCustomizer = item.buyAction && item.buyAction !== 'direct';
@@ -1282,9 +1253,8 @@
       const contactMsg = [
         `Hi TinyTusk! I am interested in ordering:`,
         `• Product: ${item.title}`,
-        `• Price: ${item.price}`,
         ``,
-        `I would like to share my custom details / photo here.`
+        `Please share pricing based on my preferred size and design. I will share my custom details / photo here.`
       ].join('\n');
 
       choiceContactBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contactMsg)}`;
@@ -1324,7 +1294,6 @@
         const adminControls = isAdmin ? `
           <div class="admin-card-bar" onclick="event.stopPropagation()">
             <button type="button" class="admin-mini-btn" onclick="replaceCardPhoto(${index})" title="Upload Real Print Photo">📷</button>
-            <button type="button" class="admin-mini-btn" onclick="editPrice(${index})" title="Edit Price">₹ Edit</button>
             ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
             ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
             <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${index})" title="Delete">✕</button>
@@ -1339,9 +1308,6 @@
           <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
           <h3 class="prod-title">${item.title}</h3>
           <p class="prod-desc">${item.desc || ''}</p>
-          <div class="prod-price-row">
-            <span class="prod-price">${item.price}</span>
-          </div>
           <button type="button" class="buy-btn" onclick="event.stopPropagation(); openProductChoice(${index})">Buy Now &rarr;</button>
         `;
         grid.appendChild(card);
@@ -1411,16 +1377,6 @@
       });
     });
 
-    window.editPrice = function(idx) {
-      const current = products[idx].price;
-      const updated = prompt(`Enter new price for "${products[idx].title}":`, current);
-      if (updated === null || !updated.trim()) return;
-      const clean = updated.trim();
-      products[idx].price = clean.startsWith('₹') ? clean : '₹' + clean;
-      saveProducts();
-      renderCatalog();
-    };
-
     window.deleteProduct = function(idx) {
       if (!confirm(`Remove "${products[idx].title}" from the catalog?`)) return;
       products.splice(idx, 1);
@@ -1440,15 +1396,14 @@
 
     document.getElementById('addProdBtn').addEventListener('click', () => {
       const title = document.getElementById('prodTitle').value.trim();
-      const priceRaw = document.getElementById('prodPrice').value.trim();
       const category = document.getElementById('prodCat').value;
       const buyAction = document.getElementById('prodAction').value;
       const badge = document.getElementById('prodBadge').value;
       const desc = document.getElementById('prodDesc').value.trim();
       const urlInput = document.getElementById('prodImgUrl').value.trim();
 
-      if (!title || !priceRaw) {
-        alert('Please enter both Product Name and Price (₹).');
+      if (!title) {
+        alert('Please enter the Product Type / Name.');
         return;
       }
 
@@ -1456,7 +1411,6 @@
 
       products.unshift({
         title,
-        price: priceRaw.startsWith('₹') ? priceRaw : '₹' + priceRaw,
         category,
         badge,
         desc,
@@ -1468,7 +1422,6 @@
       renderCatalog();
 
       document.getElementById('prodTitle').value = '';
-      document.getElementById('prodPrice').value = '';
       document.getElementById('prodDesc').value = '';
       document.getElementById('prodImgUrl').value = '';
       document.getElementById('prodImgFile').value = '';
