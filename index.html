@@ -3,12 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk | Personalized 3D Lithophanes, Night Lights &amp; Gifts</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <title>TinyTusk | Personalized 3D Lithophanes, Keychains, Piggy Banks &amp; Gifts</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
   <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Runs immediately in <head> so logo fallbacks always trigger cleanly
+    window.LOGO_CANDIDATES = [
+      'logo.jpg',
+      'logo.jpeg',
+      'logo.png',
+      'Logo.jpg',
+      'Logo.png',
+      'logo.JPG',
+      'logo.PNG',
+      'WhatsApp%20Image%202026-11-29%20at%208.04.17%20AM.jpg'
+    ];
+    window.FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<circle cx="60" cy="60" r="58" fill="#faf6ee" stroke="#566649" stroke-width="4"/>' +
+      '<text x="60" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#566649">TT</text>' +
+      '</svg>'
+    );
+    window.handleLogoFallback = function(imgEl) {
+      var idx = parseInt(imgEl.dataset.tryIdx || '0', 10) + 1;
+      if (idx < window.LOGO_CANDIDATES.length) {
+        imgEl.dataset.tryIdx = String(idx);
+        imgEl.src = window.LOGO_CANDIDATES[idx];
+      } else if (!imgEl.dataset.fallbackDone) {
+        imgEl.dataset.fallbackDone = '1';
+        imgEl.src = window.FALLBACK_LOGO_SVG;
+      }
+    };
+  </script>
   <style>
     :root {
       --bg: #faf6ee;
@@ -146,7 +175,7 @@
 
     .search-bar-wrap input {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       display: block;
       margin: 0 auto;
       padding: 10px 16px;
@@ -201,7 +230,7 @@
     .shop-header p {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -209,7 +238,7 @@
     .filter-bar {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
       margin: 24px 0 34px;
       position: relative;
@@ -220,9 +249,9 @@
       background: var(--surface);
       border: 1px solid #d6cbb8;
       color: var(--text);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -240,7 +269,7 @@
       box-shadow: 0 6px 16px -6px rgba(177, 101, 60, 0.55);
     }
 
-    /* Product Cards Grid */
+    /* Product Cards Grid (4 Columns on Desktop) */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -304,11 +333,13 @@
     .badge-custom { background: #cfeecb; color: #245721; }
     .badge-lamp { background: #f4d3f2; color: #5d245a; }
     .badge-magnet { background: #cfe4fa; color: #1f4870; }
+    .badge-piggy { background: #fde2d2; color: #7c3515; }
+    .badge-figurine { background: #e3dcfc; color: #3e2878; }
     .badge-new { background: #f8ddd0; color: #7a3817; }
 
     .prod-title {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       line-height: 1.28;
       color: var(--text);
@@ -378,22 +409,22 @@
       border-radius: 16px;
     }
 
-    /* Admin Controls on Cards (Only visible when unlocked) */
+    /* Admin Controls on Cards (Hidden until unlocked via PIN 6039) */
     .admin-card-bar {
       position: absolute;
       top: 20px;
       right: 20px;
       display: flex;
-      gap: 5px;
+      gap: 4px;
       z-index: 6;
     }
 
     .admin-mini-btn {
-      background: rgba(34, 40, 30, 0.9);
+      background: rgba(34, 40, 30, 0.92);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 5px 7px;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
@@ -401,7 +432,7 @@
 
     .admin-mini-btn.del { background: #dc2626; }
 
-    /* Hidden Admin Product Manager Panel */
+    /* Hidden Admin Store Manager */
     .admin-studio {
       background: #232a1f;
       color: #f8fafc;
@@ -423,6 +454,19 @@
     .admin-studio-head h3 {
       color: #d7e3ce;
       font-size: 1.25rem;
+    }
+
+    .admin-logo-box {
+      background: #2f382a;
+      border: 1px solid #485641;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .admin-form-grid {
@@ -705,9 +749,11 @@
     #copyrightTrigger {
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
+      display: inline-block;
+      padding: 6px 10px;
     }
 
-    /* Responsive Breakpoints */
     @media (max-width: 1060px) {
       .catalog-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -731,7 +777,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="TinyTusk Logo" class="brand-logo" onerror="handleLogoFallback(this)" />
+        <img src="logo.jpg" alt="TinyTusk Logo" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
         Tiny<span>Tusk</span>
       </a>
       <nav>
@@ -746,7 +792,7 @@
       </div>
     </div>
     <div id="searchWrap" class="search-bar-wrap hidden">
-      <input type="text" id="searchInput" placeholder="Search lithophanes, night lights, magnets..." />
+      <input type="text" id="searchInput" placeholder="Search lithophanes, keychains, piggy banks, figurines..." />
     </div>
   </header>
 
@@ -771,11 +817,23 @@
       <ellipse cx="82" cy="36" rx="14" ry="6" transform="rotate(-30 82 36)" fill="#b1653c" opacity="0.7"/>
     </svg>
 
-    <!-- INVISIBLE ADMIN PRODUCT MANAGER (Unlock via ?admin=6039 or 5-tap copyright) -->
+    <!-- Hidden photo-swap picker for 1-tap card photo replacement in Admin Mode -->
+    <input type="file" id="cardPhotoReplacer" accept="image/*" class="hidden" />
+
+    <!-- INVISIBLE ADMIN MANAGER (Unlock via ?admin=6039, #admin=6039, or 5 taps on copyright) -->
     <section id="adminStudio" class="admin-studio hidden">
       <div class="admin-studio-head">
-        <h3>🛠️ Admin Product Manager (Add Products &amp; Prices)</h3>
+        <h3>🛠️ Admin Store Manager (Logo, Products &amp; Prices)</h3>
         <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock Admin</button>
+      </div>
+
+      <!-- Direct Brand Logo Uploader -->
+      <div class="admin-logo-box">
+        <label class="admin-field" style="flex:1;">
+          Upload / Embed TinyTusk Logo Directly (Shows on all devices)
+          <input type="file" id="brandLogoFile" accept="image/*" />
+        </label>
+        <button type="button" id="clearLogoBtn" class="btn-admin btn-admin-muted">Use GitHub logo.jpg</button>
       </div>
 
       <div class="admin-form-grid">
@@ -785,15 +843,15 @@
         </label>
         <label class="admin-field">
           OR GitHub Image Filename (Optional)
-          <input type="text" id="prodImgUrl" placeholder="e.g. lightbox.jpg" />
+          <input type="text" id="prodImgUrl" placeholder="e.g. piggybank.jpg" />
         </label>
         <label class="admin-field">
           Product Name *
-          <input type="text" id="prodTitle" placeholder="e.g. Glowing Photo Lightbox Frame" />
+          <input type="text" id="prodTitle" placeholder="e.g. Custom 3D Piggy Bank" />
         </label>
         <label class="admin-field">
           Price (₹) *
-          <input type="text" id="prodPrice" placeholder="e.g. ₹699" />
+          <input type="text" id="prodPrice" placeholder="e.g. ₹649" />
         </label>
         <label class="admin-field">
           Category Filter
@@ -801,9 +859,10 @@
             <option value="lithophanes">Lithophanes</option>
             <option value="nightlights">Night Lights</option>
             <option value="lamps">360° Lamps</option>
-            <option value="magnets">Magnets</option>
             <option value="keychains">Keychains</option>
-            <option value="piggybank.html">3D Studio: Name Piggy Bank</option>
+            <option value="piggybanks">3D Piggy Banks</option>
+            <option value="figurines">3D Figurines</option>
+            <option value="magnets">Magnets</option>
           </select>
         </label>
         <label class="admin-field">
@@ -813,10 +872,11 @@
             <option value="lithophane.html?s=nightlight&w=80">3D Studio: Night Light</option>
             <option value="lithophane.html?s=cylinder">3D Studio: 360° Lamp</option>
             <option value="lithophane.html?s=round">3D Studio: Round Lithophane</option>
-            <option value="magnet.html">3D Studio: Fridge Magnet</option>
-            <option value="direct">Direct Order Form (No 3D Customizer)</option>
             <option value="keychain.html">3D Studio: Name Keychain</option>
             <option value="piggybank.html">3D Studio: Custom Piggy Bank</option>
+            <option value="figurine.html">3D Studio: Custom 3D Figurine</option>
+            <option value="magnet.html">3D Studio: Fridge Magnet</option>
+            <option value="direct">Direct Order Form (No 3D Customizer)</option>
           </select>
         </label>
         <label class="admin-field">
@@ -824,13 +884,15 @@
           <select id="prodBadge">
             <option value="Bestseller">Bestseller</option>
             <option value="Customizable">Customizable</option>
+            <option value="New Arrival">New Arrival</option>
+            <option value="Custom Sculpt">Custom Sculpt</option>
             <option value="Available Now">Available Now</option>
             <option value="Limited Stock">Limited Stock</option>
           </select>
         </label>
         <label class="admin-field">
           Short Description
-          <input type="text" id="prodDesc" placeholder="e.g. Your memories in a custom glowing lightbox." />
+          <input type="text" id="prodDesc" placeholder="e.g. Personalized 3D gift with custom name & colors." />
         </label>
       </div>
 
@@ -840,7 +902,7 @@
         <button type="button" id="resetProdBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
       </div>
       <p class="admin-tip">
-        <strong>Tip:</strong> Tap <strong>₹ Edit</strong> on any product card to update its price. When done, tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit so all customers see your updated catalog.
+        <strong>Quick Tip:</strong> Tap <strong>📷</strong> on any card below to swap its photo directly from your gallery, or tap <strong>₹ Edit</strong> to change its price. When ready, tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit.
       </p>
     </section>
 
@@ -856,8 +918,10 @@
         <button type="button" class="filter-btn" data-filter="lithophanes">Lithophanes</button>
         <button type="button" class="filter-btn" data-filter="nightlights">Night Lights</button>
         <button type="button" class="filter-btn" data-filter="lamps">360° Lamps</button>
-        <button type="button" class="filter-btn" data-filter="magnets">Magnets</button>
         <button type="button" class="filter-btn" data-filter="keychains">Keychains</button>
+        <button type="button" class="filter-btn" data-filter="piggybanks">3D Piggy Banks</button>
+        <button type="button" class="filter-btn" data-filter="figurines">3D Figurines</button>
+        <button type="button" class="filter-btn" data-filter="magnets">Magnets</button>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
@@ -874,12 +938,12 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h3>Choose &amp; Tap Buy Now</h3>
-          <p>Select your favorite 3D gift from our catalog above and tap Buy Now to launch its interactive customizer.</p>
+          <p>Select your favorite 3D gift from our catalog above and tap Buy Now to launch its interactive 3D studio.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
           <h3>Personalize Live in 3D</h3>
-          <p>Upload your photo or type your custom name, adjust the crop and frame color, and preview the LED glow live.</p>
+          <p>Upload your photo or type your custom name, pick shapes, fonts, and colors, and inspect your 3D preview live.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
@@ -892,11 +956,11 @@
     <!-- OUR STORY -->
     <section id="our-story" class="info-section">
       <div class="story-box">
-        <img src="logo.jpg" alt="TinyTusk Logo" class="story-logo" onerror="handleLogoFallback(this)" />
+        <img src="logo.jpg" alt="TinyTusk Logo" class="story-logo site-logo" onerror="handleLogoFallback(this)" />
         <div>
           <h2>Crafted with Care by TinyTusk</h2>
           <p>
-            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes and cozy plug-in night lights to vibrant personalized fridge magnets and party return gifts. Every piece is printed to order with crisp detail and finished by hand.
+            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, cozy plug-in night lights, and custom alphabet piggy banks to articulated flexi name keychains, mini figurines, and vibrant fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
           </p>
         </div>
       </div>
@@ -922,7 +986,7 @@
       </div>
       <label class="modal-field">
         Custom Name / Notes (Optional)
-        <input type="text" id="directNotes" placeholder="e.g. Name on keychain, preferred color" />
+        <input type="text" id="directNotes" placeholder="e.g. Preferred color, custom text, gift wrap" />
       </label>
       <label class="modal-field">
         Your Name *
@@ -943,7 +1007,7 @@
   <!-- Footer / Contact (No visible Admin button) -->
   <footer id="contact">
     <div class="footer-brand">
-      <img src="logo.jpg" alt="TinyTusk" class="brand-logo" style="width:38px;height:38px;" onerror="handleLogoFallback(this)" />
+      <img src="logo.jpg" alt="TinyTusk" class="brand-logo site-logo" style="width:38px;height:38px;" onerror="handleLogoFallback(this)" />
       Tiny<span>Tusk</span>
     </div>
     <div class="footer-links">
@@ -956,17 +1020,10 @@
   </footer>
 
   <script>
-    // Logo filename fallback
-    const logoCandidates = ['logo.jpg', 'logo.png', 'Logo.jpg', 'logo.jpeg', 'Logo.png'];
-    function handleLogoFallback(imgEl) {
-      const idx = parseInt(imgEl.dataset.tryIdx || '0', 10) + 1;
-      if (idx < logoCandidates.length) {
-        imgEl.dataset.tryIdx = idx;
-        imgEl.src = logoCandidates[idx];
-      }
-    }
+    // BRAND_LOGO_START
+    const CUSTOM_LOGO_DATA = "";
+    // BRAND_LOGO_END
 
-    // Crisp placeholder illustrations until you upload real photos via Admin Mode
     function makeProductSvg(bg, accent, emoji, subtitle) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <defs>
@@ -1013,13 +1070,31 @@
         img: makeProductSvg('#eadbc8', '#435038', '🏮', '360° Photo Lamp')
       },
       {
-        title: 'Custom 3D Fridge Magnet',
-        price: '₹199',
-        category: 'magnets',
-        badge: 'Customizable',
-        desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
-        buyAction: 'magnet.html',
-        img: makeProductSvg('#e6eef5', '#345573', '🧲', '3D Fridge Magnet')
+        title: 'Custom 3D Name Keychain',
+        price: '₹149',
+        category: 'keychains',
+        badge: 'Bestseller',
+        desc: 'Puffy cloud, cursive script, locking flexi hinged, bubble pop & cutout charm styles.',
+        buyAction: 'keychain.html',
+        img: makeProductSvg('#fce7f3', '#9d174d', '🔑', '3D Name Keychain')
+      },
+      {
+        title: 'Personalized 3D Piggy Bank',
+        price: '₹649',
+        category: 'piggybanks',
+        badge: 'New Arrival',
+        desc: 'Custom Alphabet Letter, Baby Elephant, Piggy, or House coin bank with 3D name & rear plug.',
+        buyAction: 'piggybank.html',
+        img: makeProductSvg('#f6e7d8', '#b1653c', '🐷', '3D Piggy Bank')
+      },
+      {
+        title: 'Custom 3D Mini Figurine',
+        price: '₹999',
+        category: 'figurines',
+        badge: 'Custom Sculpt',
+        desc: 'Personalized 3D miniature sculpted from your photo with a live-customized 3D name pedestal.',
+        buyAction: 'figurine.html',
+        img: makeProductSvg('#ece6fa', '#4c3575', '🧍', '3D Mini Figurine')
       },
       {
         title: 'Round Circle LED Lightbox',
@@ -1031,34 +1106,61 @@
         img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
       },
       {
-        title: 'Custom Name Keychain',
-        price: '₹149',
-        category: 'keychains',
-        badge: 'Available Now',
-        desc: 'Two-tone 3D printed name keychain—ideal for daily use and birthday return gifts.',
-        buyAction: 'keychain.html',
-        img: makeProductSvg('#e9efe5', '#435038', '🔑', '3D Name Keychain')
+        title: 'Custom 3D Fridge Magnet',
+        price: '₹199',
+        category: 'magnets',
+        badge: 'Customizable',
+        desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
+        buyAction: 'magnet.html',
+        img: makeProductSvg('#e6eef5', '#345573', '🧲', '3D Fridge Magnet')
       }
     ];
     // DEFAULT_PRODUCTS_END
 
     const ADMIN_PIN = '6039';
     const ADMIN_KEY = 'tinytusk_index_admin';
-    const STORAGE_KEY = 'tinytusk_catalog_v3';
+    const STORAGE_KEY = 'tinytusk_catalog_final_v1';
+    const LOGO_STORAGE_KEY = 'tinytusk_custom_logo_v1';
 
     let isAdmin = false;
     let currentFilter = 'all';
     let searchTerm = '';
     let uploadedCompressedDataUrl = '';
     let activeDirectProduct = null;
+    let pendingPhotoReplaceIdx = -1;
+    let currentLogoData = CUSTOM_LOGO_DATA;
     let products = [];
 
     try {
+      const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      if (savedLogo) currentLogoData = savedLogo;
       const saved = localStorage.getItem(STORAGE_KEY);
       products = saved ? JSON.parse(saved) : [...DEFAULT_PRODUCTS];
     } catch (_) {
       products = [...DEFAULT_PRODUCTS];
     }
+
+    function applyBrandLogo() {
+      const logos = document.querySelectorAll('.site-logo');
+      const fav = document.getElementById('siteFavicon');
+      if (currentLogoData) {
+        logos.forEach((img) => {
+          img.removeAttribute('data-try-idx');
+          img.removeAttribute('data-fallback-done');
+          img.src = currentLogoData;
+        });
+        if (fav) fav.href = currentLogoData;
+      } else {
+        logos.forEach((img) => {
+          img.dataset.tryIdx = '0';
+          img.removeAttribute('data-fallback-done');
+          img.src = 'logo.jpg';
+        });
+        if (fav) fav.href = 'logo.jpg';
+      }
+    }
+
+    applyBrandLogo();
 
     function saveProducts() {
       try {
@@ -1068,27 +1170,51 @@
       }
     }
 
+    function compressImageFile(file, maxSide, quality, bgHex, cb) {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
     function getBadgeClass(badgeText, category) {
       const b = (badgeText || '').toLowerCase();
       if (b.includes('best')) return 'badge-bestseller';
       if (category === 'lamps') return 'badge-lamp';
       if (category === 'magnets') return 'badge-magnet';
+      if (category === 'piggybanks') return 'badge-piggy';
+      if (category === 'figurines') return 'badge-figurine';
       if (b.includes('custom')) return 'badge-custom';
       return 'badge-new';
     }
 
-    function openImgZoom(src) {
-      document.getElementById('modalImg').src = src;
+    window.openImgZoomByIndex = function(idx) {
+      const item = products[idx];
+      if (!item) return;
+      document.getElementById('modalImg').src = item.img;
       document.getElementById('imgModal').classList.remove('hidden');
-    }
+    };
 
-    function openDirectOrder(idx) {
+    window.openDirectOrder = function(idx) {
       activeDirectProduct = products[idx];
       if (!activeDirectProduct) return;
       document.getElementById('orderProdName').textContent = activeDirectProduct.title;
       document.getElementById('orderProdPrice').textContent = activeDirectProduct.price;
       document.getElementById('directOrderModal').classList.remove('hidden');
-    }
+    };
 
     document.getElementById('closeOrderModal').addEventListener('click', () => {
       document.getElementById('directOrderModal').classList.add('hidden');
@@ -1146,6 +1272,7 @@
 
         const adminControls = isAdmin ? `
           <div class="admin-card-bar">
+            <button type="button" class="admin-mini-btn" onclick="replaceCardPhoto(${index})" title="Swap Photo">📷</button>
             <button type="button" class="admin-mini-btn" onclick="editPrice(${index})" title="Edit Price">₹ Edit</button>
             ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
             ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
@@ -1159,7 +1286,7 @@
 
         card.innerHTML = `
           ${adminControls}
-          <div class="prod-img-wrap" onclick="openImgZoom('${item.img.replace(/'/g, "\\'")}')">
+          <div class="prod-img-wrap" onclick="openImgZoomByIndex(${index})">
             <img src="${item.img}" alt="${item.title}" loading="lazy" />
           </div>
           <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
@@ -1179,27 +1306,63 @@
       }
     }
 
-    // Compress uploaded product photo cleanly
-    document.getElementById('prodImgFile').addEventListener('change', (e) => {
+    // 1-Tap Card Photo Replacement in Admin Mode
+    const cardPhotoReplacer = document.getElementById('cardPhotoReplacer');
+    window.replaceCardPhoto = function(idx) {
+      pendingPhotoReplaceIdx = idx;
+      cardPhotoReplacer.value = '';
+      cardPhotoReplacer.click();
+    };
+
+    cardPhotoReplacer.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || pendingPhotoReplaceIdx < 0 || !products[pendingPhotoReplaceIdx]) return;
+      compressImageFile(file, 650, 0.82, '#ffffff', (dataUrl) => {
+        products[pendingPhotoReplaceIdx].img = dataUrl;
+        pendingPhotoReplaceIdx = -1;
+        saveProducts();
+        renderCatalog();
+      });
+    });
+
+    // Direct Brand Logo Upload (square 260x260 JPEG)
+    document.getElementById('brandLogoFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const img = new Image();
       img.onload = () => {
-        const maxSide = 650;
-        let w = img.width, h = img.height;
-        if (w > maxSide || h > maxSide) {
-          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
-          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
-        }
+        const size = 260;
         const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
+        canvas.width = size;
+        canvas.height = size;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        uploadedCompressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        ctx.fillStyle = '#faf6ee';
+        ctx.fillRect(0, 0, size, size);
+        const scale = Math.min(size / img.width, size / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+        currentLogoData = canvas.toDataURL('image/jpeg', 0.88);
+        try { localStorage.setItem(LOGO_STORAGE_KEY, currentLogoData); } catch (_) {}
+        applyBrandLogo();
+        alert('Logo updated! Tap "Copy Updated index.html for GitHub" and commit it so everyone sees your logo.');
       };
       img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('clearLogoBtn').addEventListener('click', () => {
+      currentLogoData = '';
+      try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (_) {}
+      applyBrandLogo();
+    });
+
+    // New Product Photo Upload
+    document.getElementById('prodImgFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 650, 0.82, '#ffffff', (dataUrl) => {
+        uploadedCompressedDataUrl = dataUrl;
+      });
     });
 
     window.editPrice = function(idx) {
@@ -1267,20 +1430,38 @@
     });
 
     document.getElementById('resetProdBtn').addEventListener('click', () => {
-      if (!confirm('Reset products back to the default catalog?')) return;
+      if (!confirm('Reset products back to the 8 default TinyTusk products?')) return;
       products = [...DEFAULT_PRODUCTS];
       saveProducts();
       renderCatalog();
     });
 
+    // Cleanly export updated index.html with embedded logo + products
     document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
-      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const serialized = JSON.stringify(products, null, 2);
-      let updatedDoc = fullDoc.replace(
-        /\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/,
-        `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${serialized};\n    // DEFAULT_PRODUCTS_END`
+      const grid = document.getElementById('catalogGrid');
+      const studio = document.getElementById('adminStudio');
+      const logos = document.querySelectorAll('.site-logo');
+
+      // Reset dynamic DOM before snapshotting HTML
+      grid.innerHTML = '';
+      studio.classList.add('hidden');
+      logos.forEach((img) => { img.src = 'logo.jpg'; });
+
+      let updatedDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      // Restore live view immediately
+      studio.classList.remove('hidden');
+      applyBrandLogo();
+      renderCatalog();
+
+      updatedDoc = updatedDoc.replace(
+        /\/\/ BRAND_LOGO_START[\s\S]*?\/\/ BRAND_LOGO_END/,
+        () => `// BRAND_LOGO_START\n    const CUSTOM_LOGO_DATA = ${JSON.stringify(currentLogoData || '')};\n    // BRAND_LOGO_END`
       );
-      updatedDoc = updatedDoc.replace('id="adminStudio" class="admin-studio"', 'id="adminStudio" class="admin-studio hidden"');
+      updatedDoc = updatedDoc.replace(
+        /\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/,
+        () => `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};\n    // DEFAULT_PRODUCTS_END`
+      );
 
       try {
         await navigator.clipboard.writeText(updatedDoc);
@@ -1318,7 +1499,7 @@
       renderCatalog();
     });
 
-    // Completely Invisible Admin Unlock (?admin=6039 OR 5 quick taps on copyright text)
+    // Invisible Admin Unlock (?admin=6039, #admin=6039, or 5 taps on copyright line)
     const adminStudio = document.getElementById('adminStudio');
 
     function unlockAdmin(save = true) {
@@ -1337,22 +1518,27 @@
       renderCatalog();
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('admin') === ADMIN_PIN) {
-      unlockAdmin(true);
-    } else {
-      try {
-        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
-      } catch (_) {}
+    function checkAdminTrigger() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hashHasAdmin = window.location.hash === '#admin=' + ADMIN_PIN;
+      if (urlParams.get('admin') === ADMIN_PIN || hashHasAdmin) {
+        unlockAdmin(true);
+      } else {
+        try {
+          if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+        } catch (_) {}
+      }
     }
+    checkAdminTrigger();
+    window.addEventListener('hashchange', checkAdminTrigger);
 
-    // Secret 5-tap trigger on copyright line
+    // 5-tap secret shortcut on copyright text
     let tapCount = 0;
     let tapTimer = null;
     document.getElementById('copyrightTrigger').addEventListener('click', () => {
       tapCount++;
       clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 4000);
       if (tapCount >= 5) {
         tapCount = 0;
         const entered = prompt('Enter TinyTusk Admin PIN:');
