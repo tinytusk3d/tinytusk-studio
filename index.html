@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk | Personalized 3D Lithophanes, Keychains, Piggy Banks &amp; Gifts</title>
+  <title>TinyTusk | Custom 3D Printed Gifts, Lithophanes, Keychains &amp; Piggy Banks</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
   <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    // Runs immediately in <head> so logo fallbacks always trigger cleanly
     window.LOGO_CANDIDATES = [
       'logo.jpg',
       'logo.jpeg',
@@ -50,6 +49,8 @@
       --olive-dark: #435038;
       --terra: #b1653c;
       --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
       --border: #e5dccb;
       --shadow: 0 12px 30px -12px rgba(46, 53, 40, 0.14);
     }
@@ -196,7 +197,7 @@
       max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 22px 72px;
+      padding: 32px 22px 72px;
       position: relative;
     }
 
@@ -215,13 +216,27 @@
     /* Section Heading */
     .shop-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       position: relative;
       z-index: 2;
     }
 
+    .shop-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--terra);
+      background: #f8ece3;
+      border: 1px solid rgba(177, 101, 60, 0.22);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
     .shop-header h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(1.95rem, 4vw, 2.75rem);
       color: var(--olive-dark);
       letter-spacing: -0.6px;
       margin-bottom: 10px;
@@ -230,7 +245,7 @@
     .shop-header p {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
@@ -240,7 +255,7 @@
       justify-content: center;
       gap: 9px;
       flex-wrap: wrap;
-      margin: 24px 0 34px;
+      margin: 22px 0 32px;
       position: relative;
       z-index: 2;
     }
@@ -287,6 +302,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      cursor: pointer;
       box-shadow: 0 8px 24px -12px rgba(46, 53, 40, 0.1);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
@@ -294,7 +310,7 @@
     .prod-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
-      border-color: rgba(177, 101, 60, 0.35);
+      border-color: rgba(177, 101, 60, 0.42);
     }
 
     .prod-img-wrap {
@@ -305,7 +321,6 @@
       background: var(--bg-soft);
       position: relative;
       margin-bottom: 14px;
-      cursor: zoom-in;
     }
 
     .prod-img-wrap img {
@@ -621,11 +636,12 @@
       font-size: 0.94rem;
     }
 
-    /* Modals */
+    /* Customize vs Contact Choice Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(25, 30, 22, 0.78);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -633,79 +649,147 @@
       z-index: 200;
     }
 
-    .img-zoom-box img {
-      max-width: 92vw;
-      max-height: 85vh;
-      border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .order-modal {
+    .choice-modal {
       background: var(--surface);
-      border-radius: 20px;
+      border-radius: 24px;
       width: 100%;
       max-width: 440px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      animation: popIn 0.18s ease-out;
     }
 
-    .order-modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .order-modal-head h3 {
-      color: var(--olive-dark);
-      font-size: 1.25rem;
+    .choice-hero {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: var(--bg-soft);
     }
 
-    .close-x {
-      background: none;
+    .choice-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .choice-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       border: none;
-      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
       cursor: pointer;
-      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
-    .order-summary-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+    .choice-body {
+      padding: 22px;
+    }
+
+    .choice-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 0.92rem;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
-    .order-summary-pill span:last-child { color: var(--terra); }
+    .choice-title-row h3 {
+      font-size: 1.3rem;
+      color: var(--olive-dark);
+      line-height: 1.22;
+    }
 
-    .modal-field {
+    .choice-price {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--terra);
+      white-space: nowrap;
+    }
+
+    .choice-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .choice-prompt {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--olive);
+      margin-bottom: 12px;
+    }
+
+    .choice-actions {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
+      gap: 10px;
     }
 
-    .modal-field input, .modal-field textarea {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #fdfbf7;
-      color: var(--text);
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
     }
 
-    .modal-field textarea { resize: vertical; min-height: 64px; }
+    .choice-btn:hover { transform: translateY(-1px); }
+
+    .choice-btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      gap: 1px;
+    }
+
+    .choice-btn-text small {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .choice-btn-customize {
+      background: var(--olive);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(67, 80, 56, 0.5);
+    }
+
+    .choice-btn-customize:hover { background: var(--olive-dark); }
+
+    .choice-btn-contact {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .choice-btn-contact:hover { background: var(--wa-dark); }
 
     /* Footer */
     footer {
@@ -781,13 +865,13 @@
         Tiny<span>Tusk</span>
       </a>
       <nav>
-        <a href="#products" class="active">Shop</a>
+        <a href="#products" class="active">What We Print</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#our-story">Our Story</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-right">
-        <a href="#contact" class="nav-pill-btn">Get in Touch</a>
+        <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20products." target="_blank" class="nav-pill-btn">Contact Us</a>
         <button type="button" class="search-toggle" id="searchToggleBtn" title="Search products" aria-label="Search products">🔍</button>
       </div>
     </div>
@@ -823,11 +907,10 @@
     <!-- INVISIBLE ADMIN MANAGER (Unlock via ?admin=6039, #admin=6039, or 5 taps on copyright) -->
     <section id="adminStudio" class="admin-studio hidden">
       <div class="admin-studio-head">
-        <h3>🛠️ Admin Store Manager (Logo, Products &amp; Prices)</h3>
+        <h3>🛠️ Admin Store Manager (Upload Real Print Photos, Logo &amp; Prices)</h3>
         <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock Admin</button>
       </div>
 
-      <!-- Direct Brand Logo Uploader -->
       <div class="admin-logo-box">
         <label class="admin-field" style="flex:1;">
           Upload / Embed TinyTusk Logo Directly (Shows on all devices)
@@ -838,7 +921,7 @@
 
       <div class="admin-form-grid">
         <label class="admin-field">
-          Upload Product Photo (Phone / PC)
+          Upload Printed Product Photo
           <input type="file" id="prodImgFile" accept="image/*" />
         </label>
         <label class="admin-field">
@@ -846,7 +929,7 @@
           <input type="text" id="prodImgUrl" placeholder="e.g. piggybank.jpg" />
         </label>
         <label class="admin-field">
-          Product Name *
+          Product Type / Name *
           <input type="text" id="prodTitle" placeholder="e.g. Custom 3D Piggy Bank" />
         </label>
         <label class="admin-field">
@@ -866,7 +949,7 @@
           </select>
         </label>
         <label class="admin-field">
-          Buy Now Destination
+          Customize Page Link
           <select id="prodAction">
             <option value="lithophane.html?s=flat">3D Studio: Flat Lithophane</option>
             <option value="lithophane.html?s=nightlight&w=80">3D Studio: Night Light</option>
@@ -876,7 +959,7 @@
             <option value="piggybank.html">3D Studio: Custom Piggy Bank</option>
             <option value="figurine.html">3D Studio: Custom 3D Figurine</option>
             <option value="magnet.html">3D Studio: Fridge Magnet</option>
-            <option value="direct">Direct Order Form (No 3D Customizer)</option>
+            <option value="direct">Contact Only (No 3D Customizer)</option>
           </select>
         </label>
         <label class="admin-field">
@@ -887,12 +970,11 @@
             <option value="New Arrival">New Arrival</option>
             <option value="Custom Sculpt">Custom Sculpt</option>
             <option value="Available Now">Available Now</option>
-            <option value="Limited Stock">Limited Stock</option>
           </select>
         </label>
         <label class="admin-field">
           Short Description
-          <input type="text" id="prodDesc" placeholder="e.g. Personalized 3D gift with custom name & colors." />
+          <input type="text" id="prodDesc" placeholder="e.g. Personalized 3D gift printed to order." />
         </label>
       </div>
 
@@ -902,15 +984,16 @@
         <button type="button" id="resetProdBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
       </div>
       <p class="admin-tip">
-        <strong>Quick Tip:</strong> Tap <strong>📷</strong> on any card below to swap its photo directly from your gallery, or tap <strong>₹ Edit</strong> to change its price. When ready, tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit.
+        <strong>Tip:</strong> Tap <strong>📷</strong> on any product card below to upload a real photo of what you 3D printed, or tap <strong>₹ Edit</strong> to update its price. Then tap <strong>Copy Updated index.html for GitHub</strong>, paste into <code>index.html</code> on GitHub, and commit.
       </p>
     </section>
 
-    <!-- OUR PRODUCTS SECTION -->
+    <!-- WHAT WE 3D PRINT SHOWCASE -->
     <section id="products">
       <div class="shop-header">
-        <h1>Our Products</h1>
-        <p>Handcrafted 3D-printed gifts personalized with your favorite photos &amp; names. Tap <strong>Buy Now</strong> to personalize yours in 3D and place your order.</p>
+        <span class="shop-eyebrow">✨ Custom 3D Printing Studio</span>
+        <h1>What We 3D Print</h1>
+        <p>Explore the personalized 3D gifts we print at TinyTusk. Tap any product or click <strong>Buy Now</strong> to customize it live in 3D or contact us directly to send your details.</p>
       </div>
 
       <div class="filter-bar">
@@ -930,25 +1013,25 @@
     <!-- HOW IT WORKS -->
     <section id="how-it-works" class="info-section">
       <div class="section-head">
-        <div class="eyebrow">Easy 3-Step Process</div>
+        <div class="eyebrow">Two Easy Ways to Order</div>
         <h2>How It Works</h2>
-        <p>Pick a product, personalize it live in 3D, and complete your order in minutes.</p>
+        <p>Design it yourself in our 3D studio or send your requirements directly to us.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Choose &amp; Tap Buy Now</h3>
-          <p>Select your favorite 3D gift from our catalog above and tap Buy Now to launch its interactive 3D studio.</p>
+          <h3>Pick a Product Type</h3>
+          <p>Browse the 3D-printed gifts we craft above and tap any product card or click Buy Now.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Personalize Live in 3D</h3>
-          <p>Upload your photo or type your custom name, pick shapes, fonts, and colors, and inspect your 3D preview live.</p>
+          <h3>Customize or Contact</h3>
+          <p>Choose <strong>Customize</strong> to preview your own photo/name live in 3D, or choose <strong>Contact Us</strong> to message us directly with your details.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Place Order &amp; Receive</h3>
-          <p>Enter your delivery details to finalize your order. We 3D-print your custom piece in high detail and ship it straight to you.</p>
+          <h3>3D Printed &amp; Delivered</h3>
+          <p>We confirm everything with you, 3D-print your custom gift in fine detail, and ship it safely to your doorstep.</p>
         </div>
       </div>
     </section>
@@ -968,39 +1051,38 @@
 
   </main>
 
-  <!-- Image Zoom Modal -->
-  <div id="imgModal" class="modal-backdrop img-zoom-box hidden" onclick="this.classList.add('hidden')">
-    <img id="modalImg" src="" alt="Product Zoom" />
-  </div>
+  <!-- CUSTOMIZE OR CONTACT CHOICE MODAL -->
+  <div id="actionChoiceModal" class="modal-backdrop hidden">
+    <div class="choice-modal" onclick="event.stopPropagation()">
+      <div class="choice-hero">
+        <img id="choiceImg" src="" alt="Selected Product" />
+        <button type="button" class="choice-close" id="closeChoiceModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="choice-body">
+        <div class="choice-title-row">
+          <h3 id="choiceTitle">Product Name</h3>
+          <span class="choice-price" id="choicePrice">₹0</span>
+        </div>
+        <p class="choice-desc" id="choiceDesc"></p>
 
-  <!-- Direct Order Modal (Used for non-3D / ready-made products) -->
-  <div id="directOrderModal" class="modal-backdrop hidden">
-    <div class="order-modal">
-      <div class="order-modal-head">
-        <h3>Complete Your Order</h3>
-        <button type="button" class="close-x" id="closeOrderModal">&times;</button>
+        <div class="choice-prompt">How would you like to proceed?</div>
+        <div class="choice-actions">
+          <a href="#" id="choiceCustomizeBtn" class="choice-btn choice-btn-customize">
+            <span class="choice-btn-text">
+              <span>🎨 Customize in 3D</span>
+              <small>Open live 3D studio, preview &amp; personalize</small>
+            </span>
+            <span>&rarr;</span>
+          </a>
+          <a href="#" id="choiceContactBtn" target="_blank" class="choice-btn choice-btn-contact">
+            <span class="choice-btn-text">
+              <span>💬 Contact Us Directly</span>
+              <small>Send your photo, name &amp; details on WhatsApp</small>
+            </span>
+            <span>&rarr;</span>
+          </a>
+        </div>
       </div>
-      <div class="order-summary-pill">
-        <span id="orderProdName">Product</span>
-        <span id="orderProdPrice">₹0</span>
-      </div>
-      <label class="modal-field">
-        Custom Name / Notes (Optional)
-        <input type="text" id="directNotes" placeholder="e.g. Preferred color, custom text, gift wrap" />
-      </label>
-      <label class="modal-field">
-        Your Name *
-        <input type="text" id="directCustName" placeholder="Enter your full name" />
-      </label>
-      <label class="modal-field">
-        Delivery Address *
-        <textarea id="directCustAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
-      </label>
-      <label class="modal-field">
-        Pincode *
-        <input type="text" id="directCustPincode" placeholder="e.g. 411015" maxlength="10" />
-      </label>
-      <button type="button" id="submitDirectOrderBtn" class="buy-btn">Confirm &amp; Proceed to Order &rarr;</button>
     </div>
   </div>
 
@@ -1011,10 +1093,10 @@
       Tiny<span>Tusk</span>
     </div>
     <div class="footer-links">
-      <a href="#products">Shop Products</a>
+      <a href="#products">What We Print</a>
       <a href="#how-it-works">How It Works</a>
       <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
-      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20have%20a%20question%20about%20your%203D%20gifts." target="_blank">Contact +91 90211 70724</a>
+      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20send%20my%20details%20for%20a%20custom%203D%20print." target="_blank">Contact +91 90211 70724</a>
     </div>
     <p id="copyrightTrigger">&copy; 2026 TinyTusk. Custom 3D Printing &amp; Personalized Gifting.</p>
   </footer>
@@ -1023,6 +1105,8 @@
     // BRAND_LOGO_START
     const CUSTOM_LOGO_DATA = "";
     // BRAND_LOGO_END
+
+    const WHATSAPP_NUMBER = '919021170724';
 
     function makeProductSvg(bg, accent, emoji, subtitle) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
@@ -1126,7 +1210,6 @@
     let currentFilter = 'all';
     let searchTerm = '';
     let uploadedCompressedDataUrl = '';
-    let activeDirectProduct = null;
     let pendingPhotoReplaceIdx = -1;
     let currentLogoData = CUSTOM_LOGO_DATA;
     let products = [];
@@ -1201,53 +1284,48 @@
       return 'badge-new';
     }
 
-    window.openImgZoomByIndex = function(idx) {
+    // Open Customize vs Contact Choice Modal when a product type or Buy Now is clicked
+    const choiceModal = document.getElementById('actionChoiceModal');
+    const choiceCustomizeBtn = document.getElementById('choiceCustomizeBtn');
+    const choiceContactBtn = document.getElementById('choiceContactBtn');
+
+    window.openProductChoice = function(idx) {
       const item = products[idx];
       if (!item) return;
-      document.getElementById('modalImg').src = item.img;
-      document.getElementById('imgModal').classList.remove('hidden');
-    };
 
-    window.openDirectOrder = function(idx) {
-      activeDirectProduct = products[idx];
-      if (!activeDirectProduct) return;
-      document.getElementById('orderProdName').textContent = activeDirectProduct.title;
-      document.getElementById('orderProdPrice').textContent = activeDirectProduct.price;
-      document.getElementById('directOrderModal').classList.remove('hidden');
-    };
+      document.getElementById('choiceImg').src = item.img;
+      document.getElementById('choiceTitle').textContent = item.title;
+      document.getElementById('choicePrice').textContent = item.price;
+      document.getElementById('choiceDesc').textContent = item.desc || '';
 
-    document.getElementById('closeOrderModal').addEventListener('click', () => {
-      document.getElementById('directOrderModal').classList.add('hidden');
-    });
-
-    document.getElementById('submitDirectOrderBtn').addEventListener('click', () => {
-      if (!activeDirectProduct) return;
-      const name = document.getElementById('directCustName').value.trim();
-      const address = document.getElementById('directCustAddress').value.trim();
-      const pincode = document.getElementById('directCustPincode').value.trim();
-      const notes = document.getElementById('directNotes').value.trim();
-
-      if (!name || !address || !pincode) {
-        alert('Please fill in your Name, Delivery Address, and Pincode.');
-        return;
+      const hasCustomizer = item.buyAction && item.buyAction !== 'direct';
+      if (hasCustomizer) {
+        choiceCustomizeBtn.href = item.buyAction;
+        choiceCustomizeBtn.classList.remove('hidden');
+      } else {
+        choiceCustomizeBtn.classList.add('hidden');
       }
 
-      const msg = [
-        'Hi TinyTusk! I would like to place an order:',
-        '',
-        '*PRODUCT DETAILS*',
-        `• Product: ${activeDirectProduct.title}`,
-        `• Price: ${activeDirectProduct.price}`,
-        notes ? `• Custom Notes: ${notes}` : '',
-        '',
-        '*DELIVERY DETAILS*',
-        `• Name: ${name}`,
-        `• Address: ${address}`,
-        `• Pincode: ${pincode}`
-      ].filter(Boolean).join('\n');
+      const contactMsg = [
+        `Hi TinyTusk! I am interested in ordering:`,
+        `• Product: ${item.title}`,
+        `• Price: ${item.price}`,
+        ``,
+        `I would like to share my custom details / photo here.`
+      ].join('\n');
 
-      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
-      document.getElementById('directOrderModal').classList.add('hidden');
+      choiceContactBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contactMsg)}`;
+      choiceModal.classList.remove('hidden');
+    };
+
+    function closeChoiceModal() {
+      choiceModal.classList.add('hidden');
+    }
+
+    document.getElementById('closeChoiceModal').addEventListener('click', closeChoiceModal);
+    choiceModal.addEventListener('click', closeChoiceModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeChoiceModal();
     });
 
     function renderCatalog() {
@@ -1266,13 +1344,14 @@
 
         const card = document.createElement('article');
         card.className = 'prod-card';
+        card.onclick = () => openProductChoice(index);
 
-        const is3D = item.buyAction && item.buyAction !== 'direct';
+        const hasCustomizer = item.buyAction && item.buyAction !== 'direct';
         const badgeClass = getBadgeClass(item.badge, item.category);
 
         const adminControls = isAdmin ? `
-          <div class="admin-card-bar">
-            <button type="button" class="admin-mini-btn" onclick="replaceCardPhoto(${index})" title="Swap Photo">📷</button>
+          <div class="admin-card-bar" onclick="event.stopPropagation()">
+            <button type="button" class="admin-mini-btn" onclick="replaceCardPhoto(${index})" title="Upload Real Print Photo">📷</button>
             <button type="button" class="admin-mini-btn" onclick="editPrice(${index})" title="Edit Price">₹ Edit</button>
             ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
             ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
@@ -1280,13 +1359,9 @@
           </div>
         ` : '';
 
-        const buyBtnHtml = is3D
-          ? `<a href="${item.buyAction}" class="buy-btn">Buy Now &rarr;</a>`
-          : `<button type="button" class="buy-btn" onclick="openDirectOrder(${index})">Buy Now &rarr;</button>`;
-
         card.innerHTML = `
           ${adminControls}
-          <div class="prod-img-wrap" onclick="openImgZoomByIndex(${index})">
+          <div class="prod-img-wrap">
             <img src="${item.img}" alt="${item.title}" loading="lazy" />
           </div>
           <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
@@ -1294,9 +1369,9 @@
           <p class="prod-desc">${item.desc || ''}</p>
           <div class="prod-price-row">
             <span class="prod-price">${item.price}</span>
-            <span class="prod-step-hint">${is3D ? 'Personalize in 3D' : 'Ready to Order'}</span>
+            <span class="prod-step-hint">${hasCustomizer ? 'Customize or Contact' : 'Direct Contact'}</span>
           </div>
-          ${buyBtnHtml}
+          <button type="button" class="buy-btn" onclick="event.stopPropagation(); openProductChoice(${index})">Buy Now &rarr;</button>
         `;
         grid.appendChild(card);
       });
@@ -1325,7 +1400,7 @@
       });
     });
 
-    // Direct Brand Logo Upload (square 260x260 JPEG)
+    // Direct Brand Logo Upload
     document.getElementById('brandLogoFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1376,7 +1451,7 @@
     };
 
     window.deleteProduct = function(idx) {
-      if (!confirm(`Remove "${products[idx].title}" from Our Products?`)) return;
+      if (!confirm(`Remove "${products[idx].title}" from the catalog?`)) return;
       products.splice(idx, 1);
       saveProducts();
       renderCatalog();
@@ -1436,20 +1511,19 @@
       renderCatalog();
     });
 
-    // Cleanly export updated index.html with embedded logo + products
+    // Cleanly export updated index.html with embedded logo + printed product photos
     document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
       const grid = document.getElementById('catalogGrid');
       const studio = document.getElementById('adminStudio');
       const logos = document.querySelectorAll('.site-logo');
 
-      // Reset dynamic DOM before snapshotting HTML
       grid.innerHTML = '';
       studio.classList.add('hidden');
+      choiceModal.classList.add('hidden');
       logos.forEach((img) => { img.src = 'logo.jpg'; });
 
       let updatedDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
-      // Restore live view immediately
       studio.classList.remove('hidden');
       applyBrandLogo();
       renderCatalog();
@@ -1532,7 +1606,6 @@
     checkAdminTrigger();
     window.addEventListener('hashchange', checkAdminTrigger);
 
-    // 5-tap secret shortcut on copyright text
     let tapCount = 0;
     let tapTimer = null;
     document.getElementById('copyrightTrigger').addEventListener('click', () => {
