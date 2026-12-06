@@ -245,7 +245,7 @@
     .shop-header p {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -284,7 +284,7 @@
       box-shadow: 0 6px 16px -6px rgba(177, 101, 60, 0.55);
     }
 
-    /* Product Cards Grid (4 Columns on Desktop) */
+    /* Product Cards Grid */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -346,10 +346,8 @@
 
     .badge-bestseller { background: #fce694; color: #5b4506; }
     .badge-custom { background: #cfeecb; color: #245721; }
-    .badge-lamp { background: #f4d3f2; color: #5d245a; }
     .badge-magnet { background: #cfe4fa; color: #1f4870; }
     .badge-piggy { background: #fde2d2; color: #7c3515; }
-    .badge-figurine { background: #e3dcfc; color: #3e2878; }
     .badge-new { background: #f8ddd0; color: #7a3817; }
 
     .prod-title {
@@ -372,7 +370,7 @@
     .prod-price-row {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
+      justify-content: flex-start;
       margin-bottom: 12px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
@@ -383,12 +381,6 @@
       font-size: 1.28rem;
       font-weight: 700;
       color: var(--olive-dark);
-    }
-
-    .prod-step-hint {
-      font-size: 0.72rem;
-      color: var(--terra);
-      font-weight: 600;
     }
 
     .buy-btn {
@@ -636,7 +628,7 @@
       font-size: 0.94rem;
     }
 
-    /* Customize vs Contact Choice Modal */
+    /* Product Action Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -876,7 +868,7 @@
       </div>
     </div>
     <div id="searchWrap" class="search-bar-wrap hidden">
-      <input type="text" id="searchInput" placeholder="Search lithophanes, keychains, piggy banks, figurines..." />
+      <input type="text" id="searchInput" placeholder="Search lithophanes, nightlights, keychains, piggy banks, magnets..." />
     </div>
   </header>
 
@@ -939,12 +931,9 @@
         <label class="admin-field">
           Category Filter
           <select id="prodCat">
-            <option value="lithophanes">Lithophanes</option>
-            <option value="nightlights">Night Lights</option>
-            <option value="lamps">360° Lamps</option>
+            <option value="lithophanes">Lithophanes, Nightlights, 360° Lamps</option>
             <option value="keychains">Keychains</option>
             <option value="piggybanks">3D Piggy Banks</option>
-            <option value="figurines">3D Figurines</option>
             <option value="magnets">Magnets</option>
           </select>
         </label>
@@ -957,9 +946,8 @@
             <option value="lithophane.html?s=round">3D Studio: Round Lithophane</option>
             <option value="keychain.html">3D Studio: Name Keychain</option>
             <option value="piggybank.html">3D Studio: Custom Piggy Bank</option>
-            <option value="figurine.html">3D Studio: Custom 3D Figurine</option>
             <option value="magnet.html">3D Studio: Fridge Magnet</option>
-            <option value="direct">Contact Only (No 3D Customizer)</option>
+            <option value="direct">Direct Contact Only (No 3D Customizer)</option>
           </select>
         </label>
         <label class="admin-field">
@@ -968,7 +956,6 @@
             <option value="Bestseller">Bestseller</option>
             <option value="Customizable">Customizable</option>
             <option value="New Arrival">New Arrival</option>
-            <option value="Custom Sculpt">Custom Sculpt</option>
             <option value="Available Now">Available Now</option>
           </select>
         </label>
@@ -993,17 +980,14 @@
       <div class="shop-header">
         <span class="shop-eyebrow">✨ Custom 3D Printing Studio</span>
         <h1>What We 3D Print</h1>
-        <p>Explore the personalized 3D gifts we print at TinyTusk. Tap any product or click <strong>Buy Now</strong> to customize it live in 3D or contact us directly to send your details.</p>
+        <p>Explore the personalized 3D gifts we print at TinyTusk. Select any product or tap <strong>Buy Now</strong> to get started.</p>
       </div>
 
       <div class="filter-bar">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="lithophanes">Lithophanes</button>
-        <button type="button" class="filter-btn" data-filter="nightlights">Night Lights</button>
-        <button type="button" class="filter-btn" data-filter="lamps">360° Lamps</button>
+        <button type="button" class="filter-btn" data-filter="lithophanes">Lithophanes, Nightlights, 360° Lamps</button>
         <button type="button" class="filter-btn" data-filter="keychains">Keychains</button>
         <button type="button" class="filter-btn" data-filter="piggybanks">3D Piggy Banks</button>
-        <button type="button" class="filter-btn" data-filter="figurines">3D Figurines</button>
         <button type="button" class="filter-btn" data-filter="magnets">Magnets</button>
       </div>
 
@@ -1013,9 +997,9 @@
     <!-- HOW IT WORKS -->
     <section id="how-it-works" class="info-section">
       <div class="section-head">
-        <div class="eyebrow">Two Easy Ways to Order</div>
+        <div class="eyebrow">Simple 3-Step Process</div>
         <h2>How It Works</h2>
-        <p>Design it yourself in our 3D studio or send your requirements directly to us.</p>
+        <p>Pick your favorite gift, personalize it your way, and let TinyTusk handle the rest.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
@@ -1025,8 +1009,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Customize or Contact</h3>
-          <p>Choose <strong>Customize</strong> to preview your own photo/name live in 3D, or choose <strong>Contact Us</strong> to message us directly with your details.</p>
+          <h3>Personalize Your Way</h3>
+          <p>Open our live 3D studio to preview your own photo or name, or message us directly on WhatsApp with your details.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
@@ -1043,7 +1027,7 @@
         <div>
           <h2>Crafted with Care by TinyTusk</h2>
           <p>
-            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, cozy plug-in night lights, and custom alphabet piggy banks to articulated flexi name keychains, mini figurines, and vibrant fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
+            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, cozy plug-in night lights, and 360° photo lamps to custom alphabet piggy banks, articulated flexi name keychains, and vibrant fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
           </p>
         </div>
       </div>
@@ -1051,7 +1035,7 @@
 
   </main>
 
-  <!-- CUSTOMIZE OR CONTACT CHOICE MODAL -->
+  <!-- PRODUCT ACTION CHOICE MODAL -->
   <div id="actionChoiceModal" class="modal-backdrop hidden">
     <div class="choice-modal" onclick="event.stopPropagation()">
       <div class="choice-hero">
@@ -1138,7 +1122,7 @@
       {
         title: 'Curved Lithophane Night Light',
         price: '₹499',
-        category: 'nightlights',
+        category: 'lithophanes',
         badge: 'Customizable',
         desc: 'A gentle glowing curved photo shield with a built-in wall plug-in adapter.',
         buyAction: 'lithophane.html?s=nightlight&w=80',
@@ -1147,11 +1131,20 @@
       {
         title: '360° Cylindrical Photo Lamp',
         price: '₹899',
-        category: 'lamps',
+        category: 'lithophanes',
         badge: 'Customizable',
         desc: 'Wrap-around 360° desk lamp displaying 1 or 2 custom photos from every angle.',
         buyAction: 'lithophane.html?s=cylinder',
         img: makeProductSvg('#eadbc8', '#435038', '🏮', '360° Photo Lamp')
+      },
+      {
+        title: 'Round Circle LED Lightbox',
+        price: '₹749',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
+        buyAction: 'lithophane.html?s=round',
+        img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
       },
       {
         title: 'Custom 3D Name Keychain',
@@ -1172,24 +1165,6 @@
         img: makeProductSvg('#f6e7d8', '#b1653c', '🐷', '3D Piggy Bank')
       },
       {
-        title: 'Custom 3D Mini Figurine',
-        price: '₹999',
-        category: 'figurines',
-        badge: 'Custom Sculpt',
-        desc: 'Personalized 3D miniature sculpted from your photo with a live-customized 3D name pedestal.',
-        buyAction: 'figurine.html',
-        img: makeProductSvg('#ece6fa', '#4c3575', '🧍', '3D Mini Figurine')
-      },
-      {
-        title: 'Round Circle LED Lightbox',
-        price: '₹749',
-        category: 'lithophanes',
-        badge: 'Customizable',
-        desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
-        buyAction: 'lithophane.html?s=round',
-        img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
-      },
-      {
         title: 'Custom 3D Fridge Magnet',
         price: '₹199',
         category: 'magnets',
@@ -1203,7 +1178,7 @@
 
     const ADMIN_PIN = '6039';
     const ADMIN_KEY = 'tinytusk_index_admin';
-    const STORAGE_KEY = 'tinytusk_catalog_final_v1';
+    const STORAGE_KEY = 'tinytusk_catalog_final_v2';
     const LOGO_STORAGE_KEY = 'tinytusk_custom_logo_v1';
 
     let isAdmin = false;
@@ -1276,15 +1251,13 @@
     function getBadgeClass(badgeText, category) {
       const b = (badgeText || '').toLowerCase();
       if (b.includes('best')) return 'badge-bestseller';
-      if (category === 'lamps') return 'badge-lamp';
       if (category === 'magnets') return 'badge-magnet';
       if (category === 'piggybanks') return 'badge-piggy';
-      if (category === 'figurines') return 'badge-figurine';
       if (b.includes('custom')) return 'badge-custom';
       return 'badge-new';
     }
 
-    // Open Customize vs Contact Choice Modal when a product type or Buy Now is clicked
+    // Open Product Choice Modal when a product card or Buy Now is clicked
     const choiceModal = document.getElementById('actionChoiceModal');
     const choiceCustomizeBtn = document.getElementById('choiceCustomizeBtn');
     const choiceContactBtn = document.getElementById('choiceContactBtn');
@@ -1346,7 +1319,6 @@
         card.className = 'prod-card';
         card.onclick = () => openProductChoice(index);
 
-        const hasCustomizer = item.buyAction && item.buyAction !== 'direct';
         const badgeClass = getBadgeClass(item.badge, item.category);
 
         const adminControls = isAdmin ? `
@@ -1369,7 +1341,6 @@
           <p class="prod-desc">${item.desc || ''}</p>
           <div class="prod-price-row">
             <span class="prod-price">${item.price}</span>
-            <span class="prod-step-hint">${hasCustomizer ? 'Customize or Contact' : 'Direct Contact'}</span>
           </div>
           <button type="button" class="buy-btn" onclick="event.stopPropagation(); openProductChoice(${index})">Buy Now &rarr;</button>
         `;
@@ -1505,7 +1476,7 @@
     });
 
     document.getElementById('resetProdBtn').addEventListener('click', () => {
-      if (!confirm('Reset products back to the 8 default TinyTusk products?')) return;
+      if (!confirm('Reset products back to the 7 default TinyTusk products?')) return;
       products = [...DEFAULT_PRODUCTS];
       saveProducts();
       renderCatalog();
