@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Name Keychain Studio | TinyTusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --bg-soft: #f0e7d8;
+      --text: #2e3528;
+      --muted: #687061;
+      --olive: #566649;
+      --olive-dark: #435038;
+      --terra: #b1653c;
+      --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e5dccb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 380px;
+      padding: 20px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    #viewport {
+      flex: 1;
+      position: relative;
+      background: #171a15;
+      min-height: 300px;
+    }
+
+    .back-link {
+      color: var(--terra);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--olive-dark);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .loaded-banner {
+      background: #e6f2e4;
+      border: 1px solid #82b37d;
+      color: #264a23;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--terra);
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.83rem;
+      font-weight: 600;
+      gap: 5px;
+      color: var(--text);
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-row span {
+      color: var(--terra);
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      background: #fdfbf7;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      color: var(--text);
+      border: 1px solid #d9ceb9;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--olive);
+    }
+
+    textarea { resize: vertical; min-height: 58px; }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #d9ceb9;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--olive);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid #d9ceb9;
+      background: #fdfbf7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.18s, transform 0.15s;
+    }
+
+    .swatch-btn:hover { border-color: var(--terra); transform: translateY(-1px); }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    .charm-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .charm-pill {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid #d9ceb9;
+      background: #fdfbf7;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .charm-pill:hover { border-color: var(--terra); }
+
+    .charm-pill.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Viewport Overlays */
+    .dims-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(25, 29, 23, 0.88);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .preview-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(25, 29, 23, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 12px;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .preview-btn {
+      background: transparent;
+      color: #d6ddd1;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .preview-btn.active {
+      background: var(--terra);
+      color: #ffffff;
+    }
+
+    button { font-family: inherit; }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .wa-btn:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    /* Invisible Admin Panel (Unlock with PIN 6039) */
+    .admin-box {
+      border: 2px dashed var(--olive);
+      background: #232a1f;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-label {
+      font-size: 0.74rem;
+      color: #b7d1a8;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-lock-btn {
+      background: #3a4534;
+      border: none;
+      color: #e2e8df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .admin-spec {
+      font-size: 0.78rem;
+      color: #d3ddd0;
+      line-height: 1.45;
+      background: #2e3729;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .btn-stl {
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-stl:hover { background: var(--terra-dark); }
+
+    @media (max-width: 780px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #viewport {
+        order: 1;
+        height: 44vh;
+        min-height: 290px;
+        width: 100%;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Name Keychain Studio</h2>
+    <p class="hint">Type any name, pick a shape, charm, and two-tone colors—preview your custom 3D keychain live before ordering.</p>
+
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer keychain design loaded! Ready to inspect or download the print-ready STL.
+    </div>
+
+    <!-- STEP 1: TEXT & CHARM -->
+    <div class="section-title">1. Name &amp; 3D Charm</div>
+
+    <div class="card-box">
+      <label>
+        Name / Main Text *
+        <input type="text" id="textLine1" maxlength="16" value="TinyTusk" placeholder="e.g. Aarav, Priya, Dad" />
+      </label>
+
+      <label>
+        Line 2 / Phone / Subtitle (Optional)
+        <input type="text" id="textLine2" maxlength="18" value="" placeholder="e.g. 9876543210 or Class 3A" />
+      </label>
+
+      <label>
+        Font Style
+        <select id="fontStyle">
+          <option value="helvetiker" selected>Modern Bold (Clean Sans)</option>
+          <option value="optimer">Rounded Editorial</option>
+          <option value="gentilis">Classic Elegant Serif</option>
+        </select>
+      </label>
+
+      <label>
+        3D Mini Charm (Next to Name)
+        <div class="charm-pills" id="charmPills">
+          <button type="button" class="charm-pill active" data-charm="none">None</button>
+          <button type="button" class="charm-pill" data-charm="heart">♥</button>
+          <button type="button" class="charm-pill" data-charm="star">★</button>
+          <button type="button" class="charm-pill" data-charm="crown">♛</button>
+          <button type="button" class="charm-pill" data-charm="paw">🐾</button>
+        </div>
+      </label>
+    </div>
+
+    <!-- STEP 2: SHAPE, LOOP & SIZE -->
+    <div class="section-title">2. Keychain Shape &amp; Sizing</div>
+
+    <div class="card-box">
+      <label>
+        Keychain Style
+        <select id="tagShape">
+          <option value="bordered" selected>Bordered Two-Tone Plaque (Raised Rim)</option>
+          <option value="pill">Classic Pill / Capsule Tag</option>
+          <option value="rect">Rounded Rectangle Tag</option>
+          <option value="heart">Heart Charm Tag</option>
+          <option value="bone">Pet Bone Tag</option>
+        </select>
+      </label>
+
+      <label>
+        Keyring Loop Position
+        <select id="loopPos">
+          <option value="left" selected>Left Side Loop Ear</option>
+          <option value="right">Right Side Loop Ear</option>
+          <option value="top">Top Center Loop Ear</option>
+          <option value="hole">Flush Internal Hole (Left)</option>
+        </select>
+      </label>
+
+      <label>
+        <div class="val-row">Text Size (mm) <span id="tsVal">10.0</span></div>
+        <input type="range" id="textSize" min="6.0" max="15.0" step="0.5" value="10.0" />
+      </label>
+
+      <label>
+        <div class="val-row">Padding Around Text (mm) <span id="padVal">5.5</span></div>
+        <input type="range" id="tagPad" min="3.5" max="10.0" step="0.5" value="5.5" />
+      </label>
+
+      <label>
+        <div class="val-row">Base Thickness (mm) <span id="btVal">3.0</span></div>
+        <input type="range" id="baseThick" min="2.2" max="5.0" step="0.2" value="3.0" />
+      </label>
+
+      <label>
+        <div class="val-row">Raised Text Height (mm) <span id="thVal">1.6</span></div>
+        <input type="range" id="textHeight" min="1.0" max="3.0" step="0.2" value="1.6" />
+      </label>
+
+      <label>
+        <div class="val-row">Keyring Hole Diameter (mm) <span id="hdVal">5.0</span></div>
+        <input type="range" id="holeDia" min="4.0" max="7.0" step="0.5" value="5.0" />
+      </label>
+    </div>
+
+    <!-- STEP 3: TWO-TONE COLORS -->
+    <div class="section-title">3. Two-Tone Filament Colors</div>
+
+    <div class="card-box">
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="swatch-btn" data-base="#435038" data-text="#faf6ee">
+          <span class="swatch-dot" style="background:#435038;"></span>Olive &amp; Cream
+        </button>
+        <button type="button" class="swatch-btn" data-base="#1e1e1e" data-text="#f2c94c">
+          <span class="swatch-dot" style="background:#1e1e1e;"></span>Black &amp; Gold
+        </button>
+        <button type="button" class="swatch-btn" data-base="#b1653c" data-text="#ffffff">
+          <span class="swatch-dot" style="background:#b1653c;"></span>Terracotta
+        </button>
+        <button type="button" class="swatch-btn" data-base="#1e3a5f" data-text="#ffffff">
+          <span class="swatch-dot" style="background:#1e3a5f;"></span>Navy &amp; White
+        </button>
+        <button type="button" class="swatch-btn" data-base="#e86f93" data-text="#ffffff">
+          <span class="swatch-dot" style="background:#e86f93;"></span>Pink &amp; White
+        </button>
+      </div>
+
+      <div class="color-grid">
+        <label>
+          Base Color
+          <input type="color" id="baseColor" value="#435038" />
+        </label>
+        <label>
+          Text &amp; Rim Color
+          <input type="color" id="textColor" value="#faf6ee" />
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 4: ORDER FORM -->
+    <div class="section-title">4. Order Custom Keychain</div>
+
+    <div class="card-box">
+      <label>
+        Quantity
+        <select id="orderQty">
+          <option value="1 Piece" selected>1 Piece</option>
+          <option value="2 Pieces">2 Pieces (Couple / Pair)</option>
+          <option value="5 Pieces">5 Pieces</option>
+          <option value="10+ Pieces (Return Gift Pack)">10+ Pieces (Birthday Return Gifts)</option>
+          <option value="25+ Pieces (Bulk Pack)">25+ Pieces (Bulk Event Pack)</option>
+        </select>
+      </label>
+
+      <label>
+        Bulk / Return Gift Names List (Optional)
+        <textarea id="bulkNames" placeholder="Ordering multiple? List all names here (e.g. Aarav, Meera, Kabir...)"></textarea>
+      </label>
+
+      <label>
+        Your Name *
+        <input type="text" id="custName" placeholder="Enter your full name" />
+      </label>
+
+      <label>
+        Delivery Address *
+        <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+      </label>
+
+      <label>
+        Pincode *
+        <input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" />
+      </label>
+
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Keychain on WhatsApp &rarr;</button>
+    </div>
+
+    <!-- INVISIBLE ADMIN PANEL (Unlock via ?admin=6039, #admin=6039, or 5 taps on title) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (STL Export)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Lock</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Print flat on bed (Z-Up). Add filament color change at Z = 3.0 mm for clean 2-color raised lettering.
+      </div>
+      <button type="button" id="exportStlBtn" class="btn-stl">Download Keychain STL (Print-Ready)</button>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div class="dims-badge" id="dimsBadge">Loading 3D Keychain...</div>
+    <div class="preview-bar">
+      <button type="button" class="preview-btn active" data-ring="on">🔑 With Keyring</button>
+      <button type="button" class="preview-btn" data-ring="off">🧱 Print Bed View</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_kc_admin';
+
+    let selectedCharm = 'none';
+    let showRing = true;
+    let keychainGroup = null;
+    let ringPreviewGroup = null;
+    let rebuildTimer = null;
+    const fontCache = {};
+
+    // Invisible Admin Mode (?admin=6039, #admin=6039, or 5 taps on studio title)
+    const adminPanel = document.getElementById('adminPanel');
+
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+    }
+
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let titleTaps = 0;
+    let titleTapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      titleTaps++;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(() => { titleTaps = 0; }, 3500);
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    // Apply URL config from WhatsApp Settings Link
+    function applyURLConfig() {
+      if (!urlParams.has('t1') && !urlParams.has('sh')) return;
+      const setVal = (id, key) => { if (urlParams.has(key)) document.getElementById(id).value = urlParams.get(key); };
+      setVal('textLine1', 't1');
+      setVal('textLine2', 't2');
+      setVal('fontStyle', 'ft');
+      setVal('tagShape', 'sh');
+      setVal('loopPos', 'lp');
+      setVal('textSize', 'ts');
+      setVal('tagPad', 'pd');
+      setVal('baseThick', 'bt');
+      setVal('textHeight', 'th');
+      setVal('holeDia', 'hd');
+      if (urlParams.has('ch')) {
+        selectedCharm = urlParams.get('ch');
+        document.querySelectorAll('.charm-pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.charm === selectedCharm);
+        });
+      }
+      if (urlParams.has('bc')) document.getElementById('baseColor').value = '#' + urlParams.get('bc').replace('#', '');
+      if (urlParams.has('tc')) document.getElementById('textColor').value = '#' + urlParams.get('tc').replace('#', '');
+
+      if (urlParams.has('t1')) {
+        document.getElementById('loadedBanner').classList.remove('hidden');
+      }
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('t1', document.getElementById('textLine1').value.trim());
+      if (document.getElementById('textLine2').value.trim()) q.set('t2', document.getElementById('textLine2').value.trim());
+      q.set('ft', document.getElementById('fontStyle').value);
+      q.set('ch', selectedCharm);
+      q.set('sh', document.getElementById('tagShape').value);
+      q.set('lp', document.getElementById('loopPos').value);
+      q.set('ts', document.getElementById('textSize').value);
+      q.set('pd', document.getElementById('tagPad').value);
+      q.set('bt', document.getElementById('baseThick').value);
+      q.set('th', document.getElementById('textHeight').value);
+      q.set('hd', document.getElementById('holeDia').value);
+      q.set('bc', document.getElementById('baseColor').value.replace('#', ''));
+      q.set('tc', document.getElementById('textColor').value.replace('#', ''));
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
+
+    // Three.js Scene Setup
+    const container = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x171a15);
+
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.5, 1000);
+    camera.position.set(0, 78, 72);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 2, 0);
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0xfff9f0, 0.65));
+    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.15);
+    keyLight.position.set(60, 120, 80);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xd5e6cf, 0.5);
+    fillLight.position.set(-70, 50, -60);
+    scene.add(fillLight);
+
+    // Subtle Studio Base Mat
+    const matPlane = new THREE.Mesh(
+      new THREE.CylinderGeometry(75, 78, 1.2, 64),
+      new THREE.MeshStandardMaterial({ color: 0x20251d, roughness: 0.92 })
+    );
+    matPlane.position.y = -0.65;
+    scene.add(matPlane);
+
+    // Font Loader (3 selectable fonts with fallback CDN)
+    const fontLoader = new FontLoader();
+    const FONT_MAP = {
+      helvetiker: [
+        'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
+        'https://unpkg.com/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json'
+      ],
+      optimer: [
+        'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/optimer_bold.typeface.json',
+        'https://unpkg.com/three@0.170.0/examples/fonts/optimer_bold.typeface.json'
+      ],
+      gentilis: [
+        'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/gentilis_bold.typeface.json',
+        'https://unpkg.com/three@0.170.0/examples/fonts/gentilis_bold.typeface.json'
+      ]
+    };
+
+    function ensureFont(key, cb, urlIdx = 0) {
+      if (fontCache[key]) { cb(fontCache[key]); return; }
+      const urls = FONT_MAP[key] || FONT_MAP.helvetiker;
+      if (urlIdx >= urls.length) {
+        if (fontCache.helvetiker) cb(fontCache.helvetiker);
+        return;
+      }
+      fontLoader.load(
+        urls[urlIdx],
+        (font) => { fontCache[key] = font; cb(font); },
+        undefined,
+        () => ensureFont(key, cb, urlIdx + 1)
+      );
+    }
+
+    // 2D Shape Builders (Local XY Plane, Z-Up)
+    function createRoundedRect(w, h, r) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+
+    function createRoundedRectPath(w, h, r) {
+      const p = new THREE.Path();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = -w / 2, y = -h / 2;
+      p.moveTo(x + rad, y);
+      p.lineTo(x + w - rad, y);
+      p.quadraticCurveTo(x + w, y, x + w, y + rad);
+      p.lineTo(x + w, y + h - rad);
+      p.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      p.lineTo(x + rad, y + h);
+      p.quadraticCurveTo(x, y + h, x, y + h - rad);
+      p.lineTo(x, y + rad);
+      p.quadraticCurveTo(x, y, x + rad, y);
+      return p;
+    }
+
+    function createHeartShape(size) {
+      const s = new THREE.Shape();
+      const steps = 64;
+      const scale = size / 32;
+      for (let i = 0; i < steps; i++) {
+        const t = (i / steps) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        const px = hx * scale;
+        const py = (hy + 2.5) * scale;
+        if (i === 0) s.moveTo(px, py);
+        else s.lineTo(px, py);
+      }
+      s.closePath();
+      return s;
+    }
+
+    // Mathematically seamless 1-piece Pet Bone shape
+    function createBoneShape(totalW, barH) {
+      const r = Math.max(8, barH * 0.56);
+      const knobY = r * 0.72;
+      const barHH = r * 0.94;
+      const dy = barHH - knobY;
+      const alpha = Math.asin(dy / r);
+      const beta = Math.asin(knobY / r);
+      const dxBar = Math.sqrt(r * r - dy * dy);
+      const cx = Math.max(dxBar + 4, totalW / 2 - r);
+
+      const s = new THREE.Shape();
+      s.moveTo(cx - dxBar, barHH);
+      s.lineTo(-cx + dxBar, barHH);
+      s.absarc(-cx, knobY, r, alpha, Math.PI + beta, false);
+      s.absarc(-cx, -knobY, r, Math.PI - beta, Math.PI * 2 - alpha, false);
+      s.lineTo(cx - dxBar, -barHH);
+      s.absarc(cx, -knobY, r, Math.PI + alpha, beta, false);
+      s.absarc(cx, knobY, r, -beta, Math.PI - alpha, false);
+      s.closePath();
+
+      return { shape: s, fullW: (cx + r) * 2, fullH: (knobY + r) * 2 };
+    }
+
+    // Raised 3D Mini Charm Builder
+    function buildCharmMeshes(charmType, size, zStart, depth, mat) {
+      const g = new THREE.Group();
+      const extrudeOpts = { depth, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.12, bevelSegments: 2, curveSegments: 24 };
+
+      if (charmType === 'heart') {
+        const s = createHeartShape(size * 1.05);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, extrudeOpts), mat);
+        m.position.z = zStart;
+        g.add(m);
+      } else if (charmType === 'star') {
+        const s = new THREE.Shape();
+        const spikes = 5, rOut = size * 0.54, rIn = size * 0.24;
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? rOut : rIn;
+          const a = (i / (spikes * 2)) * Math.PI * 2 + Math.PI / 2;
+          const x = Math.cos(a) * r, y = Math.sin(a) * r;
+          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+        }
+        s.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, extrudeOpts), mat);
+        m.position.z = zStart;
+        g.add(m);
+      } else if (charmType === 'crown') {
+        const s = new THREE.Shape();
+        const hw = size * 0.52, hh = size * 0.42;
+        s.moveTo(-hw, -hh);
+        s.lineTo(hw, -hh);
+        s.lineTo(hw * 1.08, hh * 0.65);
+        s.lineTo(hw * 0.42, 0);
+        s.lineTo(0, hh);
+        s.lineTo(-hw * 0.42, 0);
+        s.lineTo(-hw * 1.08, hh * 0.65);
+        s.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, extrudeOpts), mat);
+        m.position.z = zStart;
+        g.add(m);
+      } else if (charmType === 'paw') {
+        const pad = new THREE.Shape();
+        pad.absarc(0, -size * 0.16, size * 0.26, 0, Math.PI * 2, false);
+        const mPad = new THREE.Mesh(new THREE.ExtrudeGeometry(pad, extrudeOpts), mat);
+        mPad.position.z = zStart;
+        g.add(mPad);
+
+        const toes = [
+          [-size * 0.30, size * 0.16, size * 0.13],
+          [0, size * 0.30, size * 0.14],
+          [size * 0.30, size * 0.16, size * 0.13]
+        ];
+        toes.forEach(([tx, ty, tr]) => {
+          const ts = new THREE.Shape();
+          ts.absarc(tx, ty, tr, 0, Math.PI * 2, false);
+          const tm = new THREE.Mesh(new THREE.ExtrudeGeometry(ts, extrudeOpts), mat);
+          tm.position.z = zStart;
+          g.add(tm);
+        });
+      }
+      return g;
+    }
+
+    // Build Visual Metallic Keyring (Excluded from STL!)
+    function buildMetallicRingPreview(holeX, holeY, baseThick, holeR, loopPos) {
+      const g = new THREE.Group();
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xd4d8de,
+        metalness: 0.88,
+        roughness: 0.22
+      });
+
+      // Small connector jump ring going through hole
+      const jumpR = Math.max(4.0, baseThick * 0.85 + holeR * 0.45);
+      const jumpRing = new THREE.Mesh(new THREE.TorusGeometry(jumpR, 0.9, 14, 32), metalMat);
+      const mainRing = new THREE.Mesh(new THREE.TorusGeometry(11.5, 1.35, 16, 44), metalMat);
+
+      if (loopPos === 'top') {
+        jumpRing.rotation.y = Math.PI / 2;
+        jumpRing.position.set(holeX, holeY + jumpR * 0.8, baseThick / 2);
+        mainRing.position.set(holeX, holeY + jumpR * 1.55 + 10.5, baseThick / 2);
+      } else if (loopPos === 'right') {
+        jumpRing.rotation.x = Math.PI / 2;
+        jumpRing.position.set(holeX + jumpR * 0.8, holeY, baseThick / 2);
+        mainRing.position.set(holeX + jumpR * 1.55 + 10.5, holeY, baseThick / 2);
+      } else {
+        // Left side or internal left hole
+        jumpRing.rotation.x = Math.PI / 2;
+        jumpRing.position.set(holeX - jumpR * 0.8, holeY, baseThick / 2);
+        mainRing.position.set(holeX - jumpR * 1.55 - 10.5, holeY, baseThick / 2);
+      }
+
+      g.add(jumpRing);
+      g.add(mainRing);
+      return g;
+    }
+
+    function getParams() {
+      return {
+        textLine1: document.getElementById('textLine1').value.trim() || 'TinyTusk',
+        textLine2: document.getElementById('textLine2').value.trim(),
+        fontStyle: document.getElementById('fontStyle').value,
+        charm: selectedCharm,
+        tagShape: document.getElementById('tagShape').value,
+        loopPos: document.getElementById('loopPos').value,
+        textSize: parseFloat(document.getElementById('textSize').value),
+        tagPad: parseFloat(document.getElementById('tagPad').value),
+        baseThick: parseFloat(document.getElementById('baseThick').value),
+        textHeight: parseFloat(document.getElementById('textHeight').value),
+        holeDia: parseFloat(document.getElementById('holeDia').value),
+        baseColor: document.getElementById('baseColor').value,
+        textColor: document.getElementById('textColor').value
+      };
+    }
+
+    function updateLabels() {
+      document.getElementById('tsVal').textContent = parseFloat(document.getElementById('textSize').value).toFixed(1);
+      document.getElementById('padVal').textContent = parseFloat(document.getElementById('tagPad').value).toFixed(1);
+      document.getElementById('btVal').textContent = parseFloat(document.getElementById('baseThick').value).toFixed(1);
+      document.getElementById('thVal').textContent = parseFloat(document.getElementById('textHeight').value).toFixed(1);
+      document.getElementById('hdVal').textContent = parseFloat(document.getElementById('holeDia').value).toFixed(1);
+    }
+
+    function disposeObj(obj) {
+      if (!obj) return;
+      scene.remove(obj);
+      obj.traverse((c) => {
+        if (c.isMesh) {
+          c.geometry.dispose();
+          c.material.dispose();
+        }
+      });
+    }
+
+    function buildKeychain(font, p) {
+      const group = new THREE.Group();
+      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.48, metalness: 0.05 });
+      const textMat = new THREE.MeshStandardMaterial({ color: p.textColor, roughness: 0.38, metalness: 0.06 });
+
+      const textOverlap = 0.2;
+      const textZStart = p.baseThick - textOverlap;
+      const textDepth = p.textHeight + textOverlap;
+
+      // 1. Measure & Center Line 1 + Optional Line 2
+      const geo1 = new TextGeometry(p.textLine1, {
+        font,
+        size: p.textSize,
+        depth: textDepth,
+        curveSegments: 8,
+        bevelEnabled: true,
+        bevelThickness: 0.16,
+        bevelSize: 0.12,
+        bevelSegments: 2
+      });
+      geo1.computeBoundingBox();
+      const bb1 = geo1.boundingBox;
+      const w1 = bb1.max.x - bb1.min.x;
+      const h1 = bb1.max.y - bb1.min.y;
+      geo1.translate(-(bb1.max.x + bb1.min.x) / 2, -(bb1.max.y + bb1.min.y) / 2, 0);
+
+      let geo2 = null, w2 = 0, h2 = 0;
+      const lineGap = p.textSize * 0.32;
+      if (p.textLine2) {
+        geo2 = new TextGeometry(p.textLine2, {
+          font,
+          size: p.textSize * 0.56,
+          depth: textDepth,
+          curveSegments: 6,
+          bevelEnabled: true,
+          bevelThickness: 0.12,
+          bevelSize: 0.10,
+          bevelSegments: 2
+        });
+        geo2.computeBoundingBox();
+        const bb2 = geo2.boundingBox;
+        w2 = bb2.max.x - bb2.min.x;
+        h2 = bb2.max.y - bb2.min.y;
+        geo2.translate(-(bb2.max.x + bb2.min.x) / 2, -(bb2.max.y + bb2.min.y) / 2, 0);
+      }
+
+      const hasCharm = p.charm !== 'none';
+      const charmSize = p.textSize * 0.92;
+      const charmGap = hasCharm ? p.textSize * 0.34 : 0;
+
+      const textBlockW = Math.max(w1, w2);
+      const totalContentW = textBlockW + (hasCharm ? (charmSize + charmGap) : 0);
+      const totalContentH = geo2 ? (h1 + lineGap + h2) : h1;
+
+      const holeR = p.holeDia / 2;
+      const loopWall = 2.8;
+      const loopOutR = holeR + loopWall;
+      const internalHoleExtra = (p.loopPos === 'hole' && p.tagShape !== 'heart') ? (p.holeDia + 6.5) : 0;
+      const rimW = p.tagShape === 'bordered' ? 2.0 : 0;
+
+      // 2. Build Base Shape & Compute Text Offsets + Hole Position
+      let tagW = totalContentW + p.tagPad * 2 + rimW * 2 + internalHoleExtra;
+      let tagH = Math.max(totalContentH + p.tagPad * 2 + rimW * 2, p.holeDia + 8.5);
+      let contentOffsetX = internalHoleExtra / 2;
+      let contentOffsetY = 0;
+      let holeX = 0, holeY = 0;
+      let needEarLoop = p.loopPos !== 'hole';
+
+      if (p.tagShape === 'pill') {
+        const pillR = tagH / 2;
+        tagW = Math.max(tagW + pillR * 0.45, tagH + 10);
+        const s = createRoundedRect(tagW, tagH, pillR);
+
+        if (p.loopPos === 'hole') {
+          holeX = -tagW / 2 + pillR * 0.85;
+          holeY = 0;
+          const hPath = new THREE.Path();
+          hPath.absarc(holeX, holeY, holeR, 0, Math.PI * 2, true);
+          s.holes.push(hPath);
+        }
+        group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: p.baseThick, bevelEnabled: false, curveSegments: 40 }), baseMat));
+
+        if (p.loopPos === 'left') { holeX = -tagW / 2 - holeR * 0.8; holeY = 0; }
+        else if (p.loopPos === 'right') { holeX = tagW / 2 + holeR * 0.8; holeY = 0; }
+        else if (p.loopPos === 'top') { holeX = 0; holeY = tagH / 2 + holeR * 0.8; }
+
+      } else if (p.tagShape === 'rect' || p.tagShape === 'bordered') {
+        const cornerR = Math.min(5.0, tagH * 0.24);
+        const s = createRoundedRect(tagW, tagH, cornerR);
+
+        if (p.loopPos === 'hole') {
+          holeX = -tagW / 2 + rimW + holeR + 3.2;
+          holeY = 0;
+          const hPath = new THREE.Path();
+          hPath.absarc(holeX, holeY, holeR, 0, Math.PI * 2, true);
+          s.holes.push(hPath);
+        }
+        group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: p.baseThick, bevelEnabled: false, curveSegments: 24 }), baseMat));
+
+        if (p.tagShape === 'bordered') {
+          const rimShape = createRoundedRect(tagW, tagH, cornerR);
+          const innerW = Math.max(6, tagW - rimW * 2);
+          const innerH = Math.max(6, tagH - rimW * 2);
+          rimShape.holes.push(createRoundedRectPath(innerW, innerH, Math.max(1.2, cornerR - rimW)));
+          const rimMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(rimShape, { depth: p.textHeight + 0.15, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.12, bevelSegments: 2, curveSegments: 24 }),
+            textMat
+          );
+          rimMesh.position.z = p.baseThick - 0.15;
+          group.add(rimMesh);
+        }
+
+        if (p.loopPos === 'left') { holeX = -tagW / 2 - holeR * 0.85; holeY = 0; }
+        else if (p.loopPos === 'right') { holeX = tagW / 2 + holeR * 0.85; holeY = 0; }
+        else if (p.loopPos === 'top') { holeX = 0; holeY = tagH / 2 + holeR * 0.85; }
+
+      } else if (p.tagShape === 'heart') {
+        const heartSize = Math.max(totalContentW * 1.48, totalContentH * 2.25, 36);
+        tagW = heartSize;
+        tagH = heartSize * 0.92;
+        contentOffsetX = 0;
+        contentOffsetY = heartSize * 0.08;
+
+        const hs = createHeartShape(heartSize);
+        if (p.loopPos === 'hole') {
+          holeX = 0;
+          holeY = heartSize * 0.25;
+          contentOffsetY = -heartSize * 0.04;
+          const hPath = new THREE.Path();
+          hPath.absarc(holeX, holeY, holeR, 0, Math.PI * 2, true);
+          hs.holes.push(hPath);
+        }
+        group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(hs, { depth: p.baseThick, bevelEnabled: false, curveSegments: 48 }), baseMat));
+
+        if (p.loopPos === 'left') { holeX = -heartSize * 0.49 - holeR * 0.65; holeY = heartSize * 0.14; }
+        else if (p.loopPos === 'right') { holeX = heartSize * 0.49 + holeR * 0.65; holeY = heartSize * 0.14; }
+        else if (p.loopPos === 'top') { holeX = 0; holeY = heartSize * 0.28 + loopOutR * 0.75; }
+
+      } else if (p.tagShape === 'bone') {
+        const boneBarH = Math.max(totalContentH + p.tagPad * 1.6, 17);
+        const boneReqW = totalContentW + p.tagPad * 2 + boneBarH * 0.95 + internalHoleExtra;
+        const bone = createBoneShape(boneReqW, boneBarH);
+        tagW = bone.fullW;
+        tagH = bone.fullH;
+
+        if (p.loopPos === 'hole') {
+          holeX = -tagW / 2 + boneBarH * 0.42;
+          holeY = 0;
+          const hPath = new THREE.Path();
+          hPath.absarc(holeX, holeY, holeR, 0, Math.PI * 2, true);
+          bone.shape.holes.push(hPath);
+        }
+        group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(bone.shape, { depth: p.baseThick, bevelEnabled: false, curveSegments: 36 }), baseMat));
+
+        if (p.loopPos === 'left') { holeX = -tagW / 2 - holeR * 0.55; holeY = 0; }
+        else if (p.loopPos === 'right') { holeX = tagW / 2 + holeR * 0.55; holeY = 0; }
+        else if (p.loopPos === 'top') { holeX = 0; holeY = boneBarH * 0.52 + holeR * 0.9; }
+      }
+
+      // 3. Add Solid Keyring Ear Loop (fused cleanly into base body)
+      if (needEarLoop) {
+        const ear = new THREE.Shape();
+        ear.absarc(holeX, holeY, loopOutR, 0, Math.PI * 2, false);
+        const earHole = new THREE.Path();
+        earHole.absarc(holeX, holeY, holeR, 0, Math.PI * 2, true);
+        ear.holes.push(earHole);
+        const earMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(ear, { depth: p.baseThick, bevelEnabled: false, curveSegments: 36 }),
+          baseMat
+        );
+        group.add(earMesh);
+      }
+
+      // 4. Position Raised 3D Text & Optional Charm
+      const contentLeftX = contentOffsetX - totalContentW / 2;
+      const textCenterX = hasCharm ? (contentLeftX + charmSize + charmGap + textBlockW / 2) : contentOffsetX;
+
+      if (hasCharm) {
+        const charmGroup = buildCharmMeshes(p.charm, charmSize, textZStart, textDepth, textMat);
+        charmGroup.position.set(contentLeftX + charmSize / 2, contentOffsetY, 0);
+        group.add(charmGroup);
+      }
+
+      const mesh1 = new THREE.Mesh(geo1, textMat);
+      if (geo2) {
+        const y1 = contentOffsetY + (lineGap + h2) / 2;
+        const y2 = contentOffsetY - (lineGap + h1) / 2;
+        mesh1.position.set(textCenterX, y1, textZStart);
+        const mesh2 = new THREE.Mesh(geo2, textMat);
+        mesh2.position.set(textCenterX, y2, textZStart);
+        group.add(mesh2);
+      } else {
+        mesh1.position.set(textCenterX, contentOffsetY, textZStart);
+      }
+      group.add(mesh1);
+
+      // Compute final bounding dimensions for UI badge
+      const fullBox = new THREE.Box3().setFromObject(group);
+      const sizeVec = new THREE.Vector3();
+      fullBox.getSize(sizeVec);
+
+      const ringGroup = buildMetallicRingPreview(holeX, holeY, p.baseThick, holeR, p.loopPos);
+
+      return {
+        group,
+        ringGroup,
+        dims: { x: sizeVec.x, y: sizeVec.y, z: p.baseThick + p.textHeight }
+      };
+    }
+
+    function regenerate() {
+      updateLabels();
+      const p = getParams();
+
+      ensureFont(p.fontStyle, (font) => {
+        disposeObj(keychainGroup);
+        disposeObj(ringPreviewGroup);
+
+        const res = buildKeychain(font, p);
+        keychainGroup = res.group;
+        ringPreviewGroup = res.ringGroup;
+
+        // Lay flat on studio turntable for natural 3D viewing (reset to 0 for Z-Up STL export!)
+        keychainGroup.rotation.x = -Math.PI / 2;
+        ringPreviewGroup.rotation.x = -Math.PI / 2;
+        ringPreviewGroup.visible = showRing;
+
+        scene.add(keychainGroup);
+        scene.add(ringPreviewGroup);
+
+        document.getElementById('dimsBadge').textContent =
+          `Size: ${res.dims.x.toFixed(0)} × ${res.dims.y.toFixed(0)} × ${res.dims.z.toFixed(1)} mm`;
+
+        document.getElementById('adminSpec').innerHTML =
+          `<strong>Slicer Spec:</strong> ${res.dims.x.toFixed(1)} × ${res.dims.y.toFixed(1)} × ${res.dims.z.toFixed(1)} mm (Flat Z-Up)<br>` +
+          `<strong>2-Color Swap:</strong> Add filament pause at <strong>Z = ${p.baseThick.toFixed(1)} mm</strong>`;
+      });
+    }
+
+    function scheduleRegenerate() {
+      updateLabels();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 110);
+    }
+
+    // Charm Pills
+    document.querySelectorAll('.charm-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.charm-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCharm = btn.dataset.charm;
+        regenerate();
+      });
+    });
+
+    // Two-Tone Color Presets
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('baseColor').value = btn.dataset.base;
+        document.getElementById('textColor').value = btn.dataset.text;
+        regenerate();
+      });
+    });
+
+    // Ring Toggle
+    document.querySelectorAll('.preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showRing = btn.dataset.ring === 'on';
+        document.querySelectorAll('.preview-btn').forEach((b) => b.classList.toggle('active', (b.dataset.ring === 'on') === showRing));
+        if (ringPreviewGroup) ringPreviewGroup.visible = showRing;
+      });
+    });
+
+    // Admin STL Export (Exports flat Z-Up with zero keyring preview geometry)
+    document.getElementById('exportStlBtn').addEventListener('click', () => {
+      if (!keychainGroup) return;
+      const p = getParams();
+      const origRot = keychainGroup.rotation.x;
+      keychainGroup.rotation.x = 0; // Local XY flat on bed (Z=0), raised text +Z up!
+      keychainGroup.updateMatrixWorld(true);
+
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(keychainGroup, { binary: true });
+
+      keychainGroup.rotation.x = origRot;
+      keychainGroup.updateMatrixWorld(true);
+
+      const cleanName = p.textLine1.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'name';
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `tinytusk-keychain-${cleanName}.stl`;
+      link.click();
+    });
+
+    // WhatsApp Order Button
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const name = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const qty = document.getElementById('orderQty').value;
+      const bulkNames = document.getElementById('bulkNames').value.trim();
+
+      if (!name || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+
+      const p = getParams();
+      const configLink = buildConfigURL();
+      const shapeLabels = {
+        bordered: 'Bordered Two-Tone Plaque',
+        pill: 'Classic Pill Tag',
+        rect: 'Rounded Rectangle',
+        heart: 'Heart Charm',
+        bone: 'Pet Bone Tag'
+      };
+
+      const msg = [
+        'Hi TinyTusk! I want to order a Custom 3D Name Keychain:',
+        '',
+        '*KEYCHAIN DESIGN*',
+        `• Name (Line 1): "${p.textLine1}"`,
+        p.textLine2 ? `• Subtitle (Line 2): "${p.textLine2}"` : '',
+        `• Style: ${shapeLabels[p.tagShape] || p.tagShape}`,
+        p.charm !== 'none' ? `• 3D Mini Charm: ${p.charm.toUpperCase()}` : '',
+        `• Colors: Base ${p.baseColor} | Text ${p.textColor}`,
+        `• Quantity: ${qty}`,
+        bulkNames ? `• Extra Names List: ${bulkNames}` : '',
+        '',
+        '*DESIGN SETTINGS LINK (For TinyTusk)*',
+        configLink,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${name}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    [
+      'textLine1', 'textLine2', 'fontStyle', 'tagShape', 'loopPos',
+      'textSize', 'tagPad', 'baseThick', 'textHeight', 'holeDia',
+      'baseColor', 'textColor'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    regenerate();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
