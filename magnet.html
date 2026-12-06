@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Aesthetic Fridge Magnet Studio | TinyTusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --bg-soft: #f0e7d8;
+      --text: #2e3528;
+      --muted: #687061;
+      --olive: #566649;
+      --olive-dark: #435038;
+      --terra: #b1653c;
+      --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e5dccb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 396px;
+      padding: 20px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    #viewport {
+      flex: 1;
+      position: relative;
+      background: #1a1e18;
+      min-height: 300px;
+    }
+
+    .back-link {
+      color: var(--terra);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--olive-dark);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .loaded-banner {
+      background: #e6f2e4;
+      border: 1px solid #82b37d;
+      color: #264a23;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--terra);
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.83rem;
+      font-weight: 600;
+      gap: 5px;
+      color: var(--text);
+    }
+
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-row span {
+      color: var(--terra);
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="file"], textarea, select {
+      background: #fdfbf7;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      color: var(--text);
+      border: 1px solid #d9ceb9;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--olive);
+    }
+
+    textarea { resize: vertical; min-height: 58px; }
+
+    /* Magnet Type Switcher */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-card {
+      padding: 10px 9px;
+      border-radius: 12px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.16s;
+    }
+
+    .type-card:hover { border-color: var(--terra); }
+
+    .type-card.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(67, 80, 56, 0.5);
+    }
+
+    .type-card strong { font-size: 0.83rem; }
+    .type-card small { font-size: 0.7rem; opacity: 0.86; font-weight: 500; line-height: 1.3; }
+
+    /* Sub-mode pill bar */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      padding: 7px 6px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--olive-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Frame Style & Motif Grids */
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .style-card {
+      padding: 8px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      transition: all 0.15s;
+    }
+
+    .style-card:hover { border-color: var(--terra); }
+
+    .style-card.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+
+    .style-card strong { font-size: 0.8rem; }
+    .style-card small { font-size: 0.68rem; opacity: 0.85; font-weight: 500; }
+
+    .motif-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .motif-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid #d9ceb9;
+      background: #fdfbf7;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .motif-btn:hover { border-color: var(--terra); }
+
+    .motif-btn.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .info-chip {
+      background: #f9ebe3;
+      border: 1px solid rgba(177, 101, 60, 0.28);
+      color: #6b3416;
+      font-size: 0.77rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      line-height: 1.4;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #d9ceb9;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--olive);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid #d9ceb9;
+      background: #fdfbf7;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.16s, transform 0.14s;
+    }
+
+    .swatch-btn:hover { border-color: var(--terra); transform: translateY(-1px); }
+
+    .swatch-pair { display: inline-flex; align-items: center; }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.22);
+      display: inline-block;
+    }
+
+    .swatch-dot + .swatch-dot { margin-left: -4px; }
+
+    .hidden { display: none !important; }
+
+    /* Viewport Overlays */
+    .dims-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(25, 29, 23, 0.9);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .photo-size-badge {
+      position: absolute;
+      top: 52px;
+      left: 14px;
+      background: rgba(177, 101, 60, 0.92);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .preview-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(25, 29, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 12px;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .preview-btn {
+      background: transparent;
+      color: #d6ddd1;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .preview-btn.active {
+      background: var(--terra);
+      color: #ffffff;
+    }
+
+    button { font-family: inherit; }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .wa-btn:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    /* Invisible Admin Panel (PIN 6039) */
+    .admin-box {
+      border: 2px dashed var(--olive);
+      background: #232a1f;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-label {
+      font-size: 0.74rem;
+      color: #b7d1a8;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-lock-btn {
+      background: #3a4534;
+      border: none;
+      color: #e2e8df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .admin-spec {
+      font-size: 0.78rem;
+      color: #d3ddd0;
+      line-height: 1.45;
+      background: #2e3729;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .admin-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    .btn-stl {
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-stl:hover { background: var(--terra-dark); }
+    .btn-stl-sec { background: #46573d; }
+    .btn-stl-sec:hover { background: #36452e; }
+
+    @media (max-width: 780px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #viewport {
+        order: 1;
+        height: 44vh;
+        min-height: 295px;
+        width: 100%;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Fridge Magnet Studio</h2>
+    <p class="hint">Choose a Removable Slide-In Photo Frame or an Aesthetic Themed / 3D Photo-Relief Magnet Cover with decorative borders &amp; custom 3D name.</p>
+
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer magnet settings loaded! Ready to inspect or download the print-ready STL.
+    </div>
+
+    <!-- STEP 1: MAGNET TYPE -->
+    <div class="section-title">1. Choose Fridge Magnet Type</div>
+
+    <div class="card-box">
+      <div class="type-grid" id="typeGrid">
+        <button type="button" class="type-card active" data-type="removable">
+          <strong>🖼️ Removable Photo Frame</strong>
+          <small>Slide printed photos in &amp; out from top slot anytime</small>
+        </button>
+        <button type="button" class="type-card" data-type="cover">
+          <strong>✨ Themed / Photo Cover</strong>
+          <small>3D themed motif OR photo sculpted into magnet top</small>
+        </button>
+      </div>
+
+      <!-- Sub-mode switcher for Type 2 -->
+      <div id="coverSubModeWrap" class="hidden">
+        <div class="seg-bar" id="coverSubBar">
+          <button type="button" class="seg-btn active" data-sub="themed">🎨 Themed 3D Design</button>
+          <button type="button" class="seg-btn" data-sub="relief">📸 Photo to 3D Cover</button>
+        </div>
+      </div>
+
+      <!-- Photo Upload (Shown for Type 1 Removable Photo & Type 2B Photo Relief) -->
+      <div id="photoUploadWrap">
+        <label>
+          <span id="photoUploadLabel">Upload Photo to Preview Inside Frame</span>
+          <input type="file" id="photoInput" accept="image/*" />
+        </label>
+        <div id="removableHint" class="info-chip" style="margin-top:8px;">
+          <strong>Removable Top Slot:</strong> Swap your memory anytime! Slide any printed photo straight into the top channel.
+        </div>
+      </div>
+
+      <!-- Relief Controls (Shown only for Type 2B Photo-to-3D Relief) -->
+      <div id="reliefControls" class="hidden">
+        <label>
+          <div class="val-row">3D Relief Height (mm) <span id="rdVal">1.6</span></div>
+          <input type="range" id="reliefDepth" min="0.8" max="2.8" step="0.2" value="1.6" />
+        </label>
+        <label style="margin-top:6px;">
+          <div class="val-row">Photo Contrast <span id="rcVal">1.2</span></div>
+          <input type="range" id="reliefContrast" min="0.8" max="2.0" step="0.1" value="1.2" />
+        </label>
+        <label style="margin-top:6px;">
+          Cover Preview Look
+          <select id="reliefLook">
+            <option value="photo" selected>Colored Photo on 3D Relief</option>
+            <option value="filament">Sculpted 3D Filament Relief</option>
+          </select>
+        </label>
+        <label class="checkbox-row" style="margin-top:4px;">
+          <input type="checkbox" id="invertRelief" />
+          Invert 3D Depth (Raise Dark Lines / Logos)
+        </label>
+      </div>
+
+      <!-- Themed 3D Motif Picker (Shown only for Type 2A Themed Design) -->
+      <div id="motifWrap" class="hidden">
+        <label>
+          Centerpiece 3D Theme Motif
+          <div class="motif-grid" id="motifGrid">
+            <button type="button" class="motif-btn active" data-motif="elephant" title="TinyTusk Elephant">🐘</button>
+            <button type="button" class="motif-btn" data-motif="sunwaves" title="Boho Sun & Waves">☀️</button>
+            <button type="button" class="motif-btn" data-motif="hearts" title="Double Hearts">❤️</button>
+            <button type="button" class="motif-btn" data-motif="home" title="Home Sweet Home">🏠</button>
+            <button type="button" class="motif-btn" data-motif="coffee" title="Coffee Lover">☕</button>
+            <button type="button" class="motif-btn" data-motif="paw" title="Pet Paw">🐾</button>
+            <button type="button" class="motif-btn" data-motif="mountain" title="Mountain Travel">⛰️</button>
+            <button type="button" class="motif-btn" data-motif="crown" title="Royal Crown">👑</button>
+            <button type="button" class="motif-btn" data-motif="flower" title="Botanical Flower">🌸</button>
+            <button type="button" class="motif-btn" data-motif="none" title="Large Name Only">Aa</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 2: AESTHETIC FRAME & TOP EMBELLISHMENTS -->
+    <div class="section-title">2. Aesthetic Design &amp; Top Details</div>
+
+    <div class="card-box">
+      <div class="style-grid" id="frameGrid">
+        <button type="button" class="style-card active" data-frame="scallop">
+          <strong>🌸 Scalloped Lace</strong>
+          <small>Wavy boutique border</small>
+        </button>
+        <button type="button" class="style-card" data-frame="arch">
+          <strong>🏛️ Boho Arch</strong>
+          <small>Cathedral arch silhouette</small>
+        </button>
+        <button type="button" class="style-card" data-frame="stamp">
+          <strong>📮 Postage Stamp</strong>
+          <small>Perforated vintage edge</small>
+        </button>
+        <button type="button" class="style-card" data-frame="polaroid">
+          <strong>📷 Polaroid Classic</strong>
+          <small>Wide caption chin</small>
+        </button>
+        <button type="button" class="style-card" data-frame="film">
+          <strong>🎞️ Cinema Film</strong>
+          <small>Sprocket film rails</small>
+        </button>
+        <button type="button" class="style-card" data-frame="cloud">
+          <strong>☁️ Fluffy Cloud</strong>
+          <small>Puffy nursery border</small>
+        </button>
+      </div>
+
+      <label>
+        Aesthetic 3D Top Trim / Detail
+        <select id="topAccent">
+          <option value="pearls" selected>Pearl Bead Trim (Boutique Raised Dots)</option>
+          <option value="botanical">Botanical Leaf Flourishes (Corner Sprigs)</option>
+          <option value="sparkles">Sparkle Stars &amp; Mini Hearts</option>
+          <option value="sunburst">Boho Sunburst Crown Rays</option>
+          <option value="double">Double Stepped Ornate Molding</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- STEP 3: CUSTOM 3D NAME -->
+    <div class="section-title">3. Add Custom 3D Name</div>
+
+    <div class="card-box">
+      <label>
+        3D Raised Name (Optional)
+        <input type="text" id="nameText" maxlength="16" value="Our Memories" placeholder="e.g. Aarav, Priya &amp; Raj, Goa 2026" />
+      </label>
+
+      <label>
+        Subtitle / Date (Optional)
+        <input type="text" id="subText" maxlength="18" value="2026" placeholder="e.g. FOREVER, EST. 2026" />
+      </label>
+
+      <label>
+        Font Style
+        <select id="fontSelect">
+          <option value="Pacifico" selected>Flowing Cursive (Pacifico)</option>
+          <option value="Chewy">Puffy Rounded (Chewy)</option>
+          <option value="Fredoka">Soft Boutique Sans (Fredoka)</option>
+          <option value="Lobster">Bold Script (Lobster)</option>
+          <option value="Lilita One">Chunky Kids Block (Lilita One)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- STEP 4: SIZE, COLORS & MAGNET BACKING -->
+    <div class="section-title">4. Size, Colors &amp; Magnet Spec</div>
+
+    <div class="card-box">
+      <label>
+        <div class="val-row">Magnet Width (mm) <span id="mwVal">74</span></div>
+        <input type="range" id="magWidth" min="58" max="100" step="2" value="74" />
+      </label>
+
+      <label>
+        <div class="val-row">Magnet Height (mm) <span id="mhVal">88</span></div>
+        <input type="range" id="magHeight" min="64" max="116" step="2" value="88" />
+      </label>
+
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="swatch-btn" data-b="#566649" data-a="#f6ebd9">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#566649"></span><span class="swatch-dot" style="background:#f6ebd9"></span></span>TinyTusk Olive
+        </button>
+        <button type="button" class="swatch-btn" data-b="#b1653c" data-a="#fff7eb">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#b1653c"></span><span class="swatch-dot" style="background:#fff7eb"></span></span>Terracotta
+        </button>
+        <button type="button" class="swatch-btn" data-b="#f472b6" data-a="#ffffff">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#f472b6"></span><span class="swatch-dot" style="background:#fff"></span></span>Blush Pink
+        </button>
+        <button type="button" class="swatch-btn" data-b="#1e3a5f" data-a="#facc15">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#1e3a5f"></span><span class="swatch-dot" style="background:#facc15"></span></span>Navy &amp; Gold
+        </button>
+        <button type="button" class="swatch-btn" data-b="#faf6ee" data-a="#b1653c">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#faf6ee"></span><span class="swatch-dot" style="background:#b1653c"></span></span>Ivory &amp; Clay
+        </button>
+        <button type="button" class="swatch-btn" data-b="#242424" data-a="#e5b84b">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#242424"></span><span class="swatch-dot" style="background:#e5b84b"></span></span>Noir Gold
+        </button>
+      </div>
+
+      <div class="color-grid">
+        <label>
+          Frame / Base Color
+          <input type="color" id="baseColor" value="#566649" />
+        </label>
+        <label>
+          3D Trim &amp; Name Color
+          <input type="color" id="accentColor" value="#f6ebd9" />
+        </label>
+      </div>
+
+      <label>
+        Back Round Magnet Disc Recess (+0.3mm fit clearance)
+        <select id="magnetSpec">
+          <option value="14x2" selected>14 × 2 mm Round Magnet (Hole Ø14.3mm)</option>
+          <option value="14x3">14 × 3 mm Round Magnet (Hole Ø14.3mm)</option>
+          <option value="14x4">14 × 4 mm Round Magnet (Hole Ø14.3mm)</option>
+          <option value="12x2">12 × 2 mm Round Magnet (Hole Ø12.3mm)</option>
+          <option value="10x2">10 × 2 mm Round Magnet (Hole Ø10.3mm)</option>
+          <option value="none">Flat Solid Back (For Adhesive Magnet Sheet)</option>
+        </select>
+      </label>
+
+      <label id="magCountRow">
+        Magnet Placement
+        <select id="magCount">
+          <option value="1" selected>1 Centered 14mm Magnet</option>
+          <option value="2">2 Balanced 14mm Magnets (Extra Hold)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- STEP 5: ORDER FORM -->
+    <div class="section-title">5. Order Custom Fridge Magnet</div>
+
+    <div class="card-box">
+      <label>
+        Quantity
+        <select id="orderQty">
+          <option value="1 Piece" selected>1 Piece</option>
+          <option value="2 Pieces (Pair)">2 Pieces (Pair)</option>
+          <option value="4 Pieces (Family Set)">4 Pieces (Family Set)</option>
+          <option value="10+ Pieces (Return Gift Pack)">10+ Pieces (Return Gift Pack)</option>
+          <option value="25+ Pieces (Bulk Event Pack)">25+ Pieces (Bulk Event Pack)</option>
+        </select>
+      </label>
+
+      <label>
+        Your Name *
+        <input type="text" id="custName" placeholder="Enter your full name" />
+      </label>
+
+      <label>
+        Delivery Address *
+        <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+      </label>
+
+      <label>
+        Pincode *
+        <input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" />
+      </label>
+
+      <label>
+        Extra Notes (Optional)
+        <input type="text" id="custNotes" placeholder="e.g. Multiple names for return gifts, gift wrap" />
+      </label>
+
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Fridge Magnet on WhatsApp &rarr;</button>
+    </div>
+
+    <!-- INVISIBLE ADMIN PANEL (Unlock via ?admin=6039, #admin=6039, or 5 taps on heading) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (Print-Ready STLs)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Lock</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Exports flat on back (Z=0) with 14mm magnet pocket facing down &amp; decorative 3D details facing +Z up.
+      </div>
+      <div class="admin-btn-grid">
+        <button type="button" id="exportFullBtn" class="btn-stl full-span">Download Full Magnet STL (Flat Z-Up)</button>
+        <button type="button" id="exportBackBtn" class="btn-stl btn-stl-sec">Back + Slot Base STL</button>
+        <button type="button" id="exportFrontBtn" class="btn-stl btn-stl-sec">Front Trim Frame STL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div class="dims-badge" id="dimsBadge">Building 3D Fridge Magnet...</div>
+    <div class="photo-size-badge" id="photoSizeBadge">Slide-In Photo Size: 54 × 52 mm</div>
+    <div class="preview-bar">
+      <button type="button" class="preview-btn active" data-view="front">✨ Front View</button>
+      <button type="button" class="preview-btn" data-view="slide" id="slideBtn">⬆️ Slide Photo Out</button>
+      <button type="button" class="preview-btn" data-view="back">🧲 Back Magnets</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_mag_admin';
+
+    const FRAME_LABELS = {
+      scallop: 'Scalloped Lace',
+      arch: 'Boho Arch',
+      stamp: 'Vintage Postage Stamp',
+      polaroid: 'Polaroid Classic',
+      film: 'Retro Cinema Film',
+      cloud: 'Fluffy Cloud'
+    };
+
+    const MOTIF_LABELS = {
+      elephant: 'TinyTusk Elephant',
+      sunwaves: 'Boho Sun & Waves',
+      hearts: 'Double Hearts',
+      home: 'Home Sweet Home',
+      coffee: 'Coffee Cup',
+      paw: 'Pet Paw',
+      mountain: 'Mountain Peaks',
+      crown: 'Royal Crown',
+      flower: 'Botanical Flower',
+      none: 'Large Name Only'
+    };
+
+    const FONT_SOURCES = {
+      'Pacifico': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/pacifico/files/pacifico-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/pacifico/files/pacifico-latin-400-normal.woff'
+      ],
+      'Chewy': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/chewy/files/chewy-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/chewy/files/chewy-latin-400-normal.woff'
+      ],
+      'Fredoka': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
+      ],
+      'Lobster': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/lobster/files/lobster-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/lobster/files/lobster-latin-400-normal.woff'
+      ],
+      'Lilita One': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff'
+      ]
+    };
+
+    const parsedFonts = {};
+    async function loadVectorFont(fontName) {
+      if (parsedFonts[fontName]) return parsedFonts[fontName];
+      if (!window.opentype) return null;
+      const urls = FONT_SOURCES[fontName] || FONT_SOURCES['Pacifico'];
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const buf = await resp.arrayBuffer();
+          const f = window.opentype.parse(buf);
+          if (f) { parsedFonts[fontName] = f; return f; }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    let magType = 'removable';   // 'removable' | 'cover'
+    let coverSub = 'themed';     // 'themed' | 'relief'
+    let frameStyle = 'scallop';
+    let selectedMotif = 'elephant';
+    let viewState = 'front';     // 'front' | 'slide' | 'back'
+    let uploadedImg = null;
+    let uploadedFileName = 'Sample Preview Photo';
+    let photoTex = null;
+
+    let backBaseGroup = null;
+    let frontFrameGroup = null;
+    let previewOnlyGroup = null;
+    let rebuildTimer = null;
+    let lastPhotoCut = { w: 54, h: 52 };
+    let lastZSwap = 3.25;
+    let lastPocketInfo = { dia: 14.3, depth: 2.25, count: 1 };
+
+    // Invisible Admin Unlock (?admin=6039, #admin=6039, or 5 taps on heading)
+    const adminPanel = document.getElementById('adminPanel');
+
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+    }
+
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let titleTaps = 0;
+    let titleTapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      titleTaps++;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(() => { titleTaps = 0; }, 3500);
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    function applyURLConfig() {
+      if (!urlParams.has('mt') && !urlParams.has('fr')) return;
+      if (urlParams.has('mt')) magType = urlParams.get('mt');
+      if (urlParams.has('cs')) coverSub = urlParams.get('cs');
+      if (urlParams.has('fr') && FRAME_LABELS[urlParams.get('fr')]) frameStyle = urlParams.get('fr');
+      if (urlParams.has('mf') && MOTIF_LABELS[urlParams.get('mf')]) selectedMotif = urlParams.get('mf');
+      if (urlParams.has('ac')) document.getElementById('topAccent').value = urlParams.get('ac');
+      if (urlParams.has('nm')) document.getElementById('nameText').value = urlParams.get('nm');
+      if (urlParams.has('sb')) document.getElementById('subText').value = urlParams.get('sb');
+      if (urlParams.has('fn')) document.getElementById('fontSelect').value = urlParams.get('fn');
+      if (urlParams.has('mw')) document.getElementById('magWidth').value = urlParams.get('mw');
+      if (urlParams.has('mh')) document.getElementById('magHeight').value = urlParams.get('mh');
+      if (urlParams.has('bc')) document.getElementById('baseColor').value = '#' + urlParams.get('bc').replace('#', '');
+      if (urlParams.has('tc')) document.getElementById('accentColor').value = '#' + urlParams.get('tc').replace('#', '');
+      if (urlParams.has('ms')) document.getElementById('magnetSpec').value = urlParams.get('ms');
+      if (urlParams.has('mc')) document.getElementById('magCount').value = urlParams.get('mc');
+      if (urlParams.has('rd')) document.getElementById('reliefDepth').value = urlParams.get('rd');
+      if (urlParams.has('rc')) document.getElementById('reliefContrast').value = urlParams.get('rc');
+      if (urlParams.has('ir')) document.getElementById('invertRelief').checked = urlParams.get('ir') === '1';
+      if (urlParams.has('mt')) document.getElementById('loadedBanner').classList.remove('hidden');
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('mt', magType);
+      q.set('cs', coverSub);
+      q.set('fr', frameStyle);
+      q.set('mf', selectedMotif);
+      q.set('ac', document.getElementById('topAccent').value);
+      q.set('nm', document.getElementById('nameText').value.trim());
+      q.set('sb', document.getElementById('subText').value.trim());
+      q.set('fn', document.getElementById('fontSelect').value);
+      q.set('mw', document.getElementById('magWidth').value);
+      q.set('mh', document.getElementById('magHeight').value);
+      q.set('bc', document.getElementById('baseColor').value.replace('#', ''));
+      q.set('tc', document.getElementById('accentColor').value.replace('#', ''));
+      q.set('ms', document.getElementById('magnetSpec').value);
+      q.set('mc', document.getElementById('magCount').value);
+      if (magType === 'cover' && coverSub === 'relief') {
+        q.set('rd', document.getElementById('reliefDepth').value);
+        q.set('rc', document.getElementById('reliefContrast').value);
+        q.set('ir', document.getElementById('invertRelief').checked ? '1' : '0');
+      }
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
+
+    // Generate Warm Sample Photo Canvas (used until customer uploads their own photo)
+    function createSamplePhotoCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 480; c.height = 480;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 480);
+      grad.addColorStop(0, '#f8d8b0');
+      grad.addColorStop(0.55, '#f4b589');
+      grad.addColorStop(1, '#5a6f51');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 480, 480);
+
+      ctx.fillStyle = '#fff5d6';
+      ctx.beginPath();
+      ctx.arc(240, 170, 68, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#7b8d6f';
+      ctx.beginPath();
+      ctx.moveTo(0, 320);
+      ctx.quadraticCurveTo(130, 220, 270, 300);
+      ctx.quadraticCurveTo(380, 240, 480, 295);
+      ctx.lineTo(480, 480);
+      ctx.lineTo(0, 480);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#2d3527';
+      ctx.beginPath();
+      ctx.arc(195, 295, 30, 0, Math.PI * 2);
+      ctx.arc(285, 305, 27, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(195, 395, 52, 72, 0, Math.PI, 0, false);
+      ctx.ellipse(285, 405, 48, 68, 0, Math.PI, 0, false);
+      ctx.fill();
+
+      ctx.fillStyle = '#d96b43';
+      ctx.beginPath();
+      ctx.moveTo(240, 260);
+      ctx.bezierCurveTo(222, 238, 198, 250, 214, 272);
+      ctx.lineTo(240, 294);
+      ctx.lineTo(266, 272);
+      ctx.bezierCurveTo(282, 250, 258, 238, 240, 260);
+      ctx.fill();
+      return c;
+    }
+
+    const defaultSampleCanvas = createSamplePhotoCanvas();
+
+    function refreshPhotoTexture(imgSource) {
+      if (photoTex) photoTex.dispose();
+      photoTex = new THREE.Texture(imgSource);
+      photoTex.colorSpace = THREE.SRGBColorSpace;
+      photoTex.needsUpdate = true;
+    }
+    refreshPhotoTexture(defaultSampleCanvas);
+
+    // Three.js Scene Setup
+    const container = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1e18);
+
+    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.5, 1000);
+    camera.position.set(16, 12, 162);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 0, 2);
+    controls.update();
+
+    scene.add(new THREE.HemisphereLight(0xfffaf2, 0x3b4238, 0.95));
+    const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.25);
+    keyLight.position.set(70, 95, 140);
+    scene.add(keyLight);
+    const backLight = new THREE.DirectionalLight(0xd9ebd4, 0.75);
+    backLight.position.set(-70, -35, -130);
+    scene.add(backLight);
+
+    // =========================================================================
+    // AESTHETIC OUTER FRAME POLYGON GENERATORS (100% Exact Watertight Curves)
+    // =========================================================================
+    function createRoundedRectPts(w, h, r, segs = 12) {
+      const rad = Math.min(r, w / 2 - 0.5, h / 2 - 0.5);
+      const pts = [];
+      const corners = [
+        { cx: w / 2 - rad, cy: -h / 2 + rad, a0: -Math.PI / 2, a1: 0 },
+        { cx: w / 2 - rad, cy: h / 2 - rad, a0: 0, a1: Math.PI / 2 },
+        { cx: -w / 2 + rad, cy: h / 2 - rad, a0: Math.PI / 2, a1: Math.PI },
+        { cx: -w / 2 + rad, cy: -h / 2 + rad, a0: Math.PI, a1: Math.PI * 1.5 }
+      ];
+      corners.forEach((c) => {
+        for (let i = 0; i <= segs; i++) {
+          const a = c.a0 + (c.a1 - c.a0) * (i / segs);
+          pts.push({ x: c.cx + Math.cos(a) * rad, y: c.cy + Math.sin(a) * rad });
+        }
+      });
+      return pts;
+    }
+
+    function resampleUniformClosed(pts, count) {
+      const segLens = [];
+      let total = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const l = Math.hypot(b.x - a.x, b.y - a.y);
+        segLens.push(l);
+        total += l;
+      }
+      const out = [];
+      const step = total / count;
+      let segIdx = 0, acc = 0;
+      for (let k = 0; k < count; k++) {
+        const target = k * step;
+        while (segIdx < pts.length - 1 && acc + segLens[segIdx] < target) {
+          acc += segLens[segIdx];
+          segIdx++;
+        }
+        const a = pts[segIdx], b = pts[(segIdx + 1) % pts.length];
+        const len = Math.max(1e-6, segLens[segIdx]);
+        const t = Math.max(0, Math.min(1, (target - acc) / len));
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      }
+      return out;
+    }
+
+    function applyWaveModulation(basePts, lobes, amp, power = 0.75, inward = false) {
+      const N = basePts.length;
+      const out = [];
+      for (let i = 0; i < N; i++) {
+        const prev = basePts[(i - 1 + N) % N];
+        const next = basePts[(i + 1) % N];
+        const tx = next.x - prev.x, ty = next.y - prev.y;
+        const tl = Math.hypot(tx, ty) || 1;
+        const nx = ty / tl, ny = -tx / tl;
+        const wave = Math.pow(0.5 + 0.5 * Math.cos(lobes * 2 * Math.PI * (i / N)), power);
+        const offset = inward ? (-amp * (1 - wave)) : (amp * wave);
+        out.push({ x: basePts[i].x + nx * offset, y: basePts[i].y + ny * offset });
+      }
+      return out;
+    }
+
+    function getOuterPolygon(style, w, h) {
+      if (style === 'scallop') {
+        const core = resampleUniformClosed(createRoundedRectPts(w - 4.4, h - 4.4, 10, 12), 260);
+        const lobes = Math.max(18, Math.round((2 * (w + h)) / 12.5));
+        return applyWaveModulation(core, lobes, 2.3, 0.72, false);
+      }
+
+      if (style === 'cloud') {
+        const core = resampleUniformClosed(createRoundedRectPts(w - 7.0, h - 7.0, 14, 12), 240);
+        return applyWaveModulation(core, 14, 3.6, 0.65, false);
+      }
+
+      if (style === 'stamp') {
+        const core = resampleUniformClosed(createRoundedRectPts(w, h, 3.0, 6), 300);
+        const teeth = Math.max(24, Math.round((2 * (w + h)) / 8.5));
+        return applyWaveModulation(core, teeth, 1.85, 1.35, true);
+      }
+
+      if (style === 'arch') {
+        const archR = Math.min(w / 2, h * 0.44);
+        const archCY = h / 2 - archR;
+        const rBot = 6.0;
+        const pts = [];
+        for (let i = 0; i <= 10; i++) {
+          const a = Math.PI + (Math.PI / 2) * (i / 10);
+          pts.push({ x: -w / 2 + rBot + Math.cos(a) * rBot, y: -h / 2 + rBot + Math.sin(a) * rBot });
+        }
+        for (let i = 0; i <= 10; i++) {
+          const a = -Math.PI / 2 + (Math.PI / 2) * (i / 10);
+          pts.push({ x: w / 2 - rBot + Math.cos(a) * rBot, y: -h / 2 + rBot + Math.sin(a) * rBot });
+        }
+        for (let i = 0; i <= 48; i++) {
+          const a = Math.PI * (i / 48);
+          pts.push({ x: Math.cos(a) * archR, y: archCY + Math.sin(a) * archR });
+        }
+        return pts;
+      }
+
+      return createRoundedRectPts(w, h, style === 'film' ? 3.5 : 5.5, 10);
+    }
+
+    function ptsToShape(pts) {
+      const s = new THREE.Shape();
+      s.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) s.lineTo(pts[i].x, pts[i].y);
+      s.closePath();
+      return s;
+    }
+
+    function cutTopSlotFromPolygon(pts, halfSlotW, bottomY) {
+      const N = pts.length;
+      const isInside = (p) => (p.x > -halfSlotW && p.x < halfSlotW && p.y > bottomY);
+
+      let startIdx = 0;
+      for (let i = 0; i < N; i++) {
+        if (pts[i].y < bottomY - 1) { startIdx = i; break; }
+      }
+
+      const out = [];
+      let inSlot = false;
+
+      for (let step = 0; step < N; step++) {
+        const a = pts[(startIdx + step) % N];
+        const b = pts[(startIdx + step + 1) % N];
+        const inA = isInside(a);
+        const inB = isInside(b);
+
+        if (!inA) out.push(a);
+
+        if (!inA && inB && !inSlot) {
+          inSlot = true;
+          const dx = b.x - a.x;
+          const t = Math.abs(dx) > 1e-6 ? (halfSlotW - a.x) / dx : 0.5;
+          const yHit = a.y + (b.y - a.y) * Math.max(0, Math.min(1, t));
+          out.push({ x: halfSlotW, y: yHit });
+          out.push({ x: halfSlotW, y: bottomY });
+          out.push({ x: -halfSlotW, y: bottomY });
+        } else if (inA && !inB && inSlot) {
+          inSlot = false;
+          const dx = b.x - a.x;
+          const t = Math.abs(dx) > 1e-6 ? (-halfSlotW - a.x) / dx : 0.5;
+          const yHit = a.y + (b.y - a.y) * Math.max(0, Math.min(1, t));
+          out.push({ x: -halfSlotW, y: yHit });
+        }
+      }
+      return out;
+    }
+
+    function createRoundedRectShape(w, h, r, cx = 0, cy = 0) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+
+    function createRoundedRectHole(w, h, r, cx = 0, cy = 0) {
+      const p = new THREE.Path();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      p.moveTo(x + rad, y);
+      p.quadraticCurveTo(x, y, x, y + rad);
+      p.lineTo(x, y + h - rad);
+      p.quadraticCurveTo(x, y + h, x + rad, y + h);
+      p.lineTo(x + w - rad, y + h);
+      p.quadraticCurveTo(x + w, y + h, x + w, y + h - rad);
+      p.lineTo(x + w, y + rad);
+      p.quadraticCurveTo(x + w, y, x + w - rad, y);
+      p.closePath();
+      return p;
+    }
+
+    // =========================================================================
+    // CRISP OPENTYPE VECTOR TEXT BUILDER
+    // =========================================================================
+    function polygonArea(pts) {
+      let a = 0;
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        a += p.x * q.y - q.x * p.y;
+      }
+      return a * 0.5;
+    }
+
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y;
+        const xj = poly[j].x, yj = poly[j].y;
+        const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+          (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function opentypePathToShapes(otPath) {
+      const contours = [];
+      let cur = null;
+      for (const cmd of otPath.commands) {
+        if (cmd.type === 'M') {
+          if (cur && cur.curves.length > 0) contours.push(cur);
+          cur = new THREE.Path();
+          cur.moveTo(cmd.x, -cmd.y);
+        } else if (!cur) continue;
+        else if (cmd.type === 'L') cur.lineTo(cmd.x, -cmd.y);
+        else if (cmd.type === 'Q') cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+        else if (cmd.type === 'C') cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+        else if (cmd.type === 'Z') {
+          cur.closePath();
+          if (cur.curves.length > 0) contours.push(cur);
+          cur = null;
+        }
+      }
+      if (cur && cur.curves.length > 0) { cur.closePath(); contours.push(cur); }
+      if (contours.length === 0) return [];
+
+      const sampled = contours.map((path) => {
+        const pts = path.getSpacedPoints(Math.min(60, Math.max(18, path.curves.length * 6)));
+        const area = polygonArea(pts);
+        return { path, pts, area, absArea: Math.abs(area) };
+      }).filter((c) => c.absArea > 0.03);
+
+      const classified = sampled.map((c, idx) => {
+        let depth = 0, parentIdx = -1, parentArea = Infinity;
+        const pt = c.pts[0];
+        for (let j = 0; j < sampled.length; j++) {
+          if (j === idx || sampled[j].absArea <= c.absArea) continue;
+          if (pointInPoly(pt, sampled[j].pts)) {
+            depth++;
+            if (sampled[j].absArea < parentArea) { parentArea = sampled[j].absArea; parentIdx = j; }
+          }
+        }
+        return { ...c, depth, parentIdx };
+      });
+
+      const shapeMap = new Map();
+      const shapes = [];
+      classified.forEach((c, idx) => {
+        if (c.depth % 2 === 0) {
+          const shape = new THREE.Shape();
+          shape.curves = c.path.curves.slice();
+          shape.currentPoint.copy(c.path.currentPoint);
+          shapeMap.set(idx, shape);
+          shapes.push(shape);
+        }
+      });
+      classified.forEach((c) => {
+        if (c.depth % 2 === 1 && shapeMap.has(c.parentIdx)) shapeMap.get(c.parentIdx).holes.push(c.path);
+      });
+      return shapes;
+    }
+
+    function buildVectorTextGroup(font, text, targetHeightMM, maxWidthMM, depthMM, mat) {
+      if (!font || !text) return null;
+      const sample = font.getPath('H', 0, 0, 100);
+      const sbb = sample.getBoundingBox();
+      let fontSize = (targetHeightMM / Math.max(28, sbb.y2 - sbb.y1)) * 100;
+
+      const testPath = font.getPath(text, 0, 0, fontSize);
+      const tbb = testPath.getBoundingBox();
+      const rawW = Math.max(1, tbb.x2 - tbb.x1);
+      if (rawW > maxWidthMM) fontSize *= (maxWidthMM / rawW);
+
+      const g = new THREE.Group();
+      const otGlyphs = font.stringToGlyphs(text);
+      let cursorX = 0;
+      for (let i = 0; i < otGlyphs.length; i++) {
+        const gl = otGlyphs[i];
+        if (i > 0) cursorX += (font.getKerningValue(otGlyphs[i - 1], gl) / font.unitsPerEm) * fontSize;
+        const pth = gl.getPath(cursorX, 0, fontSize);
+        const shapes = opentypePathToShapes(pth);
+        for (const sh of shapes) {
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: depthMM, bevelEnabled: false, curveSegments: 16 });
+          g.add(new THREE.Mesh(geo, mat));
+        }
+        cursorX += ((gl.advanceWidth || 0) / font.unitsPerEm) * fontSize;
+      }
+
+      const box = new THREE.Box3().setFromObject(g);
+      if (box.isEmpty()) return null;
+      const c = new THREE.Vector3();
+      const sz = new THREE.Vector3();
+      box.getCenter(c);
+      box.getSize(sz);
+      g.children.forEach((m) => { m.position.x -= c.x; m.position.y -= c.y; });
+      return { group: g, width: sz.x, height: sz.y };
+    }
+
+    // =========================================================================
+    // AESTHETIC 3D TOP EMBELLISHMENTS
+    // =========================================================================
+    function makeSparkleShape(r) {
+      const s = new THREE.Shape();
+      const ri = r * 0.28;
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : ri;
+        const a = (i / 8) * Math.PI * 2;
+        const x = Math.cos(a) * rad, y = Math.sin(a) * rad;
+        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+      }
+      s.closePath();
+      return s;
+    }
+
+    function makeMiniHeartShape(r) {
+      const s = new THREE.Shape();
+      for (let i = 0; i < 36; i++) {
+        const t = (i / 36) * Math.PI * 2;
+        const x = (16 * Math.pow(Math.sin(t), 3)) / 16 * r;
+        const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * r;
+        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+      }
+      s.closePath();
+      return s;
+    }
+
+    function makeLeafShape(len, wid) {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0);
+      s.quadraticCurveTo(len * 0.45, wid, len, 0);
+      s.quadraticCurveTo(len * 0.45, -wid, 0, 0);
+      s.closePath();
+      return s;
+    }
+
+    function addAestheticTopDetails(target, p, winW, winH, winY, zSurface, mat) {
+      const trimH = 1.4;
+      const zOverlap = zSurface - 0.25;
+
+      const rimThick = 2.0;
+      const outerRim = createRoundedRectShape(winW + rimThick * 2, winH + rimThick * 2, 4.2, 0, winY);
+      outerRim.holes.push(createRoundedRectHole(winW - 0.2, winH - 0.2, 3.0, 0, winY));
+      const rimMesh = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(outerRim, { depth: trimH, bevelEnabled: false, curveSegments: 20 }),
+        mat
+      );
+      rimMesh.position.z = zOverlap;
+      target.add(rimMesh);
+
+      const topY = winY + winH / 2;
+      const botY = winY - winH / 2;
+      const halfW = winW / 2;
+
+      if (p.topAccent === 'pearls') {
+        const ringW = winW + 7.2;
+        const ringH = winH + 7.2;
+        const perimPts = resampleUniformClosed(createRoundedRectPts(ringW, ringH, 5.5, 8), 34);
+        const beadGeo = new THREE.SphereGeometry(1.45, 14, 10);
+        beadGeo.scale(1, 1, 0.72);
+        perimPts.forEach((pt) => {
+          if (Math.abs(pt.x) < p.magWidth * 0.45 && pt.y + winY < p.magHeight * 0.44 && pt.y + winY > -p.magHeight * 0.46) {
+            const b = new THREE.Mesh(beadGeo, mat);
+            b.position.set(pt.x, pt.y + winY, zSurface + 0.35);
+            target.add(b);
+          }
+        });
+      } else if (p.topAccent === 'botanical') {
+        const addSprig = (cx, cy, baseAngle, mirror) => {
+          const leafGeo = new THREE.ExtrudeGeometry(makeLeafShape(7.2, 2.5), { depth: trimH, bevelEnabled: false, curveSegments: 14 });
+          [-0.55, 0, 0.55].forEach((da, idx) => {
+            const lm = new THREE.Mesh(leafGeo, mat);
+            lm.position.set(cx, cy, zOverlap);
+            lm.rotation.z = baseAngle + da * (mirror ? -1 : 1);
+            const sc = idx === 1 ? 1.08 : 0.85;
+            lm.scale.set(sc, sc, 1);
+            target.add(lm);
+          });
+        };
+        const cornerX = Math.min(halfW + 2.8, p.magWidth * 0.38);
+        const cornerTopY = Math.min(topY + 2.6, p.magHeight * 0.37);
+        addSprig(-cornerX, cornerTopY, -Math.PI * 0.25, false);
+        addSprig(cornerX, cornerTopY, Math.PI * 1.25, true);
+
+        const botLeafY = Math.max(-p.magHeight * 0.40, botY - 8.5);
+        addSprig(-Math.min(halfW, p.magWidth * 0.38), botLeafY, Math.PI * 0.18, false);
+        addSprig(Math.min(halfW, p.magWidth * 0.38), botLeafY, Math.PI * 0.82, true);
+      } else if (p.topAccent === 'sparkles') {
+        const spBig = new THREE.ExtrudeGeometry(makeSparkleShape(4.4), { depth: trimH, bevelEnabled: false });
+        const spSm = new THREE.ExtrudeGeometry(makeSparkleShape(2.8), { depth: trimH, bevelEnabled: false });
+        const htGeo = new THREE.ExtrudeGeometry(makeMiniHeartShape(3.2), { depth: trimH, bevelEnabled: false });
+
+        const cx = Math.min(halfW + 3.0, p.magWidth * 0.40);
+        const cyTop = Math.min(topY + 3.0, p.magHeight * 0.38);
+        const cyBot = Math.max(-p.magHeight * 0.41, botY - 8.5);
+
+        [
+          { geo: spBig, x: -cx, y: cyTop },
+          { geo: spSm,  x: -cx + 5.5, y: cyTop + 2.5 },
+          { geo: spBig, x: cx, y: cyTop },
+          { geo: htGeo, x: -cx + 1.0, y: cyBot },
+          { geo: htGeo, x: cx - 1.0, y: cyBot }
+        ].forEach((it) => {
+          const m = new THREE.Mesh(it.geo, mat);
+          m.position.set(it.x, it.y, zOverlap);
+          target.add(m);
+        });
+      } else if (p.topAccent === 'sunburst') {
+        const rayCount = 9;
+        const crownY = topY + 2.2;
+        const maxReach = Math.max(4.5, (p.magHeight / 2 - crownY) - 3.0);
+        for (let i = 0; i < rayCount; i++) {
+          const frac = i / (rayCount - 1);
+          const angle = Math.PI * (0.14 + 0.72 * frac);
+          const rayLen = Math.min(maxReach, (i % 2 === 0 ? 9.0 : 6.2));
+          const rayW = i % 2 === 0 ? 1.8 : 1.3;
+          const rayShape = createRoundedRectShape(rayLen, rayW, rayW / 2, rayLen / 2, 0);
+          const rm = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(rayShape, { depth: trimH, bevelEnabled: false }),
+            mat
+          );
+          rm.position.set(Math.cos(angle) * 4.5, crownY + Math.sin(angle) * 1.0, zOverlap);
+          rm.rotation.z = angle;
+          target.add(rm);
+        }
+        const dotGeo = new THREE.CylinderGeometry(1.6, 1.6, trimH, 16);
+        dotGeo.rotateX(Math.PI / 2);
+        [-1, 1].forEach((dir) => {
+          const d = new THREE.Mesh(dotGeo, mat);
+          d.position.set(dir * Math.min(halfW - 1, p.magWidth * 0.37), Math.max(-p.magHeight * 0.40, botY - 8.5), zOverlap + trimH / 2);
+          target.add(d);
+        });
+      } else {
+        const outerM = createRoundedRectShape(winW + 8.8, winH + 8.8, 5.8, 0, winY);
+        outerM.holes.push(createRoundedRectHole(winW + 5.8, winH + 5.8, 4.5, 0, winY));
+        const mm = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(outerM, { depth: trimH * 0.85, bevelEnabled: false, curveSegments: 20 }),
+          mat
+        );
+        mm.position.z = zOverlap;
+        target.add(mm);
+      }
+    }
+
+    // =========================================================================
+    // TYPE 2A: 3D THEMED CENTERPIECE MOTIFS
+    // =========================================================================
+    function buildCenterpieceMotif(motif, size, zStart, depth, mat) {
+      const g = new THREE.Group();
+      const ex = (shape, d = depth, zOff = 0, m = mat) => {
+        const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: false, curveSegments: 24 }), m);
+        mesh.position.z = zStart + zOff;
+        g.add(mesh);
+        return mesh;
+      };
+
+      const s = size / 44;
+
+      if (motif === 'elephant') {
+        const body = new THREE.Shape();
+        body.absellipse(-4 * s, -3 * s, 13 * s, 10.5 * s, 0, Math.PI * 2, false, 0);
+        ex(body);
+        const head = new THREE.Shape();
+        head.absarc(8.5 * s, 3 * s, 9 * s, 0, Math.PI * 2, false);
+        ex(head);
+        const ear = new THREE.Shape();
+        ear.absellipse(2.5 * s, 3.5 * s, 5.8 * s, 8.2 * s, 0, Math.PI * 2, false, -0.2);
+        ex(ear, depth + 0.6);
+        const trunk = new THREE.Shape();
+        trunk.moveTo(14 * s, 4 * s);
+        trunk.quadraticCurveTo(21 * s, 4 * s, 21.5 * s, 11.5 * s);
+        trunk.quadraticCurveTo(19 * s, 13 * s, 17.5 * s, 10.5 * s);
+        trunk.quadraticCurveTo(17.5 * s, 1 * s, 13 * s, -1.5 * s);
+        trunk.closePath();
+        ex(trunk);
+        ex(createRoundedRectShape(6.8 * s, 11 * s, 2 * s, -10 * s, -11.5 * s));
+        ex(createRoundedRectShape(6.8 * s, 11 * s, 2 * s, 3.5 * s, -11.5 * s));
+        const hm = ex(makeMiniHeartShape(4.2 * s), depth + 0.5);
+        hm.position.set(17 * s, 16 * s, zStart);
+      } else if (motif === 'sunwaves') {
+        const sun = new THREE.Shape();
+        sun.absarc(0, -1 * s, 9.5 * s, 0, Math.PI, false);
+        sun.closePath();
+        ex(sun, depth + 0.4);
+        for (let i = 0; i < 7; i++) {
+          const a = Math.PI * (0.08 + 0.84 * (i / 6));
+          const rShape = createRoundedRectShape(6.5 * s, 2.1 * s, 1.0 * s, 0, 0);
+          const rm = ex(rShape);
+          rm.position.set(Math.cos(a) * 14.5 * s, -1 * s + Math.sin(a) * 14.5 * s, zStart);
+          rm.rotation.z = a;
+        }
+        [-5.5, -10.5, -15.5].forEach((wy, idx) => {
+          const wShape = new THREE.Shape();
+          const hw = (18 - idx * 2.2) * s;
+          wShape.moveTo(-hw, wy * s);
+          wShape.bezierCurveTo(-hw * 0.4, (wy + 3.2) * s, hw * 0.4, (wy - 3.2) * s, hw, wy * s);
+          wShape.lineTo(hw, (wy - 2.6) * s);
+          wShape.bezierCurveTo(hw * 0.4, (wy - 5.8) * s, -hw * 0.4, (wy + 0.6) * s, -hw, (wy - 2.6) * s);
+          wShape.closePath();
+          ex(wShape, depth + (idx === 0 ? 0.35 : 0));
+        });
+      } else if (motif === 'hearts') {
+        const h1 = ex(makeMiniHeartShape(13.5 * s), depth);
+        h1.position.set(-5.5 * s, 1 * s, zStart);
+        h1.rotation.z = 0.22;
+        const h2 = ex(makeMiniHeartShape(11 * s), depth + 0.65);
+        h2.position.set(7.5 * s, -3 * s, zStart);
+        h2.rotation.z = -0.24;
+      } else if (motif === 'home') {
+        const roof = new THREE.Shape();
+        roof.moveTo(-18 * s, 1 * s);
+        roof.lineTo(0, 16 * s);
+        roof.lineTo(18 * s, 1 * s);
+        roof.lineTo(13.5 * s, 1 * s);
+        roof.lineTo(0, 11.8 * s);
+        roof.lineTo(-13.5 * s, 1 * s);
+        roof.closePath();
+        ex(roof, depth + 0.5);
+        const house = createRoundedRectShape(24 * s, 17 * s, 2 * s, 0, -7 * s);
+        house.holes.push(createRoundedRectHole(6.5 * s, 9.5 * s, 3.0 * s, 0, -10.5 * s));
+        ex(house);
+        const hh = ex(makeMiniHeartShape(4.4 * s), depth + 0.4);
+        hh.position.set(0, 3.5 * s, zStart);
+      } else if (motif === 'coffee') {
+        ex(createRoundedRectShape(20 * s, 16 * s, 4.5 * s, -2 * s, -6 * s));
+        const handle = new THREE.Shape();
+        handle.absarc(8.5 * s, -5 * s, 5.5 * s, -Math.PI / 2, Math.PI / 2, false);
+        handle.absarc(8.5 * s, -5 * s, 2.8 * s, Math.PI / 2, -Math.PI / 2, true);
+        handle.closePath();
+        ex(handle);
+        [-7, -2, 3].forEach((sx) => {
+          ex(createRoundedRectShape(2.2 * s, 9 * s, 1.1 * s, sx * s, 9.5 * s), depth + 0.3);
+        });
+      } else if (motif === 'paw') {
+        const pad = new THREE.Shape();
+        pad.absellipse(0, -6 * s, 10.5 * s, 8.2 * s, 0, Math.PI * 2, false, 0);
+        ex(pad, depth + 0.3);
+        [[-12, 4, 4.5], [-4.5, 11.5, 4.8], [4.5, 11.5, 4.8], [12, 4, 4.5]].forEach(([tx, ty, tr]) => {
+          const toe = new THREE.Shape();
+          toe.absarc(tx * s, ty * s, tr * s, 0, Math.PI * 2, false);
+          ex(toe);
+        });
+      } else if (motif === 'mountain') {
+        const m1 = new THREE.Shape();
+        m1.moveTo(-19 * s, -13 * s);
+        m1.lineTo(-5 * s, 11 * s);
+        m1.lineTo(7 * s, -13 * s);
+        m1.closePath();
+        ex(m1, depth + 0.4);
+        const m2 = new THREE.Shape();
+        m2.moveTo(-2 * s, -13 * s);
+        m2.lineTo(10 * s, 6 * s);
+        m2.lineTo(20 * s, -13 * s);
+        m2.closePath();
+        ex(m2);
+        const sun = new THREE.Shape();
+        sun.absarc(10 * s, 13 * s, 4.8 * s, 0, Math.PI * 2, false);
+        ex(sun, depth + 0.5);
+      } else if (motif === 'crown') {
+        const cr = new THREE.Shape();
+        cr.moveTo(-16 * s, -10 * s);
+        cr.lineTo(16 * s, -10 * s);
+        cr.lineTo(18 * s, 8 * s);
+        cr.lineTo(8 * s, -1 * s);
+        cr.lineTo(0, 13 * s);
+        cr.lineTo(-8 * s, -1 * s);
+        cr.lineTo(-18 * s, 8 * s);
+        cr.closePath();
+        ex(cr, depth + 0.3);
+        [[-18, 9.5], [0, 14.5], [18, 9.5]].forEach(([jx, jy]) => {
+          const j = new THREE.Shape();
+          j.absarc(jx * s, jy * s, 2.4 * s, 0, Math.PI * 2, false);
+          ex(j, depth + 0.6);
+        });
+      } else if (motif === 'flower') {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const pt = new THREE.Shape();
+          pt.absellipse(Math.cos(a) * 9.5 * s, Math.sin(a) * 9.5 * s, 7.2 * s, 5.2 * s, 0, Math.PI * 2, false, a);
+          ex(pt);
+        }
+        const ctr = new THREE.Shape();
+        ctr.absarc(0, 0, 5.8 * s, 0, Math.PI * 2, false);
+        ex(ctr, depth + 0.75);
+      }
+      return g;
+    }
+
+    // =========================================================================
+    // TYPE 2B: WATERTIGHT PHOTO-TO-3D RELIEF TOP COVER MESH
+    // =========================================================================
+    function buildPhotoReliefMesh(imgSource, wMM, hMM, zBase, reliefDepth, contrast, invert, lookMode, accentColorHex) {
+      const cols = 112;
+      const rows = Math.max(64, Math.round(cols * (hMM / wMM)));
+
+      const c = document.createElement('canvas');
+      c.width = cols + 1;
+      c.height = rows + 1;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const srcW = imgSource.width, srcH = imgSource.height;
+      const srcAsp = srcW / srcH, dstAsp = c.width / c.height;
+      let sx = 0, sy = 0, sw = srcW, sh = srcH;
+      if (srcAsp > dstAsp) { sw = srcH * dstAsp; sx = (srcW - sw) / 2; }
+      else { sh = srcW / dstAsp; sy = (srcH - sh) / 2; }
+      ctx.drawImage(imgSource, sx, sy, sw, sh, 0, 0, c.width, c.height);
+
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+      const W1 = cols + 1, H1 = rows + 1;
+      const heights = new Float32Array(W1 * H1);
+
+      for (let iy = 0; iy <= rows; iy++) {
+        const imgY = rows - iy;
+        for (let ix = 0; ix <= cols; ix++) {
+          const idx = (imgY * W1 + ix) * 4;
+          let lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+          lum = Math.max(0, Math.min(1, (lum - 0.5) * contrast + 0.5));
+          const hNorm = invert ? (1 - lum) : lum;
+          const ex = Math.min(ix, cols - ix) / 3;
+          const ey = Math.min(iy, rows - iy) / 3;
+          const edgeFade = Math.min(1, ex, ey);
+          heights[iy * W1 + ix] = 0.35 + hNorm * reliefDepth * (0.25 + 0.75 * edgeFade);
+        }
+      }
+
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+      const topVertCount = W1 * H1;
+
+      for (let iy = 0; iy <= rows; iy++) {
+        const v = iy / rows;
+        const y = (v - 0.5) * hMM;
+        for (let ix = 0; ix <= cols; ix++) {
+          const u = ix / cols;
+          const x = (u - 0.5) * wMM;
+          positions.push(x, y, zBase + heights[iy * W1 + ix]);
+          uvs.push(u, v);
+        }
+      }
+
+      const zBot = zBase - 0.25;
+      for (let iy = 0; iy <= rows; iy++) {
+        const v = iy / rows;
+        const y = (v - 0.5) * hMM;
+        for (let ix = 0; ix <= cols; ix++) {
+          const u = ix / cols;
+          const x = (u - 0.5) * wMM;
+          positions.push(x, y, zBot);
+          uvs.push(u, v);
+        }
+      }
+
+      for (let iy = 0; iy < rows; iy++) {
+        for (let ix = 0; ix < cols; ix++) {
+          const a = iy * W1 + ix;
+          const b = a + 1;
+          const cIdx = (iy + 1) * W1 + ix + 1;
+          const d = (iy + 1) * W1 + ix;
+          indices.push(a, b, cIdx, a, cIdx, d);
+
+          const ba = topVertCount + a, bb = topVertCount + b, bc = topVertCount + cIdx, bd = topVertCount + d;
+          indices.push(ba, bc, bb, ba, bd, bc);
+        }
+      }
+
+      for (let ix = 0; ix < cols; ix++) {
+        const T0 = ix, T1 = ix + 1;
+        const B0 = topVertCount + T0, B1 = topVertCount + T1;
+        indices.push(B0, B1, T1, B0, T1, T0);
+      }
+      for (let ix = 0; ix < cols; ix++) {
+        const T0 = rows * W1 + ix, T1 = T0 + 1;
+        const B0 = topVertCount + T0, B1 = topVertCount + T1;
+        indices.push(B0, T1, B1, B0, T0, T1);
+      }
+      for (let iy = 0; iy < rows; iy++) {
+        const T0 = iy * W1 + cols, T1 = (iy + 1) * W1 + cols;
+        const B0 = topVertCount + T0, B1 = topVertCount + T1;
+        indices.push(B0, B1, T1, B0, T1, T0);
+      }
+      for (let iy = 0; iy < rows; iy++) {
+        const T0 = iy * W1, T1 = (iy + 1) * W1;
+        const B0 = topVertCount + T0, B1 = topVertCount + T1;
+        indices.push(B0, T1, B1, B0, T0, T1);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+
+      const reliefTex = new THREE.Texture(c);
+      reliefTex.colorSpace = THREE.SRGBColorSpace;
+      reliefTex.needsUpdate = true;
+
+      const mat = lookMode === 'photo'
+        ? new THREE.MeshStandardMaterial({ map: reliefTex, roughness: 0.42, metalness: 0.04 })
+        : new THREE.MeshStandardMaterial({ color: accentColorHex, roughness: 0.44, metalness: 0.05 });
+
+      return new THREE.Mesh(geo, mat);
+    }
+
+    // =========================================================================
+    // MAIN FRIDGE MAGNET BUILDER (14mm Default Recess + Both Magnet Types)
+    // =========================================================================
+    function parseMagnetHole(spec) {
+      if (spec === 'none') return { r: 0, depth: 0, dia: 0 };
+      const [dStr, hStr] = spec.split('x');
+      const holeDia = parseFloat(dStr) + 0.3; // +0.3mm FDM print clearance
+      return {
+        r: holeDia / 2,
+        dia: holeDia,
+        depth: parseFloat(hStr) + 0.25        // +0.25mm flush seating
+      };
+    }
+
+    function buildMagnet(p, font) {
+      const bGroup = new THREE.Group();
+      const fGroup = new THREE.Group();
+      const exGroup = new THREE.Group();
+
+      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.44, metalness: 0.05 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: p.accentColor, roughness: 0.36, metalness: 0.06 });
+
+      const W = p.magWidth;
+      const H = p.magHeight;
+      const outerPts = getOuterPolygon(p.frameStyle, W, H);
+      const magHole = parseMagnetHole(p.magnetSpec);
+
+      // 1. Backplate with Exact Recessed Round Magnet Pockets (Z = 0 .. backT)
+      const backT = magHole.depth > 0 ? Math.max(3.2, magHole.depth + 1.0) : 3.0;
+      const magCoords = [];
+      if (magHole.r > 0) {
+        if (p.magCount === '2') {
+          const offsetX = Math.min(W * 0.25, W / 2 - magHole.r - 7.5);
+          if (offsetX > magHole.r + 3) {
+            magCoords.push({ x: -offsetX, y: 0 }, { x: offsetX, y: 0 });
+          } else {
+            magCoords.push({ x: 0, y: 0 });
+          }
+        } else {
+          magCoords.push({ x: 0, y: 0 });
+        }
+      }
+      lastPocketInfo = { dia: magHole.dia, depth: magHole.depth, count: magCoords.length };
+
+      if (magHole.r > 0 && magCoords.length > 0) {
+        const pocketShape = ptsToShape(outerPts);
+        magCoords.forEach((mc) => {
+          const hole = new THREE.Path();
+          hole.absarc(mc.x, mc.y, magHole.r, 0, Math.PI * 2, true);
+          pocketShape.holes.push(hole);
+        });
+        bGroup.add(new THREE.Mesh(
+          new THREE.ExtrudeGeometry(pocketShape, { depth: magHole.depth + 0.05, bevelEnabled: false, curveSegments: 32 }),
+          baseMat
+        ));
+
+        const solidBackShape = ptsToShape(outerPts);
+        const capMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(solidBackShape, { depth: backT - magHole.depth, bevelEnabled: false, curveSegments: 24 }),
+          baseMat
+        );
+        capMesh.position.z = magHole.depth;
+        bGroup.add(capMesh);
+
+        // Preview-only metallic 14mm disc inside pocket
+        const neoMat = new THREE.MeshStandardMaterial({ color: 0xcbd2da, metalness: 0.9, roughness: 0.18 });
+        magCoords.forEach((mc) => {
+          const disc = new THREE.Mesh(new THREE.CylinderGeometry(magHole.r - 0.18, magHole.r - 0.18, magHole.depth - 0.2, 36), neoMat);
+          disc.rotation.x = Math.PI / 2;
+          disc.position.set(mc.x, mc.y, magHole.depth / 2);
+          exGroup.add(disc);
+        });
+      } else {
+        bGroup.add(new THREE.Mesh(
+          new THREE.ExtrudeGeometry(ptsToShape(outerPts), { depth: backT, bevelEnabled: false, curveSegments: 24 }),
+          baseMat
+        ));
+      }
+
+      const hasName = p.nameText.length > 0 || p.subText.length > 0;
+      const chinH = p.frameStyle === 'polaroid'
+        ? (hasName ? 22 : 17)
+        : (hasName ? 18 : 11);
+      const topHeadH = p.frameStyle === 'arch'
+        ? Math.max(17, W * 0.24)
+        : (p.topAccent === 'sunburst' ? 16 : 12);
+      const sideMargin = p.frameStyle === 'film' ? 10.5 : (p.frameStyle === 'cloud' ? 11.5 : 9.5);
+
+      const winW = Math.max(28, W - sideMargin * 2);
+      const winH = Math.max(26, H - chinH - topHeadH);
+      const winY = (-H / 2 + chinH + (H / 2 - topHeadH)) / 2;
+
+      const addFilmSprockets = (shape) => {
+        if (p.frameStyle !== 'film') return;
+        const railX = W / 2 - 4.6;
+        const count = 6;
+        const span = H - 16;
+        for (let i = 0; i < count; i++) {
+          const sy = -span / 2 + (span / (count - 1)) * i;
+          shape.holes.push(createRoundedRectHole(3.0, 4.2, 0.9, -railX, sy));
+          shape.holes.push(createRoundedRectHole(3.0, 4.2, 0.9, railX, sy));
+        }
+      };
+
+      const addRaisedName = (target, zSurface, centerY, maxW, bigMode = false) => {
+        if (!font || !hasName) return;
+        const textDepth = 1.6;
+        const zPos = zSurface - 0.2;
+        if (p.nameText && p.subText) {
+          const t1 = buildVectorTextGroup(font, p.nameText, bigMode ? 12.5 : 7.2, maxW, textDepth, accentMat);
+          const t2 = buildVectorTextGroup(font, p.subText, bigMode ? 6.5 : 4.2, maxW, textDepth * 0.9, accentMat);
+          if (t1) { t1.group.position.set(0, centerY + (bigMode ? 4.8 : 2.6), zPos); target.add(t1.group); }
+          if (t2) { t2.group.position.set(0, centerY - (bigMode ? 6.0 : 3.6), zPos); target.add(t2.group); }
+        } else {
+          const txt = p.nameText || p.subText;
+          const t1 = buildVectorTextGroup(font, txt, bigMode ? 14.0 : 8.2, maxW, textDepth, accentMat);
+          if (t1) { t1.group.position.set(0, centerY, zPos); target.add(t1.group); }
+        }
+      };
+
+      const nameChinCenterY = -H / 2 + chinH * 0.52;
+      const maxNameW = Math.max(30, W - (p.frameStyle === 'film' ? 22 : 16));
+
+      // =======================================================================
+      // TYPE 1: REMOVABLE SLIDE-IN PHOTO FRAME MAGNET
+      // =======================================================================
+      if (p.magType === 'removable') {
+        const slotGap = 1.8;
+        const frontT = 2.2;
+        const lip = 2.2;
+        const cavW = Math.min(W - 8.5, winW + lip * 2);
+        const cavBotY = winY - winH / 2 - lip;
+
+        lastPhotoCut = {
+          w: Math.round(cavW - 1.0),
+          h: Math.round((winH + lip * 2) - 0.5)
+        };
+        lastZSwap = backT + slotGap + frontT;
+
+        const uSpacerPts = cutTopSlotFromPolygon(outerPts, cavW / 2, cavBotY);
+        const uSpacerMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(ptsToShape(uSpacerPts), { depth: slotGap + 0.06, bevelEnabled: false, curveSegments: 20 }),
+          baseMat
+        );
+        uSpacerMesh.position.z = backT - 0.03;
+        bGroup.add(uSpacerMesh);
+
+        const frontShape = ptsToShape(outerPts);
+        frontShape.holes.push(createRoundedRectHole(winW, winH, 3.0, 0, winY));
+        addFilmSprockets(frontShape);
+
+        const frontMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(frontShape, { depth: frontT, bevelEnabled: false, curveSegments: 24 }),
+          baseMat
+        );
+        fGroup.add(frontMesh);
+
+        addAestheticTopDetails(fGroup, p, winW, winH, winY, frontT, accentMat);
+        addRaisedName(fGroup, frontT, nameChinCenterY, maxNameW, false);
+
+        fGroup.position.z = backT + slotGap;
+
+        const photoW = cavW - 1.2;
+        const photoH = winH + lip * 1.8;
+        const photoGeo = new THREE.BoxGeometry(photoW, photoH, 0.55);
+        const photoEdgeMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.6 });
+        const photoFaceMat = new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.25, metalness: 0.02 });
+        const photoCard = new THREE.Mesh(photoGeo, [
+          photoEdgeMat, photoEdgeMat, photoEdgeMat, photoEdgeMat, photoFaceMat, photoEdgeMat
+        ]);
+        photoCard.position.set(0, viewState === 'slide' ? (winY + photoH * 0.52) : winY, backT + slotGap * 0.5);
+        exGroup.add(photoCard);
+
+      } else {
+        // =====================================================================
+        // TYPE 2: AESTHETIC THEMED OR PHOTO-TO-3D RELIEF TOP COVER MAGNET
+        // =====================================================================
+        const topBaseZ = backT;
+
+        if (p.frameStyle === 'film') {
+          const filmTop = ptsToShape(outerPts);
+          addFilmSprockets(filmTop);
+          const fm = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(filmTop, { depth: 1.2, bevelEnabled: false, curveSegments: 20 }),
+            baseMat
+          );
+          fm.position.z = topBaseZ - 0.1;
+          bGroup.add(fm);
+        }
+
+        const surfaceZ = p.frameStyle === 'film' ? topBaseZ + 1.1 : topBaseZ;
+        lastZSwap = surfaceZ;
+
+        addAestheticTopDetails(bGroup, p, winW, winH, winY, surfaceZ, accentMat);
+
+        if (p.coverSub === 'relief') {
+          const src = uploadedImg || defaultSampleCanvas;
+          const reliefMesh = buildPhotoReliefMesh(
+            src,
+            winW - 0.4,
+            winH - 0.4,
+            surfaceZ,
+            p.reliefDepth,
+            p.reliefContrast,
+            p.invertRelief,
+            p.reliefLook,
+            p.accentColor
+          );
+          reliefMesh.position.set(0, winY, 0);
+          bGroup.add(reliefMesh);
+          addRaisedName(bGroup, surfaceZ, nameChinCenterY, maxNameW, false);
+        } else {
+          if (p.motif === 'none') {
+            addRaisedName(bGroup, surfaceZ, winY, winW - 6, true);
+          } else {
+            const motifSize = Math.min(winW, winH) * 0.78;
+            const motifGroup = buildCenterpieceMotif(p.motif, motifSize, surfaceZ - 0.2, 1.8, accentMat);
+            motifGroup.position.set(0, winY, 0);
+            bGroup.add(motifGroup);
+            addRaisedName(bGroup, surfaceZ, nameChinCenterY, maxNameW, false);
+          }
+        }
+      }
+
+      return { bGroup, fGroup, exGroup, totalZ: lastZSwap + 1.6 };
+    }
+
+    function getParams() {
+      return {
+        magType,
+        coverSub,
+        frameStyle,
+        motif: selectedMotif,
+        topAccent: document.getElementById('topAccent').value,
+        nameText: document.getElementById('nameText').value.trim(),
+        subText: document.getElementById('subText').value.trim(),
+        font: document.getElementById('fontSelect').value,
+        magWidth: parseFloat(document.getElementById('magWidth').value),
+        magHeight: parseFloat(document.getElementById('magHeight').value),
+        baseColor: document.getElementById('baseColor').value,
+        accentColor: document.getElementById('accentColor').value,
+        magnetSpec: document.getElementById('magnetSpec').value,
+        magCount: document.getElementById('magCount').value,
+        reliefDepth: parseFloat(document.getElementById('reliefDepth').value),
+        reliefContrast: parseFloat(document.getElementById('reliefContrast').value),
+        reliefLook: document.getElementById('reliefLook').value,
+        invertRelief: document.getElementById('invertRelief').checked
+      };
+    }
+
+    function updateUI() {
+      const isRemovable = magType === 'removable';
+      const isRelief = magType === 'cover' && coverSub === 'relief';
+      const isThemed = magType === 'cover' && coverSub === 'themed';
+
+      document.querySelectorAll('.type-card').forEach((b) => b.classList.toggle('active', b.dataset.type === magType));
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === coverSub));
+      document.querySelectorAll('.style-card').forEach((b) => b.classList.toggle('active', b.dataset.frame === frameStyle));
+      document.querySelectorAll('.motif-btn').forEach((b) => b.classList.toggle('active', b.dataset.motif === selectedMotif));
+
+      document.getElementById('coverSubModeWrap').classList.toggle('hidden', isRemovable);
+      document.getElementById('photoUploadWrap').classList.toggle('hidden', isThemed);
+      document.getElementById('removableHint').classList.toggle('hidden', !isRemovable);
+      document.getElementById('reliefControls').classList.toggle('hidden', !isRelief);
+      document.getElementById('motifWrap').classList.toggle('hidden', !isThemed);
+
+      document.getElementById('photoUploadLabel').textContent = isRemovable
+        ? 'Upload Photo to Preview Inside Removable Frame'
+        : 'Upload Photo / Logo to Sculpt Into 3D Magnet Cover';
+
+      document.getElementById('magCountRow').classList.toggle('hidden', document.getElementById('magnetSpec').value === 'none');
+      document.getElementById('slideBtn').classList.toggle('hidden', !isRemovable);
+      document.getElementById('photoSizeBadge').classList.toggle('hidden', !isRemovable);
+      document.getElementById('exportBackBtn').classList.toggle('hidden', !isRemovable);
+      document.getElementById('exportFrontBtn').classList.toggle('hidden', !isRemovable);
+
+      document.getElementById('mwVal').textContent = document.getElementById('magWidth').value;
+      document.getElementById('mhVal').textContent = document.getElementById('magHeight').value;
+      document.getElementById('rdVal').textContent = parseFloat(document.getElementById('reliefDepth').value).toFixed(1);
+      document.getElementById('rcVal').textContent = parseFloat(document.getElementById('reliefContrast').value).toFixed(1);
+    }
+
+    function disposeObj(obj) {
+      if (!obj) return;
+      scene.remove(obj);
+      obj.traverse((c) => {
+        if (c.isMesh) {
+          c.geometry.dispose();
+          if (Array.isArray(c.material)) {
+            c.material.forEach((m) => { if (m.map !== photoTex) m.dispose(); });
+          } else if (c.material && c.material.map !== photoTex) {
+            c.material.dispose();
+          }
+        }
+      });
+    }
+
+    async function regenerate() {
+      updateUI();
+      const p = getParams();
+      document.getElementById('dimsBadge').textContent = 'Building 3D magnet...';
+
+      const font = (p.nameText || p.subText) ? await loadVectorFont(p.font) : null;
+
+      disposeObj(backBaseGroup);
+      disposeObj(frontFrameGroup);
+      disposeObj(previewOnlyGroup);
+
+      const res = buildMagnet(p, font);
+      backBaseGroup = res.bGroup;
+      frontFrameGroup = res.fGroup;
+      previewOnlyGroup = res.exGroup;
+
+      scene.add(backBaseGroup);
+      scene.add(frontFrameGroup);
+      scene.add(previewOnlyGroup);
+
+      const modeTag = p.magType === 'removable'
+        ? 'Removable Photo Frame'
+        : (p.coverSub === 'relief' ? '3D Photo-Relief Cover' : 'Themed 3D Magnet');
+
+      document.getElementById('dimsBadge').textContent =
+        `${modeTag} • ${p.magWidth} × ${p.magHeight} × ${res.totalZ.toFixed(1)} mm`;
+
+      document.getElementById('photoSizeBadge').textContent =
+        `Slide-In Photo Print Size: ${lastPhotoCut.w} × ${lastPhotoCut.h} mm`;
+
+      const pocketSummary = lastPocketInfo.count > 0
+        ? `Back pocket: ${lastPocketInfo.count}× Ø${lastPocketInfo.dia.toFixed(1)} × ${lastPocketInfo.depth.toFixed(2)} mm`
+        : 'Back: Flat solid';
+
+      if (p.magType === 'removable') {
+        document.getElementById('adminSpec').innerHTML =
+          `<strong>Removable Frame (${FRAME_LABELS[p.frameStyle]}):</strong> ${pocketSummary}.<br>` +
+          `Print 2-Piece STLs flat (zero overhangs). Color swap front frame at <strong>Z = 2.2 mm</strong>. Photo cut: <strong>${lastPhotoCut.w}×${lastPhotoCut.h}mm</strong>.`;
+      } else {
+        document.getElementById('adminSpec').innerHTML =
+          `<strong>${modeTag} (${FRAME_LABELS[p.frameStyle]}):</strong> ${pocketSummary}.<br>` +
+          `Flat on bed (Z=0). Add 2-color filament pause at <strong>Z = ${lastZSwap.toFixed(2)} mm</strong> for crisp trim &amp; 3D name.`;
+      }
+    }
+
+    function scheduleRegenerate() {
+      updateUI();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 115);
+    }
+
+    document.querySelectorAll('.type-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        magType = btn.dataset.type;
+        if (magType !== 'removable' && viewState === 'slide') viewState = 'front';
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        coverSub = btn.dataset.sub;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.style-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        frameStyle = btn.dataset.frame;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.motif-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMotif = btn.dataset.motif;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('baseColor').value = btn.dataset.b;
+        document.getElementById('accentColor').value = btn.dataset.a;
+        regenerate();
+      });
+    });
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedFileName = file.name;
+      const img = new Image();
+      img.onload = () => {
+        uploadedImg = img;
+        refreshPhotoTexture(img);
+        regenerate();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.querySelectorAll('.preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewState = btn.dataset.view;
+        document.querySelectorAll('.preview-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === viewState));
+
+        if (viewState === 'back') {
+          camera.position.set(-22, 10, -155);
+          controls.target.set(0, 0, 2);
+          controls.update();
+        } else if (viewState === 'slide') {
+          camera.position.set(32, 34, 152);
+          controls.target.set(0, 14, 2);
+          controls.update();
+          regenerate();
+        } else {
+          camera.position.set(16, 12, 162);
+          controls.target.set(0, 0, 2);
+          controls.update();
+          if (magType === 'removable') regenerate();
+        }
+      });
+    });
+
+    // Admin STL Exports (All Flat on Print Bed Z=0, Z-Up!)
+    function downloadBinarySTL(groupObj, filename) {
+      if (!groupObj || groupObj.children.length === 0) return;
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(groupObj, { binary: true });
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    document.getElementById('exportFullBtn').addEventListener('click', () => {
+      const p = getParams();
+      const combined = new THREE.Group();
+      if (backBaseGroup) combined.add(backBaseGroup.clone());
+      if (frontFrameGroup && frontFrameGroup.children.length > 0) combined.add(frontFrameGroup.clone());
+      combined.updateMatrixWorld(true);
+      const slug = (p.nameText || p.frameStyle).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      downloadBinarySTL(combined, `tinytusk-magnet-${p.magType}-${slug}.stl`);
+    });
+
+    document.getElementById('exportBackBtn').addEventListener('click', () => {
+      const p = getParams();
+      if (!backBaseGroup) return;
+      backBaseGroup.updateMatrixWorld(true);
+      downloadBinarySTL(backBaseGroup, `tinytusk-magnet-${p.frameStyle}-back-slot-base.stl`);
+    });
+
+    document.getElementById('exportFrontBtn').addEventListener('click', () => {
+      const p = getParams();
+      if (!frontFrameGroup || frontFrameGroup.children.length === 0) return;
+      const origZ = frontFrameGroup.position.z;
+      frontFrameGroup.position.z = 0;
+      frontFrameGroup.updateMatrixWorld(true);
+      downloadBinarySTL(frontFrameGroup, `tinytusk-magnet-${p.frameStyle}-front-frame.stl`);
+      frontFrameGroup.position.z = origZ;
+      frontFrameGroup.updateMatrixWorld(true);
+    });
+
+    // WhatsApp Order Button
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const custName = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const qty = document.getElementById('orderQty').value;
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!custName || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+
+      const p = getParams();
+      const configLink = buildConfigURL();
+      const typeLabel = p.magType === 'removable'
+        ? `Removable Photo Frame Magnet (Photo Cut: ${lastPhotoCut.w}×${lastPhotoCut.h} mm)`
+        : (p.coverSub === 'relief'
+            ? `Photo-to-3D Relief Magnet Cover (${uploadedFileName})`
+            : `Themed 3D Magnet — ${MOTIF_LABELS[p.motif]}`);
+
+      const msg = [
+        'Hi TinyTusk! I want to order a Custom 3D Fridge Magnet:',
+        '',
+        '*FRIDGE MAGNET DESIGN*',
+        `• Magnet Type: ${typeLabel}`,
+        `• Aesthetic Frame: ${FRAME_LABELS[p.frameStyle]}`,
+        `• Raised Top Detail: ${p.topAccent.toUpperCase()}`,
+        p.nameText ? `• 3D Name: "${p.nameText}" (${p.font})` : '',
+        p.subText ? `• Subtitle: "${p.subText}"` : '',
+        `• Size: ${p.magWidth} × ${p.magHeight} mm`,
+        `• Colors: Base ${p.baseColor} | Trim & Name ${p.accentColor}`,
+        `• Quantity: ${qty}`,
+        notes ? `• Notes: ${notes}` : '',
+        '',
+        '*DESIGN SETTINGS LINK (For TinyTusk)*',
+        configLink,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${custName}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`,
+        (p.magType === 'removable' || p.coverSub === 'relief') ? '\n_(I am attaching my photo in this chat if needed)_' : ''
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    [
+      'topAccent', 'nameText', 'subText', 'fontSelect',
+      'magWidth', 'magHeight', 'baseColor', 'accentColor',
+      'magnetSpec', 'magCount', 'reliefDepth', 'reliefContrast', 'reliefLook', 'invertRelief'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    regenerate();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
