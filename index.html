@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk | Custom 3D Printed Gifts, Lithophanes, Keychains &amp; Piggy Banks</title>
+  <title>TinyTusk | Custom 3D Printed Gifts, Lithophanes, Keychains, Piggy Banks &amp; Magnets</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
   <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -284,7 +284,7 @@
       box-shadow: 0 6px 16px -6px rgba(177, 101, 60, 0.55);
     }
 
-    /* Product Cards Grid */
+    /* Product Cards Grid (4 Columns on Desktop -> 2 Balanced Rows of 4) */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -901,11 +901,11 @@
         </label>
         <label class="admin-field">
           OR GitHub Image Filename (Optional)
-          <input type="text" id="prodImgUrl" placeholder="e.g. piggybank.jpg" />
+          <input type="text" id="prodImgUrl" placeholder="e.g. magnet-frame.jpg" />
         </label>
         <label class="admin-field">
           Product Type / Name *
-          <input type="text" id="prodTitle" placeholder="e.g. Custom 3D Piggy Bank" />
+          <input type="text" id="prodTitle" placeholder="e.g. Removable Photo Frame Magnet" />
         </label>
         <label class="admin-field">
           Category Filter
@@ -925,7 +925,9 @@
             <option value="lithophane.html?s=round">3D Studio: Round Lithophane</option>
             <option value="keychain.html">3D Studio: Name Keychain</option>
             <option value="piggybank.html">3D Studio: Custom Piggy Bank</option>
-            <option value="magnet.html">3D Studio: Fridge Magnet</option>
+            <option value="magnet.html?mt=removable">3D Studio: Removable Photo Magnet</option>
+            <option value="magnet.html?mt=cover&cs=themed">3D Studio: Themed 3D Magnet</option>
+            <option value="magnet.html?mt=cover&cs=relief">3D Studio: Photo-Relief Magnet Cover</option>
             <option value="direct">Direct Contact Only (No 3D Customizer)</option>
           </select>
         </label>
@@ -1006,7 +1008,7 @@
         <div>
           <h2>Crafted with Care by TinyTusk</h2>
           <p>
-            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, cozy plug-in night lights, and 360° photo lamps to custom alphabet piggy banks, articulated flexi name keychains, and vibrant fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
+            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, cozy plug-in night lights, and 360° photo lamps to custom alphabet piggy banks, articulated flexi name keychains, removable slide-in photo magnets, and aesthetic themed fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
           </p>
         </div>
       </div>
@@ -1138,19 +1140,27 @@
         img: makeProductSvg('#f6e7d8', '#b1653c', '🐷', '3D Piggy Bank')
       },
       {
-        title: 'Custom 3D Fridge Magnet',
+        title: 'Removable Photo Frame Magnet',
+        category: 'magnets',
+        badge: 'New Arrival',
+        desc: 'Aesthetic scalloped, arch, Polaroid & film-strip fridge frames with top slide-in photo slot & 3D name.',
+        buyAction: 'magnet.html?mt=removable',
+        img: makeProductSvg('#e6eef5', '#345573', '🧲', 'Photo Frame Magnet')
+      },
+      {
+        title: 'Themed & 3D Photo-Relief Magnet',
         category: 'magnets',
         badge: 'Customizable',
-        desc: 'Playful personalized 3D raised-name fridge magnets with strong neodymium backing.',
-        buyAction: 'magnet.html',
-        img: makeProductSvg('#e6eef5', '#345573', '🧲', '3D Fridge Magnet')
+        desc: 'Decorative 3D themed motifs or your photo sculpted into a boutique magnet cover with raised name.',
+        buyAction: 'magnet.html?mt=cover',
+        img: makeProductSvg('#eef2e6', '#435038', '✨', 'Themed 3D Magnet')
       }
     ];
     // DEFAULT_PRODUCTS_END
 
     const ADMIN_PIN = '6039';
     const ADMIN_KEY = 'tinytusk_index_admin';
-    const STORAGE_KEY = 'tinytusk_catalog_final_v2';
+    const STORAGE_KEY = 'tinytusk_catalog_final_v3';
     const LOGO_STORAGE_KEY = 'tinytusk_custom_logo_v1';
 
     let isAdmin = false;
@@ -1429,7 +1439,7 @@
     });
 
     document.getElementById('resetProdBtn').addEventListener('click', () => {
-      if (!confirm('Reset products back to the 7 default TinyTusk products?')) return;
+      if (!confirm('Reset products back to the 8 default TinyTusk products?')) return;
       products = [...DEFAULT_PRODUCTS];
       saveProducts();
       renderCatalog();
