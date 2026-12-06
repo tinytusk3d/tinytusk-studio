@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom 3D Name Piggy Bank | TinyTusk</title>
+  <title>3D Personalized Piggy Bank Studio | TinyTusk</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
     :root {
       --bg: #faf6ee;
-      --bg-header: #f5eee2;
-      --bg-soft: #f0e7d8;
       --surface: #ffffff;
+      --bg-soft: #f0e7d8;
       --text: #2e3528;
       --muted: #687061;
       --olive: #566649;
       --olive-dark: #435038;
       --terra: #b1653c;
       --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
       --border: #e5dccb;
     }
 
@@ -35,102 +36,98 @@
       overflow: hidden;
     }
 
-    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
-    .hidden { display: none !important; }
-
-    /* Sidebar Controls */
     #sidebar {
-      width: 375px;
+      width: 390px;
+      padding: 20px;
       background: var(--bg);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 18px 20px 30px;
+      gap: 12px;
       overflow-y: auto;
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+    #viewport {
+      flex: 1;
+      position: relative;
+      background: #1a1e18;
+      min-height: 300px;
     }
 
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--olive-dark);
+      color: var(--terra);
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .back-link:hover { color: var(--terra); }
+    .back-link:hover { text-decoration: underline; }
 
-    .brand-mini {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 2px;
-    }
-
-    .price-pill {
-      background: #fce694;
-      color: #5b4506;
+    h2 {
       font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .studio-title {
       font-size: 1.4rem;
       color: var(--olive-dark);
-      line-height: 1.2;
-      cursor: pointer;
+      letter-spacing: -0.3px;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     .hint {
       font-size: 0.82rem;
       color: var(--muted);
       line-height: 1.45;
-      margin-top: -6px;
+    }
+
+    .loaded-banner {
+      background: #e6f2e4;
+      border: 1px solid #82b37d;
+      color: #264a23;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--terra);
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
     }
 
     .card-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--terra);
+      gap: 10px;
     }
 
     label {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
+      gap: 5px;
       color: var(--text);
+    }
+
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
     }
 
     .val-row {
@@ -142,285 +139,262 @@
     .val-row span {
       color: var(--terra);
       font-weight: 700;
-      font-size: 0.82rem;
     }
 
     input[type="text"], textarea, select {
-      width: 100%;
       background: #fdfbf7;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border: 1px solid #d9ceb9;
+      width: 100%;
       font-family: inherit;
-      font-size: 0.92rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
       outline: none;
-    }
-
-    input[type="text"]:focus, textarea:focus, select:focus {
       border-color: var(--olive);
-    }
-
-    #nameInput {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
     }
 
     textarea { resize: vertical; min-height: 58px; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--terra);
-      cursor: pointer;
-    }
-
-    .check-row {
-      flex-direction: row;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-      font-size: 0.82rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .check-row input { accent-color: var(--olive); width: 15px; height: 15px; }
-
-    /* Swatch Buttons */
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .swatch-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #d6cbb8;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .swatch-btn.active {
-      border-color: var(--olive-dark);
-      transform: scale(1.14);
-      box-shadow: 0 0 0 2px #fff inset;
-    }
-
-    input[type="color"] {
-      width: 34px;
-      height: 28px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1px;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    /* Per-Letter Customizer Pills */
-    .letter-pickers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .letter-chip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px;
-      min-width: 44px;
-    }
-
-    .letter-chip span {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .letter-chip input[type="color"] {
-      width: 28px;
-      height: 22px;
-      border-radius: 6px;
-    }
-
-    /* Size Selector Pills */
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .size-btn {
-      background: #fdfbf7;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.18s;
-      color: var(--text);
-    }
-
-    .size-btn strong { display: block; font-size: 0.84rem; }
-    .size-btn small { display: block; font-size: 0.72rem; color: var(--muted); }
-    .size-btn .sz-price { color: var(--terra); font-weight: 700; margin-top: 2px; }
-
-    .size-btn.active {
-      background: #f4ece0;
-      border-color: var(--terra);
-      box-shadow: 0 4px 12px -6px rgba(177, 101, 60, 0.45);
-    }
-
-    /* Primary Buttons */
-    .primary-btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--olive);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .primary-btn:hover { background: var(--olive-dark); transform: translateY(-1px); }
-
-    .share-btn {
-      width: 100%;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: transparent;
-      border: 1.5px solid var(--border);
-      color: var(--olive-dark);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .share-btn:hover { border-color: var(--olive); }
-
-    /* Hidden Admin Panel */
-    #adminPanel {
-      background: #232a1f;
-      color: #f8fafc;
-      border: 2px dashed #93a884;
-      border-radius: 16px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    #adminPanel h3 {
-      color: #d7e3ce;
-      font-size: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    #adminPanel label { color: #dce4d8; font-size: 0.8rem; }
-    #adminPanel .val-row span { color: #86efac; }
-
-    .stl-grid {
+    .style-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .admin-btn {
-      padding: 9px 10px;
-      border: none;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.78rem;
-      color: #fff;
+    .style-card {
+      padding: 9px 8px;
+      border-radius: 11px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: left;
       cursor: pointer;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.16s;
     }
 
-    .btn-stl-main { background: var(--terra); }
-    .btn-stl-lid { background: #0f766e; }
-    .btn-stl-txt { background: #2563eb; }
-    .btn-stl-all { background: #16a34a; }
-    .btn-stl-lock { background: #475569; padding: 5px 10px; font-size: 0.72rem; }
+    .style-card:hover { border-color: var(--terra); }
 
-    .admin-note {
-      font-size: 0.74rem;
-      color: #cbd5c8;
-      line-height: 1.4;
+    .style-card.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(67, 80, 56, 0.5);
     }
 
-    /* 3D Viewport */
-    #viewport {
-      flex: 1;
-      position: relative;
-      background: radial-gradient(circle at 50% 38%, #fdfaf3 0%, #eadec9 100%);
-      min-height: 300px;
-      overflow: hidden;
+    .style-card strong {
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
+    .style-card small {
+      font-size: 0.7rem;
+      opacity: 0.82;
+      font-weight: 500;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #d9ceb9;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--olive);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid #d9ceb9;
+      background: #fdfbf7;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.16s, transform 0.14s;
+    }
+
+    .swatch-btn:hover { border-color: var(--terra); transform: translateY(-1px); }
+
+    .swatch-pair { display: inline-flex; align-items: center; }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.22);
+      display: inline-block;
+    }
+
+    .swatch-dot + .swatch-dot { margin-left: -4px; }
+
+    .hidden { display: none !important; }
+
+    /* Viewport Overlays */
     .dims-badge {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: rgba(25, 29, 23, 0.9);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 7px 12px;
-      border-radius: 999px;
+      border-radius: 10px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       z-index: 10;
       pointer-events: none;
-      box-shadow: 0 4px 12px rgba(46, 53, 40, 0.08);
     }
 
-    .viewport-actions {
+    .preview-bar {
       position: absolute;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      background: rgba(25, 29, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 12px;
       z-index: 10;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: calc(100% - 24px);
+      white-space: nowrap;
     }
 
-    .vp-btn {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--olive-dark);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .preview-btn {
+      background: transparent;
+      color: #d6ddd1;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(46, 53, 40, 0.12);
-      transition: all 0.15s;
+      transition: background 0.2s, color 0.2s;
     }
 
-    .vp-btn:hover { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .vp-btn.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+    .preview-btn.active {
+      background: var(--terra);
+      color: #ffffff;
+    }
 
-    @media (max-width: 820px) {
+    button { font-family: inherit; }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .wa-btn:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    /* Invisible Admin Panel (PIN 6039) */
+    .admin-box {
+      border: 2px dashed var(--olive);
+      background: #232a1f;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-label {
+      font-size: 0.74rem;
+      color: #b7d1a8;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-lock-btn {
+      background: #3a4534;
+      border: none;
+      color: #e2e8df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .admin-spec {
+      font-size: 0.78rem;
+      color: #d3ddd0;
+      line-height: 1.45;
+      background: #2e3729;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .admin-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    .btn-stl {
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-stl:hover { background: var(--terra-dark); }
+    .btn-stl-sec { background: #46573d; }
+    .btn-stl-sec:hover { background: #36452e; }
+
+    @media (max-width: 780px) {
       body {
         flex-direction: column;
         height: auto;
@@ -429,7 +403,7 @@
       }
       #viewport {
         order: 1;
-        height: 45vh;
+        height: 44vh;
         min-height: 290px;
         width: 100%;
       }
@@ -442,7 +416,6 @@
       }
     }
   </style>
-
   <script type="importmap">
     {
       "imports": {
@@ -454,153 +427,172 @@
 </head>
 <body>
 
-  <aside id="sidebar">
-    <div class="top-bar">
-      <a href="index.html" class="back-link">
-        <img src="logo.jpg" alt="TinyTusk" class="brand-mini" onerror="handleLogoFallback(this)" />
-        &larr; Back to Shop
-      </a>
-      <span class="price-pill" id="pricePill">₹599</span>
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Piggy Bank Studio</h2>
+    <p class="hint">Design a custom Alphabet Letter, TinyTusk Elephant, Piggy, or House Coin Bank with a top coin slot, reusable rear plug, and 3D name!</p>
+
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer piggy bank settings loaded! Ready to inspect or export the print-ready STLs.
     </div>
 
-    <h1 class="studio-title" id="studioTitle">Custom Name Piggy Bank</h1>
-    <p class="hint">Personalize with any name and vibrant 3D letters. Includes a top coin slot and a removable snap-in back lid to empty coins anytime.</p>
+    <!-- STEP 1: BANK SHAPE -->
+    <div class="section-title">1. Choose Piggy Bank Design</div>
 
-    <!-- HIDDEN ADMIN STL PANEL (PIN 6039 or 5 taps on title) -->
-    <div id="adminPanel" class="hidden">
-      <h3>
-        <span>🛠️ Admin 3D Print Exports</span>
-        <button type="button" id="lockAdminBtn" class="admin-btn btn-stl-lock">Lock</button>
-      </h3>
-
-      <label>
-        <div class="val-row">Bank Depth (mm) <span id="depthVal">48</span></div>
-        <input type="range" id="bodyDepth" min="38" max="68" step="2" value="48" />
-      </label>
-
-      <label>
-        <div class="val-row">Shell Wall Thickness (mm) <span id="wallVal">3.2</span></div>
-        <input type="range" id="wallThick" min="2.4" max="4.4" step="0.2" value="3.2" />
-      </label>
-
-      <label>
-        <div class="val-row">Back Lid Fit Clearance (mm) <span id="clearVal">0.30</span></div>
-        <input type="range" id="lidClearance" min="0.15" max="0.50" step="0.05" value="0.30" />
-      </label>
-
-      <div class="stl-grid">
-        <button type="button" id="dlBodyBtn" class="admin-btn btn-stl-main">⬇ Body Shell STL</button>
-        <button type="button" id="dlLidBtn" class="admin-btn btn-stl-lid">⬇ Back Lid STL</button>
-        <button type="button" id="dlLettersBtn" class="admin-btn btn-stl-txt">⬇ 3D Letters STL</button>
-        <button type="button" id="dlAllBtn" class="admin-btn btn-stl-all">⬇ Combined STL</button>
-      </div>
-      <p class="admin-note">
-        <strong>Zero-Support Print Tips:</strong> Body Shell exports front-face down (Z=0); Back Lid &amp; Letters export flat on the build plate (Z=0). Print Shell + Lid in body color, Letters in multi-color or per-color batches.
-      </p>
-    </div>
-
-    <!-- STEP 1: NAME & SIZE -->
     <div class="card-box">
-      <div class="section-label">1. Name &amp; Size</div>
-
-      <label>
-        Name on Piggy Bank (Max 10 letters)
-        <input type="text" id="nameInput" value="ISHA" maxlength="10" placeholder="Enter name e.g. ISHA" />
-      </label>
-
-      <label class="check-row">
-        <input type="checkbox" id="allCaps" checked />
-        Force UPPERCASE (best sturdy shape)
-      </label>
-
-      <div class="size-grid" id="sizeGrid">
-        <button type="button" class="size-btn" data-size="small">
-          <strong>Compact</strong>
-          <small>~62 mm tall</small>
-          <span class="sz-price">₹499</span>
+      <div class="style-grid" id="styleGrid">
+        <button type="button" class="style-card active" data-shape="letter">
+          <strong>🔤 Letter Bank</strong>
+          <small>Big 3D Initial (A–Z)</small>
         </button>
-        <button type="button" class="size-btn active" data-size="std">
-          <strong>Standard</strong>
-          <small>~76 mm tall</small>
-          <span class="sz-price">₹599</span>
+        <button type="button" class="style-card" data-shape="elephant">
+          <strong>🐘 Baby Elephant</strong>
+          <small>TinyTusk signature</small>
         </button>
-        <button type="button" class="size-btn" data-size="large">
-          <strong>Jumbo</strong>
-          <small>~92 mm tall</small>
-          <span class="sz-price">₹799</span>
+        <button type="button" class="style-card" data-shape="piggy">
+          <strong>🐷 Cute Piggy</strong>
+          <small>Classic standing bank</small>
         </button>
+        <button type="button" class="style-card" data-shape="house">
+          <strong>🏠 Dream House</strong>
+          <small>Cozy roof &amp; chimney</small>
+        </button>
+        <button type="button" class="style-card" data-shape="cloud">
+          <strong>☁️ Fluffy Cloud</strong>
+          <small>Nursery decor bank</small>
+        </button>
+        <button type="button" class="style-card" data-shape="round">
+          <strong>🪙 Classic Round</strong>
+          <small>Flat-base shadow box</small>
+        </button>
+      </div>
+
+      <div id="letterRow">
+        <label>
+          Initial Letter / Number (1 Character)
+          <input type="text" id="bankLetter" maxlength="1" value="A" placeholder="A-Z or 0-9" style="text-transform:uppercase; font-weight:800; font-size:1.1rem;" />
+        </label>
+        <label style="margin-top:8px;">
+          Big Letter Font
+          <select id="letterFont">
+            <option value="Titan One" selected>Chunky Rounded (Titan One — Best Capacity)</option>
+            <option value="Lilita One">Bold Kids Block (Lilita One)</option>
+            <option value="Bungee">Strong Geometric (Bungee)</option>
+            <option value="Fredoka">Soft Modern (Fredoka)</option>
+          </select>
+        </label>
       </div>
     </div>
 
-    <!-- STEP 2: COLORS & STYLE -->
-    <div class="card-box">
-      <div class="section-label">2. Colors &amp; 3D Style</div>
+    <!-- STEP 2: PERSONALIZED 3D NAME & FRONT STYLE -->
+    <div class="section-title">2. Custom 3D Name &amp; Front Window</div>
 
+    <div class="card-box">
       <label>
-        Letter Color Theme
-        <select id="paletteSelect">
-          <option value="rainbow" selected>Rainbow (Red · Orange · Yellow · Green · Blue)</option>
-          <option value="pastel">Pastel Candy (Pink · Peach · Lemon · Mint · Sky)</option>
-          <option value="ocean">Ocean Vibes (Navy · Teal · Sky · Mint)</option>
-          <option value="berry">Berry Pop (Rose · Coral · Plum · Blush)</option>
-          <option value="single">Single Letter Color</option>
-          <option value="custom">Custom Color Per Letter</option>
+        Front Style
+        <select id="frontStyle">
+          <option value="acrylic" selected>Clear Acrylic Window (Watch Savings Grow)</option>
+          <option value="solid">Full 3D-Printed Front Cover (No Acrylic)</option>
         </select>
       </label>
 
-      <div id="singleColorWrap" class="hidden">
-        <label>
-          Pick Letter Color
-          <div class="swatch-row">
-            <input type="color" id="singleLetterColor" value="#ef4444" />
-            <span style="font-size:0.78rem;color:var(--muted);">Applies to all letters</span>
-          </div>
-        </label>
-      </div>
-
-      <div id="customLettersWrap" class="hidden">
-        <label>
-          Tap any letter to change its color
-          <div class="letter-pickers" id="letterPickers"></div>
-        </label>
-      </div>
-
       <label>
-        Piggy Bank Body Color
-        <div class="swatch-row" id="bodySwatches">
-          <button type="button" class="swatch-btn active" data-color="#ffffff" style="background:#ffffff;" title="Pure White"></button>
-          <button type="button" class="swatch-btn" data-color="#f7efe2" style="background:#f7efe2;" title="Warm Cream"></button>
-          <button type="button" class="swatch-btn" data-color="#ffd6e0" style="background:#ffd6e0;" title="Soft Pink"></button>
-          <button type="button" class="swatch-btn" data-color="#cde8ff" style="background:#cde8ff;" title="Sky Blue"></button>
-          <button type="button" class="swatch-btn" data-color="#d5f2dc" style="background:#d5f2dc;" title="Mint"></button>
-          <button type="button" class="swatch-btn" data-color="#334155" style="background:#334155;" title="Charcoal"></button>
-          <input type="color" id="bodyColorPicker" value="#ffffff" title="Custom body color" />
-        </div>
+        Personalized 3D Name (Optional)
+        <input type="text" id="nameText" maxlength="14" value="Aarav" placeholder="e.g. Aarav, Priya, Dream Fund" />
       </label>
 
       <label>
-        <div class="val-row">Cloud Outline Puffiness <span id="puffVal">13 mm</span></div>
-        <input type="range" id="puffMargin" min="9" max="18" step="1" value="13" />
+        Subtitle / Savings Goal (Optional)
+        <input type="text" id="subText" maxlength="16" value="MY SAVINGS" placeholder="e.g. MY SAVINGS, 2026" />
       </label>
 
       <label>
-        <div class="val-row">3D Letter Depth <span id="letDepthVal">9.0 mm</span></div>
-        <input type="range" id="letterDepth" min="6" max="13" step="0.5" value="9" />
-      </label>
-
-      <label>
-        Top Coin Slot Style
-        <select id="slotStyle">
-          <option value="fb" selected>Front-to-Back Slot (Classic Style)</option>
-          <option value="lr">Side-to-Side Wide Slot</option>
+        Name Font Style
+        <select id="nameFont">
+          <option value="Chewy" selected>Playful Puffy (Chewy)</option>
+          <option value="Fredoka">Clean Rounded (Fredoka)</option>
+          <option value="Pacifico">Cursive Script (Pacifico)</option>
+          <option value="Lilita One">Bold Kids (Lilita One)</option>
         </select>
       </label>
     </div>
 
-    <!-- STEP 3: ORDER DETAILS -->
-    <div class="card-box">
-      <div class="section-label">3. Delivery &amp; Order</div>
+    <!-- STEP 3: SIZE & COIN SETTINGS -->
+    <div class="section-title">3. Size, Depth &amp; Coin Plug</div>
 
+    <div class="card-box">
+      <label>
+        <div class="val-row">Bank Height (mm) <span id="bhVal">150</span></div>
+        <input type="range" id="bankHeight" min="110" max="200" step="5" value="150" />
+      </label>
+
+      <label>
+        <div class="val-row">Bank Depth / Thickness (mm) <span id="bdVal">42</span></div>
+        <input type="range" id="bankDepth" min="32" max="58" step="2" value="42" />
+      </label>
+
+      <label>
+        <div class="val-row">Shell Wall Thickness (mm) <span id="wtVal">4.0</span></div>
+        <input type="range" id="wallThick" min="3.0" max="6.0" step="0.5" value="4.0" />
+      </label>
+
+      <label>
+        <div class="val-row">Top Coin Slot Length (mm) <span id="slVal">36</span></div>
+        <input type="range" id="slotLen" min="28" max="46" step="2" value="36" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="includePlug" checked />
+        Include Reusable Rear Coin-Removal Plug
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="explodeView" />
+        Explode Parts Preview (Inspect Fit)
+      </label>
+    </div>
+
+    <!-- STEP 4: COLORS -->
+    <div class="section-title">4. Colors</div>
+
+    <div class="card-box">
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="swatch-btn" data-b="#566649" data-a="#f4e6cf">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#566649"></span><span class="swatch-dot" style="background:#f4e6cf"></span></span>TinyTusk Olive
+        </button>
+        <button type="button" class="swatch-btn" data-b="#b1653c" data-a="#fff8ee">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#b1653c"></span><span class="swatch-dot" style="background:#fff8ee"></span></span>Terracotta
+        </button>
+        <button type="button" class="swatch-btn" data-b="#f472b6" data-a="#ffffff">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#f472b6"></span><span class="swatch-dot" style="background:#fff"></span></span>Blush Pink
+        </button>
+        <button type="button" class="swatch-btn" data-b="#3b82f6" data-a="#fde047">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#3b82f6"></span><span class="swatch-dot" style="background:#fde047"></span></span>Sky &amp; Sun
+        </button>
+        <button type="button" class="swatch-btn" data-b="#d4a373" data-a="#ffffff">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#d4a373"></span><span class="swatch-dot" style="background:#fff"></span></span>Warm Wood
+        </button>
+        <button type="button" class="swatch-btn" data-b="#262626" data-a="#eab308">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#262626"></span><span class="swatch-dot" style="background:#eab308"></span></span>Black &amp; Gold
+        </button>
+      </div>
+
+      <div class="color-grid">
+        <label>
+          Bank Body Color
+          <input type="color" id="bodyColor" value="#566649" />
+        </label>
+        <label>
+          3D Name &amp; Trim Color
+          <input type="color" id="accentColor" value="#f4e6cf" />
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 5: ORDER FORM -->
+    <div class="section-title">5. Order Custom Piggy Bank</div>
+
+    <div class="card-box">
       <label>
         Your Name *
         <input type="text" id="custName" placeholder="Enter your full name" />
@@ -608,7 +600,7 @@
 
       <label>
         Delivery Address *
-        <textarea id="custAddress" placeholder="Flat/House No., Street, Area, City"></textarea>
+        <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
       </label>
 
       <label>
@@ -617,166 +609,335 @@
       </label>
 
       <label>
-        Gift Note / Special Request (Optional)
-        <input type="text" id="custNote" placeholder="e.g. Birthday gift wrapping" />
+        Extra Notes / Gift Message (Optional)
+        <input type="text" id="custNotes" placeholder="e.g. Birthday gift wrap, return gift bulk enquiry" />
       </label>
 
-      <button type="button" id="orderBtn" class="primary-btn">
-        Order Custom Piggy Bank on WhatsApp &rarr;
-      </button>
-
-      <button type="button" id="copyLinkBtn" class="share-btn">
-        🔗 Copy Shareable Design Link
-      </button>
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Piggy Bank on WhatsApp &rarr;</button>
     </div>
-  </aside>
 
-  <main id="viewport">
-    <div class="dims-badge" id="dimsBadge">Loading 3D Piggy Bank Studio...</div>
-    <div class="viewport-actions">
-      <button type="button" class="vp-btn" id="flipBtn">🔄 Flip Back</button>
-      <button type="button" class="vp-btn" id="lidBtn">📂 Open Back Lid</button>
-      <button type="button" class="vp-btn" id="coinBtn">🪙 Drop Test Coin</button>
+    <!-- INVISIBLE ADMIN PANEL (PIN 6039) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (Print-Ready STLs)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Lock</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Main Body exports flat on back (Z=0). Plug &amp; Front Cover export flat on bed (Z-Up).
+      </div>
+      <div class="admin-btn-grid">
+        <button type="button" id="exportBodyBtn" class="btn-stl full-span">Download Main Bank Body STL</button>
+        <button type="button" id="exportFrontBtn" class="btn-stl btn-stl-sec">Front Cover / Frame STL</button>
+        <button type="button" id="exportPlugBtn" class="btn-stl btn-stl-sec">Rear Coin Plug STL</button>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <script>
-    const logoCandidates = ['logo.jpg', 'logo.png', 'Logo.jpg', 'logo.jpeg', 'Logo.png'];
-    function handleLogoFallback(imgEl) {
-      const idx = parseInt(imgEl.dataset.tryIdx || '0', 10) + 1;
-      if (idx < logoCandidates.length) {
-        imgEl.dataset.tryIdx = idx;
-        imgEl.src = logoCandidates[idx];
-      } else {
-        imgEl.style.display = 'none';
-      }
-    }
-  </script>
+  <div id="viewport">
+    <div class="dims-badge" id="dimsBadge">Building 3D Piggy Bank...</div>
+    <div class="preview-bar">
+      <button type="button" class="preview-btn active" data-mode="coins">🪙 With Coins</button>
+      <button type="button" class="preview-btn" data-mode="shell">👁️ Empty Shell</button>
+      <button type="button" class="preview-btn" data-mode="back">🔄 View Back Plug</button>
+    </div>
+  </div>
 
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
-    // --- CONSTANTS & PRESETS ---
     const ADMIN_PIN = '6039';
-    const ADMIN_STORAGE = 'tinytusk_piggy_admin';
-    const WA_PHONE = '919021170724';
+    const ADMIN_KEY = 'tinytusk_pb_admin';
 
-    const PALETTES = {
-      rainbow: ['#ef2b1d', '#f97316', '#facc15', '#34b233', '#2563eb', '#9333ea'],
-      pastel:  ['#f472b6', '#fb923c', '#fde047', '#4ade80', '#60a5fa', '#c084fc'],
-      ocean:   ['#1d4ed8', '#0284c7', '#0d9488', '#38bdf8', '#2dd4bf', '#1e40af'],
-      berry:   ['#e11d48', '#f43f5e', '#fb7185', '#c026d3', '#9333ea', '#f97316']
+    const SHAPE_LABELS = {
+      letter: 'Alphabet Letter Bank',
+      elephant: 'TinyTusk Baby Elephant Bank',
+      piggy: 'Cute Classic Piggy Bank',
+      house: 'Dream House Bank',
+      cloud: 'Fluffy Cloud Bank',
+      round: 'Classic Round Bank'
     };
 
-    const SIZES = {
-      small: { label: 'Compact',  fontSize: 38, price: 499 },
-      std:   { label: 'Standard', fontSize: 48, price: 599 },
-      large: { label: 'Jumbo',    fontSize: 60, price: 799 }
+    const FONT_SOURCES = {
+      'Titan One': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/titan-one/files/titan-one-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/titan-one/files/titan-one-latin-400-normal.woff'
+      ],
+      'Lilita One': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff'
+      ],
+      'Bungee': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/bungee/files/bungee-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/bungee/files/bungee-latin-400-normal.woff'
+      ],
+      'Fredoka': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
+      ],
+      'Chewy': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/chewy/files/chewy-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/chewy/files/chewy-latin-400-normal.woff'
+      ],
+      'Pacifico': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/pacifico/files/pacifico-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/pacifico/files/pacifico-latin-400-normal.woff'
+      ]
     };
 
-    // --- STATE ---
-    let loadedFont = null;
-    let currentSizeKey = 'std';
-    let currentBodyColor = '#ffffff';
-    let customLetterColors = [];
-    let viewingBack = false;
-    let lidOpen = false;
-    let lidOffsetCurrent = 0;
+    const parsedFonts = {};
+    async function loadVectorFont(fontName) {
+      if (parsedFonts[fontName]) return parsedFonts[fontName];
+      if (!window.opentype) return null;
+      const urls = FONT_SOURCES[fontName] || FONT_SOURCES['Titan One'];
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const buf = await resp.arrayBuffer();
+          const f = window.opentype.parse(buf);
+          if (f) { parsedFonts[fontName] = f; return f; }
+        } catch (_) {}
+      }
+      return null;
+    }
 
-    // 3D Groups
-    let bankRoot = null;
-    let bodyShellGroup = null;
-    let backLidGroup = null;
-    let lettersGroup = null;
-    let slotMeta = { x: 0, topY: 30, z: 24, style: 'fb', width: 5, length: 30 };
-    let lastDims = { w: 0, h: 0, d: 0 };
+    let selectedShape = 'letter';
+    let viewMode = 'coins';
+    let bodyGroup = null;
+    let frontGroup = null;
+    let plugGroup = null;
+    let previewExtrasGroup = null;
+    let rebuildTimer = null;
+    let lastDims = { w: 130, h: 150, d: 42, plugDia: 32 };
 
-    // Animated Test Coins
-    const activeCoins = [];
+    // Invisible Admin Unlock (?admin=6039, #admin=6039, or 5 taps on title)
+    const adminPanel = document.getElementById('adminPanel');
 
-    // --- THREE.JS SCENE SETUP ---
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+    }
+
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let titleTaps = 0;
+    let titleTapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      titleTaps++;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(() => { titleTaps = 0; }, 3500);
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    function applyURLConfig() {
+      if (!urlParams.has('sh') && !urlParams.has('lt')) return;
+      if (urlParams.has('sh') && SHAPE_LABELS[urlParams.get('sh')]) selectedShape = urlParams.get('sh');
+      if (urlParams.has('lt')) document.getElementById('bankLetter').value = urlParams.get('lt');
+      if (urlParams.has('lf')) document.getElementById('letterFont').value = urlParams.get('lf');
+      if (urlParams.has('fs')) document.getElementById('frontStyle').value = urlParams.get('fs');
+      if (urlParams.has('nm')) document.getElementById('nameText').value = urlParams.get('nm');
+      if (urlParams.has('sb')) document.getElementById('subText').value = urlParams.get('sb');
+      if (urlParams.has('nf')) document.getElementById('nameFont').value = urlParams.get('nf');
+      if (urlParams.has('bh')) document.getElementById('bankHeight').value = urlParams.get('bh');
+      if (urlParams.has('bd')) document.getElementById('bankDepth').value = urlParams.get('bd');
+      if (urlParams.has('wt')) document.getElementById('wallThick').value = urlParams.get('wt');
+      if (urlParams.has('sl')) document.getElementById('slotLen').value = urlParams.get('sl');
+      if (urlParams.has('pl')) document.getElementById('includePlug').checked = urlParams.get('pl') === '1';
+      if (urlParams.has('bc')) document.getElementById('bodyColor').value = '#' + urlParams.get('bc').replace('#', '');
+      if (urlParams.has('ac')) document.getElementById('accentColor').value = '#' + urlParams.get('ac').replace('#', '');
+      if (urlParams.has('sh')) document.getElementById('loadedBanner').classList.remove('hidden');
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('sh', selectedShape);
+      if (selectedShape === 'letter') {
+        q.set('lt', (document.getElementById('bankLetter').value.trim() || 'A').toUpperCase());
+        q.set('lf', document.getElementById('letterFont').value);
+      }
+      q.set('fs', document.getElementById('frontStyle').value);
+      q.set('nm', document.getElementById('nameText').value.trim());
+      q.set('sb', document.getElementById('subText').value.trim());
+      q.set('nf', document.getElementById('nameFont').value);
+      q.set('bh', document.getElementById('bankHeight').value);
+      q.set('bd', document.getElementById('bankDepth').value);
+      q.set('wt', document.getElementById('wallThick').value);
+      q.set('sl', document.getElementById('slotLen').value);
+      q.set('pl', document.getElementById('includePlug').checked ? '1' : '0');
+      q.set('bc', document.getElementById('bodyColor').value.replace('#', ''));
+      q.set('ac', document.getElementById('accentColor').value.replace('#', ''));
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
+
+    // Three.js Scene
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1e18);
 
-    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.5, 2000);
-    camera.position.set(22, 34, 215);
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.5, 1400);
+    camera.position.set(55, 115, 255);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 80;
-    controls.maxDistance = 520;
+    controls.target.set(0, 72, 20);
+    controls.update();
 
-    // Warm studio lighting
-    scene.add(new THREE.HemisphereLight(0xfffaf0, 0xd8c9b0, 0.95));
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
-    keyLight.position.set(85, 130, 140);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 20;
-    keyLight.shadow.camera.far = 450;
-    const dCam = 180;
-    keyLight.shadow.camera.left = -dCam;
-    keyLight.shadow.camera.right = dCam;
-    keyLight.shadow.camera.top = dCam;
-    keyLight.shadow.camera.bottom = -dCam;
-    keyLight.shadow.bias = -0.0005;
+    scene.add(new THREE.HemisphereLight(0xfffaf2, 0x3b4238, 0.95));
+    const keyLight = new THREE.DirectionalLight(0xfff7ea, 1.25);
+    keyLight.position.set(110, 190, 170);
     scene.add(keyLight);
+    const backFill = new THREE.DirectionalLight(0xd9ebd4, 0.55);
+    backFill.position.set(-120, 90, -150);
+    scene.add(backFill);
 
-    const fillLight = new THREE.DirectionalLight(0xfff1dc, 0.55);
-    fillLight.position.set(-110, 60, -90);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xffffff, 0.45);
-    rimLight.position.set(0, 90, -140);
-    scene.add(rimLight);
-
-    // Subtle tabletop shadow receiver
-    const tablePlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(900, 900),
-      new THREE.ShadowMaterial({ opacity: 0.16 })
+    const floorDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(130, 136, 2, 64),
+      new THREE.MeshStandardMaterial({ color: 0x242a21, roughness: 0.9 })
     );
-    tablePlane.rotation.x = -Math.PI / 2;
-    tablePlane.receiveShadow = true;
-    scene.add(tablePlane);
+    floorDisc.position.set(0, -1.1, 20);
+    scene.add(floorDisc);
 
-    // --- 2D GEOMETRY & CONTOUR ENGINE ---
+    // =========================================================================
+    // GEOMETRY & EXACT 2D EDT ENGINE (Hollow Cavity + Watertight Coin Slot)
+    // =========================================================================
+    const INF = 1e12;
 
-    function signedArea(pts) {
+    function polygonArea(pts) {
       let a = 0;
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        const q = pts[(i + 1) % pts.length];
-        a += (p.x * q.y - q.x * p.y);
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        a += p.x * q.y - q.x * p.y;
       }
       return a * 0.5;
     }
 
-    function ensureCCW(pts) {
-      return signedArea(pts) < 0 ? [...pts].reverse() : pts;
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y;
+        const xj = poly[j].x, yj = poly[j].y;
+        const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+          (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
     }
 
-    function chaikinClosed(pts, passes = 4) {
+    function edt1D(f, n, d, v, z) {
+      let k = 0;
+      v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (let q = 1; q < n; q++) {
+        let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        while (s <= z[k]) {
+          k--;
+          s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        }
+        k++;
+        v[k] = q;
+        z[k] = s;
+        z[k + 1] = INF;
+      }
+      k = 0;
+      for (let q = 0; q < n; q++) {
+        while (z[k + 1] < q) k++;
+        const dx = q - v[k];
+        d[q] = dx * dx + f[v[k]];
+      }
+    }
+
+    function computeEDT(binaryMask, W, H, targetValue = 0) {
+      const N = W * H;
+      const grid = new Float32Array(N);
+      for (let i = 0; i < N; i++) grid[i] = (binaryMask[i] === targetValue) ? 0 : INF;
+      const maxDim = Math.max(W, H);
+      const f = new Float32Array(maxDim);
+      const d = new Float32Array(maxDim);
+      const v = new Int32Array(maxDim);
+      const z = new Float32Array(maxDim + 1);
+
+      for (let x = 0; x < W; x++) {
+        for (let y = 0; y < H; y++) f[y] = grid[y * W + x];
+        edt1D(f, H, d, v, z);
+        for (let y = 0; y < H; y++) grid[y * W + x] = d[y];
+      }
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        for (let x = 0; x < W; x++) f[x] = grid[row + x];
+        edt1D(f, W, d, v, z);
+        for (let x = 0; x < W; x++) grid[row + x] = Math.sqrt(d[x]);
+      }
+      return grid;
+    }
+
+    function simplifyRDP(pts, eps) {
+      if (pts.length <= 4) return pts;
+      const eps2 = eps * eps;
+      function rdp(list, start, end, out) {
+        let maxD = 0, idx = start;
+        const a = list[start], b = list[end];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        for (let i = start + 1; i < end; i++) {
+          const p = list[i];
+          let t = len2 > 1e-9 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2 : 0;
+          t = Math.max(0, Math.min(1, t));
+          const px = a.x + t * dx, py = a.y + t * dy;
+          const d2 = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py);
+          if (d2 > maxD) { maxD = d2; idx = i; }
+        }
+        if (maxD > eps2 && idx > start && idx < end) {
+          rdp(list, start, idx, out);
+          rdp(list, idx, end, out);
+        } else {
+          out.push(a);
+        }
+      }
+      const res = [];
+      rdp(pts, 0, pts.length - 1, res);
+      res.push(pts[pts.length - 1]);
+      return res;
+    }
+
+    function chaikinSmooth(pts, passes = 1) {
       let cur = pts;
       for (let p = 0; p < passes; p++) {
         const next = [];
         const n = cur.length;
         for (let i = 0; i < n; i++) {
-          const a = cur[i];
-          const b = cur[(i + 1) % n];
+          const a = cur[i], b = cur[(i + 1) % n];
           next.push({ x: 0.75 * a.x + 0.25 * b.x, y: 0.75 * a.y + 0.25 * b.y });
           next.push({ x: 0.25 * a.x + 0.75 * b.x, y: 0.25 * a.y + 0.75 * b.y });
         }
@@ -785,1028 +946,1031 @@
       return cur;
     }
 
-    function simplifyByDistance(pts, minDist) {
-      if (pts.length < 4) return pts;
-      const out = [pts[0]];
-      const minSq = minDist * minDist;
-      for (let i = 1; i < pts.length; i++) {
-        const last = out[out.length - 1];
-        const dx = pts[i].x - last.x;
-        const dy = pts[i].y - last.y;
-        if (dx * dx + dy * dy >= minSq) out.push(pts[i]);
-      }
-      if (out.length > 2) {
-        const first = out[0];
-        const last = out[out.length - 1];
-        if ((first.x - last.x) ** 2 + (first.y - last.y) ** 2 < minSq) out.pop();
-      }
-      return out;
-    }
+    function traceFieldToShapes(field, W, H, originXmm, originYmm, pxPerMM, smoothPasses = 1, rdpEps = 0.35) {
+      const iso = 0;
+      const nextEdge = new Map();
+      const edgePt = new Map();
 
-    function resampleClosed(pts, targetCount = 150) {
-      const n = pts.length;
-      if (n < 4) return pts;
-      const cum = [0];
-      let total = 0;
-      for (let i = 0; i < n; i++) {
-        const a = pts[i];
-        const b = pts[(i + 1) % n];
-        total += Math.hypot(b.x - a.x, b.y - a.y);
-        cum.push(total);
+      function interp(a, b) {
+        const d = b - a;
+        if (Math.abs(d) < 1e-6) return 0.5;
+        return Math.max(0.02, Math.min(0.98, (iso - a) / d));
       }
-      if (total < 1e-4) return pts;
-      const step = total / targetCount;
-      const out = [];
-      let seg = 0;
-      for (let k = 0; k < targetCount; k++) {
-        const dist = k * step;
-        while (seg < n - 1 && cum[seg + 1] < dist) seg++;
-        const len = cum[seg + 1] - cum[seg] || 1e-6;
-        const t = (dist - cum[seg]) / len;
-        const a = pts[seg];
-        const b = pts[(seg + 1) % n];
-        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-      }
-      return out;
-    }
 
-    // Verified 16-case Marching Squares returning largest CCW world loop
-    function extractLargestContour(mask, W, H, originX, originY, scale) {
-      const nextMap = new Map();
-      const stride = (W * 2 + 4);
-      const enc = (x2, y2) => y2 * stride + x2;
+      function addSeg(k1, p1, k2, p2) {
+        nextEdge.set(k1, k2);
+        if (!edgePt.has(k1)) edgePt.set(k1, p1);
+        if (!edgePt.has(k2)) edgePt.set(k2, p2);
+      }
 
       for (let y = 0; y < H - 1; y++) {
-        const row0 = y * W;
-        const row1 = (y + 1) * W;
+        const r0 = y * W, r1 = (y + 1) * W;
         for (let x = 0; x < W - 1; x++) {
-          const a = mask[row0 + x];
-          const b = mask[row0 + x + 1];
-          const c = mask[row1 + x + 1];
-          const d = mask[row1 + x];
-          const idx = (a << 3) | (b << 2) | (c << 1) | d;
-          if (idx === 0 || idx === 15) continue;
+          const v0 = field[r0 + x], v1 = field[r0 + x + 1];
+          const v2 = field[r1 + x + 1], v3 = field[r1 + x];
+          const mask = (v0 >= iso ? 8 : 0) | (v1 >= iso ? 4 : 0) | (v2 >= iso ? 2 : 0) | (v3 >= iso ? 1 : 0);
+          if (mask === 0 || mask === 15) continue;
 
-          const T = enc(2 * x + 1, 2 * y);
-          const R = enc(2 * x + 2, 2 * y + 1);
-          const B = enc(2 * x + 1, 2 * y + 2);
-          const L = enc(2 * x,     2 * y + 1);
+          const kT = `H_${x}_${y}`, kB = `H_${x}_${y + 1}`;
+          const kL = `V_${x}_${y}`, kR = `V_${x + 1}_${y}`;
+          const pT = () => ({ x: x + interp(v0, v1), y });
+          const pB = () => ({ x: x + interp(v3, v2), y: y + 1 });
+          const pL = () => ({ x, y: y + interp(v0, v3) });
+          const pR = () => ({ x: x + 1, y: y + interp(v1, v2) });
 
-          switch (idx) {
-            case 1:  nextMap.set(L, B); break;
-            case 2:  nextMap.set(B, R); break;
-            case 3:  nextMap.set(L, R); break;
-            case 4:  nextMap.set(R, T); break;
-            case 5:  nextMap.set(R, T); nextMap.set(L, B); break;
-            case 6:  nextMap.set(B, T); break;
-            case 7:  nextMap.set(L, T); break;
-            case 8:  nextMap.set(T, L); break;
-            case 9:  nextMap.set(T, B); break;
-            case 10: nextMap.set(T, L); nextMap.set(B, R); break;
-            case 11: nextMap.set(T, R); break;
-            case 12: nextMap.set(R, L); break;
-            case 13: nextMap.set(R, B); break;
-            case 14: nextMap.set(B, L); break;
+          switch (mask) {
+            case 1:  addSeg(kB, pB(), kL, pL()); break;
+            case 2:  addSeg(kR, pR(), kB, pB()); break;
+            case 3:  addSeg(kR, pR(), kL, pL()); break;
+            case 4:  addSeg(kT, pT(), kR, pR()); break;
+            case 5: {
+              const vc = (v0 + v1 + v2 + v3) * 0.25;
+              if (vc >= iso) { addSeg(kT, pT(), kL, pL()); addSeg(kB, pB(), kR, pR()); }
+              else           { addSeg(kT, pT(), kR, pR()); addSeg(kB, pB(), kL, pL()); }
+              break;
+            }
+            case 6:  addSeg(kT, pT(), kB, pB()); break;
+            case 7:  addSeg(kT, pT(), kL, pL()); break;
+            case 8:  addSeg(kL, pL(), kT, pT()); break;
+            case 9:  addSeg(kB, pB(), kT, pT()); break;
+            case 10: {
+              const vc = (v0 + v1 + v2 + v3) * 0.25;
+              if (vc >= iso) { addSeg(kL, pL(), kB, pB()); addSeg(kR, pR(), kT, pT()); }
+              else           { addSeg(kL, pL(), kT, pT()); addSeg(kR, pR(), kB, pB()); }
+              break;
+            }
+            case 11: addSeg(kR, pR(), kT, pT()); break;
+            case 12: addSeg(kL, pL(), kR, pR()); break;
+            case 13: addSeg(kB, pB(), kR, pR()); break;
+            case 14: addSeg(kL, pL(), kB, pB()); break;
           }
         }
       }
 
       const visited = new Set();
-      let bestLoop = null;
-      let bestArea = 0;
-
-      for (const startKey of nextMap.keys()) {
+      const loops = [];
+      for (const startKey of nextEdge.keys()) {
         if (visited.has(startKey)) continue;
-        const loop = [];
-        let cur = startKey;
-        while (cur !== undefined && !visited.has(cur)) {
+        const raw = [];
+        let cur = startKey, guard = 0;
+        while (cur && !visited.has(cur) && guard < 250000) {
           visited.add(cur);
-          const x2 = cur % stride;
-          const y2 = (cur - x2) / stride;
-          const wx = originX + (x2 * 0.5) / scale;
-          const wy = originY + (H - 1 - y2 * 0.5) / scale;
-          loop.push({ x: wx, y: wy });
-          cur = nextMap.get(cur);
+          const pt = edgePt.get(cur);
+          if (pt) {
+            raw.push({
+              x: originXmm + pt.x / pxPerMM,
+              y: originYmm - pt.y / pxPerMM
+            });
+          }
+          cur = nextEdge.get(cur);
+          guard++;
         }
-        if (loop.length >= 6) {
-          const area = Math.abs(signedArea(loop));
-          if (area > bestArea) {
-            bestArea = area;
-            bestLoop = loop;
+        if (raw.length >= 6) {
+          let pts = simplifyRDP(raw, rdpEps);
+          if (smoothPasses > 0) pts = chaikinSmooth(pts, smoothPasses);
+          if (pts.length >= 4) {
+            const area = polygonArea(pts);
+            if (Math.abs(area) >= 3.0) loops.push({ pts, area, absArea: Math.abs(area) });
           }
         }
       }
 
-      if (!bestLoop) return null;
-      const cleaned = simplifyByDistance(bestLoop, 0.9);
-      const smoothed = chaikinClosed(cleaned, 4);
-      const resampled = resampleClosed(smoothed, 150);
-      return ensureCCW(resampled);
-    }
-
-    // 2-pass Chamfer Euclidean Distance Transform
-    function computeDistanceTransform(mask, W, H) {
-      const dist = new Float32Array(W * H);
-      for (let i = 0; i < W * H; i++) dist[i] = mask[i] ? 1e6 : 0;
-
-      for (let y = 1; y < H - 1; y++) {
-        const row = y * W;
-        for (let x = 1; x < W - 1; x++) {
-          const i = row + x;
-          let d = dist[i];
-          if (d === 0) continue;
-          const a = dist[i - 1] + 1;
-          const b = dist[i - W] + 1;
-          const c = dist[i - W - 1] + 1.4142;
-          const e = dist[i - W + 1] + 1.4142;
-          if (a < d) d = a;
-          if (b < d) d = b;
-          if (c < d) d = c;
-          if (e < d) d = e;
-          dist[i] = d;
-        }
-      }
-
-      for (let y = H - 2; y >= 1; y--) {
-        const row = y * W;
-        for (let x = W - 2; x >= 1; x--) {
-          const i = row + x;
-          let d = dist[i];
-          if (d === 0) continue;
-          const a = dist[i + 1] + 1;
-          const b = dist[i + W] + 1;
-          const c = dist[i + W + 1] + 1.4142;
-          const e = dist[i + W - 1] + 1.4142;
-          if (a < d) d = a;
-          if (b < d) d = b;
-          if (c < d) d = c;
-          if (e < d) d = e;
-          dist[i] = d;
-        }
-      }
-      return dist;
-    }
-
-    function ptsToShape(pts) {
-      const shape = new THREE.Shape();
-      shape.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i].x, pts[i].y);
-      shape.closePath();
-      return shape;
-    }
-
-    function ptsToHolePath(ptsCCW) {
-      const rev = [...ptsCCW].reverse();
-      const path = new THREE.Path();
-      path.moveTo(rev[0].x, rev[0].y);
-      for (let i = 1; i < rev.length; i++) path.lineTo(rev[i].x, rev[i].y);
-      path.closePath();
-      return path;
-    }
-
-    // Find highest intersection of vertical line x = targetX with closed loop
-    function findTopCrossing(loop, targetX) {
-      const n = loop.length;
-      let best = null;
-      for (let i = 0; i < n; i++) {
-        const p0 = loop[i];
-        const p1 = loop[(i + 1) % n];
-        if ((p0.x <= targetX && p1.x > targetX) || (p1.x <= targetX && p0.x > targetX)) {
-          const t = (targetX - p0.x) / (p1.x - p0.x);
-          const y = p0.y + t * (p1.y - p0.y);
-          if (!best || y > best.y) {
-            best = { edgeIndex: i, t, x: targetX, y };
+      const infos = loops.map((l, idx) => {
+        let depth = 0, parentIdx = -1, parentArea = Infinity;
+        const pt = l.pts[0];
+        for (let j = 0; j < loops.length; j++) {
+          if (j === idx || loops[j].absArea <= l.absArea) continue;
+          if (pointInPoly(pt, loops[j].pts)) {
+            depth++;
+            if (loops[j].absArea < parentArea) {
+              parentArea = loops[j].absArea;
+              parentIdx = j;
+            }
           }
         }
-      }
-      return best;
-    }
-
-    // Trace CCW arc from startC forward around loop to endC
-    function traceArcCCW(loop, startC, endC) {
-      const n = loop.length;
-      const pts = [{ x: startC.x, y: startC.y }];
-      if (startC.edgeIndex === endC.edgeIndex && startC.t < endC.t) {
-        pts.push({ x: endC.x, y: endC.y });
-        return pts;
-      }
-      let i = (startC.edgeIndex + 1) % n;
-      let guard = 0;
-      while (guard++ < n + 2) {
-        pts.push(loop[i]);
-        if (i === endC.edgeIndex) break;
-        i = (i + 1) % n;
-      }
-      pts.push({ x: endC.x, y: endC.y });
-      return pts;
-    }
-
-    // Build watertight C-shaped 2D cross-section for the top coin-slot slice
-    function buildSlottedRingShape(outerCCW, innerCCW, xL, xR) {
-      const oL = findTopCrossing(outerCCW, xL);
-      const oR = findTopCrossing(outerCCW, xR);
-      const iL = findTopCrossing(innerCCW, xL);
-      const iR = findTopCrossing(innerCCW, xR);
-      if (!oL || !oR || !iL || !iR) return null;
-      if (oL.y <= iL.y + 0.5 || oR.y <= iR.y + 0.5) return null;
-
-      const outerArc = traceArcCCW(outerCCW, oL, oR);
-      const innerArc = traceArcCCW(innerCCW, iL, iR).reverse();
-      const combined = [...outerArc, ...innerArc];
-      return { shape: ptsToShape(combined), topY: Math.max(oL.y, oR.y) };
-    }
-
-    // --- UI HELPERS ---
-    function getCleanName() {
-      const raw = document.getElementById('nameInput').value;
-      const caps = document.getElementById('allCaps').checked;
-      let clean = raw.replace(/[^a-zA-Z0-9 ]/g, '').trim();
-      if (!clean) clean = 'ISHA';
-      return caps ? clean.toUpperCase() : clean;
-    }
-
-    function getLetterColors(chars) {
-      const mode = document.getElementById('paletteSelect').value;
-      const single = document.getElementById('singleLetterColor').value;
-      const nonSpaceCount = chars.filter(c => c !== ' ').length;
-
-      // Keep customLetterColors synced in length
-      while (customLetterColors.length < nonSpaceCount) {
-        customLetterColors.push(PALETTES.rainbow[customLetterColors.length % PALETTES.rainbow.length]);
-      }
-
-      const result = [];
-      let colorIdx = 0;
-      for (const ch of chars) {
-        if (ch === ' ') {
-          result.push('#ffffff');
-        } else if (mode === 'single') {
-          result.push(single);
-          colorIdx++;
-        } else if (mode === 'custom') {
-          result.push(customLetterColors[colorIdx]);
-          colorIdx++;
-        } else {
-          const pal = PALETTES[mode] || PALETTES.rainbow;
-          result.push(pal[colorIdx % pal.length]);
-          colorIdx++;
-        }
-      }
-      return result;
-    }
-
-    function syncCustomLetterPickers() {
-      const mode = document.getElementById('paletteSelect').value;
-      document.getElementById('singleColorWrap').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('customLettersWrap').classList.toggle('hidden', mode !== 'custom');
-
-      if (mode !== 'custom') return;
-      const name = getCleanName();
-      const nonSpace = [...name].filter(c => c !== ' ');
-      const wrap = document.getElementById('letterPickers');
-      wrap.innerHTML = '';
-
-      while (customLetterColors.length < nonSpace.length) {
-        customLetterColors.push(PALETTES.rainbow[customLetterColors.length % PALETTES.rainbow.length]);
-      }
-
-      nonSpace.forEach((ch, idx) => {
-        const chip = document.createElement('div');
-        chip.className = 'letter-chip';
-        chip.innerHTML = `<span>${ch}</span><input type="color" value="${customLetterColors[idx]}" />`;
-        chip.querySelector('input').addEventListener('input', (e) => {
-          customLetterColors[idx] = e.target.value;
-          rebuildPiggyBank();
-        });
-        wrap.appendChild(chip);
+        return { ...l, depth, parentIdx };
       });
+
+      const shapeMap = new Map();
+      const shapes = [];
+      infos.forEach((info, idx) => {
+        if (info.depth % 2 === 0) {
+          const pts = info.area < 0 ? [...info.pts].reverse() : info.pts;
+          const s = new THREE.Shape();
+          s.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) s.lineTo(pts[i].x, pts[i].y);
+          s.closePath();
+          shapeMap.set(idx, s);
+          shapes.push(s);
+        }
+      });
+
+      infos.forEach((info) => {
+        if (info.depth % 2 === 1 && shapeMap.has(info.parentIdx)) {
+          const pts = info.area > 0 ? [...info.pts].reverse() : info.pts;
+          const hole = new THREE.Path();
+          hole.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) hole.lineTo(pts[i].x, pts[i].y);
+          hole.closePath();
+          shapeMap.get(info.parentIdx).holes.push(hole);
+        }
+      });
+
+      return shapes;
     }
 
-    // --- MAIN 3D PIGGY BANK BUILDER ---
-    function rebuildPiggyBank() {
-      if (!loadedFont) return;
+    // opentype.js -> Crisp Vector 3D Text Shapes
+    function opentypePathToShapes(otPath) {
+      const contours = [];
+      let cur = null;
+      for (const cmd of otPath.commands) {
+        if (cmd.type === 'M') {
+          if (cur && cur.curves.length > 0) contours.push(cur);
+          cur = new THREE.Path();
+          cur.moveTo(cmd.x, -cmd.y);
+        } else if (!cur) continue;
+        else if (cmd.type === 'L') cur.lineTo(cmd.x, -cmd.y);
+        else if (cmd.type === 'Q') cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+        else if (cmd.type === 'C') cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+        else if (cmd.type === 'Z') {
+          cur.closePath();
+          if (cur.curves.length > 0) contours.push(cur);
+          cur = null;
+        }
+      }
+      if (cur && cur.curves.length > 0) { cur.closePath(); contours.push(cur); }
+      if (contours.length === 0) return [];
 
-      const nameStr = getCleanName();
-      const chars = [...nameStr];
-      const colors = getLetterColors(chars);
-      const sizeCfg = SIZES[currentSizeKey];
-      const fontSize = sizeCfg.fontSize;
+      const sampled = contours.map((path) => {
+        const pts = path.getSpacedPoints(Math.min(64, Math.max(18, path.curves.length * 6)));
+        const area = polygonArea(pts);
+        return { path, pts, area, absArea: Math.abs(area) };
+      }).filter((c) => c.absArea > 0.04);
 
-      const puffMargin = parseFloat(document.getElementById('puffMargin').value);
-      const letterDepth = parseFloat(document.getElementById('letterDepth').value);
-      const slotStyle = document.getElementById('slotStyle').value;
-      const bodyDepth = parseFloat(document.getElementById('bodyDepth').value);
-      const wallThick = parseFloat(document.getElementById('wallThick').value);
-      const lidClearance = parseFloat(document.getElementById('lidClearance').value);
+      const classified = sampled.map((c, idx) => {
+        let depth = 0, parentIdx = -1, parentArea = Infinity;
+        const pt = c.pts[0];
+        for (let j = 0; j < sampled.length; j++) {
+          if (j === idx || sampled[j].absArea <= c.absArea) continue;
+          if (pointInPoly(pt, sampled[j].pts)) {
+            depth++;
+            if (sampled[j].absArea < parentArea) { parentArea = sampled[j].absArea; parentIdx = j; }
+          }
+        }
+        return { ...c, depth, parentIdx };
+      });
 
-      // Update labels
-      document.getElementById('puffVal').textContent = `${puffMargin} mm`;
-      document.getElementById('letDepthVal').textContent = `${letterDepth.toFixed(1)} mm`;
-      document.getElementById('depthVal').textContent = bodyDepth;
-      document.getElementById('wallVal').textContent = wallThick.toFixed(1);
-      document.getElementById('clearVal').textContent = lidClearance.toFixed(2);
-      document.getElementById('pricePill').textContent = `₹${sizeCfg.price}`;
+      const shapeMap = new Map();
+      const shapes = [];
+      classified.forEach((c, idx) => {
+        if (c.depth % 2 === 0) {
+          const shape = new THREE.Shape();
+          shape.curves = c.path.curves.slice();
+          shape.currentPoint.copy(c.path.currentPoint);
+          shapeMap.set(idx, shape);
+          shapes.push(shape);
+        }
+      });
+      classified.forEach((c) => {
+        if (c.depth % 2 === 1 && shapeMap.has(c.parentIdx)) shapeMap.get(c.parentIdx).holes.push(c.path);
+      });
+      return shapes;
+    }
 
-      // 1. Lay out each character's 2D shapes with chunky bubbly spacing
-      const bevelSize = Math.min(2.6, fontSize * 0.052);
-      const bevelThick = Math.min(2.8, letterDepth * 0.34);
-      const charGap = Math.max(2.2, bevelSize * 1.45);
-      const spaceWidth = fontSize * 0.35;
+    function buildVectorTextGroup(font, text, targetHeightMM, maxWidthMM, depthMM, mat) {
+      if (!font || !text) return null;
+      const sample = font.getPath('H', 0, 0, 100);
+      const sbb = sample.getBoundingBox();
+      let fontSize = (targetHeightMM / Math.max(30, sbb.y2 - sbb.y1)) * 100;
 
-      const glyphEntries = [];
+      const testPath = font.getPath(text, 0, 0, fontSize);
+      const tbb = testPath.getBoundingBox();
+      const rawW = Math.max(1, tbb.x2 - tbb.x1);
+      if (rawW > maxWidthMM) fontSize *= (maxWidthMM / rawW);
+
+      const g = new THREE.Group();
+      const otGlyphs = font.stringToGlyphs(text);
       let cursorX = 0;
-      let minY = Infinity, maxY = -Infinity;
-
-      chars.forEach((ch, idx) => {
-        if (ch === ' ') {
-          cursorX += spaceWidth;
-          return;
+      for (let i = 0; i < otGlyphs.length; i++) {
+        const gl = otGlyphs[i];
+        if (i > 0) cursorX += (font.getKerningValue(otGlyphs[i - 1], gl) / font.unitsPerEm) * fontSize;
+        const pth = gl.getPath(cursorX, 0, fontSize);
+        const shapes = opentypePathToShapes(pth);
+        for (const sh of shapes) {
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: depthMM, bevelEnabled: false, curveSegments: 16 });
+          g.add(new THREE.Mesh(geo, mat));
         }
-        const shapes = loadedFont.generateShapes(ch, fontSize);
-        if (!shapes || shapes.length === 0) return;
+        cursorX += ((gl.advanceWidth || 0) / font.unitsPerEm) * fontSize;
+      }
 
-        let gMinX = Infinity, gMaxX = -Infinity, gMinY = Infinity, gMaxY = -Infinity;
-        shapes.forEach((sh) => {
-          sh.getPoints(14).forEach((pt) => {
-            if (pt.x < gMinX) gMinX = pt.x;
-            if (pt.x > gMaxX) gMaxX = pt.x;
-            if (pt.y < gMinY) gMinY = pt.y;
-            if (pt.y > gMaxY) gMaxY = pt.y;
-          });
-        });
+      const box = new THREE.Box3().setFromObject(g);
+      if (box.isEmpty()) return null;
+      const c = new THREE.Vector3();
+      const sz = new THREE.Vector3();
+      box.getCenter(c);
+      box.getSize(sz);
+      g.children.forEach((m) => { m.position.x -= c.x; m.position.y -= c.y; });
+      return { group: g, width: sz.x, height: sz.y };
+    }
 
-        const w = gMaxX - gMinX;
-        const offsetX = cursorX - gMinX;
-        glyphEntries.push({
-          ch,
-          shapes,
-          offsetX,
-          width: w,
-          minY: gMinY,
-          maxY: gMaxY,
-          color: colors[idx]
-        });
+    function createRoundedRect(w, h, r) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.2, h / 2 - 0.2);
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
 
-        if (gMinY < minY) minY = gMinY;
-        if (gMaxY > maxY) maxY = gMaxY;
-        cursorX += w + charGap;
-      });
+    // =========================================================================
+    // DRAW SILHOUETTES (Standing Upright in Canvas -> Normalized to Exact Height)
+    // =========================================================================
+    function drawBankSilhouetteOnCanvas(ctx, shapeType, W, H, bankH, pxPerMM, letterChar, letterFont) {
+      const cx = W / 2;
+      const bottomY = H - Math.round(14 * pxPerMM); // Flat resting baseline Y = 0 mm
+      const hPx = bankH * pxPerMM;
+      const topY = bottomY - hPx;
 
-      if (glyphEntries.length === 0) return;
-
-      const totalTextW = cursorX - charGap;
-      const shiftX = -totalTextW / 2;
-      const shiftY = -(minY + maxY) / 2;
-      const textH = maxY - minY;
-
-      // 2. Rasterize puffed cloud silhouette onto offscreen 2D canvas
-      const padOuter = puffMargin + bevelSize;
-      const borderExtra = 10;
-      const worldMinX = -totalTextW / 2 - padOuter - borderExtra;
-      const worldMaxX =  totalTextW / 2 + padOuter + borderExtra;
-      const worldMinY = -textH / 2 - padOuter - borderExtra;
-      const worldMaxY =  textH / 2 + padOuter + borderExtra;
-
-      const worldW = worldMaxX - worldMinX;
-      const worldH = worldMaxY - worldMinY;
-      // Keep canvas crisp & fast even for 10-letter jumbo names
-      const scale = Math.min(2.6, 560 / Math.max(worldW, worldH));
-      const cW = Math.ceil(worldW * scale);
-      const cH = Math.ceil(worldH * scale);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = cW;
-      canvas.height = cH;
-      const ctx = canvas.getContext('2d');
-
-      const toCX = (wx) => (wx - worldMinX) * scale;
-      const toCY = (wy) => (cH - 1) - (wy - worldMinY) * scale;
-
-      ctx.clearRect(0, 0, cW, cH);
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#ffffff';
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
 
-      // Draw each glyph filled + puffed stroke
-      ctx.lineWidth = padOuter * 2 * scale;
-      glyphEntries.forEach((g) => {
-        g.shapes.forEach((sh) => {
-          const pts = sh.getPoints(16);
-          if (pts.length < 2) return;
-          ctx.beginPath();
-          ctx.moveTo(toCX(pts[0].x + g.offsetX + shiftX), toCY(pts[0].y + shiftY));
-          for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(toCX(pts[i].x + g.offsetX + shiftX), toCY(pts[i].y + shiftY));
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        });
-      });
+      if (shapeType === 'letter' && letterFont) {
+        const ch = (letterChar || 'A').toUpperCase().slice(0, 1);
+        const testP = letterFont.getPath(ch, 0, 0, 100);
+        const bb = testP.getBoundingBox();
+        const rawH = Math.max(20, bb.y2 - bb.y1);
+        const fontSize = (hPx / rawH) * 100;
+        const finalP = letterFont.getPath(ch, 0, 0, fontSize);
+        const fbb = finalP.getBoundingBox();
+        const offX = cx - (fbb.x1 + fbb.x2) / 2;
+        const offY = bottomY - fbb.y2;
 
-      // Internal bridge bar across middle so all letters form one sturdy hollow container
-      if (glyphEntries.length > 1) {
-        const firstG = glyphEntries[0];
-        const lastG = glyphEntries[glyphEntries.length - 1];
-        const x1 = toCX(firstG.offsetX + shiftX + firstG.width * 0.4);
-        const x2 = toCX(lastG.offsetX + shiftX + lastG.width * 0.6);
-        const yMid = toCY(0);
-        ctx.lineWidth = Math.max(textH * 0.65, padOuter * 1.6) * scale;
         ctx.beginPath();
-        ctx.moveTo(x1, yMid);
-        ctx.lineTo(x2, yMid);
-        ctx.stroke();
-      }
-
-      // Flatten bottom slightly so the piggy bank stands rock-solid on a table
-      const flatBottomWorldY = -textH / 2 - padOuter * 0.68;
-      const flatBottomCY = toCY(flatBottomWorldY);
-      ctx.clearRect(0, Math.floor(flatBottomCY), cW, cH - Math.floor(flatBottomCY));
-
-      // Extract binary outer mask (keep 2px zero safety border)
-      const imgData = ctx.getImageData(0, 0, cW, cH).data;
-      const outerMask = new Uint8Array(cW * cH);
-      for (let y = 2; y < cH - 2; y++) {
-        for (let x = 2; x < cW - 2; x++) {
-          if (imgData[(y * cW + x) * 4 + 3] > 120) {
-            outerMask[y * cW + x] = 1;
-          }
+        for (const cmd of finalP.commands) {
+          if (cmd.type === 'M') ctx.moveTo(cmd.x + offX, cmd.y + offY);
+          else if (cmd.type === 'L') ctx.lineTo(cmd.x + offX, cmd.y + offY);
+          else if (cmd.type === 'Q') ctx.quadraticCurveTo(cmd.x1 + offX, cmd.y1 + offY, cmd.x + offX, cmd.y + offY);
+          else if (cmd.type === 'C') ctx.bezierCurveTo(cmd.x1 + offX, cmd.y1 + offY, cmd.x2 + offX, cmd.y2 + offY, cmd.x + offX, cmd.y + offY);
+          else if (cmd.type === 'Z') ctx.closePath();
         }
-      }
+        ctx.fill();
 
-      // Compute Distance Transform for exact uniform wall thickness & snap-lid clearance
-      const distField = computeDistanceTransform(outerMask, cW, cH);
-
-      const makeMaskFromDist = (minDistMm) => {
-        const thresh = minDistMm * scale;
-        const m = new Uint8Array(cW * cH);
-        for (let y = 2; y < cH - 2; y++) {
-          for (let x = 2; x < cW - 2; x++) {
-            const i = y * cW + x;
-            if (distField[i] >= thresh) m[i] = 1;
-          }
+        // Add subtle flat standing foot pad for curved-bottom letters (O, C, S, U, G, Q, 0, 3, 8, J)
+        if ('OCSUGQJ035689'.includes(ch)) {
+          const footW = (fbb.x2 - fbb.x1) * 0.56;
+          const footH = Math.max(8 * pxPerMM, hPx * 0.08);
+          ctx.beginPath();
+          ctx.roundRect(cx - footW / 2, bottomY - footH, footW, footH, 3 * pxPerMM);
+          ctx.fill();
         }
-        return m;
-      };
-
-      const outerLoop = extractLargestContour(outerMask, cW, cH, worldMinX, worldMinY, scale);
-      const innerLoop = extractLargestContour(makeMaskFromDist(wallThick), cW, cH, worldMinX, worldMinY, scale);
-      const lidOuterLoop = extractLargestContour(makeMaskFromDist(0.25), cW, cH, worldMinX, worldMinY, scale);
-      const lidFlangeOut = extractLargestContour(makeMaskFromDist(wallThick + lidClearance), cW, cH, worldMinX, worldMinY, scale);
-      const lidFlangeIn  = extractLargestContour(makeMaskFromDist(wallThick + lidClearance + 2.2), cW, cH, worldMinX, worldMinY, scale);
-
-      if (!outerLoop || !innerLoop) return;
-
-      // Measure actual outer bounds
-      let oMinX = Infinity, oMaxX = -Infinity, oMinY = Infinity, oMaxY = -Infinity;
-      outerLoop.forEach((p) => {
-        if (p.x < oMinX) oMinX = p.x;
-        if (p.x > oMaxX) oMaxX = p.x;
-        if (p.y < oMinY) oMinY = p.y;
-        if (p.y > oMaxY) oMaxY = p.y;
-      });
-      const bankW = oMaxX - oMinX;
-      const bankH = oMaxY - oMinY;
-
-      // 3. Dispose previous meshes cleanly
-      if (bankRoot) {
-        scene.remove(bankRoot);
-        bankRoot.traverse((child) => {
-          if (child.isMesh) {
-            child.geometry.dispose();
-            child.material.dispose();
-          }
-        });
-      }
-
-      bankRoot = new THREE.Group();
-      bodyShellGroup = new THREE.Group();
-      backLidGroup = new THREE.Group();
-      lettersGroup = new THREE.Group();
-
-      const bodyMat = new THREE.MeshStandardMaterial({
-        color: currentBodyColor,
-        roughness: 0.42,
-        metalness: 0.03
-      });
-      const lidMat = new THREE.MeshStandardMaterial({
-        color: currentBodyColor,
-        roughness: 0.46,
-        metalness: 0.03
-      });
-
-      const lidThick = 2.6;
-      const frontWallThick = Math.max(wallThick, 3.0);
-      const innerStartZ = lidThick;
-      const innerEndZ = bodyDepth - frontWallThick;
-      const chamberDepth = innerEndZ - innerStartZ;
-
-      // Determine coin slot dimensions & position
-      let slotWidthX, slotLengthZ;
-      if (slotStyle === 'fb') {
-        slotWidthX = 4.8;
-        slotLengthZ = Math.min(34, Math.max(18, chamberDepth - 8));
-      } else {
-        slotWidthX = Math.min(38, Math.max(20, bankW * 0.34));
-        slotLengthZ = 5.0;
-      }
-
-      const slotZ1 = innerStartZ + (chamberDepth - slotLengthZ) / 2;
-      const slotZ2 = slotZ1 + slotLengthZ;
-      const overlap = 0.06;
-
-      // Pick valid slot X center (defaults to 0, nudges only if needed)
-      let chosenSlotX = 0;
-      let slottedRes = buildSlottedRingShape(outerLoop, innerLoop, -slotWidthX / 2, slotWidthX / 2);
-      if (!slottedRes) {
-        for (let dx = 4; dx <= bankW * 0.32; dx += 4) {
-          slottedRes = buildSlottedRingShape(outerLoop, innerLoop, dx - slotWidthX / 2, dx + slotWidthX / 2);
-          if (slottedRes) { chosenSlotX = dx; break; }
-          slottedRes = buildSlottedRingShape(outerLoop, innerLoop, -dx - slotWidthX / 2, -dx + slotWidthX / 2);
-          if (slottedRes) { chosenSlotX = -dx; break; }
-        }
-      }
-
-      // Build Closed Hollow Ring Shape (used before & after the coin slot)
-      const makeHollowShape = () => {
-        const sh = ptsToShape(outerLoop);
-        sh.holes.push(ptsToHolePath(innerLoop));
-        return sh;
-      };
-
-      // --- BUILD BODY SHELL (Prints zero-support front-face down!) ---
-      const addShellMesh = (shape, depth, zPos) => {
-        const geo = new THREE.ExtrudeGeometry(shape, {
-          depth,
-          bevelEnabled: false,
-          curveSegments: 1
-        });
-        const mesh = new THREE.Mesh(geo, bodyMat);
-        mesh.position.z = zPos;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        bodyShellGroup.add(mesh);
-      };
-
-      if (slottedRes) {
-        // Back hollow section (z: lidThick -> slotZ1)
-        if (slotZ1 > innerStartZ + 0.5) {
-          addShellMesh(makeHollowShape(), (slotZ1 - innerStartZ) + overlap, innerStartZ);
-        }
-        // Slotted open-top section (z: slotZ1 -> slotZ2)
-        addShellMesh(slottedRes.shape, slotLengthZ + overlap, slotZ1);
-        // Front hollow section (z: slotZ2 -> innerEndZ)
-        if (innerEndZ > slotZ2 + 0.5) {
-          addShellMesh(makeHollowShape(), (innerEndZ - slotZ2) + overlap, slotZ2);
-        }
-        slotMeta = {
-          x: chosenSlotX,
-          topY: slottedRes.topY - oMinY,
-          z: (slotZ1 + slotZ2) / 2,
-          style: slotStyle,
-          width: slotWidthX,
-          length: slotLengthZ
-        };
-      } else {
-        addShellMesh(makeHollowShape(), chamberDepth + overlap, innerStartZ);
-        slotMeta = { x: 0, topY: bankH, z: bodyDepth / 2, style: slotStyle, width: 5, length: 28 };
-      }
-
-      // Solid Front Face (z: innerEndZ -> bodyDepth) with gentle soft edge bevel
-      const frontShape = ptsToShape(outerLoop);
-      const frontBevel = 1.2;
-      const frontGeo = new THREE.ExtrudeGeometry(frontShape, {
-        depth: Math.max(1.2, frontWallThick - frontBevel),
-        bevelEnabled: true,
-        bevelThickness: frontBevel,
-        bevelSize: frontBevel * 0.75,
-        bevelSegments: 3,
-        curveSegments: 1
-      });
-      const frontMesh = new THREE.Mesh(frontGeo, bodyMat);
-      frontMesh.position.z = innerEndZ;
-      frontMesh.castShadow = true;
-      frontMesh.receiveShadow = true;
-      bodyShellGroup.add(frontMesh);
-
-      // --- BUILD SNAP-IN BACK LID (Removable Coin Door!) ---
-      const lidPlateShape = ptsToShape(lidOuterLoop || outerLoop);
-      const lidPlateGeo = new THREE.ExtrudeGeometry(lidPlateShape, {
-        depth: lidThick,
-        bevelEnabled: false,
-        curveSegments: 1
-      });
-      const lidPlateMesh = new THREE.Mesh(lidPlateGeo, lidMat);
-      lidPlateMesh.position.z = 0;
-      lidPlateMesh.castShadow = true;
-      lidPlateMesh.receiveShadow = true;
-      backLidGroup.add(lidPlateMesh);
-
-      if (lidFlangeOut) {
-        const flangeShape = ptsToShape(lidFlangeOut);
-        if (lidFlangeIn) flangeShape.holes.push(ptsToHolePath(lidFlangeIn));
-        const flangeGeo = new THREE.ExtrudeGeometry(flangeShape, {
-          depth: 4.5,
-          bevelEnabled: false,
-          curveSegments: 1
-        });
-        const flangeMesh = new THREE.Mesh(flangeGeo, lidMat);
-        flangeMesh.position.z = lidThick - 0.05;
-        flangeMesh.castShadow = true;
-        flangeMesh.receiveShadow = true;
-        backLidGroup.add(flangeMesh);
-      }
-
-      // --- BUILD COLORFUL BUBBLY 3D LETTERS ---
-      const letterStartZ = bodyDepth - 0.2;
-      const letterCoreDepth = Math.max(1.5, letterDepth - bevelThick);
-
-      glyphEntries.forEach((g) => {
-        const lGeo = new THREE.ExtrudeGeometry(g.shapes, {
-          depth: letterCoreDepth,
-          bevelEnabled: true,
-          bevelThickness: bevelThick,
-          bevelSize: bevelSize,
-          bevelSegments: 5,
-          curveSegments: 14
-        });
-        lGeo.translate(g.offsetX + shiftX, shiftY, letterStartZ);
-        const lMat = new THREE.MeshStandardMaterial({
-          color: g.color,
-          roughness: 0.28,
-          metalness: 0.04
-        });
-        const lMesh = new THREE.Mesh(lGeo, lMat);
-        lMesh.castShadow = true;
-        lMesh.receiveShadow = true;
-        lettersGroup.add(lMesh);
-      });
-
-      // Assemble and rest flat bottom cleanly on Y = 0
-      bankRoot.add(bodyShellGroup);
-      bankRoot.add(backLidGroup);
-      bankRoot.add(lettersGroup);
-      bankRoot.position.set(0, -oMinY, -bodyDepth / 2);
-      scene.add(bankRoot);
-
-      tablePlane.position.y = 0;
-      controls.target.set(0, bankH * 0.48, 0);
-      controls.update();
-
-      // Update live dimensions badge
-      const totalZ = (bodyDepth + letterDepth).toFixed(0);
-      lastDims = { w: Math.round(bankW), h: Math.round(bankH), d: Number(totalZ) };
-      document.getElementById('dimsBadge').textContent =
-        `${nameStr} · ${lastDims.w} × ${lastDims.h} × ${lastDims.d} mm`;
-    }
-
-    // --- DROP TEST COIN ANIMATION ---
-    function spawnTestCoin() {
-      const coinGeo = new THREE.CylinderGeometry(11.5, 11.5, 2.2, 32);
-      const coinMat = new THREE.MeshStandardMaterial({
-        color: 0xf5b82e,
-        metalness: 0.72,
-        roughness: 0.24
-      });
-      const coin = new THREE.Mesh(coinGeo, coinMat);
-
-      const bodyDepth = parseFloat(document.getElementById('bodyDepth').value);
-      const worldSlotZ = slotMeta.z - bodyDepth / 2;
-
-      if (slotMeta.style === 'fb') {
-        // Coin face parallel to YZ plane (narrow along X)
-        coin.rotation.z = Math.PI / 2;
-      } else {
-        // Coin face parallel to XY plane (narrow along Z)
-        coin.rotation.x = Math.PI / 2;
-      }
-
-      coin.position.set(slotMeta.x, slotMeta.topY + 42, worldSlotZ);
-      coin.castShadow = true;
-      scene.add(coin);
-
-      activeCoins.push({
-        mesh: coin,
-        vy: 0,
-        floorY: 16,
-        age: 0
-      });
-    }
-
-    // --- BUILD-PLATE ORIENTED STL EXPORTER (ADMIN ONLY) ---
-    function exportPartSTL(group, mode, suffix) {
-      if (!group) return;
-      const clone = group.clone(true);
-
-      // Apply Z-Up zero-support print orientation
-      if (mode === 'frontDown') {
-        // Body Shell: flip onto front face so hollow cavity prints straight up (no supports!)
-        clone.rotation.x = Math.PI;
-      } else if (mode === 'upright') {
-        // Complete Combined: stand upright with flat base on Z = 0
-        clone.rotation.x = Math.PI / 2;
-      }
-      // 'backDown' (Lid & Letters): already flat on Z-up build plate!
-
-      clone.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(clone);
-      const cx = (box.min.x + box.max.x) / 2;
-      const cy = (box.min.y + box.max.y) / 2;
-      clone.position.set(-cx, -cy, -box.min.z);
-      clone.updateMatrixWorld(true);
-
-      const exporter = new STLExporter();
-      const stlBinary = exporter.parse(clone, { binary: true });
-      const blob = new Blob([stlBinary], { type: 'application/octet-stream' });
-      const link = document.createElement('a');
-      const clean = getCleanName().toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      link.href = URL.createObjectURL(blob);
-      link.download = `tinytusk-piggybank-${clean}-${suffix}.stl`;
-      link.click();
-    }
-
-    // --- SHAREABLE DESIGN URL & WHATSAPP ORDER ---
-    function buildDesignUrl() {
-      const p = new URLSearchParams();
-      p.set('n', getCleanName());
-      p.set('sz', currentSizeKey);
-      p.set('bg', currentBodyColor.replace('#', ''));
-      const pal = document.getElementById('paletteSelect').value;
-      p.set('pal', pal);
-      if (pal === 'single') {
-        p.set('sc', document.getElementById('singleLetterColor').value.replace('#', ''));
-      } else if (pal === 'custom') {
-        p.set('cc', customLetterColors.map(c => c.replace('#', '')).join(','));
-      }
-      p.set('pf', document.getElementById('puffMargin').value);
-      p.set('ld', document.getElementById('letterDepth').value);
-      p.set('sl', document.getElementById('slotStyle').value);
-      return `${window.location.origin}${window.location.pathname}?${p.toString()}`;
-    }
-
-    function applyUrlParams() {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get('n')) document.getElementById('nameInput').value = p.get('n').slice(0, 10);
-      if (p.get('sz') && SIZES[p.get('sz')]) {
-        currentSizeKey = p.get('sz');
-        document.querySelectorAll('.size-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.size === currentSizeKey);
-        });
-      }
-      if (p.get('bg')) {
-        currentBodyColor = '#' + p.get('bg').replace('#', '');
-        document.getElementById('bodyColorPicker').value = currentBodyColor;
-        document.querySelectorAll('#bodySwatches .swatch-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.color.toLowerCase() === currentBodyColor.toLowerCase());
-        });
-      }
-      if (p.get('pal')) document.getElementById('paletteSelect').value = p.get('pal');
-      if (p.get('sc')) document.getElementById('singleLetterColor').value = '#' + p.get('sc').replace('#', '');
-      if (p.get('cc')) {
-        customLetterColors = p.get('cc').split(',').map(c => '#' + c.replace('#', ''));
-      }
-      if (p.get('pf')) document.getElementById('puffMargin').value = p.get('pf');
-      if (p.get('ld')) document.getElementById('letterDepth').value = p.get('ld');
-      if (p.get('sl')) document.getElementById('slotStyle').value = p.get('sl');
-
-      syncCustomLetterPickers();
-    }
-
-    // --- INVISIBLE ADMIN UNLOCK (URL ?admin=6039 OR 5 TAPS ON TITLE) ---
-    const adminPanel = document.getElementById('adminPanel');
-    function unlockAdmin(save = true) {
-      adminPanel.classList.remove('hidden');
-      if (save) {
-        try { localStorage.setItem(ADMIN_STORAGE, ADMIN_PIN); } catch (_) {}
-      }
-    }
-    function lockAdmin() {
-      adminPanel.classList.add('hidden');
-      try { localStorage.removeItem(ADMIN_STORAGE); } catch (_) {}
-    }
-
-    const initParams = new URLSearchParams(window.location.search);
-    if (initParams.get('admin') === ADMIN_PIN) {
-      unlockAdmin(true);
-    } else {
-      try {
-        if (localStorage.getItem(ADMIN_STORAGE) === ADMIN_PIN) unlockAdmin(false);
-      } catch (_) {}
-    }
-
-    let tapCount = 0, tapTimer = null;
-    document.getElementById('studioTitle').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 1600);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        const pin = prompt('Enter TinyTusk Admin PIN:');
-        if (pin === ADMIN_PIN) unlockAdmin(true);
-      }
-    });
-    document.getElementById('lockAdminBtn').addEventListener('click', lockAdmin);
-
-    // --- EVENT LISTENERS ---
-    let debounceTimer = null;
-    const triggerRebuild = () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(rebuildPiggyBank, 90);
-    };
-
-    document.getElementById('nameInput').addEventListener('input', () => {
-      syncCustomLetterPickers();
-      triggerRebuild();
-    });
-
-    document.getElementById('allCaps').addEventListener('change', () => {
-      syncCustomLetterPickers();
-      rebuildPiggyBank();
-    });
-
-    document.querySelectorAll('.size-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentSizeKey = btn.dataset.size;
-        rebuildPiggyBank();
-      });
-    });
-
-    document.getElementById('paletteSelect').addEventListener('change', () => {
-      syncCustomLetterPickers();
-      rebuildPiggyBank();
-    });
-
-    document.getElementById('singleLetterColor').addEventListener('input', triggerRebuild);
-
-    document.querySelectorAll('#bodySwatches .swatch-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#bodySwatches .swatch-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentBodyColor = btn.dataset.color;
-        document.getElementById('bodyColorPicker').value = currentBodyColor;
-        rebuildPiggyBank();
-      });
-    });
-
-    document.getElementById('bodyColorPicker').addEventListener('input', (e) => {
-      document.querySelectorAll('#bodySwatches .swatch-btn').forEach(b => b.classList.remove('active'));
-      currentBodyColor = e.target.value;
-      triggerRebuild();
-    });
-
-    ['puffMargin', 'letterDepth', 'slotStyle', 'bodyDepth', 'wallThick', 'lidClearance'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', triggerRebuild);
-      document.getElementById(id).addEventListener('change', rebuildPiggyBank);
-    });
-
-    // Viewport Action Buttons
-    document.getElementById('flipBtn').addEventListener('click', () => {
-      viewingBack = !viewingBack;
-      camera.position.set(viewingBack ? -20 : 22, 34, viewingBack ? -215 : 215);
-      controls.update();
-      document.getElementById('flipBtn').textContent = viewingBack ? '🔄 Flip Front' : '🔄 Flip Back';
-    });
-
-    document.getElementById('lidBtn').addEventListener('click', () => {
-      lidOpen = !lidOpen;
-      const btn = document.getElementById('lidBtn');
-      btn.classList.toggle('active', lidOpen);
-      btn.textContent = lidOpen ? '📁 Close Back Lid' : '📂 Open Back Lid';
-      if (lidOpen && !viewingBack) {
-        viewingBack = true;
-        camera.position.set(-45, 36, -210);
-        controls.update();
-        document.getElementById('flipBtn').textContent = '🔄 Flip Front';
-      }
-    });
-
-    document.getElementById('coinBtn').addEventListener('click', () => {
-      if (viewingBack) {
-        viewingBack = false;
-        camera.position.set(22, 65, 200);
-        controls.update();
-        document.getElementById('flipBtn').textContent = '🔄 Flip Back';
-      }
-      spawnTestCoin();
-    });
-
-    // Admin STL Download Buttons
-    document.getElementById('dlBodyBtn').addEventListener('click', () => exportPartSTL(bodyShellGroup, 'frontDown', 'body-shell'));
-    document.getElementById('dlLidBtn').addEventListener('click', () => exportPartSTL(backLidGroup, 'backDown', 'back-lid'));
-    document.getElementById('dlLettersBtn').addEventListener('click', () => exportPartSTL(lettersGroup, 'backDown', 'letters'));
-    document.getElementById('dlAllBtn').addEventListener('click', () => {
-      if (!bankRoot) return;
-      const prevZ = backLidGroup ? backLidGroup.position.z : 0;
-      if (backLidGroup) backLidGroup.position.z = 0;
-      exportPartSTL(bankRoot, 'upright', 'complete');
-      if (backLidGroup) backLidGroup.position.z = prevZ;
-    });
-
-    // Order on WhatsApp
-    document.getElementById('orderBtn').addEventListener('click', () => {
-      const custName = document.getElementById('custName').value.trim();
-      const custAddress = document.getElementById('custAddress').value.trim();
-      const custPincode = document.getElementById('custPincode').value.trim();
-      const custNote = document.getElementById('custNote').value.trim();
-
-      if (!custName || !custAddress || !custPincode) {
-        alert('Please enter your Name, Delivery Address, and Pincode to place your order.');
         return;
       }
 
-      const nameStr = getCleanName();
-      const sizeCfg = SIZES[currentSizeKey];
-      const pal = document.getElementById('paletteSelect').value;
-      const slotText = document.getElementById('slotStyle').value === 'fb' ? 'Front-to-Back' : 'Side-to-Side';
-      const designUrl = buildDesignUrl();
+      if (shapeType === 'elephant') {
+        // Adorable TinyTusk Baby Elephant (Facing right, sturdy flat feet, joyful lifted trunk!)
+        const s = hPx / 150;
+        ctx.save();
+        ctx.translate(cx, bottomY);
+        ctx.scale(s, s);
 
-      const msg = [
-        'Hi TinyTusk! I designed a Custom 3D Name Piggy Bank:',
-        '',
-        '*PIGGY BANK DESIGN*',
-        `• Name: ${nameStr}`,
-        `• Size: ${sizeCfg.label} (${lastDims.w}×${lastDims.h}×${lastDims.d} mm)`,
-        `• Price: ₹${sizeCfg.price}`,
-        `• Body Color: ${currentBodyColor}`,
-        `• Letter Theme: ${pal}${pal === 'custom' ? ' (' + customLetterColors.slice(0, nameStr.replace(/ /g, '').length).join(', ') + ')' : ''}`,
-        `• Coin Slot: ${slotText}`,
-        custNote ? `• Note: ${custNote}` : '',
-        `• Design Link: ${designUrl}`,
-        '',
-        '*DELIVERY DETAILS*',
-        `• Name: ${custName}`,
-        `• Address: ${custAddress}`,
-        `• Pincode: ${custPincode}`
-      ].filter(Boolean).join('\n');
+        // Chubby rounded body
+        ctx.beginPath();
+        ctx.ellipse(-18, -72, 62, 52, -0.05, 0, Math.PI * 2);
+        ctx.fill();
 
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
+        // Big friendly head
+        ctx.beginPath();
+        ctx.arc(36, -92, 42, 0, Math.PI * 2);
+        ctx.fill();
 
-    // Copy Shareable Link
-    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-      const url = buildDesignUrl();
-      try {
-        await navigator.clipboard.writeText(url);
-        alert('Design link copied!');
-      } catch (_) {
-        prompt('Copy your custom design link:', url);
-      }
-    });
+        // Prominent baby elephant ear bump
+        ctx.beginPath();
+        ctx.ellipse(6, -96, 28, 38, -0.2, 0, Math.PI * 2);
+        ctx.fill();
 
-    // --- LOAD 3D FONT & START ---
-    applyUrlParams();
-    const fontLoader = new FontLoader();
-    fontLoader.load(
-      'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
-      (font) => {
-        loadedFont = font;
-        rebuildPiggyBank();
-      },
-      undefined,
-      () => {
-        document.getElementById('dimsBadge').textContent = 'Could not load 3D font — check internet connection';
-      }
-    );
+        // Happy curved raised trunk
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(64, -84);
+        ctx.bezierCurveTo(96, -80, 108, -110, 94, -126);
+        ctx.stroke();
 
-    window.addEventListener('resize', () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
+        // Sturdy flat-bottomed back & front legs
+        ctx.beginPath();
+        ctx.roundRect(-64, -56, 36, 56, [12, 12, 4, 4]);
+        ctx.roundRect(8, -56, 36, 56, [12, 12, 4, 4]);
+        ctx.fill();
 
-    function animate() {
-      requestAnimationFrame(animate);
+        // Cute little tail stub on back left
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(-74, -76);
+        ctx.quadraticCurveTo(-92, -62, -88, -46);
+        ctx.stroke();
 
-      // Smooth lid open/close slide
-      if (backLidGroup) {
-        const targetZ = lidOpen ? -38 : 0;
-        lidOffsetCurrent += (targetZ - lidOffsetCurrent) * 0.14;
-        backLidGroup.position.z = lidOffsetCurrent;
+        // Clean flat resting line (clip anything below Y=0)
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillRect(-130, 0, 260, 40);
+        ctx.restore();
+        return;
       }
 
-      // Animate falling test coins
-      for (let i = activeCoins.length - 1; i >= 0; i--) {
-        const c = activeCoins[i];
-        c.vy += 0.42;
-        c.mesh.position.y -= c.vy;
-        if (c.mesh.position.y <= c.floorY) {
-          c.mesh.position.y = c.floorY;
-          c.vy = -c.vy * 0.25;
-          c.age++;
-          if (c.age > 35) {
-            scene.remove(c.mesh);
-            c.mesh.geometry.dispose();
-            c.mesh.material.dispose();
-            activeCoins.splice(i, 1);
+      if (shapeType === 'piggy') {
+        // Classic Cute Standing Piggy Bank Silhouette
+        const s = hPx / 145;
+        ctx.save();
+        ctx.translate(cx, bottomY);
+        ctx.scale(s, s);
+
+        // Plump piggy belly
+        ctx.beginPath();
+        ctx.ellipse(-6, -74, 76, 56, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute snout on right
+        ctx.beginPath();
+        ctx.roundRect(56, -84, 30, 32, 11);
+        ctx.fill();
+
+        // Perked cute ear on top right
+        ctx.beginPath();
+        ctx.moveTo(22, -118);
+        ctx.quadraticCurveTo(44, -150, 56, -110);
+        ctx.closePath();
+        ctx.fill();
+
+        // Flat-bottomed sturdy legs
+        ctx.beginPath();
+        ctx.roundRect(-56, -48, 32, 48, [10, 10, 4, 4]);
+        ctx.roundRect(14, -48, 32, 48, [10, 10, 4, 4]);
+        ctx.fill();
+
+        // Little curly tail nub on left
+        ctx.beginPath();
+        ctx.arc(-84, -84, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillRect(-130, 0, 260, 40);
+        ctx.restore();
+        return;
+      }
+
+      if (shapeType === 'house') {
+        const s = hPx / 150;
+        ctx.save();
+        ctx.translate(cx, bottomY);
+        ctx.scale(s, s);
+
+        // Main house box
+        ctx.beginPath();
+        ctx.roundRect(-62, -92, 124, 92, [4, 4, 6, 6]);
+        ctx.fill();
+
+        // Pitched roof with soft overhang
+        ctx.beginPath();
+        ctx.moveTo(-78, -86);
+        ctx.lineTo(0, -150);
+        ctx.lineTo(78, -86);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cute chimney on right slope
+        ctx.beginPath();
+        ctx.roundRect(28, -142, 22, 42, 4);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      if (shapeType === 'cloud') {
+        const s = hPx / 130;
+        ctx.save();
+        ctx.translate(cx, bottomY);
+        ctx.scale(s, s);
+
+        // Flat bottom foundation bar
+        ctx.beginPath();
+        ctx.roundRect(-84, -46, 168, 46, [18, 18, 8, 8]);
+        ctx.fill();
+
+        // Puffy cloud lobes
+        const puffs = [
+          [-56, -48, 42],
+          [-22, -82, 48],
+          [28, -76, 44],
+          [62, -46, 38]
+        ];
+        puffs.forEach(([px, py, pr]) => {
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillRect(-130, 0, 260, 40);
+        ctx.restore();
+        return;
+      }
+
+      // Classic Round Bank with flat stable standing base
+      const r = hPx * 0.50;
+      const circleY = bottomY - r + hPx * 0.04;
+      ctx.beginPath();
+      ctx.arc(cx, circleY, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillRect(0, bottomY, W, H - bottomY);
+    }
+
+    // =========================================================================
+    // BUILD COMPLETE PRINTABLE PIGGY BANK (Main Body + Front + Rear Plug + Coins)
+    // =========================================================================
+    function buildPiggyBank(p, letterFont, nameFont) {
+      const bGroup = new THREE.Group();
+      const fGroup = new THREE.Group();
+      const plGroup = new THREE.Group();
+      const exGroup = new THREE.Group();
+
+      const bodyMat = new THREE.MeshStandardMaterial({ color: p.bodyColor, roughness: 0.44, metalness: 0.05 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: p.accentColor, roughness: 0.36, metalness: 0.06 });
+
+      const PX = 3.6; // ~540x600 grid for 150mm bank -> super smooth & fast (~35ms)
+      const W = Math.ceil((p.bankHeight * 1.55 + 40) * PX);
+      const H = Math.ceil((p.bankHeight + 34) * PX);
+      const bottomYpx = H - Math.round(14 * PX);
+      const originXmm = -(W / 2) / PX;
+      const originYmm = bottomYpx / PX; // Maps bottomYpx directly to Y = 0 mm!
+
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      drawBankSilhouetteOnCanvas(ctx, p.shape, W, H, p.bankHeight, PX, p.bankLetter, letterFont);
+
+      const imgData = ctx.getImageData(0, 0, W, H).data;
+      const mask = new Uint8Array(W * H);
+      let minX = W, maxX = 0, minY = H, maxY = 0;
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        for (let x = 0; x < W; x++) {
+          if (imgData[(row + x) * 4 + 3] >= 128) {
+            mask[row + x] = 1;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
           }
         }
       }
 
+      if (maxX <= minX) return { bGroup, fGroup, plGroup, exGroup, dims: lastDims };
+
+      const widthMM = (maxX - minX) / PX;
+      const heightMM = (maxY - minY) / PX;
+
+      // Exact inward distance field (distance in pixels to nearest outside boundary)
+      const distIn = computeEDT(mask, W, H, 0);
+      const wallPx = p.wallThick * PX;
+      const ledgeWallPx = Math.max(1.8 * PX, (p.wallThick - 1.8) * PX);
+
+      // 1. Find Pole of Inaccessibility (Deepest Interior Point) for Rear Coin Plug!
+      let maxDist = 0, bestPlugX = Math.round((minX + maxX) / 2), bestPlugY = Math.round((minY + maxY) / 2);
+      for (let y = minY; y <= maxY; y++) {
+        const row = y * W;
+        for (let x = minX; x <= maxX; x++) {
+          const d = distIn[row + x];
+          // Prefer slightly lower center for easy coin dumping
+          const score = d * (0.94 + 0.08 * ((y - minY) / Math.max(1, maxY - minY)));
+          if (score > maxDist) {
+            maxDist = score;
+            bestPlugX = x;
+            bestPlugY = y;
+          }
+        }
+      }
+      const maxCavRadiusMM = Math.max(0, (distIn[bestPlugY * W + bestPlugX] - wallPx) / PX);
+      const plugHoleR = p.includePlug && maxCavRadiusMM >= 11
+        ? Math.min(17.0, Math.max(10.0, maxCavRadiusMM * 0.72))
+        : 0;
+      const plugXmm = originXmm + bestPlugX / PX;
+      const plugYmm = originYmm - bestPlugY / PX;
+
+      // 2. Find Optimal Top Coin Slot Position (Highest horizontal span over hollow cavity!)
+      let slotXpx = Math.round((minX + maxX) / 2);
+      let slotTopCavYpx = minY + Math.round(wallPx);
+      const minSpanPx = Math.max(12 * PX, p.slotLen * 0.45 * PX);
+      let foundSlot = false;
+
+      for (let y = minY; y <= Math.round(minY + (maxY - minY) * 0.55); y++) {
+        const row = y * W;
+        let runStart = -1, bestSpan = 0, bestCenter = -1;
+        for (let x = minX; x <= maxX + 1; x++) {
+          const insideCav = x <= maxX && distIn[row + x] >= wallPx + 0.8 * PX;
+          if (insideCav) {
+            if (runStart < 0) runStart = x;
+          } else if (runStart >= 0) {
+            const span = x - runStart;
+            if (span > bestSpan) { bestSpan = span; bestCenter = (runStart + x) / 2; }
+            runStart = -1;
+          }
+        }
+        if (bestSpan >= minSpanPx) {
+          slotXpx = Math.round(bestCenter);
+          slotTopCavYpx = y;
+          foundSlot = true;
+          break;
+        }
+      }
+      if (!foundSlot) {
+        slotXpx = bestPlugX;
+        slotTopCavYpx = bestPlugY;
+      }
+
+      // Compute exact outer ceiling Y right above slotXpx
+      let slotOuterTopY = minY;
+      for (let y = minY; y <= slotTopCavYpx; y++) {
+        if (mask[y * W + slotXpx] === 1) { slotOuterTopY = y; break; }
+      }
+      const slotHalfLenPx = (p.slotLen / 2) * PX;
+      const slotCutBottomY = slotTopCavYpx + Math.round(3.5 * PX);
+
+      // 3. Build Scalar Fields for Each Z-Slice of the Watertight Hollow Body
+      const backThick = 3.2;
+      const frontLedgeDepth = 3.0;
+      const coinSlotThick = 4.6; // Fits every Indian coin + folded currency notes
+      const midZ = (backThick + (p.bankDepth - frontLedgeDepth)) / 2;
+      const slotZ0 = Math.max(backThick + 2.5, midZ - coinSlotThick / 2);
+      const slotZ1 = Math.min(p.bankDepth - frontLedgeDepth - 2.5, midZ + coinSlotThick / 2);
+
+      // Field A: Solid Back Plate (with optional rear circular coin-removal hole)
+      const backField = new Float32Array(W * H);
+      const plugHoleRpx = plugHoleR * PX;
+      for (let y = 0; y < H; y++) {
+        const dy = y - bestPlugY;
+        const row = y * W;
+        for (let x = 0; x < W; x++) {
+          let val = distIn[row + x] - 0.5;
+          if (plugHoleR > 0) {
+            const dPlug = Math.hypot(x - bestPlugX, dy);
+            val = Math.min(val, dPlug - plugHoleRpx);
+          }
+          backField[row + x] = val;
+        }
+      }
+
+      // Field B: Closed Hollow Wall
+      const wallField = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) {
+        wallField[i] = Math.min(distIn[i] - 0.5, wallPx - distIn[i]);
+      }
+
+      // Field C: Open-Top Coin-Slot Wall (Exact 2D rectangular notch through top ceiling!)
+      const slotWallField = new Float32Array(W * H);
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        const inSlotY = y >= (slotOuterTopY - 4 * PX) && y <= slotCutBottomY;
+        for (let x = 0; x < W; x++) {
+          let val = wallField[row + x];
+          if (inSlotY) {
+            const dx = Math.abs(x - slotXpx) - slotHalfLenPx;
+            const dyBot = y - slotCutBottomY;
+            const insideSlotRect = Math.max(dx, dyBot); // < 0 inside slot cutout
+            val = Math.min(val, insideSlotRect);
+          }
+          slotWallField[row + x] = val;
+        }
+      }
+
+      // Field D: Front Window Ledge Wall (Recessed 1.8mm inner step so acrylic or cover nests cleanly!)
+      const ledgeWallField = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) {
+        ledgeWallField[i] = Math.min(distIn[i] - 0.5, ledgeWallPx - distIn[i]);
+      }
+
+      // Trace & Extrude All 4 Watertight Body Slices (0.08mm overlap prevents any slicer seam!)
+      const backShapes = traceFieldToShapes(backField, W, H, originXmm, originYmm, PX, 1, 0.38);
+      const wallShapes = traceFieldToShapes(wallField, W, H, originXmm, originYmm, PX, 1, 0.38);
+      const slotShapes = traceFieldToShapes(slotWallField, W, H, originXmm, originYmm, PX, 0, 0.32);
+      const ledgeShapes = traceFieldToShapes(ledgeWallField, W, H, originXmm, originYmm, PX, 1, 0.38);
+
+      const addExtrudedShapes = (target, shapes, depth, zPos, mat) => {
+        shapes.forEach((sh) => {
+          const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 18 });
+          const m = new THREE.Mesh(geo, mat);
+          m.position.z = zPos;
+          target.add(m);
+        });
+      };
+
+      addExtrudedShapes(bGroup, backShapes, backThick + 0.08, 0, bodyMat);
+      addExtrudedShapes(bGroup, wallShapes, (slotZ0 - backThick) + 0.08, backThick, bodyMat);
+      addExtrudedShapes(bGroup, slotShapes, (slotZ1 - slotZ0) + 0.08, slotZ0, bodyMat);
+      addExtrudedShapes(bGroup, wallShapes, (p.bankDepth - frontLedgeDepth - slotZ1) + 0.08, slotZ1, bodyMat);
+      addExtrudedShapes(bGroup, ledgeShapes, frontLedgeDepth, p.bankDepth - frontLedgeDepth, bodyMat);
+
+      // 4. Build Separate Reusable Rear Coin Plug (Press-Fit with Turn-Slot Groove!)
+      if (plugHoleR > 0) {
+        const plugClearance = 0.35;
+        const rPlugStem = Math.max(6, plugHoleR - plugClearance);
+        const rPlugFlange = plugHoleR + 3.2;
+
+        // Outer flange cap (sits flush against back wall)
+        const flangeShape = new THREE.Shape();
+        flangeShape.absarc(0, 0, rPlugFlange, 0, Math.PI * 2, false);
+        const flangeMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(flangeShape, { depth: 1.8, bevelEnabled: false, curveSegments: 40 }),
+          accentMat
+        );
+        flangeMesh.position.set(plugXmm, plugYmm, 0);
+        plGroup.add(flangeMesh);
+
+        // Inner press-fit plug cylinder entering back hole
+        const stemShape = new THREE.Shape();
+        stemShape.absarc(0, 0, rPlugStem, 0, Math.PI * 2, false);
+        const stemHole = new THREE.Path();
+        stemHole.absarc(0, 0, Math.max(3, rPlugStem - 2.2), 0, Math.PI * 2, true);
+        stemShape.holes.push(stemHole);
+        const stemMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(stemShape, { depth: backThick + 1.2, bevelEnabled: false, curveSegments: 40 }),
+          accentMat
+        );
+        stemMesh.position.set(plugXmm, plugYmm, 1.7);
+        plGroup.add(stemMesh);
+
+        // Raised thumb-grip bar on outside of plug so kids can pull/twist it easily
+        const gripBar = new THREE.Mesh(new THREE.BoxGeometry(rPlugStem * 1.15, 3.0, 2.2), accentMat);
+        gripBar.position.set(plugXmm, plugYmm, -0.8);
+        plGroup.add(gripBar);
+
+        plGroup.position.z = p.explode ? -26 : -1.8;
+      }
+
+      // 5. Build Front Cover / Decorative Bezel + Raised 3D Custom Name!
+      const coverInsetPx = (p.wallThick - 1.55) * PX; // Nests cleanly inside front ledge with 0.25mm fit!
+      const coverField = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) {
+        coverField[i] = distIn[i] - coverInsetPx;
+      }
+      const fullCoverShapes = traceFieldToShapes(coverField, W, H, originXmm, originYmm, PX, 1, 0.38);
+
+      const centerXmm = originXmm + ((minX + maxX) / 2) / PX;
+      const namePlateY = Math.max(22, heightMM * 0.24);
+      const hasName = p.nameText.length > 0 || p.subText.length > 0;
+
+      if (p.frontStyle === 'solid') {
+        // 100% 3D-Printed Solid Front Cover (No Acrylic Sheet Needed!)
+        addExtrudedShapes(fGroup, fullCoverShapes, 2.6, 0, bodyMat);
+
+        // Raised 3D Name & Subtitle right on the front cover
+        const maxTW = Math.max(36, widthMM * 0.62);
+        if (p.nameText) {
+          const t1 = buildVectorTextGroup(nameFont, p.nameText, Math.min(20, heightMM * 0.13), maxTW, 2.0, accentMat);
+          if (t1) {
+            t1.group.position.set(centerXmm, heightMM * (p.subText ? 0.56 : 0.50), 2.45);
+            fGroup.add(t1.group);
+          }
+        }
+        if (p.subText) {
+          const t2 = buildVectorTextGroup(nameFont, p.subText, Math.min(11, heightMM * 0.072), maxTW, 1.8, accentMat);
+          if (t2) {
+            t2.group.position.set(centerXmm, heightMM * 0.37, 2.45);
+            fGroup.add(t2.group);
+          }
+        }
+        fGroup.position.z = p.bankDepth - frontLedgeDepth + (p.explode ? 32 : 0.3);
+
+      } else {
+        // Clear Acrylic Window Mode:
+        // Printable Front Rim Bezel + Optional Integrated Name Banner across the lower front!
+        const bezelField = new Float32Array(W * H);
+        const bezelInnerPx = (p.wallThick + 2.2) * PX;
+        for (let i = 0; i < W * H; i++) {
+          bezelField[i] = Math.min(distIn[i] - 0.5, bezelInnerPx - distIn[i]);
+        }
+        const bezelShapes = traceFieldToShapes(bezelField, W, H, originXmm, originYmm, PX, 1, 0.38);
+        addExtrudedShapes(fGroup, bezelShapes, 2.2, 0, accentMat);
+
+        if (hasName) {
+          // Sleek rounded name plaque fused cleanly across the lower front of the bezel!
+          const plaqueW = Math.min(widthMM * 0.84, Math.max(54, widthMM * 0.66));
+          const plaqueH = p.subText ? 26 : 18;
+          const plaqueShape = createRoundedRect(plaqueW, plaqueH, 5.5);
+          const plaqueMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(plaqueShape, { depth: 2.2, bevelEnabled: false, curveSegments: 24 }),
+            bodyMat
+          );
+          plaqueMesh.position.set(centerXmm, namePlateY, 0);
+          fGroup.add(plaqueMesh);
+
+          const maxTW = plaqueW - 10;
+          if (p.nameText) {
+            const t1 = buildVectorTextGroup(nameFont, p.nameText, p.subText ? 10.5 : 11.5, maxTW, 1.8, accentMat);
+            if (t1) {
+              t1.group.position.set(centerXmm, namePlateY + (p.subText ? 4.2 : 0), 2.05);
+              fGroup.add(t1.group);
+            }
+          }
+          if (p.subText) {
+            const t2 = buildVectorTextGroup(nameFont, p.subText, 5.8, maxTW, 1.6, accentMat);
+            if (t2) {
+              t2.group.position.set(centerXmm, namePlateY - 6.8, 2.05);
+              fGroup.add(t2.group);
+            }
+          }
+        }
+
+        fGroup.position.z = p.bankDepth + (p.explode ? 38 : -0.15);
+
+        // Preview-only Clear Acrylic Glass Pane + Realistic Gold/Copper Coins inside!
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xdff4ff,
+          transparent: true,
+          opacity: 0.24,
+          roughness: 0.08,
+          metalness: 0.05,
+          transmission: 0.35
+        });
+        fullCoverShapes.forEach((sh) => {
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: 2.2, bevelEnabled: false, curveSegments: 16 });
+          const gm = new THREE.Mesh(geo, glassMat);
+          gm.position.z = p.bankDepth - frontLedgeDepth + (p.explode ? 18 : 0.4);
+          exGroup.add(gm);
+        });
+
+        // Pile of realistic metallic coins nestled safely inside lower cavity
+        const coinGoldMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.85, roughness: 0.22 });
+        const coinSilverMat = new THREE.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.88, roughness: 0.20 });
+        const coinGeo = new THREE.CylinderGeometry(10.5, 10.5, 2.2, 24);
+        coinGeo.rotateX(Math.PI / 2);
+
+        const cavSpots = [];
+        const coinMarginPx = wallPx + 11 * PX;
+        const stepPx = Math.max(8, Math.round(9 * PX));
+        for (let y = Math.round(minY + (maxY - minY) * 0.42); y <= maxY; y += stepPx) {
+          for (let x = minX; x <= maxX; x += stepPx) {
+            if (distIn[y * W + x] >= coinMarginPx) {
+              cavSpots.push({ x: originXmm + x / PX, y: originYmm - y / PX });
+            }
+          }
+        }
+        // Deterministic spread so coins don't jitter on every slider change
+        cavSpots.slice(0, 22).forEach((pt, idx) => {
+          const cm = new THREE.Mesh(coinGeo, idx % 3 === 0 ? coinSilverMat : coinGoldMat);
+          const zRange = Math.max(4, p.bankDepth - backThick - frontLedgeDepth - 8);
+          const zPos = backThick + 4 + ((idx * 17) % 100) / 100 * zRange;
+          cm.position.set(pt.x + ((idx % 3) - 1) * 2.2, pt.y + ((idx % 2) ? 1.5 : -1.5), zPos);
+          cm.rotation.set(((idx * 37) % 24 - 12) * 0.025, ((idx * 53) % 30 - 15) * 0.03, idx * 0.4);
+          exGroup.add(cm);
+        });
+      }
+
+      return {
+        bGroup, fGroup, plGroup, exGroup,
+        dims: { w: widthMM, h: heightMM, d: p.bankDepth, plugDia: plugHoleR * 2 }
+      };
+    }
+
+    function getParams() {
+      return {
+        shape: selectedShape,
+        bankLetter: (document.getElementById('bankLetter').value.trim() || 'A').toUpperCase(),
+        letterFont: document.getElementById('letterFont').value,
+        frontStyle: document.getElementById('frontStyle').value,
+        nameText: document.getElementById('nameText').value.trim(),
+        subText: document.getElementById('subText').value.trim(),
+        nameFont: document.getElementById('nameFont').value,
+        bankHeight: parseFloat(document.getElementById('bankHeight').value),
+        bankDepth: parseFloat(document.getElementById('bankDepth').value),
+        wallThick: parseFloat(document.getElementById('wallThick').value),
+        slotLen: parseFloat(document.getElementById('slotLen').value),
+        includePlug: document.getElementById('includePlug').checked,
+        explode: document.getElementById('explodeView').checked,
+        bodyColor: document.getElementById('bodyColor').value,
+        accentColor: document.getElementById('accentColor').value
+      };
+    }
+
+    function updateUI() {
+      document.querySelectorAll('.style-card').forEach((b) => {
+        b.classList.toggle('active', b.dataset.shape === selectedShape);
+      });
+      document.getElementById('letterRow').classList.toggle('hidden', selectedShape !== 'letter');
+      document.getElementById('bhVal').textContent = document.getElementById('bankHeight').value;
+      document.getElementById('bdVal').textContent = document.getElementById('bankDepth').value;
+      document.getElementById('wtVal').textContent = parseFloat(document.getElementById('wallThick').value).toFixed(1);
+      document.getElementById('slVal').textContent = document.getElementById('slotLen').value;
+      document.getElementById('exportPlugBtn').disabled = !document.getElementById('includePlug').checked;
+    }
+
+    function disposeObj(obj) {
+      if (!obj) return;
+      scene.remove(obj);
+      obj.traverse((c) => {
+        if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); }
+      });
+    }
+
+    async function regenerate() {
+      updateUI();
+      const p = getParams();
+      document.getElementById('dimsBadge').textContent = 'Generating hollow 3D piggy bank...';
+
+      const [letterFont, nameFont] = await Promise.all([
+        p.shape === 'letter' ? loadVectorFont(p.letterFont) : Promise.resolve(null),
+        (p.nameText || p.subText) ? loadVectorFont(p.nameFont) : Promise.resolve(null)
+      ]);
+
+      disposeObj(bodyGroup);
+      disposeObj(frontGroup);
+      disposeObj(plugGroup);
+      disposeObj(previewExtrasGroup);
+
+      const res = buildPiggyBank(p, letterFont, nameFont);
+      bodyGroup = res.bGroup;
+      frontGroup = res.fGroup;
+      plugGroup = res.plGroup;
+      previewExtrasGroup = res.exGroup;
+      lastDims = res.dims;
+
+      scene.add(bodyGroup);
+      scene.add(frontGroup);
+      scene.add(plugGroup);
+      scene.add(previewExtrasGroup);
+
+      applyViewMode(false);
+
+      const titleLabel = p.shape === 'letter' ? `Letter "${p.bankLetter}" Bank` : SHAPE_LABELS[p.shape];
+      document.getElementById('dimsBadge').textContent =
+        `${titleLabel} • ${res.dims.w.toFixed(0)} × ${res.dims.h.toFixed(0)} × ${res.dims.d} mm`;
+
+      document.getElementById('adminSpec').innerHTML =
+        `<strong>Main Body:</strong> ${res.dims.w.toFixed(0)}×${res.dims.h.toFixed(0)}×${res.dims.d}mm (Flat Back Z=0) • Coin Slot: ${p.slotLen}×4.6mm<br>` +
+        `<strong>Rear Plug:</strong> ${res.dims.plugDia > 0 ? `Ø${res.dims.plugDia.toFixed(1)}mm press-fit (0.35mm gap)` : 'Solid Back (No Plug)'}`;
+    }
+
+    function applyViewMode(moveCam = true) {
+      document.querySelectorAll('.preview-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.mode === viewMode);
+      });
+      if (previewExtrasGroup) previewExtrasGroup.visible = (viewMode === 'coins');
+      if (frontGroup) frontGroup.visible = (viewMode !== 'shell');
+
+      if (moveCam) {
+        const hMid = lastDims.h * 0.48;
+        if (viewMode === 'back') {
+          camera.position.set(-45, hMid + 25, -220);
+        } else {
+          camera.position.set(55, hMid + 35, 245);
+        }
+        controls.target.set(0, hMid, lastDims.d * 0.5);
+        controls.update();
+      }
+    }
+
+    function scheduleRegenerate() {
+      updateUI();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 130);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.style-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedShape = btn.dataset.shape;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('bodyColor').value = btn.dataset.b;
+        document.getElementById('accentColor').value = btn.dataset.a;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.mode;
+        applyViewMode(true);
+      });
+    });
+
+    // Admin STL Downloads (Flat on Print Bed Z = 0, Z-Up!)
+    function exportGroupFlatSTL(targetGroup, filename) {
+      if (!targetGroup || targetGroup.children.length === 0) {
+        alert('This part is empty or disabled.');
+        return;
+      }
+      const origVis = targetGroup.visible;
+      const origZ = targetGroup.position.z;
+      targetGroup.visible = true;
+      targetGroup.position.z = 0;
+      targetGroup.updateMatrixWorld(true);
+
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(targetGroup, { binary: true });
+
+      targetGroup.position.z = origZ;
+      targetGroup.visible = origVis;
+      targetGroup.updateMatrixWorld(true);
+
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    document.getElementById('exportBodyBtn').addEventListener('click', () => {
+      const p = getParams();
+      const tag = p.shape === 'letter' ? `letter-${p.bankLetter.toLowerCase()}` : p.shape;
+      exportGroupFlatSTL(bodyGroup, `tinytusk-piggybank-${tag}-body.stl`);
+    });
+
+    document.getElementById('exportFrontBtn').addEventListener('click', () => {
+      const p = getParams();
+      const tag = p.shape === 'letter' ? `letter-${p.bankLetter.toLowerCase()}` : p.shape;
+      const part = p.frontStyle === 'solid' ? 'front-cover' : 'front-bezel';
+      exportGroupFlatSTL(frontGroup, `tinytusk-piggybank-${tag}-${part}.stl`);
+    });
+
+    document.getElementById('exportPlugBtn').addEventListener('click', () => {
+      const p = getParams();
+      exportGroupFlatSTL(plugGroup, `tinytusk-piggybank-rear-plug-${lastDims.plugDia.toFixed(0)}mm.stl`);
+    });
+
+    // WhatsApp Order Button
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const custName = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!custName || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+
+      const p = getParams();
+      const configLink = buildConfigURL();
+      const designStr = p.shape === 'letter'
+        ? `Alphabet Letter "${p.bankLetter}" (${p.letterFont})`
+        : SHAPE_LABELS[p.shape];
+
+      const msg = [
+        'Hi TinyTusk! I want to order a Custom 3D Piggy Bank:',
+        '',
+        '*PIGGY BANK DESIGN*',
+        `• Shape: ${designStr}`,
+        `• Front Style: ${p.frontStyle === 'acrylic' ? 'Clear Acrylic Window' : 'Full 3D-Printed Front Cover'}`,
+        p.nameText ? `• 3D Name: "${p.nameText}" (${p.nameFont})` : '',
+        p.subText ? `• Subtitle: "${p.subText}"` : '',
+        `• Size: ~${lastDims.w.toFixed(0)} × ${lastDims.h.toFixed(0)} × ${p.bankDepth} mm`,
+        `• Rear Coin Plug: ${p.includePlug ? 'Yes (Reusable)' : 'No (Solid Back)'}`,
+        `• Colors: Body ${p.bodyColor} | Trim & Name ${p.accentColor}`,
+        notes ? `• Notes: ${notes}` : '',
+        '',
+        '*DESIGN SETTINGS LINK (For TinyTusk)*',
+        configLink,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${custName}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    [
+      'bankLetter', 'letterFont', 'frontStyle', 'nameText', 'subText', 'nameFont',
+      'bankHeight', 'bankDepth', 'wallThick', 'slotLen', 'includePlug', 'explodeView',
+      'bodyColor', 'accentColor'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    regenerate();
+
+    function animate() {
+      requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
     }
