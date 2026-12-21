@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TinyTusk | Personalized 3D Printed Gifts</title>
 
-  <!-- Google Search & Browser Favicon Tags (Upload favicon.png to GitHub root) -->
+  <!-- Google Search & Browser Favicon Tags -->
   <link rel="icon" type="image/png" sizes="192x192" href="https://tinytusk.in/favicon.png" id="siteFavicon" />
   <link rel="icon" type="image/png" sizes="48x48" href="https://tinytusk.in/favicon.png" />
   <link rel="shortcut icon" href="https://tinytusk.in/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://tinytusk.in/favicon.png" />
 
-  <!-- Organization Schema so Google recognizes your brand logo -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -283,6 +282,8 @@
       font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
     }
     .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .btn-terra { background: var(--terra); }
+    .btn-terra:hover { background: var(--terra-dark); }
     .btn-wa { background: var(--wa); }
     .btn-wa:hover { background: var(--wa-dark); }
     .btn-outline {
@@ -341,7 +342,7 @@
     .slide-admin-row-info strong { display: block; font-size: 0.86rem; color: #fff; }
     .slide-admin-row-info small { color: #cbd5c8; font-size: 0.74rem; }
 
-    /* Drawers & Modals (Fixed z-index so modals ALWAYS appear above drawers) */
+    /* Drawers & Modals */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.65); backdrop-filter: blur(3px); display: flex; justify-content: flex-end; z-index: 260; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 320; }
     .drawer-panel { width: 100%; max-width: 420px; background: var(--surface); height: 100%; display: flex; flex-direction: column; box-shadow: -14px 0 40px rgba(0,0,0,0.25); animation: slideLeft 0.22s ease-out; }
@@ -360,13 +361,13 @@
     .bag-opt-summary b { color: var(--text); }
     .qty-controls { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
-    .modal-box { background: var(--surface); border-radius: 24px; width: 100%; max-width: 520px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.34); max-height: 92vh; overflow-y: auto; }
+    .modal-box { background: var(--surface); border-radius: 24px; width: 100%; max-width: 540px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.34); max-height: 92vh; overflow-y: auto; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
     .modal-head h3 { font-size: 1.32rem; color: var(--olive-dark); line-height: 1.22; }
     .modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
     .close-x { background: var(--bg); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text); flex-shrink: 0; }
 
-    /* Configure & Add to Bag Options */
+    /* Configure & Live Preview Styles */
     .size-option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
     .size-choice-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px;
@@ -377,10 +378,44 @@
     .size-choice-btn span { font-size: 0.78rem; font-weight: 700; color: var(--terra); }
     .size-choice-btn:hover { border-color: var(--terra); background: #fff; }
     .size-choice-btn.active { background: #f6ede0; border-color: var(--terra); box-shadow: 0 0 0 2px rgba(177,101,60,0.2); }
+
+    .custom-color-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    }
+    .custom-color-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .custom-color-item input[type="color"] { width: 42px; height: 28px; border: 1px solid var(--border); border-radius: 6px; padding: 1px; background: #fff; cursor: pointer; }
+
     .bag-opt-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .bag-opt-price-box { display: flex; flex-direction: column; }
     .bag-opt-price-box small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .bag-opt-price-box strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; color: var(--terra-dark); }
+
+    .bag-opt-actions { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 4px; }
+
+    /* Live Preview Stage */
+    .preview-stage {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efe6d6 100%);
+      border: 1.5px solid var(--border); border-radius: 18px; padding: 14px 12px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .preview-stage svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .preview-photo-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%;
+    }
+    .preview-photo-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); color: var(--olive-dark);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .preview-photo-btn:hover { border-color: var(--terra); color: var(--terra); }
+    .preview-spec-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .preview-spec-item small { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .preview-spec-item strong { font-size: 0.86rem; color: var(--olive-dark); }
+    .preview-note { font-size: 0.75rem; color: var(--muted); text-align: center; }
 
     .form-stack { display: flex; flex-direction: column; gap: 12px; }
     .modal-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text); }
@@ -420,7 +455,7 @@
       .custom-banner { text-align: center; justify-content: center; }
     }
     @media (max-width: 540px) {
-      .catalog-grid, .style-grid, .size-option-grid { grid-template-columns: 1fr; }
+      .catalog-grid, .style-grid, .size-option-grid, .preview-spec-grid { grid-template-columns: 1fr; }
       .big-search-row input { font-size: 0.98rem; }
     }
   </style>
@@ -443,18 +478,15 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Big Search Toggle -->
         <button type="button" class="icon-action-btn" id="openSearchBtn" title="Search products" aria-label="Search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
 
-        <!-- Shortlist (Love Symbol) -->
         <button type="button" class="icon-action-btn" id="openShortlistBtn" title="Shortlist" aria-label="Shortlist">
           <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span id="shortlistBadge" class="icon-badge love-bg hidden">0</span>
         </button>
 
-        <!-- Shopping Bag -->
         <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span id="bagBadge" class="icon-badge bag-bg hidden">0</span>
@@ -497,7 +529,6 @@
         </div>
       </div>
 
-      <!-- NEVER LOSE IMAGES AGAIN: 1-CLICK BACKUP / RESTORE + GOOGLE FAVICON -->
       <div class="admin-backup-bar">
         <p>
           <strong>Keep Your Photos Across Script Updates:</strong> Tap <b>Export Backup</b> before updating code, then tap <b>Restore Backup</b> on the new script to bring back all photos, slides &amp; prices in 1 second.
@@ -532,7 +563,7 @@
             "Starts from" Size Popup?
             <select id="prodHasOptions">
               <option value="no">No (Single Fixed Price)</option>
-              <option value="yes">Yes (Ask Size, Name &amp; Overall Size)</option>
+              <option value="yes">Yes (Ask Size, Name, Overall Size + Preview)</option>
             </select>
           </label>
           <label class="admin-field">
@@ -693,8 +724,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Choose Options &amp; Add to Bag</h3>
-          <p>Pick photo frame sizes, names to print, and overall dimensions—or customize live in our 3D studios.</p>
+          <h3>Select Options &amp; Preview Live</h3>
+          <p>Pick photo frame sizes, names to print, colors, and overall dimensions—then preview your design before adding to bag.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
@@ -717,7 +748,7 @@
     </div>
   </div>
 
-  <!-- SHOPPING BAG DRAWER (PROCEED TO ORDER GOES DIRECTLY TO WHATSAPP) -->
+  <!-- SHOPPING BAG DRAWER (DIRECT TO WHATSAPP) -->
   <div id="bagDrawer" class="drawer-backdrop hidden">
     <div class="drawer-panel">
       <div class="drawer-head">
@@ -740,17 +771,18 @@
     </div>
   </div>
 
-  <!-- CONFIGURE & ADD TO BAG MODAL (PHOTO FRAME DESK ORGANIZER & MULTI-SIZE PRODUCTS) -->
+  <!-- CONFIGURE & LIVE PREVIEW MODAL (PHOTO FRAME DESK ORGANIZER & MULTI-SIZE ITEMS) -->
   <div id="bagOptionsModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
         <div>
           <h3 id="bagOptTitle">Configure Product</h3>
-          <p class="modal-sub">Select your photo frame size, name(s) to print, and overall size required.</p>
+          <p class="modal-sub" id="bagOptSub">Select your photo frame size, name(s) to print, and overall size required.</p>
         </div>
         <button type="button" class="close-x" onclick="closeModal('bagOptionsModal')">&times;</button>
       </div>
 
+      <!-- STEP 1: SELECTION FORM -->
       <form id="bagOptionsForm" class="form-stack">
         <div class="modal-field">
           <span>1. Photo Frame Size *</span>
@@ -777,7 +809,7 @@
         </label>
 
         <label class="modal-field">
-          <span>4. Preferred Color Combination (Optional)</span>
+          <span>4. Preferred Color Combination *</span>
           <select id="bagOptColorSelect">
             <option value="White + Orange + Sky Blue">White + Orange + Sky Blue</option>
             <option value="Baby Pink + Magenta + White">Baby Pink + Magenta + White</option>
@@ -785,9 +817,14 @@
             <option value="Sky Blue + Yellow + White">Sky Blue + Yellow + White</option>
             <option value="Grey + Orange + White">Grey + Orange + White</option>
             <option value="Red + White">Red + White</option>
-            <option value="Custom">Custom Color Combo (Specify below)</option>
+            <option value="Custom">Custom Color Combo (Pick colors below)</option>
           </select>
-          <input type="text" id="bagOptCustomColor" class="hidden" placeholder="e.g. White body with Navy Blue letters" style="margin-top:6px;" />
+          <input type="text" id="bagOptCustomColor" class="hidden" placeholder="Describe color combo (e.g. Cream body, Forest Green frame)" style="margin-top:6px;" />
+          <div id="customColorPickers" class="custom-color-row hidden">
+            <label class="custom-color-item">Body <input type="color" id="custColBody" value="#ffffff" /></label>
+            <label class="custom-color-item">Frame Trim <input type="color" id="custColFrame" value="#b1653c" /></label>
+            <label class="custom-color-item">Name Text <input type="color" id="custColText" value="#435038" /></label>
+          </div>
         </label>
 
         <div class="bag-opt-footer">
@@ -795,16 +832,48 @@
             <small id="bagOptPriceHint">Price for selected size</small>
             <strong id="bagOptLivePrice">₹499</strong>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="qty-controls" style="margin-top:0;">
-              <button type="button" class="qty-btn" id="bagOptQtyMinus">−</button>
-              <span id="bagOptQtyVal" style="font-weight:800;min-width:20px;text-align:center;">1</span>
-              <button type="button" class="qty-btn" id="bagOptQtyPlus">+</button>
-            </div>
-            <button type="submit" class="btn-primary" style="padding:11px 20px;">🛍️ Add to Bag</button>
+          <div class="qty-controls" style="margin-top:0;">
+            <button type="button" class="qty-btn" id="bagOptQtyMinus">−</button>
+            <span id="bagOptQtyVal" style="font-weight:800;min-width:20px;text-align:center;">1</span>
+            <button type="button" class="qty-btn" id="bagOptQtyPlus">+</button>
+          </div>
+          <div class="bag-opt-actions">
+            <button type="button" id="bagOptPreviewBtn" class="btn-primary btn-terra" style="padding:11px 16px;">
+              👁️ Preview Design
+            </button>
+            <button type="submit" class="btn-primary" style="padding:11px 16px;">
+              🛍️ Add to Bag
+            </button>
           </div>
         </div>
       </form>
+
+      <!-- STEP 2: LIVE DESIGN PREVIEW -->
+      <div id="bagOptPreviewStep" class="form-stack hidden">
+        <div class="preview-stage">
+          <div id="previewSvgContainer" style="width:100%;"></div>
+          <div class="preview-photo-bar">
+            <button type="button" class="preview-photo-btn" id="testPhotoBtn">📷 Test Your Photo in Frame</button>
+            <button type="button" class="preview-photo-btn hidden" id="clearTestPhotoBtn">✕ Clear Photo</button>
+            <input type="file" id="testPhotoInput" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div class="preview-spec-grid" id="previewSpecGrid"></div>
+        <p class="preview-note">Visual mockup preview — final 3D printed proportions and colors are verified with you on WhatsApp.</p>
+
+        <div class="bag-opt-footer" style="margin-top:0;">
+          <div class="bag-opt-price-box">
+            <small id="previewPriceHint">Estimated Price</small>
+            <strong id="previewPriceVal">₹499</strong>
+          </div>
+          <div class="bag-opt-actions" style="width:auto;margin-top:0;flex:1;justify-content:flex-end;">
+            <button type="button" id="backToEditOptBtn" class="btn-outline" style="padding:10px 15px;">&larr; Edit Options</button>
+            <button type="button" id="confirmPreviewAddBtn" class="btn-primary" style="padding:11px 18px;flex:0 1 auto;">🛍️ Confirm &amp; Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -850,7 +919,7 @@
     </div>
   </div>
 
-  <!-- DIRECT QUOTE MODAL (NO LOGIN NEEDED — GOES STRAIGHT TO WHATSAPP) -->
+  <!-- DIRECT QUOTE MODAL -->
   <div id="quoteModal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:440px;">
       <div class="modal-head">
@@ -939,7 +1008,7 @@
           <label class="modal-field">"Starts from" Size Popup?
             <select id="epHasOptions">
               <option value="no">No (Single Fixed Price)</option>
-              <option value="yes">Yes (Ask Size, Name &amp; Overall Size)</option>
+              <option value="yes">Yes (Ask Size, Name, Overall Size + Preview)</option>
             </select>
           </label>
         </div>
@@ -984,6 +1053,15 @@
       { label: 'Custom Photo Size', price: 0, isCustom: true }
     ];
 
+    const COLOR_COMBOS = {
+      'White + Orange + Sky Blue':   { body: '#f8fafc', bodyShade: '#e2e8f0', frame: '#f97316', accent: '#38bdf8', text: '#1e293b', plate: '#ffffff', stroke: '#cbd5e1' },
+      'Baby Pink + Magenta + White': { body: '#fbcfe8', bodyShade: '#f472b6', frame: '#db2777', accent: '#ffffff', text: '#831843', plate: '#fdf2f8', stroke: '#f472b6' },
+      'Black + Yellow + White':      { body: '#1f2937', bodyShade: '#111827', frame: '#facc15', accent: '#f8fafc', text: '#facc15', plate: '#111827', stroke: '#374151' },
+      'Sky Blue + Yellow + White':   { body: '#7dd3fc', bodyShade: '#38bdf8', frame: '#facc15', accent: '#ffffff', text: '#0c4a6e', plate: '#f0f9ff', stroke: '#38bdf8' },
+      'Grey + Orange + White':       { body: '#94a3b8', bodyShade: '#64748b', frame: '#f97316', accent: '#ffffff', text: '#0f172a', plate: '#f1f5f9', stroke: '#64748b' },
+      'Red + White':                 { body: '#dc2626', bodyShade: '#991b1b', frame: '#ffffff', accent: '#fee2e2', text: '#ffffff', plate: '#b91c1c', stroke: '#991b1b' }
+    };
+
     function makeProductSvg(bg, accent, emoji, subtitle) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <defs><radialGradient id="g" cx="50%" cy="44%" r="58%">
@@ -1013,8 +1091,8 @@
       },
       {
         id: 'sl-3', badge: '🔥 Multiple Sizes', title: 'Photo Frame Desk Organizer',
-        subtitle: '3D printed desk caddy in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 sizes with custom name & overall size choice.',
-        priceText: 'Starts from ₹499', cta: 'Select Size & Add →', action: 'options:p-org',
+        subtitle: '3D printed desk caddy in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 sizes with custom name, preview & overall size choice.',
+        priceText: 'Starts from ₹499', cta: 'Select Size & Preview →', action: 'options:p-org',
         img: makeProductSvg('#e5eef6', '#335370', '🖼️', 'Photo Desk Organizer')
       }
     ];
@@ -1039,7 +1117,7 @@
         price: 499, startsFrom: true, hasOptions: true,
         sizeOptions: JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS)),
         bestseller: true, buyAction: 'readymade',
-        desc: 'Available in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 frame sizes with custom printed name & overall size options.',
+        desc: 'Available in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 frame sizes with custom printed name, overall size & live preview.',
         images: [makeProductSvg('#e5eef6', '#335370', '🗂️', 'Multiple Photo Sizes'), makeProductSvg('#fce7f3', '#9d174d', '🎀', 'Custom Name & Colors')]
       },
       {
@@ -1063,7 +1141,6 @@
     ];
     // DEFAULT_PRODUCTS_END
 
-    // Permanent storage keys (so future script updates NEVER wipe your uploaded photos)
     const KEYS = {
       products: 'tinytusk_products_permanent',
       slides: 'tinytusk_slides_permanent',
@@ -1077,7 +1154,7 @@
     let shortlist = [], bag = [];
     let activeCat = 'all', activeType = 'all', activePrice = 'all', activeSort = 'featured', searchTerm = '';
     let heroIdx = 0, heroTimer = null, cardSlideIndices = {}, cardAutoTimer = null;
-    let activeBagOptProd = null, selectedSizeOptIdx = 0, bagOptQty = 1;
+    let activeBagOptProd = null, selectedSizeOptIdx = 0, bagOptQty = 1, previewPhotoDataUrl = '';
     let newProdImages = [], editingSlideIdx = -1, pendingSlideImg = '', photoMgrProdIdx = -1, editingProdIdx = -1;
     let activeQuoteItemTitle = '';
 
@@ -1129,24 +1206,8 @@
         const sLogo = findFirstStored([KEYS.logo, 'tinytusk_logo_v6', 'tinytusk_custom_logo_v1', 'tinytusk_logo_v1']);
         if (sLogo) currentLogo = sLogo;
 
-        // If published index.html has embedded real photos (not SVG placeholders), prefer them unless local admin edits exist
         const sProds = findFirstStored([KEYS.products, 'tinytusk_products_v7', 'tinytusk_products_v6']);
         products = normalizeProducts(sProds ? JSON.parse(sProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-
-        // Auto-recover real uploaded photos from older versions if the organizer/products still have SVG placeholders
-        const legacyProdsRaw = findFirstStored(['tinytusk_products_v7', 'tinytusk_products_v6', 'tinytusk_catalog_v5', 'tinytusk_catalog_final_v2']);
-        if (!sProds && legacyProdsRaw) {
-          try {
-            const legacy = JSON.parse(legacyProdsRaw);
-            products.forEach(p => {
-              const match = legacy.find(lp => lp.title && lp.title.toLowerCase() === p.title.toLowerCase());
-              if (match) {
-                const imgs = Array.isArray(match.images) ? match.images : (match.img ? [match.img] : []);
-                if (imgs.length && !String(imgs[0]).startsWith('data:image/svg+xml')) p.images = imgs;
-              }
-            });
-          } catch (_) {}
-        }
 
         const sSlides = findFirstStored([KEYS.slides, 'tinytusk_slides_v7', 'tinytusk_slides_v6']);
         slides = sSlides ? JSON.parse(sSlides) : JSON.parse(JSON.stringify(DEFAULT_SLIDES));
@@ -1164,7 +1225,7 @@
         localStorage.setItem(KEYS.products, JSON.stringify(products));
         localStorage.setItem(KEYS.slides, JSON.stringify(slides));
       } catch (_) {
-        showToast('Browser storage full — tap "Export Backup" & "Copy index.html" to save!');
+        showToast('Browser storage full — tap "Export Backup" & "Download index.html" to save!');
       }
     }
 
@@ -1206,13 +1267,29 @@
       document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeDrawer(id); });
     });
 
-    // CONFIGURE & ADD TO BAG MODAL
+    // ================= CONFIGURE & LIVE PREVIEW MODAL =================
+    function showBagOptStep(step) {
+      const isPreview = step === 'preview';
+      document.getElementById('bagOptionsForm').classList.toggle('hidden', isPreview);
+      document.getElementById('bagOptPreviewStep').classList.toggle('hidden', !isPreview);
+      document.getElementById('bagOptSub').textContent = isPreview
+        ? 'Review your customized layout, photo proportion, colors & printed name below.'
+        : 'Select your photo frame size, name(s) to print, overall size & colors.';
+    }
+
     window.openBagOptionsModal = function(prodId) {
       const prod = products.find(p => p.id === prodId);
       if (!prod) return;
       activeBagOptProd = prod;
-      if (!Array.isArray(prod.sizeOptions) || !prod.sizeOptions.length) prod.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
-      selectedSizeOptIdx = 0; bagOptQty = 1;
+      if (!Array.isArray(prod.sizeOptions) || !prod.sizeOptions.length) {
+        prod.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
+      }
+      selectedSizeOptIdx = 0;
+      bagOptQty = 1;
+      previewPhotoDataUrl = '';
+      document.getElementById('clearTestPhotoBtn').classList.add('hidden');
+      document.getElementById('testPhotoInput').value = '';
+
       document.getElementById('bagOptTitle').textContent = prod.title;
       document.getElementById('bagOptNames').value = '';
       document.getElementById('bagOptCustomFrame').value = '';
@@ -1225,8 +1302,12 @@
       document.getElementById('bagOptColorSelect').selectedIndex = 0;
       document.getElementById('bagOptCustomColor').value = '';
       document.getElementById('bagOptCustomColor').classList.add('hidden');
+      document.getElementById('customColorPickers').classList.add('hidden');
       document.getElementById('bagOptQtyVal').textContent = '1';
-      renderBagOptSizes(); updateBagOptLivePrice();
+
+      showBagOptStep('form');
+      renderBagOptSizes();
+      updateBagOptLivePrice();
       document.getElementById('bagOptionsModal').classList.remove('hidden');
     };
 
@@ -1251,20 +1332,220 @@
       updateBagOptLivePrice();
     };
 
+    function collectBagSelections() {
+      const sizeOpt = activeBagOptProd.sizeOptions[selectedSizeOptIdx];
+      let frameSizeLabel = sizeOpt ? sizeOpt.label : 'Standard';
+      const customFrameVal = document.getElementById('bagOptCustomFrame').value.trim();
+      if (!document.getElementById('bagOptCustomFrame').classList.contains('hidden') && customFrameVal) {
+        frameSizeLabel = `Custom (${customFrameVal})`;
+      }
+
+      const printNames = document.getElementById('bagOptNames').value.trim() || 'None';
+      const overallSel = document.getElementById('bagOptOverallSelect').value;
+      const customOverallVal = document.getElementById('bagOptCustomOverall').value.trim();
+      const overallSize = overallSel === 'Custom' ? `Custom (${customOverallVal || 'To confirm'})` : overallSel;
+
+      const colorSel = document.getElementById('bagOptColorSelect').value;
+      const customColorVal = document.getElementById('bagOptCustomColor').value.trim();
+      let colorPref = colorSel;
+      if (colorSel === 'Custom') {
+        const cb = document.getElementById('custColBody').value;
+        const cf = document.getElementById('custColFrame').value;
+        const ct = document.getElementById('custColText').value;
+        colorPref = customColorVal ? `${customColorVal} (${cb}/${cf}/${ct})` : `Custom (${cb}, ${cf}, ${ct})`;
+      }
+
+      const baseUnit = Number(sizeOpt ? sizeOpt.price : activeBagOptProd.price) || 0;
+      const unitPrice = (overallSel === 'Custom') ? 0 : baseUnit;
+
+      return {
+        rawSizeLabel: sizeOpt ? sizeOpt.label : 'Standard',
+        frameSizeLabel,
+        printNames,
+        overallSel,
+        overallSize,
+        colorSel,
+        colorPref,
+        unitPrice,
+        baseUnit
+      };
+    }
+
     function updateBagOptLivePrice() {
       if (!activeBagOptProd) return;
-      const opt = activeBagOptProd.sizeOptions[selectedSizeOptIdx] || { price: activeBagOptProd.price || 0 };
-      const overallVal = document.getElementById('bagOptOverallSelect').value;
-      const unitP = Number(opt.price) || 0;
+      const sel = collectBagSelections();
       const priceEl = document.getElementById('bagOptLivePrice');
       const hintEl = document.getElementById('bagOptPriceHint');
-      if (unitP === 0 || overallVal === 'Custom') {
-        priceEl.textContent = unitP > 0 ? `From ₹${unitP * bagOptQty}` : 'Custom Quote';
+      if (sel.unitPrice === 0) {
+        priceEl.textContent = sel.baseUnit > 0 ? `From ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
         hintEl.textContent = 'Final price confirmed on WhatsApp';
       } else {
-        priceEl.textContent = `₹${unitP * bagOptQty}`;
-        hintEl.textContent = bagOptQty > 1 ? `₹${unitP} × ${bagOptQty}` : 'Price for selected size';
+        priceEl.textContent = `₹${sel.unitPrice * bagOptQty}`;
+        hintEl.textContent = bagOptQty > 1 ? `₹${sel.unitPrice} × ${bagOptQty}` : 'Price for selected size';
       }
+    }
+
+    function getPreviewPalette(colorSel) {
+      if (colorSel === 'Custom') {
+        const body = document.getElementById('custColBody').value;
+        const frame = document.getElementById('custColFrame').value;
+        const text = document.getElementById('custColText').value;
+        return { body, bodyShade: body, frame, accent: frame, text, plate: body, stroke: '#94a3b8' };
+      }
+      return COLOR_COMBOS[colorSel] || COLOR_COMBOS['White + Orange + Sky Blue'];
+    }
+
+    function renderLiveOrganizerPreview() {
+      const sel = collectBagSelections();
+      const pal = getPreviewPalette(sel.colorSel);
+      const rawLower = sel.rawSizeLabel.toLowerCase();
+
+      // Determine photo frame dimensions in SVG space
+      let frameW = 104, frameH = 104, isPolaroid = false;
+      if (rawLower.includes('instax'))       { frameW = 74;  frameH = 112; }
+      else if (rawLower.includes('polaroid')){ frameW = 92;  frameH = 112; isPolaroid = true; }
+      else if (rawLower.includes('3×4') || rawLower.includes('3x4')) { frameW = 84; frameH = 112; }
+      else if (rawLower.includes('4×4') || rawLower.includes('4x4')) { frameW = 104; frameH = 104; }
+      else if (rawLower.includes('4×6') || rawLower.includes('4x6')) { frameW = 88; frameH = 122; }
+      else if (rawLower.includes('5×7') || rawLower.includes('5x7')) { frameW = 98; frameH = 128; }
+      else                                   { frameW = 96;  frameH = 114; }
+
+      // Determine compartment width & count based on Overall Size
+      let compW = 148, compCount = 2, dimBadge = 'Standard Overall Fit';
+      if (sel.overallSel.startsWith('Compact')) {
+        compW = 114; compCount = 1; dimBadge = 'Compact · ~18–20 cm wide';
+      } else if (sel.overallSel.startsWith('Medium')) {
+        compW = 152; compCount = 2; dimBadge = 'Medium · ~22–25 cm wide';
+      } else if (sel.overallSel.startsWith('Large')) {
+        compW = 196; compCount = 3; dimBadge = 'Large · ~26–30 cm wide';
+      } else if (sel.overallSel === 'Custom') {
+        compW = 164; compCount = 2; dimBadge = sel.overallSize;
+      }
+
+      const outerFrameW = frameW + 22;
+      const outerFrameH = frameH + (isPolaroid ? 30 : 22);
+      const baseH = 92;
+      const totalW = outerFrameW + compW + 20;
+      const startX = Math.max(24, (440 - totalW) / 2);
+      const baseY = 186;
+      const frameX = startX + 8;
+      const frameY = baseY + baseH - outerFrameH - 12;
+      const compX = frameX + outerFrameW + 8;
+      const innerImgX = frameX + 11;
+      const innerImgY = frameY + 11;
+
+      // Compartment divider lines
+      let dividersSvg = '';
+      if (compCount > 1) {
+        for (let i = 1; i < compCount; i++) {
+          const dx = compX + (compW / compCount) * i;
+          dividersSvg += `<line x1="${dx}" y1="${baseY - 12}" x2="${dx}" y2="${baseY + 34}" stroke="${pal.stroke}" stroke-width="2" opacity="0.7" />`;
+        }
+      }
+
+      // Nameplate text sizing
+      const showName = sel.printNames && sel.printNames.toLowerCase() !== 'none';
+      const displayName = showName ? sel.printNames.toUpperCase() : '';
+      const nameFontSize = displayName.length > 16 ? 13 : (displayName.length > 10 ? 16 : 20);
+
+      // Photo slot content (uploaded test photo or scenic placeholder)
+      const photoContent = previewPhotoDataUrl
+        ? `<image href="${previewPhotoDataUrl}" x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
+        : `<rect x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" rx="4" fill="#eef2f6" />
+           <circle cx="${innerImgX + frameW * 0.32}" cy="${innerImgY + frameH * 0.34}" r="${Math.min(frameW, frameH) * 0.13}" fill="#fbbf24" opacity="0.85" />
+           <path d="M ${innerImgX} ${innerImgY + frameH} L ${innerImgX + frameW * 0.36} ${innerImgY + frameH * 0.56} L ${innerImgX + frameW * 0.64} ${innerImgY + frameH * 0.78} L ${innerImgX + frameW * 0.82} ${innerImgY + frameH * 0.62} L ${innerImgX + frameW} ${innerImgY + frameH} Z" fill="#86efac" opacity="0.75" />
+           <text x="${innerImgX + frameW / 2}" y="${innerImgY + frameH - 10}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#475569">${escHtml(sel.rawSizeLabel.split('(')[0].trim())}</text>`;
+
+      const svgHtml = `
+        <svg viewBox="0 0 440 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desk Organizer Preview">
+          <defs>
+            <clipPath id="photoClip">
+              <rect x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" rx="4" />
+            </clipPath>
+            <filter id="dropSh" x="-10%" y="-10%" width="125%" height="125%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#2e3528" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+
+          <!-- Soft tabletop shadow -->
+          <ellipse cx="220" cy="285" rx="${Math.min(200, totalW * 0.54)}" ry="14" fill="#2e3528" opacity="0.12" />
+
+          <g filter="url(#dropSh)">
+            <!-- Back tall pen/tool compartments -->
+            <rect x="${compX}" y="${baseY - 38}" width="${compW}" height="${baseH + 34}" rx="12" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
+            <!-- Top inner lip of back compartments -->
+            <rect x="${compX + 6}" y="${baseY - 32}" width="${compW - 12}" height="32" rx="7" fill="${pal.bodyShade}" opacity="0.75" />
+            <!-- Decorative pens / ruler inside compartments -->
+            <rect x="${compX + 18}" y="${baseY - 68}" width="9" height="44" rx="4" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1" transform="rotate(-7 ${compX + 22} ${baseY - 40})" />
+            <rect x="${compX + 36}" y="${baseY - 76}" width="8" height="52" rx="3" fill="${pal.frame}" transform="rotate(5 ${compX + 40} ${baseY - 40})" />
+            ${compCount >= 2 ? `<rect x="${compX + compW - 34}" y="${baseY - 62}" width="11" height="38" rx="3" fill="${pal.accent}" opacity="0.9" stroke="${pal.stroke}" stroke-width="1" />` : ''}
+            ${dividersSvg}
+
+            <!-- Main Base Body connecting Frame + Compartments -->
+            <rect x="${startX}" y="${baseY + 12}" width="${totalW}" height="${baseH - 12}" rx="14" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
+
+            <!-- Front Accent Tray under Compartments -->
+            <rect x="${compX}" y="${baseY + 26}" width="${compW}" height="${baseH - 32}" rx="10" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1.5" opacity="0.95" />
+
+            <!-- Photo Frame Housing (Left side, top-loading slot) -->
+            <rect x="${frameX}" y="${frameY}" width="${outerFrameW}" height="${outerFrameH}" rx="12" fill="${pal.frame}" stroke="${pal.stroke}" stroke-width="2" />
+            <!-- Top photo slide-in groove indicator -->
+            <rect x="${frameX + outerFrameW * 0.28}" y="${frameY + 2.5}" width="${outerFrameW * 0.44}" height="4" rx="2" fill="#000000" opacity="0.22" />
+            <!-- Photo Window -->
+            ${photoContent}
+
+            <!-- Raised 3D Nameplate Strip across front -->
+            ${showName ? `
+              <rect x="${compX + 8}" y="${baseY + 48}" width="${compW - 16}" height="34" rx="8" fill="${pal.plate}" stroke="${pal.frame}" stroke-width="2" />
+              <text x="${compX + compW / 2}" y="${baseY + 71}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="${nameFontSize}" font-weight="700" fill="${pal.text}" letter-spacing="1">${escHtml(displayName)}</text>
+            ` : `
+              <text x="${compX + compW / 2}" y="${baseY + 67}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${pal.text}" opacity="0.65">Plain Front (No Name)</text>
+            `}
+          </g>
+
+          <!-- Dimension Guide Pill -->
+          <rect x="${220 - 115}" y="290" width="230" height="22" rx="11" fill="#ffffff" stroke="#e6dece" stroke-width="1" />
+          <text x="220" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#435038">${escHtml(dimBadge)}</text>
+        </svg>
+      `;
+
+      document.getElementById('previewSvgContainer').innerHTML = svgHtml;
+
+      document.getElementById('previewSpecGrid').innerHTML = `
+        <div class="preview-spec-item"><small>Photo Frame Size</small><strong>${escHtml(sel.frameSizeLabel)}</strong></div>
+        <div class="preview-spec-item"><small>Name(s) to Print</small><strong>${escHtml(sel.printNames)}</strong></div>
+        <div class="preview-spec-item"><small>Overall Size</small><strong>${escHtml(sel.overallSize)}</strong></div>
+        <div class="preview-spec-item"><small>Colors · Qty ${bagOptQty}</small><strong>${escHtml(sel.colorPref)}</strong></div>
+      `;
+
+      const pVal = document.getElementById('previewPriceVal');
+      const pHint = document.getElementById('previewPriceHint');
+      if (sel.unitPrice === 0) {
+        pVal.textContent = sel.baseUnit > 0 ? `From ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
+        pHint.textContent = 'Final quote on WhatsApp';
+      } else {
+        pVal.textContent = `₹${sel.unitPrice * bagOptQty}`;
+        pHint.textContent = bagOptQty > 1 ? `₹${sel.unitPrice} × ${bagOptQty}` : 'Selected size price';
+      }
+    }
+
+    function commitConfiguredItemToBag() {
+      if (!activeBagOptProd) return;
+      const sel = collectBagSelections();
+      const options = {
+        frameSize: sel.frameSizeLabel,
+        printNames: sel.printNames,
+        overallSize: sel.overallSize,
+        colorPref: sel.colorPref
+      };
+      const cartKey = [activeBagOptProd.id, sel.frameSizeLabel, sel.printNames.toLowerCase(), sel.overallSize, sel.colorPref].join('|');
+
+      const existing = bag.find(b => b.cartKey === cartKey);
+      if (existing) existing.qty += bagOptQty;
+      else bag.push({ cartKey, id: activeBagOptProd.id, qty: bagOptQty, unitPrice: sel.unitPrice, options });
+
+      saveUserBags(); updateHeaderCounts(); renderBagDrawer(); closeModal('bagOptionsModal');
+      showToast(`🛍️ Added "${activeBagOptProd.title}" (${sel.frameSizeLabel}) to Bag!`);
     }
 
     document.getElementById('bagOptOverallSelect').addEventListener('change', e => {
@@ -1274,12 +1555,13 @@
       if (isCust) inp.focus();
       updateBagOptLivePrice();
     });
+
     document.getElementById('bagOptColorSelect').addEventListener('change', e => {
       const isCust = e.target.value === 'Custom';
-      const inp = document.getElementById('bagOptCustomColor');
-      inp.classList.toggle('hidden', !isCust);
-      if (isCust) inp.focus();
+      document.getElementById('bagOptCustomColor').classList.toggle('hidden', !isCust);
+      document.getElementById('customColorPickers').classList.toggle('hidden', !isCust);
     });
+
     document.getElementById('bagOptQtyMinus').addEventListener('click', () => {
       if (bagOptQty > 1) { bagOptQty--; document.getElementById('bagOptQtyVal').textContent = String(bagOptQty); updateBagOptLivePrice(); }
     });
@@ -1287,31 +1569,37 @@
       if (bagOptQty < 50) { bagOptQty++; document.getElementById('bagOptQtyVal').textContent = String(bagOptQty); updateBagOptLivePrice(); }
     });
 
+    // Preview button validates selections and shows live visual mockup
+    document.getElementById('bagOptPreviewBtn').addEventListener('click', () => {
+      const form = document.getElementById('bagOptionsForm');
+      if (!form.reportValidity()) return;
+      renderLiveOrganizerPreview();
+      showBagOptStep('preview');
+    });
+
+    document.getElementById('backToEditOptBtn').addEventListener('click', () => showBagOptStep('form'));
+    document.getElementById('confirmPreviewAddBtn').addEventListener('click', commitConfiguredItemToBag);
+
     document.getElementById('bagOptionsForm').addEventListener('submit', e => {
       e.preventDefault();
-      if (!activeBagOptProd) return;
-      const sizeOpt = activeBagOptProd.sizeOptions[selectedSizeOptIdx];
-      let frameSizeLabel = sizeOpt ? sizeOpt.label : 'Standard';
-      const customFrameVal = document.getElementById('bagOptCustomFrame').value.trim();
-      if (!document.getElementById('bagOptCustomFrame').classList.contains('hidden') && customFrameVal) frameSizeLabel = `Custom (${customFrameVal})`;
-      const printNames = document.getElementById('bagOptNames').value.trim() || 'None';
-      const overallSel = document.getElementById('bagOptOverallSelect').value;
-      const customOverallVal = document.getElementById('bagOptCustomOverall').value.trim();
-      const overallSize = overallSel === 'Custom' ? `Custom (${customOverallVal || 'To confirm'})` : overallSel;
-      const colorSel = document.getElementById('bagOptColorSelect').value;
-      const customColorVal = document.getElementById('bagOptCustomColor').value.trim();
-      const colorPref = colorSel === 'Custom' ? (customColorVal || 'Custom') : colorSel;
+      commitConfiguredItemToBag();
+    });
 
-      const unitPrice = (overallSel === 'Custom') ? 0 : (Number(sizeOpt ? sizeOpt.price : activeBagOptProd.price) || 0);
-      const options = { frameSize: frameSizeLabel, printNames, overallSize, colorPref };
-      const cartKey = [activeBagOptProd.id, frameSizeLabel, printNames.toLowerCase(), overallSize, colorPref].join('|');
-
-      const existing = bag.find(b => b.cartKey === cartKey);
-      if (existing) existing.qty += bagOptQty;
-      else bag.push({ cartKey, id: activeBagOptProd.id, qty: bagOptQty, unitPrice, options });
-
-      saveUserBags(); updateHeaderCounts(); renderBagDrawer(); closeModal('bagOptionsModal');
-      showToast(`🛍️ Added "${activeBagOptProd.title}" (${frameSizeLabel}) to Bag!`);
+    // Optional Test Photo inside Preview
+    document.getElementById('testPhotoBtn').addEventListener('click', () => document.getElementById('testPhotoInput').click());
+    document.getElementById('testPhotoInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      compressImageFile(f, 450, dataUrl => {
+        previewPhotoDataUrl = dataUrl;
+        document.getElementById('clearTestPhotoBtn').classList.remove('hidden');
+        renderLiveOrganizerPreview();
+      });
+    });
+    document.getElementById('clearTestPhotoBtn').addEventListener('click', () => {
+      previewPhotoDataUrl = '';
+      document.getElementById('testPhotoInput').value = '';
+      document.getElementById('clearTestPhotoBtn').classList.add('hidden');
+      renderLiveOrganizerPreview();
     });
 
     // BIG SEARCH BAR
@@ -1374,7 +1662,7 @@
     heroWrap.addEventListener('touchstart', e => { heroTouchX = e.touches[0].clientX; clearInterval(heroTimer); }, { passive: true });
     heroWrap.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - heroTouchX; if (Math.abs(d) > 45) goHeroSlide(d < 0 ? heroIdx + 1 : heroIdx - 1); startHeroAuto(); }, { passive: true });
 
-    // SHORTLIST & SHOPPING BAG (DIRECT TO WHATSAPP — NO LOGIN!)
+    // SHORTLIST & SHOPPING BAG (DIRECT TO WHATSAPP)
     function updateHeaderCounts() {
       const sb = document.getElementById('shortlistBadge'); sb.textContent = shortlist.length; sb.classList.toggle('hidden', shortlist.length === 0);
       const bc = bag.reduce((a, b) => a + b.qty, 0), bb = document.getElementById('bagBadge'); bb.textContent = bc; bb.classList.toggle('hidden', bc === 0);
@@ -1392,7 +1680,7 @@
       if (!items.length) { body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);">No shortlisted items yet.<br>Tap ❤️ on any product to save it.</div>'; return; }
       body.innerHTML = items.map(p => {
         const pi = getDisplayPriceInfo(p);
-        const lbl = p.type === 'readymade' ? (p.hasOptions ? 'Select Size & Add' : '+ Add to Bag') : 'Customize →';
+        const lbl = p.type === 'readymade' ? (p.hasOptions ? 'Select Size & Preview' : '+ Add to Bag') : 'Customize →';
         return `<div class="drawer-item">
           <img src="${p.images[0]}" alt="${escHtml(p.title)}" />
           <div class="drawer-item-info">
@@ -1455,7 +1743,6 @@
     document.getElementById('openShortlistBtn').addEventListener('click', () => { renderShortlistDrawer(); document.getElementById('shortlistDrawer').classList.remove('hidden'); });
     document.getElementById('openBagBtn').addEventListener('click', () => { renderBagDrawer(); document.getElementById('bagDrawer').classList.remove('hidden'); });
 
-    // DIRECT TO WHATSAPP ON PROCEED TO ORDER
     document.getElementById('checkoutBagBtn').addEventListener('click', () => {
       const valid = bag.map(b => ({ b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
       if (!valid.length) return;
@@ -1489,7 +1776,7 @@
       window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
-    // DIRECT QUOTE MODAL (NO LOGIN!)
+    // DIRECT QUOTE MODAL
     window.openQuoteForItem = function(title) {
       activeQuoteItemTitle = title;
       document.getElementById('quoteProdTitle').textContent = `Get Quote: ${title}`;
@@ -1638,21 +1925,17 @@
       renderCatalog();
     });
 
-    // ================= ADMIN BACKUP / RESTORE & GOOGLE FAVICON GENERATOR =================
+    // ADMIN BACKUP / RESTORE & GOOGLE FAVICON
     document.getElementById('exportBackupBtn').addEventListener('click', () => {
       const payload = { version: 1, exportedAt: new Date().toISOString(), logo: currentLogo, products, slides };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = 'tinytusk-backup.json';
       a.click();
-      showToast('💾 Saved tinytusk-backup.json (all photos, slides & prices)!');
+      showToast('💾 Saved tinytusk-backup.json!');
     });
 
-    document.getElementById('importBackupBtn').addEventListener('click', () => {
-      document.getElementById('importBackupFile').click();
-    });
-
+    document.getElementById('importBackupBtn').addEventListener('click', () => document.getElementById('importBackupFile').click());
     document.getElementById('importBackupFile').addEventListener('change', e => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -1663,37 +1946,27 @@
           if (Array.isArray(data.products) && data.products.length) products = normalizeProducts(data.products);
           if (Array.isArray(data.slides)) slides = data.slides;
           saveCatalog(); applyBrandLogo(); renderHeroSlideshow(); renderCatalog();
-          showToast('✅ All photos, slides & products restored! Tap Copy/Download index.html to publish.');
-        } catch (_) {
-          alert('Could not read backup file. Please select a valid tinytusk-backup.json file.');
-        }
+          showToast('✅ All photos, slides & products restored!');
+        } catch (_) { alert('Invalid tinytusk-backup.json file.'); }
         e.target.value = '';
       };
       reader.readAsText(file);
     });
 
-    // Generate Google-compliant 192x192 PNG favicon from current logo
     document.getElementById('downloadFaviconBtn').addEventListener('click', () => {
       const src = currentLogo || document.getElementById('headerLogo').src;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
+      const img = new Image(); img.crossOrigin = 'anonymous';
       img.onload = () => {
-        const size = 192;
-        const c = document.createElement('canvas'); c.width = size; c.height = size;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#faf6ee'; ctx.fillRect(0, 0, size, size);
-        const scale = Math.min(size / img.width, size / img.height);
-        const dw = img.width * scale, dh = img.height * scale;
+        const size = 192, c = document.createElement('canvas'); c.width = size; c.height = size;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#faf6ee'; ctx.fillRect(0, 0, size, size);
+        const sc = Math.min(size / img.width, size / img.height), dw = img.width * sc, dh = img.height * sc;
         ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
         c.toBlob(blob => {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'favicon.png';
-          a.click();
-          showToast('🌐 Downloaded 192×192 favicon.png! Upload it to GitHub root folder.');
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'favicon.png'; a.click();
+          showToast('🌐 Downloaded 192×192 favicon.png!');
         }, 'image/png');
       };
-      img.onerror = () => alert('First upload your TinyTusk logo under "Embed TinyTusk Logo", then tap this button again.');
+      img.onerror = () => alert('Upload your TinyTusk logo under "Embed TinyTusk Logo" first.');
       img.src = src;
     });
 
@@ -1821,7 +2094,11 @@
     function buildExportedHtml() {
       const st = document.getElementById('adminStudio'), ha = document.getElementById('heroAdminBar');
       const gr = document.getElementById('catalogGrid'), tr = document.getElementById('heroTrack'), dt = document.getElementById('heroDots'), sl = document.getElementById('adminSlideList');
-      st.classList.add('hidden'); ha.classList.add('hidden'); gr.innerHTML = ''; tr.innerHTML = ''; dt.innerHTML = ''; sl.innerHTML = '';
+      const prevSvg = document.getElementById('previewSvgContainer'), prevGrid = document.getElementById('previewSpecGrid');
+      st.classList.add('hidden'); ha.classList.add('hidden');
+      gr.innerHTML = ''; tr.innerHTML = ''; dt.innerHTML = ''; sl.innerHTML = '';
+      prevSvg.innerHTML = ''; prevGrid.innerHTML = '';
+      document.getElementById('bagOptionsModal').classList.add('hidden');
       document.querySelectorAll('.site-logo').forEach(img => { img.src = 'favicon.png'; });
       let doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       if (isAdmin) { st.classList.remove('hidden'); ha.classList.remove('hidden'); }
