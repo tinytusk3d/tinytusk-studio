@@ -643,7 +643,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Multi-image slider container */
     .card-slider-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -720,7 +719,6 @@
       transform: scale(1.25);
     }
 
-    /* Heart / Shortlist button on card */
     .heart-btn {
       position: absolute;
       top: 10px;
@@ -750,6 +748,7 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .type-pill {
@@ -764,9 +763,17 @@
 
     .prod-price-txt {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--terra-dark);
+    }
+
+    .prod-price-txt .starts-lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 3px;
     }
 
     .prod-price-txt.quote-txt {
@@ -970,7 +977,7 @@
       color: #dce4d8;
     }
 
-    .admin-field input, .admin-field select {
+    .admin-field input, .admin-field select, .admin-field textarea {
       background: #2f382a;
       border: 1px solid #485641;
       color: #fff;
@@ -1080,7 +1087,7 @@
 
     .drawer-panel {
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       background: var(--surface);
       height: 100%;
       display: flex;
@@ -1123,11 +1130,11 @@
     .drawer-item {
       display: flex;
       gap: 12px;
-      align-items: center;
+      align-items: flex-start;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 11px;
     }
 
     .drawer-item img {
@@ -1142,11 +1149,25 @@
     .drawer-item-info strong { display: block; font-size: 0.9rem; color: var(--olive-dark); }
     .drawer-item-info small { color: var(--terra); font-weight: 700; font-size: 0.82rem; }
 
+    .bag-opt-summary {
+      margin-top: 5px;
+      padding: 6px 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .bag-opt-summary span { display: block; }
+    .bag-opt-summary b { color: var(--text); }
+
     .qty-controls {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .qty-btn {
@@ -1163,7 +1184,7 @@
       background: var(--surface);
       border-radius: 24px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
       max-height: 92vh;
@@ -1178,7 +1199,7 @@
       margin-bottom: 16px;
     }
 
-    .modal-head h3 { font-size: 1.32rem; color: var(--olive-dark); }
+    .modal-head h3 { font-size: 1.32rem; color: var(--olive-dark); line-height: 1.22; }
     .modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
 
     .close-x {
@@ -1191,6 +1212,79 @@
       cursor: pointer;
       color: var(--text);
       flex-shrink: 0;
+    }
+
+    /* ================= BAG OPTIONS SELECTION MODAL ================= */
+    .size-option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .size-choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .size-choice-btn strong {
+      font-size: 0.84rem;
+      color: var(--olive-dark);
+    }
+
+    .size-choice-btn span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--terra);
+    }
+
+    .size-choice-btn:hover {
+      border-color: var(--terra);
+      background: #fff;
+    }
+
+    .size-choice-btn.active {
+      background: #f6ede0;
+      border-color: var(--terra);
+      box-shadow: 0 0 0 2px rgba(177, 101, 60, 0.2);
+    }
+
+    .bag-opt-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .bag-opt-price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bag-opt-price-box small {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bag-opt-price-box strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--terra-dark);
     }
 
     .auth-tabs {
@@ -1228,15 +1322,21 @@
       margin-bottom: 12px;
     }
 
-    .form-stack { display: flex; flex-direction: column; gap: 11px; }
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
 
     .modal-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+    }
+
+    .modal-field .field-hint {
+      font-weight: 500;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     .modal-field input, .modal-field textarea, .modal-field select {
@@ -1250,7 +1350,7 @@
       outline: none;
     }
 
-    .modal-field input:focus, .modal-field textarea:focus { border-color: var(--olive); }
+    .modal-field input:focus, .modal-field textarea:focus, .modal-field select:focus { border-color: var(--olive); }
     .modal-field textarea { resize: vertical; min-height: 60px; }
 
     /* Lithophane 4-Style Grid */
@@ -1325,6 +1425,8 @@
       font-weight: 600;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       z-index: 400;
+      text-align: center;
+      max-width: 90vw;
     }
 
     /* Footer */
@@ -1372,6 +1474,7 @@
     @media (max-width: 540px) {
       .catalog-grid { grid-template-columns: 1fr; }
       .style-grid { grid-template-columns: 1fr; }
+      .size-option-grid { grid-template-columns: 1fr; }
       .big-search-row input { font-size: 0.98rem; }
     }
   </style>
@@ -1405,7 +1508,7 @@
           <span id="shortlistBadge" class="icon-badge love-bg hidden">0</span>
         </button>
 
-        <!-- Shopping Bag (Ready-Made Items) -->
+        <!-- Shopping Bag (Ready-Made & Configured Items) -->
         <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span id="bagBadge" class="icon-badge bag-bg hidden">0</span>
@@ -1425,7 +1528,7 @@
       <div class="big-search-inner">
         <div class="big-search-row">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#566649" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="bigSearchInput" placeholder="Search lithophanes, piggy bank, desk organizer, magnets, keychains..." />
+          <input type="text" id="bigSearchInput" placeholder="Search lithophanes, piggy bank, photo frame organizer, magnets, keychains..." />
           <button type="button" id="clearSearchBtn" class="big-search-clear hidden">Clear</button>
           <button type="button" id="closeSearchBtn" class="big-search-close">Search</button>
         </div>
@@ -1433,7 +1536,7 @@
           <span>Popular:</span>
           <button type="button" class="quick-tag-btn" data-q="Lithophane">Lithophane</button>
           <button type="button" class="quick-tag-btn" data-q="Piggy Bank">Piggy Bank</button>
-          <button type="button" class="quick-tag-btn" data-q="Organizer">Desk Organizer</button>
+          <button type="button" class="quick-tag-btn" data-q="Organizer">Photo Desk Organizer</button>
           <button type="button" class="quick-tag-btn" data-q="Magnet">Fridge Magnet</button>
           <button type="button" class="quick-tag-btn" data-q="Keychain">Keychain</button>
         </div>
@@ -1473,7 +1576,7 @@
           </label>
           <label class="admin-field">
             Product Name *
-            <input type="text" id="prodTitle" placeholder="e.g. Custom Name Piggy Bank" />
+            <input type="text" id="prodTitle" placeholder="e.g. Photo Frame Desk Organizer" />
           </label>
           <label class="admin-field">
             Product Type
@@ -1483,8 +1586,15 @@
             </select>
           </label>
           <label class="admin-field">
-            Price in ₹ (0 or blank = Custom Quote)
-            <input type="number" id="prodPrice" placeholder="e.g. 599" min="0" />
+            Base / Starting Price ₹ (0 = Quote)
+            <input type="number" id="prodPrice" placeholder="e.g. 499" min="0" />
+          </label>
+          <label class="admin-field">
+            Multi-Size "Starts from" Options?
+            <select id="prodHasOptions">
+              <option value="no">No (Single Fixed Price)</option>
+              <option value="yes">Yes ("Starts from" + Size/Name Popup)</option>
+            </select>
           </label>
           <label class="admin-field">
             Category
@@ -1504,7 +1614,7 @@
               <option value="magnet.html">3D Studio: Fridge Magnet</option>
               <option value="keychain.html">3D Studio: Keychain</option>
               <option value="custom.html">Describe Requirement Page</option>
-              <option value="readymade">Ready-Made (Bag / Direct Order)</option>
+              <option value="readymade">Ready-Made (Bag / Options Popup)</option>
             </select>
           </label>
           <label class="admin-field">
@@ -1524,7 +1634,7 @@
           <button type="button" id="resetAllBtn" class="btn-admin btn-admin-muted">Reset Clean Defaults</button>
         </div>
         <p style="font-size:0.76rem;color:#cbd5c8;margin-top:10px;">
-          On any product card below, tap <strong>📷+</strong> to add multiple sliding photos, <strong>✏️</strong> to edit price/details, or <strong>⭐</strong> to toggle Best Seller blink.
+          On any product card below, tap <strong>📷+</strong> to add multiple sliding photos, <strong>✏️</strong> to edit sizes/prices/details, or <strong>⭐</strong> to toggle Best Seller blink.
         </p>
       </div>
 
@@ -1545,7 +1655,7 @@
           </label>
           <label class="admin-field">
             Price / Highlight Text
-            <input type="text" id="slidePrice" placeholder="e.g. Starting ₹499" />
+            <input type="text" id="slidePrice" placeholder="e.g. Starts from ₹499" />
           </label>
           <label class="admin-field">
             Button Label
@@ -1556,6 +1666,7 @@
             <select id="slideAction">
               <option value="litho-picker">Open Lithophane 4-Style Picker</option>
               <option value="piggybank.html">Open Piggy Bank Studio</option>
+              <option value="options:p-org">Open Photo Frame Organizer Size Picker</option>
               <option value="magnet.html">Open Fridge Magnet Studio</option>
               <option value="keychain.html">Open Keychain Studio</option>
               <option value="custom.html">Open Describe Requirement</option>
@@ -1671,8 +1782,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Customize or Add to Bag</h3>
-          <p>Personalize custom items live in 3D, or add ready-made gifts straight into your Shopping Bag.</p>
+          <h3>Choose Options &amp; Add to Bag</h3>
+          <p>Pick photo frame sizes, names to print, and overall dimensions—or customize live in our 3D studios.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
@@ -1704,14 +1815,91 @@
       </div>
       <div class="drawer-body" id="bagBody"></div>
       <div class="drawer-foot" id="bagFoot">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
-          <span>Total (Ready-Made Items)</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-weight:700;">
+          <span>Estimated Total</span>
           <span id="bagTotalText" style="font-family:'Fraunces',serif;font-size:1.25rem;color:var(--terra-dark);">₹0</span>
         </div>
-        <button type="button" id="checkoutBagBtn" class="btn-primary" style="width:100%;padding:12px;">
+        <div id="bagQuoteNote" class="hidden" style="font-size:0.74rem;color:var(--terra);margin-bottom:10px;font-weight:600;">
+          * Includes custom-size item(s) — final quote will be confirmed on WhatsApp.
+        </div>
+        <button type="button" id="checkoutBagBtn" class="btn-primary" style="width:100%;padding:12px;margin-top:6px;">
           Proceed to Order &rarr;
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= CONFIGURE & ADD TO BAG MODAL (PHOTO FRAME DESK ORGANIZER & MULTI-SIZE ITEMS) ================= -->
+  <div id="bagOptionsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="bagOptTitle">Configure Product</h3>
+          <p class="modal-sub" id="bagOptSub">Select your photo frame size, names to print, and overall size required.</p>
+        </div>
+        <button type="button" class="close-x" onclick="closeModal('bagOptionsModal')">&times;</button>
+      </div>
+
+      <form id="bagOptionsForm" class="form-stack">
+        <!-- 1. Photo Frame Size -->
+        <div class="modal-field">
+          <span>1. Photo Frame Size *</span>
+          <div class="size-option-grid" id="bagOptSizeGrid"></div>
+          <input type="text" id="bagOptCustomFrame" class="hidden" placeholder="Enter custom photo size (e.g. 6×8 in or 150×200 mm)" style="margin-top:6px;" />
+        </div>
+
+        <!-- 2. Names to be Printed -->
+        <label class="modal-field">
+          <span>2. Name(s) to be Printed *</span>
+          <span class="field-hint">Type the name(s) for the front (or write "None" for plain design)</span>
+          <input type="text" id="bagOptNames" required placeholder="e.g. ISHA, TinyTusk, or Aarav &amp; Diya" maxlength="45" />
+        </label>
+
+        <!-- 3. Overall Size Required -->
+        <label class="modal-field">
+          <span>3. Overall Size Required *</span>
+          <select id="bagOptOverallSelect" required>
+            <option value="Standard (Matched to selected Photo Frame Size)">Standard (Matched to selected Photo Frame Size)</option>
+            <option value="Compact Desk (~18–20 cm wide)">Compact Desk (~18–20 cm wide)</option>
+            <option value="Medium Desk (~22–25 cm wide)">Medium Desk (~22–25 cm wide)</option>
+            <option value="Large / Extra Compartments (~26–30 cm wide)">Large / Extra Compartments (~26–30 cm wide)</option>
+            <option value="Custom">Custom Overall Dimensions (Specify below)</option>
+          </select>
+          <input type="text" id="bagOptCustomOverall" class="hidden" placeholder="Enter required overall L × W × H (e.g. 24 × 13 × 11 cm)" style="margin-top:6px;" />
+        </label>
+
+        <!-- 4. Preferred Color Combination (Optional) -->
+        <label class="modal-field">
+          <span>4. Preferred Color Combination (Optional)</span>
+          <select id="bagOptColorSelect">
+            <option value="White + Orange + Sky Blue">White + Orange + Sky Blue</option>
+            <option value="Baby Pink + Magenta + White">Baby Pink + Magenta + White</option>
+            <option value="Black + Yellow + White">Black + Yellow + White</option>
+            <option value="Sky Blue + Yellow + White">Sky Blue + Yellow + White</option>
+            <option value="Grey + Orange + White">Grey + Orange + White</option>
+            <option value="Red + White">Red + White</option>
+            <option value="Custom">Custom Color Combo (Specify below)</option>
+          </select>
+          <input type="text" id="bagOptCustomColor" class="hidden" placeholder="e.g. White body with Navy Blue letters" style="margin-top:6px;" />
+        </label>
+
+        <!-- Quantity + Price Summary + Submit -->
+        <div class="bag-opt-footer">
+          <div class="bag-opt-price-box">
+            <small id="bagOptPriceHint">Price for selected size</small>
+            <strong id="bagOptLivePrice">₹499</strong>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="qty-controls" style="margin-top:0;">
+              <button type="button" class="qty-btn" id="bagOptQtyMinus">−</button>
+              <span id="bagOptQtyVal" style="font-weight:800;min-width:20px;text-align:center;">1</span>
+              <button type="button" class="qty-btn" id="bagOptQtyPlus">+</button>
+            </div>
+            <button type="submit" class="btn-primary" style="padding:11px 20px;">🛍️ Add to Bag</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1804,1470 +1992,4 @@
           <span class="style-cta">Customize Now &rarr;</span>
         </a>
         <a href="lithophane.html?s=nightlight&w=80" class="style-option">
-          <span style="font-size:1.6rem;">🌙</span>
-          <strong>Plug-In Night Light</strong>
-          <small>Curved glowing photo shield built to plug straight into a wall socket.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-        <a href="lithophane.html?s=cylinder" class="style-option">
-          <span style="font-size:1.6rem;">🏮</span>
-          <strong>360° Photo Lamp</strong>
-          <small>Wrap-around cylindrical desk lamp displaying 1 or 2 photos all around.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-        <a href="lithophane.html?s=round" class="style-option">
-          <span style="font-size:1.6rem;">⭕</span>
-          <strong>Round Circle Frame</strong>
-          <small>Circular LED lightbox with snap-on bezel, wall hook, or desk stand.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-      </div>
-
-      <button type="button" class="btn-outline" style="width:100%;" onclick="closeModal('lithoPickerModal'); openQuoteForItem('3D Photo Lithophanes');">
-        💬 Need a Custom Quote? Ask Us
-      </button>
-    </div>
-  </div>
-
-  <!-- ================= QUOTE / DIRECT ORDER MODAL (REQUIRES LOGIN) ================= -->
-  <div id="quoteModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <div>
-          <h3 id="quoteProdTitle">Get Quote / Order</h3>
-          <p class="modal-sub">Signed in as <strong id="quoteUserTag"></strong></p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('quoteModal')">&times;</button>
-      </div>
-      <div class="form-stack">
-        <label class="modal-field">
-          Preferred Size, Colors, Name &amp; Quantity *
-          <textarea id="quoteNotesInput" placeholder="e.g. Size 4x6, White &amp; Gold, Name 'ISHA', Qty 1"></textarea>
-        </label>
-        <button type="button" id="submitQuoteBtn" class="btn-primary" style="padding:12px;">Send Request on WhatsApp &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= ADMIN MULTI-PHOTO MANAGER MODAL ================= -->
-  <div id="photoMgrModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3>📷 Manage Product Photos</h3>
-          <p class="modal-sub" id="photoMgrSubtitle">Upload multiple photos — they will automatically slide on the card.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('photoMgrModal')">&times;</button>
-      </div>
-      <label class="modal-field">
-        Add More Photos (Select 1 or Multiple)
-        <input type="file" id="photoMgrInput" accept="image/*" multiple />
-      </label>
-      <div class="photo-mgr-grid" id="photoMgrGrid"></div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('photoMgrModal')">Done</button>
-    </div>
-  </div>
-
-  <!-- ================= ADMIN EDIT PRODUCT MODAL ================= -->
-  <div id="editProdModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>✏️ Edit Product</h3>
-        <button type="button" class="close-x" onclick="closeModal('editProdModal')">&times;</button>
-      </div>
-      <div class="form-stack">
-        <label class="modal-field">Product Name <input type="text" id="epTitle" /></label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label class="modal-field">
-            Type
-            <select id="epType">
-              <option value="customizable">Customizable 3D</option>
-              <option value="readymade">Ready-Made (Bag)</option>
-            </select>
-          </label>
-          <label class="modal-field">Price ₹ (0 = Quote) <input type="number" id="epPrice" min="0" /></label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label class="modal-field">
-            Category
-            <select id="epCat">
-              <option value="lithophanes">Lithophanes</option>
-              <option value="piggybanks">Piggy Banks</option>
-              <option value="magnets">Magnets</option>
-              <option value="keychains">Keychains</option>
-              <option value="gifts">Desk &amp; Gifts</option>
-            </select>
-          </label>
-          <label class="modal-field">
-            Best Seller Blink?
-            <select id="epBest">
-              <option value="no">No</option>
-              <option value="yes">Yes 🔥</option>
-            </select>
-          </label>
-        </div>
-        <label class="modal-field">
-          Action / Link
-          <select id="epAction">
-            <option value="litho-picker">Lithophane 4-Style Picker</option>
-            <option value="piggybank.html">3D Studio: Piggy Bank</option>
-            <option value="magnet.html">3D Studio: Fridge Magnet</option>
-            <option value="keychain.html">3D Studio: Keychain</option>
-            <option value="custom.html">Describe Requirement Page</option>
-            <option value="readymade">Ready-Made (Bag / Direct)</option>
-          </select>
-        </label>
-        <label class="modal-field">Description <textarea id="epDesc"></textarea></label>
-        <button type="button" id="saveEditProdBtn" class="btn-primary" style="padding:12px;">Save Changes</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toastEl" class="toast hidden"></div>
-
-  <!-- ================= FOOTER ================= -->
-  <footer>
-    <div class="footer-links">
-      <a href="#bestsellers">Best Sellers</a>
-      <a href="#products">Products</a>
-      <a href="custom.html">Describe Requirement</a>
-      <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
-      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20have%20a%20question." target="_blank">WhatsApp +91 90211 70724</a>
-    </div>
-    <p id="copyrightTrigger">&copy; 2026 TinyTusk. Custom 3D Printing &amp; Personalized Gifting.</p>
-  </footer>
-
-  <script>
-    // DEFAULT_LOGO_START
-    const DEFAULT_LOGO = "";
-    // DEFAULT_LOGO_END
-
-    const WA_PHONE = '919021170724';
-    const ADMIN_PIN = '6039';
-
-    function makeProductSvg(bg, accent, emoji, subtitle) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
-        <defs>
-          <radialGradient id="g" cx="50%" cy="44%" r="58%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="${bg}" stop-opacity="1"/>
-          </radialGradient>
-        </defs>
-        <rect width="500" height="500" fill="url(#g)"/>
-        <circle cx="250" cy="212" r="108" fill="#ffffff" opacity="0.72"/>
-        <text x="250" y="242" text-anchor="middle" font-size="90">${emoji}</text>
-        <text x="250" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    // DEFAULT_SLIDES_START
-    const DEFAULT_SLIDES = [
-      {
-        id: 'sl-1',
-        badge: '🔥 #1 Best Seller',
-        title: 'Glowing 3D Photo Lithophanes',
-        subtitle: 'Turn cherished photos into backlit LED keepsakes — choose Lightbox, Night Light, 360° Lamp, or Round Frame.',
-        priceText: 'Starting ₹499',
-        cta: 'Customize Style →',
-        action: 'litho-picker',
-        img: makeProductSvg('#f2e2ca', '#435038', '💡', '3D Photo Lithophane')
-      },
-      {
-        id: 'sl-2',
-        badge: '🔥 Kids Favorite',
-        title: 'Custom 3D Name Piggy Bank',
-        subtitle: 'Chunky cloud-outline piggy bank with colorful 3D raised letters, top coin slot & snap-in back lid.',
-        priceText: 'Starting ₹499',
-        cta: 'Design Name Bank →',
-        action: 'piggybank.html',
-        img: makeProductSvg('#f8e4d8', '#b1653c', '🪙', '3D Name Piggy Bank')
-      },
-      {
-        id: 'sl-3',
-        badge: '🔥 Ready to Ship',
-        title: '4×4 Photo Frame Desk Organizer',
-        subtitle: 'Color-block 3D printed desk caddy with slide-in 4×4 photo frame and spacious compartments.',
-        priceText: '₹699 · Ready-Made',
-        cta: 'Shop Collection →',
-        action: '#products',
-        img: makeProductSvg('#e5eef6', '#335370', '🖼️', 'Photo Desk Organizer')
-      }
-    ];
-    // DEFAULT_SLIDES_END
-
-    // DEFAULT_PRODUCTS_START
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 'p-litho',
-        title: '3D Photo Lithophanes',
-        category: 'lithophanes',
-        type: 'customizable',
-        price: 499,
-        bestseller: true,
-        desc: 'All 4 styles inside: Flat LED Lightbox, Plug-In Night Light, 360° Photo Lamp & Round Frame.',
-        buyAction: 'litho-picker',
-        images: [
-          makeProductSvg('#f2e2ca', '#435038', '💡', 'Flat LED Lightbox'),
-          makeProductSvg('#efe3d0', '#b1653c', '🌙', 'Night Light & 360° Lamp')
-        ]
-      },
-      {
-        id: 'p-piggy',
-        title: 'Custom 3D Name Piggy Bank',
-        category: 'piggybanks',
-        type: 'customizable',
-        price: 599,
-        bestseller: true,
-        desc: 'Personalized cloud-outline piggy bank with colorful 3D letters, top coin slot & removable back lid.',
-        buyAction: 'piggybank.html',
-        images: [
-          makeProductSvg('#f8e4d8', '#b1653c', '🪙', '3D Name Piggy Bank'),
-          makeProductSvg('#f3e8dc', '#435038', '🎁', 'Rainbow & Pastel Colors')
-        ]
-      },
-      {
-        id: 'p-org',
-        title: '4×4 Photo Frame Desk Organizer',
-        category: 'gifts',
-        type: 'readymade',
-        price: 699,
-        bestseller: true,
-        desc: 'Ready-made 3D printed desk caddy with top-loading 4×4 photo slot and multi-compartment storage.',
-        buyAction: 'readymade',
-        images: [
-          makeProductSvg('#e5eef6', '#335370', '🗂️', 'White · Orange · Blue'),
-          makeProductSvg('#fce7f3', '#9d174d', '🎀', 'Pink · Magenta · White')
-        ]
-      },
-      {
-        id: 'p-magnet',
-        title: 'Custom 3D Fridge Magnets',
-        category: 'magnets',
-        type: 'customizable',
-        price: 199,
-        bestseller: false,
-        desc: 'Personalized Polaroid, Wavy, Boho Arch & Retro TV 3D magnets with strong neodymium backing.',
-        buyAction: 'magnet.html',
-        images: [makeProductSvg('#e5eef6', '#335370', '🧲', '3D Fridge Magnet')]
-      },
-      {
-        id: 'p-key-ready',
-        title: 'Ready-Made Cute 3D Keychain',
-        category: 'keychains',
-        type: 'readymade',
-        price: 149,
-        bestseller: false,
-        desc: 'Ready-to-ship vibrant two-tone 3D printed charm keychain—add directly to your shopping bag.',
-        buyAction: 'readymade',
-        images: [makeProductSvg('#e7efe2', '#435038', '🔑', 'Ready-Made Keychain')]
-      },
-      {
-        id: 'p-key-custom',
-        title: 'Custom 3D Name Keychains',
-        category: 'keychains',
-        type: 'customizable',
-        price: 0,
-        bestseller: false,
-        desc: 'Custom name tags & return gift bulk packs—price depends on size, style, and quantity.',
-        buyAction: 'keychain.html',
-        images: [makeProductSvg('#f4ece0', '#b1653c', '✨', 'Custom Name Keychain')]
-      }
-    ];
-    // DEFAULT_PRODUCTS_END
-
-    // ================= STORAGE KEYS & STATE =================
-    const KEYS = {
-      products: 'tinytusk_products_v6',
-      slides: 'tinytusk_slides_v6',
-      logo: 'tinytusk_logo_v6',
-      admin: 'tinytusk_admin_v6',
-      shortlist: 'tinytusk_shortlist_v6',
-      bag: 'tinytusk_bag_v6',
-      users: 'tinytusk_users_v6',
-      session: 'tinytusk_session_v6'
-    };
-
-    let isAdmin = false;
-    let products = [];
-    let slides = [];
-    let currentLogo = DEFAULT_LOGO;
-    let shortlist = [];
-    let bag = []; // [{ id, qty }]
-    let currentUser = null;
-
-    // Filter state
-    let activeCat = 'all';
-    let activeType = 'all';
-    let activePrice = 'all';
-    let activeSort = 'featured';
-    let searchTerm = '';
-
-    // Hero & card sliders state
-    let heroIdx = 0;
-    let heroTimer = null;
-    let cardSlideIndices = {};
-    let cardAutoTimer = null;
-
-    // Admin temp buffers
-    let newProdImages = [];
-    let editingSlideIdx = -1;
-    let pendingSlideImg = '';
-    let photoMgrProdIdx = -1;
-    let editingProdIdx = -1;
-
-    // Pending action after login
-    let pendingAuthCallback = null;
-    let activeQuoteItemTitle = '';
-
-    function loadState() {
-      try {
-        const sLogo = localStorage.getItem(KEYS.logo);
-        if (sLogo !== null) currentLogo = sLogo;
-
-        const sProds = localStorage.getItem(KEYS.products);
-        products = sProds ? JSON.parse(sProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        // Normalize images array
-        products.forEach((p, idx) => {
-          if (!p.id) p.id = 'p-' + Date.now() + '-' + idx;
-          if (!Array.isArray(p.images) || !p.images.length) {
-            p.images = [p.img || makeProductSvg('#f2e2ca', '#435038', '🎁', p.title)];
-          }
-        });
-
-        const sSlides = localStorage.getItem(KEYS.slides);
-        slides = sSlides ? JSON.parse(sSlides) : JSON.parse(JSON.stringify(DEFAULT_SLIDES));
-
-        shortlist = JSON.parse(localStorage.getItem(KEYS.shortlist) || '[]');
-        bag = JSON.parse(localStorage.getItem(KEYS.bag) || '[]');
-        currentUser = JSON.parse(localStorage.getItem(KEYS.session) || 'null');
-      } catch (_) {
-        products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
-      }
-    }
-
-    function saveCatalog() {
-      try {
-        localStorage.setItem(KEYS.products, JSON.stringify(products));
-        localStorage.setItem(KEYS.slides, JSON.stringify(slides));
-      } catch (_) {
-        showToast('Storage almost full — use "Copy index.html" to save to GitHub!');
-      }
-    }
-
-    function saveUserBags() {
-      try {
-        localStorage.setItem(KEYS.shortlist, JSON.stringify(shortlist));
-        localStorage.setItem(KEYS.bag, JSON.stringify(bag));
-      } catch (_) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastEl');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function compressImageFile(file, maxSide, cb) {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (w > maxSide || h > maxSide) {
-          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
-          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
-        }
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        cb(c.toDataURL('image/jpeg', 0.8));
-      };
-      img.src = URL.createObjectURL(file);
-    }
-
-    function applyBrandLogo() {
-      const src = currentLogo || 'logo.jpg';
-      document.querySelectorAll('.site-logo').forEach((img) => { img.src = src; });
-      const fav = document.getElementById('siteFavicon');
-      if (fav) fav.href = src;
-    }
-
-    // ================= MODAL & DRAWER HELPERS =================
-    window.closeModal = function(id) {
-      document.getElementById(id).classList.add('hidden');
-    };
-    window.closeDrawer = function(id) {
-      document.getElementById(id).classList.add('hidden');
-    };
-
-    ['accountModal', 'lithoPickerModal', 'quoteModal', 'photoMgrModal', 'editProdModal'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
-    });
-    ['shortlistDrawer', 'bagDrawer'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeDrawer(id);
-      });
-    });
-
-    // ================= ACCOUNT LOGIN / SIGNUP (REQUIRED TO ORDER OR GET QUOTE) =================
-    function updateAccountUI() {
-      const dot = document.getElementById('acctStatusDot');
-      const label = document.getElementById('acctBtnLabel');
-      const loggedOutView = document.getElementById('authLoggedOutView');
-      const loggedInView = document.getElementById('authLoggedInView');
-
-      if (currentUser) {
-        const firstName = (currentUser.name || 'Account').split(' ')[0];
-        label.textContent = firstName;
-        dot.classList.remove('hidden');
-        loggedOutView.classList.add('hidden');
-        loggedInView.classList.remove('hidden');
-        document.getElementById('acctModalTitle').textContent = 'My TinyTusk Account';
-        document.getElementById('acctModalSub').textContent = 'Signed in for faster orders & quotes.';
-        document.getElementById('profNameDisplay').textContent = currentUser.name;
-        document.getElementById('profIdDisplay').textContent = currentUser.id;
-        document.getElementById('profAddrDisplay').textContent = `${currentUser.address} — ${currentUser.pincode}`;
-      } else {
-        label.textContent = 'Login';
-        dot.classList.add('hidden');
-        loggedOutView.classList.remove('hidden');
-        loggedInView.classList.add('hidden');
-        document.getElementById('acctModalTitle').textContent = 'TinyTusk Account';
-        document.getElementById('acctModalSub').textContent = 'Sign in or create an account to order or get a quote.';
-      }
-    }
-
-    function openAccountModal(reason = '') {
-      const banner = document.getElementById('authReasonBanner');
-      if (reason && !currentUser) {
-        banner.textContent = reason;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
-      updateAccountUI();
-      document.getElementById('accountModal').classList.remove('hidden');
-    }
-
-    function requireAccount(callback, reasonText) {
-      if (currentUser) {
-        callback();
-      } else {
-        pendingAuthCallback = callback;
-        openAccountModal(reasonText || 'Please log in or create a quick TinyTusk account to order or get a quote.');
-      }
-    }
-
-    function completeAuth(userObj) {
-      currentUser = userObj;
-      try { localStorage.setItem(KEYS.session, JSON.stringify(currentUser)); } catch (_) {}
-      updateAccountUI();
-      closeModal('accountModal');
-      showToast(`Welcome, ${currentUser.name.split(' ')[0]}!`);
-      if (pendingAuthCallback) {
-        const fn = pendingAuthCallback;
-        pendingAuthCallback = null;
-        fn();
-      }
-    }
-
-    document.getElementById('openAccountBtn').addEventListener('click', () => {
-      pendingAuthCallback = null;
-      openAccountModal('');
-    });
-
-    document.getElementById('tabLoginBtn').addEventListener('click', () => {
-      document.getElementById('tabLoginBtn').classList.add('active');
-      document.getElementById('tabSignupBtn').classList.remove('active');
-      document.getElementById('loginForm').classList.remove('hidden');
-      document.getElementById('signupForm').classList.add('hidden');
-    });
-
-    document.getElementById('tabSignupBtn').addEventListener('click', () => {
-      document.getElementById('tabSignupBtn').classList.add('active');
-      document.getElementById('tabLoginBtn').classList.remove('active');
-      document.getElementById('signupForm').classList.remove('hidden');
-      document.getElementById('loginForm').classList.add('hidden');
-    });
-
-    document.getElementById('signupForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const id = document.getElementById('regId').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value;
-      const address = document.getElementById('regAddress').value.trim();
-      const pincode = document.getElementById('regPincode').value.trim();
-
-      const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-      if (users.some(u => u.id === id)) {
-        alert('An account with this Phone/Email already exists. Please Log In.');
-        document.getElementById('tabLoginBtn').click();
-        return;
-      }
-      const newUser = { name, id, pass, address, pincode };
-      users.push(newUser);
-      try { localStorage.setItem(KEYS.users, JSON.stringify(users)); } catch (_) {}
-      completeAuth(newUser);
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = document.getElementById('loginId').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPass').value;
-      const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-      const found = users.find(u => u.id === id && u.pass === pass);
-      if (!found) {
-        alert('Account not found or wrong password. Tap "Create Account" if you are new!');
-        return;
-      }
-      completeAuth(found);
-    });
-
-    document.getElementById('editProfileBtn').addEventListener('click', () => {
-      if (!currentUser) return;
-      const newAddr = prompt('Update Delivery Address:', currentUser.address);
-      if (newAddr === null) return;
-      const newPin = prompt('Update Pincode:', currentUser.pincode);
-      if (newPin === null) return;
-      currentUser.address = newAddr.trim() || currentUser.address;
-      currentUser.pincode = newPin.trim() || currentUser.pincode;
-      const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-      const idx = users.findIndex(u => u.id === currentUser.id);
-      if (idx >= 0) {
-        users[idx] = currentUser;
-        localStorage.setItem(KEYS.users, JSON.stringify(users));
-      }
-      localStorage.setItem(KEYS.session, JSON.stringify(currentUser));
-      updateAccountUI();
-      showToast('Delivery details updated!');
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      currentUser = null;
-      localStorage.removeItem(KEYS.session);
-      updateAccountUI();
-      closeModal('accountModal');
-      showToast('Logged out.');
-    });
-
-    // ================= BIG SEARCH BAR =================
-    const searchOverlay = document.getElementById('bigSearchOverlay');
-    const bigSearchInput = document.getElementById('bigSearchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-    function setSearch(val) {
-      searchTerm = val.trim().toLowerCase();
-      bigSearchInput.value = val;
-      clearSearchBtn.classList.toggle('hidden', !val);
-      renderCatalog();
-    }
-
-    document.getElementById('openSearchBtn').addEventListener('click', () => {
-      searchOverlay.classList.toggle('hidden');
-      if (!searchOverlay.classList.contains('hidden')) {
-        bigSearchInput.focus();
-      }
-    });
-
-    bigSearchInput.addEventListener('input', (e) => {
-      setSearch(e.target.value);
-    });
-
-    bigSearchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        searchOverlay.classList.add('hidden');
-        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      setSearch('');
-      bigSearchInput.focus();
-    });
-
-    document.getElementById('closeSearchBtn').addEventListener('click', () => {
-      searchOverlay.classList.add('hidden');
-      if (searchTerm) document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.querySelectorAll('.quick-tag-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setSearch(btn.dataset.q);
-        searchOverlay.classList.add('hidden');
-        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    // ================= HERO BEST SELLERS SLIDESHOW =================
-    function triggerDestination(action, title) {
-      if (action === 'litho-picker') {
-        document.getElementById('lithoPickerModal').classList.remove('hidden');
-      } else if (action === '#products') {
-        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-      } else if (action === 'readymade') {
-        openQuoteForItem(title || 'TinyTusk Product');
-      } else if (action) {
-        window.location.href = action;
-      }
-    }
-
-    function renderHeroSlideshow() {
-      const wrap = document.getElementById('bestsellers');
-      const track = document.getElementById('heroTrack');
-      const dots = document.getElementById('heroDots');
-      const adminBar = document.getElementById('heroAdminBar');
-
-      if (!slides.length) {
-        if (isAdmin) {
-          wrap.classList.remove('hidden');
-          track.innerHTML = `<div class="hero-slide" style="grid-template-columns:1fr;text-align:center;"><div><h2>No Best Seller Slides Yet</h2><p>Tap "➕ Add" above to create your homepage slideshow.</p></div></div>`;
-          dots.innerHTML = '';
-        } else {
-          wrap.classList.add('hidden');
-        }
-        adminBar.classList.toggle('hidden', !isAdmin);
-        renderAdminSlideList();
-        return;
-      }
-
-      wrap.classList.remove('hidden');
-      adminBar.classList.toggle('hidden', !isAdmin);
-      if (heroIdx >= slides.length) heroIdx = 0;
-
-      track.innerHTML = slides.map((sl, i) => `
-        <div class="hero-slide">
-          <div class="hero-slide-text">
-            <span class="hero-bs-pill">${sl.badge || '🔥 Best Seller'}</span>
-            <h2>${sl.title}</h2>
-            <p>${sl.subtitle || ''}</p>
-            <div class="hero-cta-row">
-              <button type="button" class="hero-cta-btn" onclick="triggerHeroSlide(${i})">${sl.cta || 'Shop Now →'}</button>
-              ${sl.priceText ? `<span class="hero-price-tag">${sl.priceText}</span>` : ''}
-            </div>
-          </div>
-          <div class="hero-slide-visual">
-            <img src="${sl.img}" alt="${sl.title}" />
-          </div>
-        </div>
-      `).join('');
-
-      dots.innerHTML = slides.map((_, i) => `
-        <button type="button" class="hero-dot ${i === heroIdx ? 'active' : ''}" onclick="goHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>
-      `).join('');
-
-      updateHeroTransform();
-      startHeroAuto();
-      renderAdminSlideList();
-    }
-
-    function updateHeroTransform() {
-      document.getElementById('heroTrack').style.transform = `translateX(-${heroIdx * 100}%)`;
-      document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === heroIdx);
-      });
-    }
-
-    window.goHeroSlide = function(i) {
-      if (!slides.length) return;
-      heroIdx = (i + slides.length) % slides.length;
-      updateHeroTransform();
-    };
-
-    window.triggerHeroSlide = function(i) {
-      const sl = slides[i];
-      if (sl) triggerDestination(sl.action, sl.title);
-    };
-
-    function startHeroAuto() {
-      clearInterval(heroTimer);
-      if (slides.length > 1) {
-        heroTimer = setInterval(() => {
-          heroIdx = (heroIdx + 1) % slides.length;
-          updateHeroTransform();
-        }, 4800);
-      }
-    }
-
-    document.getElementById('heroPrev').addEventListener('click', () => { goHeroSlide(heroIdx - 1); startHeroAuto(); });
-    document.getElementById('heroNext').addEventListener('click', () => { goHeroSlide(heroIdx + 1); startHeroAuto(); });
-
-    const heroWrap = document.getElementById('bestsellers');
-    heroWrap.addEventListener('mouseenter', () => clearInterval(heroTimer));
-    heroWrap.addEventListener('mouseleave', startHeroAuto);
-
-    let heroTouchX = 0;
-    heroWrap.addEventListener('touchstart', (e) => { heroTouchX = e.touches[0].clientX; clearInterval(heroTimer); }, { passive: true });
-    heroWrap.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].clientX - heroTouchX;
-      if (Math.abs(diff) > 45) goHeroSlide(diff < 0 ? heroIdx + 1 : heroIdx - 1);
-      startHeroAuto();
-    }, { passive: true });
-
-    // ================= SHORTLIST & SHOPPING BAG =================
-    function updateHeaderCounts() {
-      const slBadge = document.getElementById('shortlistBadge');
-      slBadge.textContent = shortlist.length;
-      slBadge.classList.toggle('hidden', shortlist.length === 0);
-
-      const bagCount = bag.reduce((acc, b) => acc + b.qty, 0);
-      const bagBadge = document.getElementById('bagBadge');
-      bagBadge.textContent = bagCount;
-      bagBadge.classList.toggle('hidden', bagCount === 0);
-    }
-
-    window.toggleShortlist = function(prodId, ev) {
-      if (ev) ev.stopPropagation();
-      const idx = shortlist.indexOf(prodId);
-      if (idx >= 0) {
-        shortlist.splice(idx, 1);
-        showToast('Removed from Shortlist');
-      } else {
-        shortlist.push(prodId);
-        showToast('❤️ Added to Shortlist');
-      }
-      saveUserBags();
-      updateHeaderCounts();
-      renderCatalog();
-      renderShortlistDrawer();
-    };
-
-    function renderShortlistDrawer() {
-      const body = document.getElementById('shortlistBody');
-      const items = shortlist.map(id => products.find(p => p.id === id)).filter(Boolean);
-      if (!items.length) {
-        body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);">No shortlisted items yet.<br>Tap the ❤️ on any product to save it here.</div>';
-        return;
-      }
-      body.innerHTML = items.map((p) => {
-        const priceStr = p.price > 0 ? (p.type === 'customizable' ? `From ₹${p.price}` : `₹${p.price}`) : 'Custom Quote';
-        const actBtn = p.type === 'readymade'
-          ? `<button type="button" class="btn-primary" style="padding:6px 12px;font-size:0.76rem;margin-top:6px;" onclick="addToBag('${p.id}')">+ Add to Bag</button>`
-          : `<button type="button" class="btn-primary" style="padding:6px 12px;font-size:0.76rem;margin-top:6px;" onclick="closeDrawer('shortlistDrawer'); handlePrimaryAction('${p.id}')">Customize &rarr;</button>`;
-        return `
-          <div class="drawer-item">
-            <img src="${p.images[0]}" alt="${p.title}" />
-            <div class="drawer-item-info">
-              <strong>${p.title}</strong>
-              <small>${priceStr}</small>
-              <div>${actBtn}</div>
-            </div>
-            <button type="button" class="close-x" onclick="toggleShortlist('${p.id}')">&times;</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.addToBag = function(prodId) {
-      const prod = products.find(p => p.id === prodId);
-      if (!prod) return;
-      const existing = bag.find(b => b.id === prodId);
-      if (existing) existing.qty++;
-      else bag.push({ id: prodId, qty: 1 });
-      saveUserBags();
-      updateHeaderCounts();
-      renderBagDrawer();
-      showToast(`🛍️ Added "${prod.title}" to Bag`);
-    };
-
-    window.updateBagQty = function(prodId, delta) {
-      const idx = bag.findIndex(b => b.id === prodId);
-      if (idx < 0) return;
-      bag[idx].qty += delta;
-      if (bag[idx].qty <= 0) bag.splice(idx, 1);
-      saveUserBags();
-      updateHeaderCounts();
-      renderBagDrawer();
-    };
-
-    function renderBagDrawer() {
-      const body = document.getElementById('bagBody');
-      const foot = document.getElementById('bagFoot');
-      let total = 0;
-
-      const valid = bag.map(b => ({ ...b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
-      if (!valid.length) {
-        body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);">Your Shopping Bag is empty.<br>Add any Ready-Made item to order together.</div>';
-        foot.classList.add('hidden');
-        return;
-      }
-
-      foot.classList.remove('hidden');
-      body.innerHTML = valid.map(({ prod, qty }) => {
-        const lineTotal = (prod.price || 0) * qty;
-        total += lineTotal;
-        return `
-          <div class="drawer-item">
-            <img src="${prod.images[0]}" alt="${prod.title}" />
-            <div class="drawer-item-info">
-              <strong>${prod.title}</strong>
-              <small>₹${prod.price} × ${qty} = ₹${lineTotal}</small>
-              <div class="qty-controls">
-                <button type="button" class="qty-btn" onclick="updateBagQty('${prod.id}', -1)">−</button>
-                <span style="font-weight:700;font-size:0.86rem;">${qty}</span>
-                <button type="button" class="qty-btn" onclick="updateBagQty('${prod.id}', 1)">+</button>
-              </div>
-            </div>
-            <button type="button" class="close-x" onclick="updateBagQty('${prod.id}', -999)">&times;</button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('bagTotalText').textContent = `₹${total}`;
-    }
-
-    document.getElementById('openShortlistBtn').addEventListener('click', () => {
-      renderShortlistDrawer();
-      document.getElementById('shortlistDrawer').classList.remove('hidden');
-    });
-
-    document.getElementById('openBagBtn').addEventListener('click', () => {
-      renderBagDrawer();
-      document.getElementById('bagDrawer').classList.remove('hidden');
-    });
-
-    document.getElementById('checkoutBagBtn').addEventListener('click', () => {
-      requireAccount(() => {
-        const valid = bag.map(b => ({ ...b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
-        if (!valid.length) return;
-        let total = 0;
-        const lines = valid.map(({ prod, qty }) => {
-          const lt = (prod.price || 0) * qty;
-          total += lt;
-          return `• ${prod.title} (Qty: ${qty}) — ₹${lt}`;
-        });
-        const msg = [
-          'Hi TinyTusk! I would like to order my Shopping Bag items:',
-          '',
-          '*SHOPPING BAG*',
-          ...lines,
-          `*Total: ₹${total}*`,
-          '',
-          '*ACCOUNT & DELIVERY DETAILS*',
-          `• Name: ${currentUser.name}`,
-          `• Phone/Email: ${currentUser.id}`,
-          `• Address: ${currentUser.address}`,
-          `• Pincode: ${currentUser.pincode}`
-        ].join('\n');
-        window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-      }, 'Please log in or create an account to place your Shopping Bag order.');
-    });
-
-    // ================= QUOTE / ORDER FLOW (LOGIN REQUIRED) =================
-    window.openQuoteForItem = function(title) {
-      requireAccount(() => {
-        activeQuoteItemTitle = title;
-        document.getElementById('quoteProdTitle').textContent = `Get Quote: ${title}`;
-        document.getElementById('quoteUserTag').textContent = `${currentUser.name} (${currentUser.id})`;
-        document.getElementById('quoteNotesInput').value = '';
-        document.getElementById('quoteModal').classList.remove('hidden');
-      }, `Please log in or create a TinyTusk account to get a quote for "${title}".`);
-    };
-
-    document.getElementById('submitQuoteBtn').addEventListener('click', () => {
-      const notes = document.getElementById('quoteNotesInput').value.trim();
-      if (!notes) { alert('Please enter your preferred size, colors, or details.'); return; }
-      const msg = [
-        'Hi TinyTusk! I would like a quote / to place an order:',
-        '',
-        `*PRODUCT:* ${activeQuoteItemTitle}`,
-        `*REQUIREMENT:* ${notes}`,
-        '',
-        '*CUSTOMER ACCOUNT*',
-        `• Name: ${currentUser.name}`,
-        `• Contact: ${currentUser.id}`,
-        `• Address: ${currentUser.address}`,
-        `• Pincode: ${currentUser.pincode}`
-      ].join('\n');
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-      closeModal('quoteModal');
-    });
-
-    window.handlePrimaryAction = function(prodId) {
-      const p = products.find(x => x.id === prodId);
-      if (!p) return;
-      if (p.type === 'readymade') {
-        addToBag(p.id);
-      } else if (p.buyAction === 'litho-picker') {
-        document.getElementById('lithoPickerModal').classList.remove('hidden');
-      } else if (p.buyAction && p.buyAction !== 'readymade') {
-        window.location.href = p.buyAction;
-      } else {
-        openQuoteForItem(p.title);
-      }
-    };
-
-    // ================= CATALOG RENDER & MULTI-PIC CARD SLIDERS =================
-    window.stepCardSlide = function(prodId, delta, ev) {
-      if (ev) ev.stopPropagation();
-      const prod = products.find(p => p.id === prodId);
-      if (!prod || prod.images.length < 2) return;
-      const cur = cardSlideIndices[prodId] || 0;
-      const next = (cur + delta + prod.images.length) % prod.images.length;
-      setCardSlide(prodId, next);
-    };
-
-    window.setCardSlide = function(prodId, idx, ev) {
-      if (ev) ev.stopPropagation();
-      cardSlideIndices[prodId] = idx;
-      const track = document.getElementById(`track-${prodId}`);
-      if (track) track.style.transform = `translateX(-${idx * 100}%)`;
-      const dotsWrap = document.getElementById(`dots-${prodId}`);
-      if (dotsWrap) {
-        [...dotsWrap.children].forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-    };
-
-    function matchesPriceFilter(p) {
-      const pr = Number(p.price) || 0;
-      if (activePrice === 'all') return true;
-      if (activePrice === 'quote') return pr === 0;
-      if (activePrice === 'under300') return pr > 0 && pr < 300;
-      if (activePrice === '300to599') return pr >= 300 && pr <= 599;
-      if (activePrice === '600plus') return pr >= 600;
-      return true;
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      grid.innerHTML = '';
-
-      let filtered = products.map((p, origIdx) => ({ p, origIdx })).filter(({ p }) => {
-        if (activeCat !== 'all' && p.category !== activeCat) return false;
-        if (activeType === 'customizable' && p.type !== 'customizable') return false;
-        if (activeType === 'readymade' && p.type !== 'readymade') return false;
-        if (activeType === 'bestseller' && !p.bestseller) return false;
-        if (!matchesPriceFilter(p)) return false;
-        if (searchTerm) {
-          const hay = `${p.title} ${p.desc} ${p.category} ${p.type}`.toLowerCase();
-          if (!hay.includes(searchTerm)) return false;
-        }
-        return true;
-      });
-
-      if (activeSort === 'featured') {
-        filtered.sort((a, b) => (b.p.bestseller ? 1 : 0) - (a.p.bestseller ? 1 : 0));
-      } else if (activeSort === 'price-asc') {
-        filtered.sort((a, b) => (a.p.price || 999999) - (b.p.price || 999999));
-      } else if (activeSort === 'price-desc') {
-        filtered.sort((a, b) => (b.p.price || 0) - (a.p.price || 0));
-      }
-
-      const anyFilterActive = activeCat !== 'all' || activeType !== 'all' || activePrice !== 'all' || searchTerm !== '';
-      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !anyFilterActive);
-      document.getElementById('resultCountLabel').textContent = `Showing ${filtered.length} of ${products.length} items`;
-
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">No products match your search or filters. Tap <strong>Reset Filters</strong> to see all gifts.</div>';
-        return;
-      }
-
-      filtered.forEach(({ p, origIdx }) => {
-        const card = document.createElement('article');
-        card.className = `prod-card ${p.bestseller ? 'is-bestseller' : ''}`;
-        const saved = shortlist.includes(p.id);
-        const multi = p.images.length > 1;
-        const curIdx = (cardSlideIndices[p.id] || 0) % p.images.length;
-        cardSlideIndices[p.id] = curIdx;
-
-        const priceHtml = p.price > 0
-          ? `<span class="prod-price-txt">${p.type === 'customizable' ? 'From ' : ''}₹${p.price}</span>`
-          : `<span class="prod-price-txt quote-txt">Custom Quote</span>`;
-
-        const adminControls = isAdmin ? `
-          <div class="admin-card-bar">
-            <button type="button" class="admin-mini-btn" onclick="openPhotoMgr(${origIdx})" title="Manage Multiple Photos">📷+</button>
-            <button type="button" class="admin-mini-btn" onclick="openEditProd(${origIdx})" title="Edit Product">✏️</button>
-            <button type="button" class="admin-mini-btn ${p.bestseller ? 'star-on' : ''}" onclick="toggleBestSeller(${origIdx})" title="Toggle Best Seller">⭐</button>
-            <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${origIdx})" title="Delete">✕</button>
-          </div>
-        ` : '';
-
-        const primaryBtnLabel = p.type === 'readymade' ? '🛍️ Add to Bag' : 'Customize →';
-        const secondaryBtn = p.type === 'readymade'
-          ? `<button type="button" class="btn-outline" onclick="openQuoteForItem('${p.title.replace(/'/g, "\\'")}')">Order Now</button>`
-          : `<button type="button" class="btn-outline" onclick="openQuoteForItem('${p.title.replace(/'/g, "\\'")}')">Get Quote</button>`;
-
-        card.innerHTML = `
-          <div class="card-slider-wrap" data-pid="${p.id}">
-            <button type="button" class="heart-btn ${saved ? 'saved' : ''}" onclick="toggleShortlist('${p.id}', event)" title="Shortlist">${saved ? '❤️' : '🤍'}</button>
-            ${p.bestseller ? '<span class="bs-blink-badge">🔥 Best Seller</span>' : ''}
-            ${adminControls}
-            <div class="card-slider-track" id="track-${p.id}" style="transform:translateX(-${curIdx * 100}%);">
-              ${p.images.map(src => `<img src="${src}" alt="${p.title}" loading="lazy" onclick="handlePrimaryAction('${p.id}')" />`).join('')}
-            </div>
-            ${multi ? `
-              <button type="button" class="card-slide-arrow card-slide-prev" onclick="stepCardSlide('${p.id}', -1, event)">&lsaquo;</button>
-              <button type="button" class="card-slide-arrow card-slide-next" onclick="stepCardSlide('${p.id}', 1, event)">&rsaquo;</button>
-              <div class="card-slide-dots" id="dots-${p.id}">
-                ${p.images.map((_, di) => `<button type="button" class="card-slide-dot ${di === curIdx ? 'active' : ''}" onclick="setCardSlide('${p.id}', ${di}, event)"></button>`).join('')}
-              </div>
-            ` : ''}
-          </div>
-          <div class="prod-meta-row">
-            <span class="type-pill ${p.type === 'readymade' ? 'type-ready' : 'type-custom'}">
-              ${p.type === 'readymade' ? 'Ready-Made' : 'Customizable 3D'}
-            </span>
-            ${priceHtml}
-          </div>
-          <h3 class="prod-title">${p.title}</h3>
-          <p class="prod-desc">${p.desc || ''}</p>
-          <div class="card-btn-row">
-            <button type="button" class="btn-primary" onclick="handlePrimaryAction('${p.id}')">${primaryBtnLabel}</button>
-            ${secondaryBtn}
-          </div>
-        `;
-
-        // Mobile swipe on multi-image cards
-        if (multi) {
-          const sw = card.querySelector('.card-slider-wrap');
-          let tx = 0;
-          sw.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
-          sw.addEventListener('touchend', (e) => {
-            const dx = e.changedTouches[0].clientX - tx;
-            if (Math.abs(dx) > 36) stepCardSlide(p.id, dx < 0 ? 1 : -1);
-          }, { passive: true });
-        }
-
-        grid.appendChild(card);
-      });
-
-      startCardAutoSlide();
-    }
-
-    function startCardAutoSlide() {
-      clearInterval(cardAutoTimer);
-      cardAutoTimer = setInterval(() => {
-        products.forEach((p) => {
-          if (p.images.length > 1) {
-            const wrap = document.querySelector(`.card-slider-wrap[data-pid="${p.id}"]`);
-            if (wrap && !wrap.matches(':hover')) {
-              const next = ((cardSlideIndices[p.id] || 0) + 1) % p.images.length;
-              setCardSlide(p.id, next);
-            }
-          }
-        });
-      }, 3600);
-    }
-
-    // ================= FILTER EVENT LISTENERS =================
-    document.querySelectorAll('#categoryPills .filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#categoryPills .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        renderCatalog();
-      });
-    });
-
-    document.getElementById('typeFilter').addEventListener('change', (e) => { activeType = e.target.value; renderCatalog(); });
-    document.getElementById('priceFilter').addEventListener('change', (e) => { activePrice = e.target.value; renderCatalog(); });
-    document.getElementById('sortFilter').addEventListener('change', (e) => { activeSort = e.target.value; renderCatalog(); });
-
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      activeCat = 'all'; activeType = 'all'; activePrice = 'all'; activeSort = 'featured';
-      setSearch('');
-      document.getElementById('typeFilter').value = 'all';
-      document.getElementById('priceFilter').value = 'all';
-      document.getElementById('sortFilter').value = 'featured';
-      document.querySelectorAll('#categoryPills .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
-      renderCatalog();
-    });
-
-    // ================= ADMIN FUNCTIONS (PIN 6039) =================
-    function switchAdminTab(tabName) {
-      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.atab === tabName));
-      document.getElementById('adminTabProducts').classList.toggle('hidden', tabName !== 'products');
-      document.getElementById('adminTabSlides').classList.toggle('hidden', tabName !== 'slides');
-    }
-
-    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchAdminTab(btn.dataset.atab));
-    });
-
-    // Logo Upload
-    document.getElementById('logoFileInput').addEventListener('change', (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      compressImageFile(f, 300, (dataUrl) => {
-        currentLogo = dataUrl;
-        try { localStorage.setItem(KEYS.logo, currentLogo); } catch (_) {}
-        applyBrandLogo();
-        showToast('Logo embedded!');
-      });
-    });
-
-    // Multiple Product Photos Upload
-    document.getElementById('prodImgFiles').addEventListener('change', (e) => {
-      const files = [...e.target.files];
-      newProdImages = [];
-      if (!files.length) return;
-      let done = 0;
-      files.forEach((f, idx) => {
-        compressImageFile(f, 620, (dataUrl) => {
-          newProdImages[idx] = dataUrl;
-          done++;
-          if (done === files.length) showToast(`${files.length} photo(s) ready!`);
-        });
-      });
-    });
-
-    document.getElementById('addProdBtn').addEventListener('click', () => {
-      const title = document.getElementById('prodTitle').value.trim();
-      const type = document.getElementById('prodType').value;
-      const price = Math.max(0, parseInt(document.getElementById('prodPrice').value || '0', 10));
-      const category = document.getElementById('prodCat').value;
-      const buyAction = document.getElementById('prodAction').value;
-      const bestseller = document.getElementById('prodBestseller').value === 'yes';
-      const desc = document.getElementById('prodDesc').value.trim();
-
-      if (!title) { alert('Please enter a Product Name.'); return; }
-      const imgs = newProdImages.filter(Boolean);
-      if (!imgs.length) imgs.push(makeProductSvg('#f2e2ca', '#435038', '🎁', title));
-
-      products.unshift({
-        id: 'p-' + Date.now(),
-        title, category, type, price, bestseller, desc,
-        buyAction: type === 'readymade' ? 'readymade' : buyAction,
-        images: imgs
-      });
-      saveCatalog();
-      renderCatalog();
-
-      document.getElementById('prodTitle').value = '';
-      document.getElementById('prodPrice').value = '';
-      document.getElementById('prodDesc').value = '';
-      document.getElementById('prodImgFiles').value = '';
-      newProdImages = [];
-      showToast('Product added!');
-    });
-
-    // Card Photo Manager (Add multiple photos to existing item)
-    window.openPhotoMgr = function(idx) {
-      photoMgrProdIdx = idx;
-      const p = products[idx];
-      if (!p) return;
-      document.getElementById('photoMgrSubtitle').textContent = `Photos for "${p.title}" (${p.images.length} total)`;
-      renderPhotoMgrGrid();
-      document.getElementById('photoMgrModal').classList.remove('hidden');
-    };
-
-    function renderPhotoMgrGrid() {
-      const p = products[photoMgrProdIdx];
-      if (!p) return;
-      document.getElementById('photoMgrSubtitle').textContent = `Photos for "${p.title}" (${p.images.length} total)`;
-      document.getElementById('photoMgrGrid').innerHTML = p.images.map((src, i) => `
-        <div class="photo-mgr-item">
-          <img src="${src}" alt="Photo ${i + 1}" />
-          ${p.images.length > 1 ? `<button type="button" class="photo-mgr-del" onclick="removeProdPhoto(${i})">&times;</button>` : ''}
-        </div>
-      `).join('');
-    }
-
-    window.removeProdPhoto = function(imgIdx) {
-      const p = products[photoMgrProdIdx];
-      if (!p || p.images.length <= 1) return;
-      p.images.splice(imgIdx, 1);
-      saveCatalog();
-      renderPhotoMgrGrid();
-      renderCatalog();
-    };
-
-    document.getElementById('photoMgrInput').addEventListener('change', (e) => {
-      const p = products[photoMgrProdIdx];
-      const files = [...e.target.files];
-      if (!p || !files.length) return;
-      let done = 0;
-      files.forEach((f) => {
-        compressImageFile(f, 620, (dataUrl) => {
-          p.images.push(dataUrl);
-          done++;
-          if (done === files.length) {
-            saveCatalog();
-            renderPhotoMgrGrid();
-            renderCatalog();
-            e.target.value = '';
-            showToast(`Added ${files.length} photo(s)!`);
-          }
-        });
-      });
-    });
-
-    // Edit Existing Product
-    window.openEditProd = function(idx) {
-      editingProdIdx = idx;
-      const p = products[idx];
-      if (!p) return;
-      document.getElementById('epTitle').value = p.title;
-      document.getElementById('epType').value = p.type;
-      document.getElementById('epPrice').value = p.price || 0;
-      document.getElementById('epCat').value = p.category;
-      document.getElementById('epBest').value = p.bestseller ? 'yes' : 'no';
-      document.getElementById('epAction').value = p.buyAction || 'readymade';
-      document.getElementById('epDesc').value = p.desc || '';
-      document.getElementById('editProdModal').classList.remove('hidden');
-    };
-
-    document.getElementById('saveEditProdBtn').addEventListener('click', () => {
-      const p = products[editingProdIdx];
-      if (!p) return;
-      p.title = document.getElementById('epTitle').value.trim() || p.title;
-      p.type = document.getElementById('epType').value;
-      p.price = Math.max(0, parseInt(document.getElementById('epPrice').value || '0', 10));
-      p.category = document.getElementById('epCat').value;
-      p.bestseller = document.getElementById('epBest').value === 'yes';
-      p.buyAction = p.type === 'readymade' ? 'readymade' : document.getElementById('epAction').value;
-      p.desc = document.getElementById('epDesc').value.trim();
-      saveCatalog();
-      renderCatalog();
-      closeModal('editProdModal');
-      showToast('Product updated!');
-    });
-
-    window.toggleBestSeller = function(idx) {
-      products[idx].bestseller = !products[idx].bestseller;
-      saveCatalog();
-      renderCatalog();
-      showToast(products[idx].bestseller ? '🔥 Marked as Best Seller!' : 'Best Seller highlight removed');
-    };
-
-    window.deleteProduct = function(idx) {
-      if (!confirm(`Delete "${products[idx].title}"?`)) return;
-      products.splice(idx, 1);
-      saveCatalog();
-      renderCatalog();
-    };
-
-    // ================= ADMIN SLIDESHOW CRUD =================
-    function renderAdminSlideList() {
-      const wrap = document.getElementById('adminSlideList');
-      if (!wrap) return;
-      wrap.innerHTML = slides.map((sl, i) => `
-        <div class="slide-admin-row">
-          <img src="${sl.img}" alt="" />
-          <div class="slide-admin-row-info">
-            <strong>${i + 1}. ${sl.title}</strong>
-            <small>${sl.badge || ''} · ${sl.priceText || ''}</small>
-          </div>
-          <button type="button" class="admin-mini-btn" onclick="editSlide(${i})">✏️ Edit</button>
-          <button type="button" class="admin-mini-btn del" onclick="removeSlide(${i})">🗑️</button>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('slideImgFile').addEventListener('change', (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      compressImageFile(f, 700, (dataUrl) => {
-        pendingSlideImg = dataUrl;
-        showToast('Slide image ready!');
-      });
-    });
-
-    window.editSlide = function(i) {
-      const sl = slides[i];
-      if (!sl) return;
-      editingSlideIdx = i;
-      pendingSlideImg = sl.img;
-      switchAdminTab('slides');
-      document.getElementById('slideBadge').value = sl.badge || '';
-      document.getElementById('slideTitle').value = sl.title || '';
-      document.getElementById('slidePrice').value = sl.priceText || '';
-      document.getElementById('slideCta').value = sl.cta || 'Shop Now →';
-      document.getElementById('slideAction').value = sl.action || '#products';
-      document.getElementById('slideSub').value = sl.subtitle || '';
-      document.getElementById('saveSlideBtn').textContent = '💾 Update Slide';
-      document.getElementById('cancelSlideEditBtn').classList.remove('hidden');
-      document.getElementById('adminStudio').scrollIntoView({ behavior: 'smooth' });
-    };
-
-    window.removeSlide = function(i) {
-      if (!slides[i] || !confirm(`Remove slide "${slides[i].title}"?`)) return;
-      slides.splice(i, 1);
-      if (heroIdx >= slides.length) heroIdx = Math.max(0, slides.length - 1);
-      saveCatalog();
-      renderHeroSlideshow();
-      showToast('Slide removed!');
-    };
-
-    function resetSlideForm() {
-      editingSlideIdx = -1;
-      pendingSlideImg = '';
-      document.getElementById('slideImgFile').value = '';
-      document.getElementById('slideBadge').value = '🔥 Best Seller';
-      document.getElementById('slideTitle').value = '';
-      document.getElementById('slidePrice').value = '';
-      document.getElementById('slideCta').value = 'Customize Now →';
-      document.getElementById('slideSub').value = '';
-      document.getElementById('saveSlideBtn').textContent = '+ Add Slide';
-      document.getElementById('cancelSlideEditBtn').classList.add('hidden');
-    }
-
-    document.getElementById('saveSlideBtn').addEventListener('click', () => {
-      const title = document.getElementById('slideTitle').value.trim();
-      if (!title) { alert('Please enter a Slide Headline.'); return; }
-      const obj = {
-        id: 'sl-' + Date.now(),
-        badge: document.getElementById('slideBadge').value.trim() || '🔥 Best Seller',
-        title,
-        subtitle: document.getElementById('slideSub').value.trim(),
-        priceText: document.getElementById('slidePrice').value.trim(),
-        cta: document.getElementById('slideCta').value.trim() || 'Shop Now →',
-        action: document.getElementById('slideAction').value,
-        img: pendingSlideImg || makeProductSvg('#f2e2ca', '#435038', '⭐', title)
-      };
-      if (editingSlideIdx >= 0) {
-        slides[editingSlideIdx] = obj;
-        heroIdx = editingSlideIdx;
-        showToast('Slide updated!');
-      } else {
-        slides.push(obj);
-        heroIdx = slides.length - 1;
-        showToast('Slide added!');
-      }
-      saveCatalog();
-      renderHeroSlideshow();
-      resetSlideForm();
-    });
-
-    document.getElementById('cancelSlideEditBtn').addEventListener('click', resetSlideForm);
-    document.getElementById('heroQuickEditBtn').addEventListener('click', () => { if (slides.length) editSlide(heroIdx); });
-    document.getElementById('heroQuickAddBtn').addEventListener('click', () => {
-      resetSlideForm();
-      switchAdminTab('slides');
-      document.getElementById('adminStudio').scrollIntoView({ behavior: 'smooth' });
-    });
-    document.getElementById('heroQuickDelBtn').addEventListener('click', () => { if (slides.length) removeSlide(heroIdx); });
-
-    document.getElementById('resetAllBtn').addEventListener('click', () => {
-      if (!confirm('Reset products and slideshow back to defaults?')) return;
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
-      saveCatalog();
-      renderHeroSlideshow();
-      renderCatalog();
-      showToast('Defaults restored.');
-    });
-
-    // ================= EXPORT CLEAN INDEX.HTML FOR GITHUB =================
-    function buildExportedHtml() {
-      const studio = document.getElementById('adminStudio');
-      const heroAdmin = document.getElementById('heroAdminBar');
-      const grid = document.getElementById('catalogGrid');
-      const track = document.getElementById('heroTrack');
-      const dots = document.getElementById('heroDots');
-      const slideList = document.getElementById('adminSlideList');
-      const logos = document.querySelectorAll('.site-logo');
-
-      // Clean transient state
-      studio.classList.add('hidden');
-      heroAdmin.classList.add('hidden');
-      grid.innerHTML = '';
-      track.innerHTML = '';
-      dots.innerHTML = '';
-      slideList.innerHTML = '';
-      logos.forEach(img => { img.src = 'logo.jpg'; });
-
-      let doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-      // Restore live admin view
-      if (isAdmin) {
-        studio.classList.remove('hidden');
-        heroAdmin.classList.remove('hidden');
-      }
-      applyBrandLogo();
-      renderHeroSlideshow();
-      renderCatalog();
-
-      doc = doc
-        .replace(/\/\/ DEFAULT_LOGO_START[\s\S]*?\/\/ DEFAULT_LOGO_END/, () => `// DEFAULT_LOGO_START\n    const DEFAULT_LOGO = ${JSON.stringify(currentLogo || '')};\n    // DEFAULT_LOGO_END`)
-        .replace(/\/\/ DEFAULT_SLIDES_START[\s\S]*?\/\/ DEFAULT_SLIDES_END/, () => `// DEFAULT_SLIDES_START\n    const DEFAULT_SLIDES = ${JSON.stringify(slides, null, 2)};\n    // DEFAULT_SLIDES_END`)
-        .replace(/\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/, () => `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};\n    // DEFAULT_PRODUCTS_END`);
-      return doc;
-    }
-
-    document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
-      const html = buildExportedHtml();
-      try {
-        await navigator.clipboard.writeText(html);
-        alert('Updated index.html copied! Paste it into index.html on GitHub and Commit changes.');
-      } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = html;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        alert('Updated index.html copied! Paste into index.html on GitHub.');
-      }
-    });
-
-    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
-      const html = buildExportedHtml();
-      const blob = new Blob([html], { type: 'text/html' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-    });
-
-    // ================= INVISIBLE ADMIN UNLOCK (PIN 6039) =================
-    const adminStudio = document.getElementById('adminStudio');
-    function unlockAdmin(save = true) {
-      isAdmin = true;
-      adminStudio.classList.remove('hidden');
-      if (save) { try { localStorage.setItem(KEYS.admin, ADMIN_PIN); } catch (_) {} }
-      renderHeroSlideshow();
-      renderCatalog();
-    }
-
-    function lockAdmin() {
-      isAdmin = false;
-      adminStudio.classList.add('hidden');
-      try { localStorage.removeItem(KEYS.admin); } catch (_) {}
-      renderHeroSlideshow();
-      renderCatalog();
-    }
-
-    function checkAdminParam() {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
-        unlockAdmin(true);
-      } else {
-        try { if (localStorage.getItem(KEYS.admin) === ADMIN_PIN) unlockAdmin(false); } catch (_) {}
-      }
-    }
-
-    let tapCount = 0, tapTimer = null;
-    ['copyrightTrigger', 'productsHeading'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', () => {
-        tapCount++;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          const pin = prompt('Enter TinyTusk Admin PIN:');
-          if (pin === ADMIN_PIN) unlockAdmin(true);
-        }
-      });
-    });
-
-    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
-
-    // ================= INIT =================
-    loadState();
-    applyBrandLogo();
-    updateAccountUI();
-    updateHeaderCounts();
-    checkAdminParam();
-    renderHeroSlideshow();
-    renderCatalog();
-  </script>
-</body>
-</html>
+          <span style="font
