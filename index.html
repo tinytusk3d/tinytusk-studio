@@ -4,13 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TinyTusk | Personalized 3D Printed Gifts</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
+
+  <!-- Google Search & Browser Favicon Tags (Upload favicon.png to GitHub root) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://tinytusk.in/favicon.png" id="siteFavicon" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://tinytusk.in/favicon.png" />
+  <link rel="shortcut icon" href="https://tinytusk.in/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://tinytusk.in/favicon.png" />
+
+  <!-- Organization Schema so Google recognizes your brand logo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TinyTusk",
+    "url": "https://tinytusk.in",
+    "logo": "https://tinytusk.in/favicon.png"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script>
-    window.LOGO_CANDIDATES = ['logo.jpg', 'logo.jpeg', 'logo.png', 'Logo.jpg', 'Logo.png'];
+    window.LOGO_CANDIDATES = ['favicon.png', 'logo.jpg', 'logo.jpeg', 'logo.png', 'Logo.jpg', 'Logo.png'];
     window.FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
       '<circle cx="60" cy="60" r="58" fill="#faf6ee" stroke="#566649" stroke-width="4"/>' +
@@ -28,6 +45,7 @@
       }
     };
   </script>
+
   <style>
     :root {
       --bg: #faf6ee;
@@ -41,6 +59,8 @@
       --terra: #b1653c;
       --terra-dark: #94512d;
       --love: #e11d48;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
       --border: #e6dece;
       --shadow: 0 14px 34px -14px rgba(46, 53, 40, 0.16);
     }
@@ -80,7 +100,7 @@
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .icon-action-btn {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 40px; min-width: 40px; padding: 0 10px; border-radius: 999px;
+      height: 40px; min-width: 40px; padding: 0 11px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
     }
@@ -93,8 +113,6 @@
     }
     .icon-badge.love-bg { background: var(--love); }
     .icon-badge.bag-bg { background: var(--olive); }
-    .acct-label { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .acct-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
 
     /* Big Expandable Search Bar */
     .big-search-overlay {
@@ -265,6 +283,8 @@
       font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
     }
     .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .btn-wa { background: var(--wa); }
+    .btn-wa:hover { background: var(--wa-dark); }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 13px;
       border-radius: 999px; background: var(--bg); color: var(--olive-dark); border: 1.5px solid var(--border);
@@ -290,8 +310,13 @@
 
     /* Admin Studio */
     .admin-studio { background: #232a1f; color: #f8fafc; border: 2px dashed #93a884; border-radius: 22px; padding: 22px; margin-bottom: 32px; }
-    .admin-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .admin-head h3 { color: #d7e3ce; font-size: 1.18rem; }
+    .admin-backup-bar {
+      background: #2c3627; border: 1px solid #4e6145; border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .admin-backup-bar p { font-size: 0.78rem; color: #dbe6d5; max-width: 520px; }
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid #3c4836; padding-bottom: 12px; }
     .admin-tab-btn { background: #2f382a; color: #cbd5c8; border: 1px solid #485641; padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .admin-tab-btn.active { background: var(--terra); color: #fff; border-color: var(--terra); }
@@ -299,10 +324,11 @@
     .admin-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; color: #dce4d8; }
     .admin-field input, .admin-field select, .admin-field textarea { background: #2f382a; border: 1px solid #485641; color: #fff; padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 0.86rem; }
     .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-admin { padding: 9px 14px; border-radius: 10px; border: none; font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-admin { padding: 9px 13px; border-radius: 10px; border: none; font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .btn-admin-terra { background: var(--terra); }
     .btn-admin-green { background: #16a34a; }
     .btn-admin-blue { background: #2563eb; }
+    .btn-admin-amber { background: #d97706; }
     .btn-admin-muted { background: #475569; }
     .admin-card-bar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 4px; z-index: 8; }
     .admin-mini-btn { background: rgba(25,32,22,0.92); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 5px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
@@ -315,9 +341,9 @@
     .slide-admin-row-info strong { display: block; font-size: 0.86rem; color: #fff; }
     .slide-admin-row-info small { color: #cbd5c8; font-size: 0.74rem; }
 
-    /* Drawers & Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 250; }
+    /* Drawers & Modals (Fixed z-index so modals ALWAYS appear above drawers) */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.65); backdrop-filter: blur(3px); display: flex; justify-content: flex-end; z-index: 260; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 320; }
     .drawer-panel { width: 100%; max-width: 420px; background: var(--surface); height: 100%; display: flex; flex-direction: column; box-shadow: -14px 0 40px rgba(0,0,0,0.25); animation: slideLeft 0.22s ease-out; }
     @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
     .drawer-head { padding: 18px 20px; background: var(--bg-header); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
@@ -356,10 +382,6 @@
     .bag-opt-price-box small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .bag-opt-price-box strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; color: var(--terra-dark); }
 
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
-    .auth-tab { border: none; background: transparent; padding: 9px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.86rem; color: var(--muted); cursor: pointer; }
-    .auth-tab.active { background: #fff; color: var(--olive-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .auth-banner { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
     .form-stack { display: flex; flex-direction: column; gap: 12px; }
     .modal-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text); }
     .modal-field .field-hint { font-weight: 500; font-size: 0.74rem; color: var(--muted); }
@@ -379,7 +401,7 @@
     .photo-mgr-item img { width: 100%; height: 100%; object-fit: cover; }
     .photo-mgr-del { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(220,38,38,0.92); color: #fff; font-weight: 800; cursor: pointer; }
 
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--olive-dark); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.28); z-index: 400; text-align: center; max-width: 90vw; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--olive-dark); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.28); z-index: 450; text-align: center; max-width: 90vw; }
 
     footer { background: var(--bg-header); border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
     .footer-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -390,7 +412,6 @@
     @media (max-width: 1020px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 780px) {
       nav.desktop-nav { display: none; }
-      .acct-label { display: none; }
       .hero-slide { grid-template-columns: 1fr; text-align: center; padding: 28px 22px 46px; }
       .hero-slide-text { align-items: center; }
       .hero-slide-visual { order: -1; }
@@ -410,7 +431,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <img id="headerLogo" src="logo.jpg" alt="TinyTusk Logo" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
+        <img id="headerLogo" src="favicon.png" alt="TinyTusk Logo" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
         Tiny<span>Tusk</span>
       </a>
 
@@ -422,24 +443,21 @@
       </nav>
 
       <div class="header-actions">
+        <!-- Big Search Toggle -->
         <button type="button" class="icon-action-btn" id="openSearchBtn" title="Search products" aria-label="Search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
 
+        <!-- Shortlist (Love Symbol) -->
         <button type="button" class="icon-action-btn" id="openShortlistBtn" title="Shortlist" aria-label="Shortlist">
           <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span id="shortlistBadge" class="icon-badge love-bg hidden">0</span>
         </button>
 
+        <!-- Shopping Bag -->
         <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span id="bagBadge" class="icon-badge bag-bg hidden">0</span>
-        </button>
-
-        <button type="button" class="icon-action-btn" id="openAccountBtn" title="Account" aria-label="Account">
-          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="acctStatusDot" class="acct-dot hidden"></span>
-          <span id="acctBtnLabel" class="acct-label">Login</span>
         </button>
       </div>
     </div>
@@ -476,6 +494,19 @@
           <button type="button" id="copyHtmlBtn" class="btn-admin btn-admin-green">📋 Copy index.html</button>
           <button type="button" id="downloadHtmlBtn" class="btn-admin btn-admin-green">⬇ Download index.html</button>
           <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock</button>
+        </div>
+      </div>
+
+      <!-- NEVER LOSE IMAGES AGAIN: 1-CLICK BACKUP / RESTORE + GOOGLE FAVICON -->
+      <div class="admin-backup-bar">
+        <p>
+          <strong>Keep Your Photos Across Script Updates:</strong> Tap <b>Export Backup</b> before updating code, then tap <b>Restore Backup</b> on the new script to bring back all photos, slides &amp; prices in 1 second.
+        </p>
+        <div class="admin-actions">
+          <button type="button" id="exportBackupBtn" class="btn-admin btn-admin-amber">💾 Export Backup</button>
+          <button type="button" id="importBackupBtn" class="btn-admin btn-admin-blue">📂 Restore Backup</button>
+          <button type="button" id="downloadFaviconBtn" class="btn-admin btn-admin-terra">🌐 Download Google favicon.png</button>
+          <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
         </div>
       </div>
 
@@ -667,8 +698,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Sign In &amp; Order</h3>
-          <p>Log in to your TinyTusk account to request quotes or place orders with your saved delivery details.</p>
+          <h3>Order Directly on WhatsApp</h3>
+          <p>Tap Proceed to Order to send your entire bag directly to our WhatsApp—no account or login needed.</p>
         </div>
       </div>
     </section>
@@ -686,7 +717,7 @@
     </div>
   </div>
 
-  <!-- SHOPPING BAG DRAWER -->
+  <!-- SHOPPING BAG DRAWER (PROCEED TO ORDER GOES DIRECTLY TO WHATSAPP) -->
   <div id="bagDrawer" class="drawer-backdrop hidden">
     <div class="drawer-panel">
       <div class="drawer-head">
@@ -702,8 +733,8 @@
         <div id="bagQuoteNote" class="hidden" style="font-size:0.74rem;color:var(--terra);margin-bottom:10px;font-weight:600;">
           * Includes custom-size item(s) — final quote confirmed on WhatsApp.
         </div>
-        <button type="button" id="checkoutBagBtn" class="btn-primary" style="width:100%;padding:12px;margin-top:6px;">
-          Proceed to Order &rarr;
+        <button type="button" id="checkoutBagBtn" class="btn-primary btn-wa" style="width:100%;padding:13px;margin-top:6px;">
+          💬 Proceed to Order on WhatsApp &rarr;
         </button>
       </div>
     </div>
@@ -777,50 +808,6 @@
     </div>
   </div>
 
-  <!-- ACCOUNT LOGIN / SIGNUP MODAL -->
-  <div id="accountModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <div>
-          <h3 id="acctModalTitle">TinyTusk Account</h3>
-          <p class="modal-sub" id="acctModalSub">Sign in or create an account to order or request quotes.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('accountModal')">&times;</button>
-      </div>
-      <div id="authReasonBanner" class="auth-banner hidden"></div>
-
-      <div id="authLoggedOutView">
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab active" id="tabLoginBtn">Log In</button>
-          <button type="button" class="auth-tab" id="tabSignupBtn">Create Account</button>
-        </div>
-        <form id="loginForm" class="form-stack">
-          <label class="modal-field">Phone Number or Email * <input type="text" id="loginId" required placeholder="e.g. 9876543210 or email" /></label>
-          <label class="modal-field">Password * <input type="password" id="loginPass" required placeholder="Enter password" /></label>
-          <button type="submit" class="btn-primary" style="padding:12px;">Log In &rarr;</button>
-        </form>
-        <form id="signupForm" class="form-stack hidden">
-          <label class="modal-field">Full Name * <input type="text" id="regName" required placeholder="Your full name" /></label>
-          <label class="modal-field">Phone Number or Email * <input type="text" id="regId" required placeholder="e.g. 9876543210" /></label>
-          <label class="modal-field">Create Password * <input type="password" id="regPass" required minlength="4" placeholder="Min 4 characters" /></label>
-          <label class="modal-field">Delivery Address * <textarea id="regAddress" required placeholder="Flat/House No., Street, Area, City"></textarea></label>
-          <label class="modal-field">Pincode * <input type="text" id="regPincode" required maxlength="10" placeholder="e.g. 411015" /></label>
-          <button type="submit" class="btn-primary" style="padding:12px;">Create Account &amp; Continue &rarr;</button>
-        </form>
-      </div>
-
-      <div id="authLoggedInView" class="hidden form-stack">
-        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;">
-          <strong id="profNameDisplay" style="font-size:1.05rem;color:var(--olive-dark);"></strong>
-          <div id="profIdDisplay" style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;"></div>
-          <div id="profAddrDisplay" style="font-size:0.82rem;color:var(--text);"></div>
-        </div>
-        <button type="button" id="editProfileBtn" class="btn-outline" style="width:100%;">Edit Saved Address</button>
-        <button type="button" id="logoutBtn" class="btn-primary" style="background:#dc2626;width:100%;">Log Out</button>
-      </div>
-    </div>
-  </div>
-
   <!-- LITHOPHANE 4-STYLE PICKER MODAL -->
   <div id="lithoPickerModal" class="modal-backdrop hidden">
     <div class="modal-box">
@@ -858,27 +845,31 @@
         </a>
       </div>
       <button type="button" class="btn-outline" style="width:100%;" onclick="closeModal('lithoPickerModal'); openQuoteForItem('3D Photo Lithophanes');">
-        💬 Need a Custom Quote? Ask Us
+        💬 Need a Custom Quote? Ask on WhatsApp
       </button>
     </div>
   </div>
 
-  <!-- QUOTE / DIRECT ORDER MODAL (REQUIRES LOGIN) -->
+  <!-- DIRECT QUOTE MODAL (NO LOGIN NEEDED — GOES STRAIGHT TO WHATSAPP) -->
   <div id="quoteModal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:440px;">
       <div class="modal-head">
         <div>
           <h3 id="quoteProdTitle">Get Quote / Order</h3>
-          <p class="modal-sub">Signed in as <strong id="quoteUserTag"></strong></p>
+          <p class="modal-sub">Share your preferred details and message us directly on WhatsApp.</p>
         </div>
         <button type="button" class="close-x" onclick="closeModal('quoteModal')">&times;</button>
       </div>
       <div class="form-stack">
         <label class="modal-field">
+          Your Name (Optional)
+          <input type="text" id="quoteCustName" placeholder="Enter your name" />
+        </label>
+        <label class="modal-field">
           Preferred Size, Colors, Name &amp; Quantity *
           <textarea id="quoteNotesInput" placeholder="e.g. Size 4x6, White &amp; Gold, Name 'ISHA', Qty 1"></textarea>
         </label>
-        <button type="button" id="submitQuoteBtn" class="btn-primary" style="padding:12px;">Send Request on WhatsApp &rarr;</button>
+        <button type="button" id="submitQuoteBtn" class="btn-primary btn-wa" style="padding:12px;">💬 Send Request on WhatsApp &rarr;</button>
       </div>
     </div>
   </div>
@@ -1072,20 +1063,23 @@
     ];
     // DEFAULT_PRODUCTS_END
 
+    // Permanent storage keys (so future script updates NEVER wipe your uploaded photos)
     const KEYS = {
-      products: 'tinytusk_products_v7', slides: 'tinytusk_slides_v7',
-      logo: 'tinytusk_logo_v6', admin: 'tinytusk_admin_v6',
-      shortlist: 'tinytusk_shortlist_v6', bag: 'tinytusk_bag_v7',
-      users: 'tinytusk_users_v6', session: 'tinytusk_session_v6'
+      products: 'tinytusk_products_permanent',
+      slides: 'tinytusk_slides_permanent',
+      logo: 'tinytusk_logo_permanent',
+      admin: 'tinytusk_admin_v6',
+      shortlist: 'tinytusk_shortlist_v6',
+      bag: 'tinytusk_bag_v7'
     };
 
     let isAdmin = false, products = [], slides = [], currentLogo = DEFAULT_LOGO;
-    let shortlist = [], bag = [], currentUser = null;
+    let shortlist = [], bag = [];
     let activeCat = 'all', activeType = 'all', activePrice = 'all', activeSort = 'featured', searchTerm = '';
     let heroIdx = 0, heroTimer = null, cardSlideIndices = {}, cardAutoTimer = null;
     let activeBagOptProd = null, selectedSizeOptIdx = 0, bagOptQty = 1;
     let newProdImages = [], editingSlideIdx = -1, pendingSlideImg = '', photoMgrProdIdx = -1, editingProdIdx = -1;
-    let pendingAuthCallback = null, activeQuoteItemTitle = '';
+    let activeQuoteItemTitle = '';
 
     function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -1108,40 +1102,82 @@
       return { num: 0, text: 'Custom Quote', html: 'Custom Quote' };
     }
 
+    function normalizeProducts(arr) {
+      return arr.map((p, idx) => {
+        const item = { ...p };
+        if (!item.id) item.id = 'p-' + Date.now() + '-' + idx;
+        if (!Array.isArray(item.images) || !item.images.length) {
+          item.images = [item.img || makeProductSvg('#f2e2ca', '#435038', '🎁', item.title || 'TinyTusk')];
+        }
+        if (item.hasOptions && (!Array.isArray(item.sizeOptions) || !item.sizeOptions.length)) {
+          item.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
+        }
+        return item;
+      });
+    }
+
+    function findFirstStored(keyList) {
+      for (const k of keyList) {
+        const v = localStorage.getItem(k);
+        if (v) return v;
+      }
+      return null;
+    }
+
     function loadState() {
       try {
-        const sLogo = localStorage.getItem(KEYS.logo);
-        if (sLogo !== null) currentLogo = sLogo;
-        const sProds = localStorage.getItem(KEYS.products);
-        products = sProds ? JSON.parse(sProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        products.forEach((p, idx) => {
-          if (!p.id) p.id = 'p-' + Date.now() + '-' + idx;
-          if (!Array.isArray(p.images) || !p.images.length) p.images = [p.img || makeProductSvg('#f2e2ca', '#435038', '🎁', p.title)];
-          if (p.hasOptions && (!Array.isArray(p.sizeOptions) || !p.sizeOptions.length)) p.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
-        });
-        const sSlides = localStorage.getItem(KEYS.slides);
+        const sLogo = findFirstStored([KEYS.logo, 'tinytusk_logo_v6', 'tinytusk_custom_logo_v1', 'tinytusk_logo_v1']);
+        if (sLogo) currentLogo = sLogo;
+
+        // If published index.html has embedded real photos (not SVG placeholders), prefer them unless local admin edits exist
+        const sProds = findFirstStored([KEYS.products, 'tinytusk_products_v7', 'tinytusk_products_v6']);
+        products = normalizeProducts(sProds ? JSON.parse(sProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+
+        // Auto-recover real uploaded photos from older versions if the organizer/products still have SVG placeholders
+        const legacyProdsRaw = findFirstStored(['tinytusk_products_v7', 'tinytusk_products_v6', 'tinytusk_catalog_v5', 'tinytusk_catalog_final_v2']);
+        if (!sProds && legacyProdsRaw) {
+          try {
+            const legacy = JSON.parse(legacyProdsRaw);
+            products.forEach(p => {
+              const match = legacy.find(lp => lp.title && lp.title.toLowerCase() === p.title.toLowerCase());
+              if (match) {
+                const imgs = Array.isArray(match.images) ? match.images : (match.img ? [match.img] : []);
+                if (imgs.length && !String(imgs[0]).startsWith('data:image/svg+xml')) p.images = imgs;
+              }
+            });
+          } catch (_) {}
+        }
+
+        const sSlides = findFirstStored([KEYS.slides, 'tinytusk_slides_v7', 'tinytusk_slides_v6']);
         slides = sSlides ? JSON.parse(sSlides) : JSON.parse(JSON.stringify(DEFAULT_SLIDES));
+
         shortlist = JSON.parse(localStorage.getItem(KEYS.shortlist) || '[]');
         bag = JSON.parse(localStorage.getItem(KEYS.bag) || '[]');
-        currentUser = JSON.parse(localStorage.getItem(KEYS.session) || 'null');
       } catch (_) {
-        products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        products = normalizeProducts(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
         slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
       }
     }
 
     function saveCatalog() {
-      try { localStorage.setItem(KEYS.products, JSON.stringify(products)); localStorage.setItem(KEYS.slides, JSON.stringify(slides)); }
-      catch (_) { showToast('Storage almost full — use "Copy index.html" to save to GitHub!'); }
+      try {
+        localStorage.setItem(KEYS.products, JSON.stringify(products));
+        localStorage.setItem(KEYS.slides, JSON.stringify(slides));
+      } catch (_) {
+        showToast('Browser storage full — tap "Export Backup" & "Copy index.html" to save!');
+      }
     }
+
     function saveUserBags() {
       try { localStorage.setItem(KEYS.shortlist, JSON.stringify(shortlist)); localStorage.setItem(KEYS.bag, JSON.stringify(bag)); } catch (_) {}
     }
+
     function showToast(msg) {
       const el = document.getElementById('toastEl');
       el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2700);
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2800);
     }
+
     function compressImageFile(file, maxSide, cb) {
       const img = new Image();
       img.onload = () => {
@@ -1155,15 +1191,15 @@
       };
       img.src = URL.createObjectURL(file);
     }
+
     function applyBrandLogo() {
-      const src = currentLogo || 'logo.jpg';
+      const src = currentLogo || 'favicon.png';
       document.querySelectorAll('.site-logo').forEach(img => { img.src = src; });
-      const fav = document.getElementById('siteFavicon'); if (fav) fav.href = src;
     }
 
     window.closeModal = id => document.getElementById(id).classList.add('hidden');
     window.closeDrawer = id => document.getElementById(id).classList.add('hidden');
-    ['accountModal','lithoPickerModal','quoteModal','photoMgrModal','editProdModal','bagOptionsModal'].forEach(id => {
+    ['lithoPickerModal','quoteModal','photoMgrModal','editProdModal','bagOptionsModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
     });
     ['shortlistDrawer','bagDrawer'].forEach(id => {
@@ -1278,80 +1314,6 @@
       showToast(`🛍️ Added "${activeBagOptProd.title}" (${frameSizeLabel}) to Bag!`);
     });
 
-    // ACCOUNT LOGIN / SIGNUP
-    function updateAccountUI() {
-      const dot = document.getElementById('acctStatusDot'), label = document.getElementById('acctBtnLabel');
-      const lo = document.getElementById('authLoggedOutView'), li = document.getElementById('authLoggedInView');
-      if (currentUser) {
-        label.textContent = (currentUser.name || 'Account').split(' ')[0];
-        dot.classList.remove('hidden'); lo.classList.add('hidden'); li.classList.remove('hidden');
-        document.getElementById('acctModalTitle').textContent = 'My TinyTusk Account';
-        document.getElementById('acctModalSub').textContent = 'Signed in for faster orders & quotes.';
-        document.getElementById('profNameDisplay').textContent = currentUser.name;
-        document.getElementById('profIdDisplay').textContent = currentUser.id;
-        document.getElementById('profAddrDisplay').textContent = `${currentUser.address} — ${currentUser.pincode}`;
-      } else {
-        label.textContent = 'Login'; dot.classList.add('hidden'); lo.classList.remove('hidden'); li.classList.add('hidden');
-        document.getElementById('acctModalTitle').textContent = 'TinyTusk Account';
-        document.getElementById('acctModalSub').textContent = 'Sign in or create an account to order or get a quote.';
-      }
-    }
-    function openAccountModal(reason = '') {
-      const b = document.getElementById('authReasonBanner');
-      if (reason && !currentUser) { b.textContent = reason; b.classList.remove('hidden'); } else { b.classList.add('hidden'); }
-      updateAccountUI(); document.getElementById('accountModal').classList.remove('hidden');
-    }
-    function requireAccount(cb, reason) {
-      if (currentUser) cb();
-      else { pendingAuthCallback = cb; openAccountModal(reason || 'Please log in or create an account to order or get a quote.'); }
-    }
-    function completeAuth(u) {
-      currentUser = u; try { localStorage.setItem(KEYS.session, JSON.stringify(u)); } catch (_) {}
-      updateAccountUI(); closeModal('accountModal'); showToast(`Welcome, ${u.name.split(' ')[0]}!`);
-      if (pendingAuthCallback) { const fn = pendingAuthCallback; pendingAuthCallback = null; fn(); }
-    }
-
-    document.getElementById('openAccountBtn').addEventListener('click', () => { pendingAuthCallback = null; openAccountModal(''); });
-    document.getElementById('tabLoginBtn').addEventListener('click', () => {
-      document.getElementById('tabLoginBtn').classList.add('active'); document.getElementById('tabSignupBtn').classList.remove('active');
-      document.getElementById('loginForm').classList.remove('hidden'); document.getElementById('signupForm').classList.add('hidden');
-    });
-    document.getElementById('tabSignupBtn').addEventListener('click', () => {
-      document.getElementById('tabSignupBtn').classList.add('active'); document.getElementById('tabLoginBtn').classList.remove('active');
-      document.getElementById('signupForm').classList.remove('hidden'); document.getElementById('loginForm').classList.add('hidden');
-    });
-    document.getElementById('signupForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim(), id = document.getElementById('regId').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value, address = document.getElementById('regAddress').value.trim(), pincode = document.getElementById('regPincode').value.trim();
-      const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-      if (users.some(u => u.id === id)) { alert('Account already exists. Please Log In.'); document.getElementById('tabLoginBtn').click(); return; }
-      const nu = { name, id, pass, address, pincode }; users.push(nu);
-      try { localStorage.setItem(KEYS.users, JSON.stringify(users)); } catch (_) {}
-      completeAuth(nu);
-    });
-    document.getElementById('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const id = document.getElementById('loginId').value.trim().toLowerCase(), pass = document.getElementById('loginPass').value;
-      const found = JSON.parse(localStorage.getItem(KEYS.users) || '[]').find(u => u.id === id && u.pass === pass);
-      if (!found) { alert('Account not found or wrong password. Tap "Create Account" if you are new!'); return; }
-      completeAuth(found);
-    });
-    document.getElementById('editProfileBtn').addEventListener('click', () => {
-      if (!currentUser) return;
-      const a = prompt('Update Delivery Address:', currentUser.address); if (a === null) return;
-      const p = prompt('Update Pincode:', currentUser.pincode); if (p === null) return;
-      currentUser.address = a.trim() || currentUser.address; currentUser.pincode = p.trim() || currentUser.pincode;
-      const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-      const idx = users.findIndex(u => u.id === currentUser.id);
-      if (idx >= 0) { users[idx] = currentUser; localStorage.setItem(KEYS.users, JSON.stringify(users)); }
-      localStorage.setItem(KEYS.session, JSON.stringify(currentUser));
-      updateAccountUI(); showToast('Delivery details updated!');
-    });
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      currentUser = null; localStorage.removeItem(KEYS.session); updateAccountUI(); closeModal('accountModal'); showToast('Logged out.');
-    });
-
     // BIG SEARCH BAR
     const searchOverlay = document.getElementById('bigSearchOverlay'), bigSearchInput = document.getElementById('bigSearchInput'), clearSearchBtn = document.getElementById('clearSearchBtn');
     function setSearch(val) { searchTerm = val.trim().toLowerCase(); bigSearchInput.value = val; clearSearchBtn.classList.toggle('hidden', !val); renderCatalog(); }
@@ -1412,7 +1374,7 @@
     heroWrap.addEventListener('touchstart', e => { heroTouchX = e.touches[0].clientX; clearInterval(heroTimer); }, { passive: true });
     heroWrap.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - heroTouchX; if (Math.abs(d) > 45) goHeroSlide(d < 0 ? heroIdx + 1 : heroIdx - 1); startHeroAuto(); }, { passive: true });
 
-    // SHORTLIST & SHOPPING BAG
+    // SHORTLIST & SHOPPING BAG (DIRECT TO WHATSAPP — NO LOGIN!)
     function updateHeaderCounts() {
       const sb = document.getElementById('shortlistBadge'); sb.textContent = shortlist.length; sb.classList.toggle('hidden', shortlist.length === 0);
       const bc = bag.reduce((a, b) => a + b.qty, 0), bb = document.getElementById('bagBadge'); bb.textContent = bc; bb.classList.toggle('hidden', bc === 0);
@@ -1492,41 +1454,63 @@
 
     document.getElementById('openShortlistBtn').addEventListener('click', () => { renderShortlistDrawer(); document.getElementById('shortlistDrawer').classList.remove('hidden'); });
     document.getElementById('openBagBtn').addEventListener('click', () => { renderBagDrawer(); document.getElementById('bagDrawer').classList.remove('hidden'); });
+
+    // DIRECT TO WHATSAPP ON PROCEED TO ORDER
     document.getElementById('checkoutBagBtn').addEventListener('click', () => {
-      requireAccount(() => {
-        const valid = bag.map(b => ({ b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
-        if (!valid.length) return;
-        let total = 0, hasQuote = false;
-        const lines = valid.map(({ b, prod }, n) => {
-          const up = b.unitPrice !== undefined ? Number(b.unitPrice) : (Number(prod.price) || 0);
-          const lt = up * b.qty; if (up > 0) total += lt; else hasQuote = true;
-          const head = `${n + 1}. *${prod.title}* (Qty: ${b.qty}) — ${up > 0 ? '₹' + lt : 'Custom Quote'}`;
-          if (!b.options) return head;
-          return [head, `   • Photo Frame Size: ${b.options.frameSize}`, `   • Name(s) to Print: ${b.options.printNames}`, `   • Overall Size Required: ${b.options.overallSize}`, b.options.colorPref ? `   • Colors: ${b.options.colorPref}` : ''].filter(Boolean).join('\n');
-        });
-        const totLine = hasQuote ? (total > 0 ? `*Estimated Total: ₹${total} + Custom Quote item(s)*` : `*Total: Custom Quote*`) : `*Total: ₹${total}*`;
-        const msg = ['Hi TinyTusk! I would like to place my Shopping Bag order:', '', '*SHOPPING BAG ITEMS*', ...lines, '', totLine, '', '*ACCOUNT & DELIVERY DETAILS*', `• Name: ${currentUser.name}`, `• Contact: ${currentUser.id}`, `• Address: ${currentUser.address}`, `• Pincode: ${currentUser.pincode}`].join('\n');
-        window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-      }, 'Please log in or create an account to place your Shopping Bag order.');
+      const valid = bag.map(b => ({ b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
+      if (!valid.length) return;
+      let total = 0, hasQuote = false;
+      const lines = valid.map(({ b, prod }, n) => {
+        const up = b.unitPrice !== undefined ? Number(b.unitPrice) : (Number(prod.price) || 0);
+        const lt = up * b.qty; if (up > 0) total += lt; else hasQuote = true;
+        const head = `${n + 1}. *${prod.title}* (Qty: ${b.qty}) — ${up > 0 ? '₹' + lt : 'Custom Quote'}`;
+        if (!b.options) return head;
+        return [
+          head,
+          `   • Photo Frame Size: ${b.options.frameSize}`,
+          `   • Name(s) to Print: ${b.options.printNames}`,
+          `   • Overall Size Required: ${b.options.overallSize}`,
+          b.options.colorPref ? `   • Colors: ${b.options.colorPref}` : ''
+        ].filter(Boolean).join('\n');
+      });
+      const totLine = hasQuote ? (total > 0 ? `*Estimated Total: ₹${total} + Custom Quote item(s)*` : `*Total: Custom Quote*`) : `*Total: ₹${total}*`;
+      const msg = [
+        'Hi TinyTusk! I would like to place this order:',
+        '',
+        '*SHOPPING BAG ITEMS*',
+        ...lines,
+        '',
+        totLine,
+        '',
+        'Please confirm availability and payment details.'
+      ].join('\n');
+
+      closeDrawer('bagDrawer');
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
-    // QUOTE & PRIMARY ACTION
+    // DIRECT QUOTE MODAL (NO LOGIN!)
     window.openQuoteForItem = function(title) {
-      requireAccount(() => {
-        activeQuoteItemTitle = title;
-        document.getElementById('quoteProdTitle').textContent = `Get Quote: ${title}`;
-        document.getElementById('quoteUserTag').textContent = `${currentUser.name} (${currentUser.id})`;
-        document.getElementById('quoteNotesInput').value = '';
-        document.getElementById('quoteModal').classList.remove('hidden');
-      }, `Please log in or create a TinyTusk account to get a quote for "${title}".`);
+      activeQuoteItemTitle = title;
+      document.getElementById('quoteProdTitle').textContent = `Get Quote: ${title}`;
+      document.getElementById('quoteNotesInput').value = '';
+      document.getElementById('quoteModal').classList.remove('hidden');
     };
     document.getElementById('submitQuoteBtn').addEventListener('click', () => {
+      const name = document.getElementById('quoteCustName').value.trim();
       const notes = document.getElementById('quoteNotesInput').value.trim();
       if (!notes) { alert('Please enter your preferred size, colors, or details.'); return; }
-      const msg = ['Hi TinyTusk! I would like a quote / to place an order:', '', `*PRODUCT:* ${activeQuoteItemTitle}`, `*REQUIREMENT:* ${notes}`, '', '*CUSTOMER ACCOUNT*', `• Name: ${currentUser.name}`, `• Contact: ${currentUser.id}`, `• Address: ${currentUser.address}`, `• Pincode: ${currentUser.pincode}`].join('\n');
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+      const msg = [
+        'Hi TinyTusk! I would like a quote / to place an order:',
+        '',
+        `*PRODUCT:* ${activeQuoteItemTitle}`,
+        `*REQUIREMENT:* ${notes}`,
+        name ? `*NAME:* ${name}` : ''
+      ].filter(Boolean).join('\n');
       closeModal('quoteModal');
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
     });
+
     window.handlePrimaryAction = function(prodId) {
       const p = products.find(x => x.id === prodId); if (!p) return;
       if (p.type === 'readymade') { if (p.hasOptions) openBagOptionsModal(p.id); else addToBagDirect(p.id); }
@@ -1654,6 +1638,65 @@
       renderCatalog();
     });
 
+    // ================= ADMIN BACKUP / RESTORE & GOOGLE FAVICON GENERATOR =================
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), logo: currentLogo, products, slides };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tinytusk-backup.json';
+      a.click();
+      showToast('💾 Saved tinytusk-backup.json (all photos, slides & prices)!');
+    });
+
+    document.getElementById('importBackupBtn').addEventListener('click', () => {
+      document.getElementById('importBackupFile').click();
+    });
+
+    document.getElementById('importBackupFile').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.logo !== undefined) { currentLogo = data.logo; localStorage.setItem(KEYS.logo, currentLogo); }
+          if (Array.isArray(data.products) && data.products.length) products = normalizeProducts(data.products);
+          if (Array.isArray(data.slides)) slides = data.slides;
+          saveCatalog(); applyBrandLogo(); renderHeroSlideshow(); renderCatalog();
+          showToast('✅ All photos, slides & products restored! Tap Copy/Download index.html to publish.');
+        } catch (_) {
+          alert('Could not read backup file. Please select a valid tinytusk-backup.json file.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // Generate Google-compliant 192x192 PNG favicon from current logo
+    document.getElementById('downloadFaviconBtn').addEventListener('click', () => {
+      const src = currentLogo || document.getElementById('headerLogo').src;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const size = 192;
+        const c = document.createElement('canvas'); c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#faf6ee'; ctx.fillRect(0, 0, size, size);
+        const scale = Math.min(size / img.width, size / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+        c.toBlob(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'favicon.png';
+          a.click();
+          showToast('🌐 Downloaded 192×192 favicon.png! Upload it to GitHub root folder.');
+        }, 'image/png');
+      };
+      img.onerror = () => alert('First upload your TinyTusk logo under "Embed TinyTusk Logo", then tap this button again.');
+      img.src = src;
+    });
+
     // ADMIN FUNCTIONS (PIN 6039)
     function switchAdminTab(tab) {
       document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
@@ -1769,7 +1812,8 @@
     document.getElementById('heroQuickDelBtn').addEventListener('click', () => { if (slides.length) removeSlide(heroIdx); });
     document.getElementById('resetAllBtn').addEventListener('click', () => {
       if (!confirm('Reset products and slideshow back to defaults?')) return;
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
+      products = normalizeProducts(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+      slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
       saveCatalog(); renderHeroSlideshow(); renderCatalog(); showToast('Defaults restored.');
     });
 
@@ -1778,7 +1822,7 @@
       const st = document.getElementById('adminStudio'), ha = document.getElementById('heroAdminBar');
       const gr = document.getElementById('catalogGrid'), tr = document.getElementById('heroTrack'), dt = document.getElementById('heroDots'), sl = document.getElementById('adminSlideList');
       st.classList.add('hidden'); ha.classList.add('hidden'); gr.innerHTML = ''; tr.innerHTML = ''; dt.innerHTML = ''; sl.innerHTML = '';
-      document.querySelectorAll('.site-logo').forEach(img => { img.src = 'logo.jpg'; });
+      document.querySelectorAll('.site-logo').forEach(img => { img.src = 'favicon.png'; });
       let doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       if (isAdmin) { st.classList.remove('hidden'); ha.classList.remove('hidden'); }
       applyBrandLogo(); renderHeroSlideshow(); renderCatalog();
@@ -1811,7 +1855,7 @@
     }));
     document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
 
-    loadState(); applyBrandLogo(); updateAccountUI(); updateHeaderCounts(); renderHeroSlideshow(); renderCatalog();
+    loadState(); applyBrandLogo(); updateHeaderCounts(); renderHeroSlideshow(); renderCatalog();
   </script>
 </body>
 </html>
