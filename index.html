@@ -172,7 +172,9 @@
       transition: background 0.2s, transform 0.15s;
     }
     .hero-cta-btn:hover { background: var(--terra-dark); transform: translateY(-2px); }
-    .hero-price-tag { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 700; color: #fde68a; }
+    .hero-price-box { display: flex; flex-direction: column; }
+    .hero-price-tag { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 700; color: #fde68a; line-height: 1.2; }
+    .hero-price-sub { font-size: 0.72rem; color: rgba(255, 250, 240, 0.8); font-weight: 600; }
     .hero-slide-visual { display: flex; justify-content: center; align-items: center; }
     .hero-slide-visual img {
       width: 100%; max-width: 270px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px;
@@ -266,13 +268,15 @@
     }
     .heart-btn:hover { transform: scale(1.12); }
     .heart-btn.saved { color: var(--love); }
-    .prod-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
-    .type-pill { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .prod-meta-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .type-pill { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; margin-top: 2px; }
     .type-custom { background: #e8f3e4; color: #2b5424; }
     .type-ready { background: #e0f2fe; color: #075985; }
+    .price-stack { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.25; }
     .prod-price-txt { font-family: 'Fraunces', Georgia, serif; font-size: 1.04rem; font-weight: 700; color: var(--terra-dark); }
     .prod-price-txt .starts-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-right: 3px; }
-    .prod-price-txt.quote-txt { font-family: inherit; font-size: 0.76rem; color: var(--terra); font-weight: 700; }
+    .prod-price-txt.quote-txt { font-family: inherit; font-size: 0.78rem; color: var(--terra); font-weight: 700; }
+    .price-vary-note { font-size: 0.69rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
     .prod-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 700; color: var(--olive-dark); line-height: 1.25; margin-bottom: 6px; }
     .prod-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.46; margin-bottom: 14px; flex: 1; }
     .card-btn-row { display: flex; gap: 8px; }
@@ -388,8 +392,8 @@
 
     .bag-opt-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .bag-opt-price-box { display: flex; flex-direction: column; }
-    .bag-opt-price-box small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-    .bag-opt-price-box strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; color: var(--terra-dark); }
+    .bag-opt-price-box small { font-size: 0.72rem; color: var(--terra); font-weight: 700; }
+    .bag-opt-price-box strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; color: var(--terra-dark); line-height: 1.2; }
 
     .bag-opt-actions { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 4px; }
 
@@ -400,9 +404,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .preview-stage svg { width: 100%; max-width: 440px; height: auto; display: block; }
-    .preview-photo-bar {
-      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%;
-    }
+    .preview-photo-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
     .preview-photo-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
       background: #fff; border: 1px solid var(--border); color: var(--olive-dark);
@@ -651,7 +653,7 @@
     <section id="products">
       <div class="shop-header">
         <h1 id="productsHeading">Our Products</h1>
-        <p>Shop ready-made 3D gifts or customize your own live in 3D. Tap ❤️ to shortlist your favorites.</p>
+        <p>Shop ready-made 3D gifts or customize your own live in 3D. Final price varies based on size.</p>
       </div>
 
       <div class="category-pills" id="categoryPills">
@@ -761,10 +763,10 @@
           <span>Estimated Total</span>
           <span id="bagTotalText" style="font-family:'Fraunces',serif;font-size:1.25rem;color:var(--terra-dark);">₹0</span>
         </div>
-        <div id="bagQuoteNote" class="hidden" style="font-size:0.74rem;color:var(--terra);margin-bottom:10px;font-weight:600;">
-          * Includes custom-size item(s) — final quote confirmed on WhatsApp.
+        <div id="bagQuoteNote" style="font-size:0.74rem;color:var(--terra);margin-bottom:10px;font-weight:600;">
+          * Final price varies based on size (confirmed on WhatsApp).
         </div>
-        <button type="button" id="checkoutBagBtn" class="btn-primary btn-wa" style="width:100%;padding:13px;margin-top:6px;">
+        <button type="button" id="checkoutBagBtn" class="btn-primary btn-wa" style="width:100%;padding:13px;margin-top:4px;">
           💬 Proceed to Order on WhatsApp &rarr;
         </button>
       </div>
@@ -777,7 +779,7 @@
       <div class="modal-head">
         <div>
           <h3 id="bagOptTitle">Configure Product</h3>
-          <p class="modal-sub" id="bagOptSub">Select your photo frame size, name(s) to print, and overall size required.</p>
+          <p class="modal-sub" id="bagOptSub">Select your photo frame size, name(s) to print, overall size &amp; colors.</p>
         </div>
         <button type="button" class="close-x" onclick="closeModal('bagOptionsModal')">&times;</button>
       </div>
@@ -786,6 +788,7 @@
       <form id="bagOptionsForm" class="form-stack">
         <div class="modal-field">
           <span>1. Photo Frame Size *</span>
+          <span class="field-hint">Final price varies based on size</span>
           <div class="size-option-grid" id="bagOptSizeGrid"></div>
           <input type="text" id="bagOptCustomFrame" class="hidden" placeholder="Enter custom photo size (e.g. 6×8 in or 150×200 mm)" style="margin-top:6px;" />
         </div>
@@ -829,8 +832,8 @@
 
         <div class="bag-opt-footer">
           <div class="bag-opt-price-box">
-            <small id="bagOptPriceHint">Price for selected size</small>
             <strong id="bagOptLivePrice">₹499</strong>
+            <small id="bagOptPriceHint">Final price varies based on size</small>
           </div>
           <div class="qty-controls" style="margin-top:0;">
             <button type="button" class="qty-btn" id="bagOptQtyMinus">−</button>
@@ -860,12 +863,12 @@
         </div>
 
         <div class="preview-spec-grid" id="previewSpecGrid"></div>
-        <p class="preview-note">Visual mockup preview — final 3D printed proportions and colors are verified with you on WhatsApp.</p>
+        <p class="preview-note">Visual mockup preview — final price varies based on size and is confirmed with you on WhatsApp.</p>
 
         <div class="bag-opt-footer" style="margin-top:0;">
           <div class="bag-opt-price-box">
-            <small id="previewPriceHint">Estimated Price</small>
             <strong id="previewPriceVal">₹499</strong>
+            <small id="previewPriceHint">Final price varies based on size</small>
           </div>
           <div class="bag-opt-actions" style="width:auto;margin-top:0;flex:1;justify-content:flex-end;">
             <button type="button" id="backToEditOptBtn" class="btn-outline" style="padding:10px 15px;">&larr; Edit Options</button>
@@ -883,7 +886,7 @@
       <div class="modal-head">
         <div>
           <h3>Choose Your Lithophane Style</h3>
-          <p class="modal-sub">Select a style below to upload your photo and preview the glowing LED effect in 3D.</p>
+          <p class="modal-sub">Select a style below to upload your photo and preview in 3D. Final price varies based on size.</p>
         </div>
         <button type="button" class="close-x" onclick="closeModal('lithoPickerModal')">&times;</button>
       </div>
@@ -925,7 +928,7 @@
       <div class="modal-head">
         <div>
           <h3 id="quoteProdTitle">Get Quote / Order</h3>
-          <p class="modal-sub">Share your preferred details and message us directly on WhatsApp.</p>
+          <p class="modal-sub">Final price varies based on size — share your details on WhatsApp for an exact quote.</p>
         </div>
         <button type="button" class="close-x" onclick="closeModal('quoteModal')">&times;</button>
       </div>
@@ -1165,18 +1168,18 @@
         const pos = p.sizeOptions.map(o => Number(o.price) || 0).filter(n => n > 0);
         if (pos.length) {
           const minP = Math.min(...pos);
-          return { num: minP, text: `Starts from ₹${minP}`, html: `<span class="starts-lbl">Starts from</span>₹${minP}` };
+          return { num: minP, text: `Starts from ₹${minP}`, html: `<span class="starts-lbl">Starts from</span>₹${minP}`, varies: true };
         }
-        return { num: 0, text: 'Custom Quote', html: 'Custom Quote' };
+        return { num: 0, text: 'Custom Quote', html: 'Custom Quote', varies: true };
       }
       const pr = Number(p.price) || 0;
       if (pr > 0) {
         if (p.startsFrom || p.type === 'customizable') {
-          return { num: pr, text: `Starts from ₹${pr}`, html: `<span class="starts-lbl">Starts from</span>₹${pr}` };
+          return { num: pr, text: `Starts from ₹${pr}`, html: `<span class="starts-lbl">Starts from</span>₹${pr}`, varies: true };
         }
-        return { num: pr, text: `₹${pr}`, html: `₹${pr}` };
+        return { num: pr, text: `₹${pr}`, html: `₹${pr}`, varies: false };
       }
-      return { num: 0, text: 'Custom Quote', html: 'Custom Quote' };
+      return { num: 0, text: 'Custom Quote', html: 'Custom Quote', varies: true };
     }
 
     function normalizeProducts(arr) {
@@ -1377,11 +1380,13 @@
       const priceEl = document.getElementById('bagOptLivePrice');
       const hintEl = document.getElementById('bagOptPriceHint');
       if (sel.unitPrice === 0) {
-        priceEl.textContent = sel.baseUnit > 0 ? `From ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
-        hintEl.textContent = 'Final price confirmed on WhatsApp';
+        priceEl.textContent = sel.baseUnit > 0 ? `Starts from ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
+        hintEl.textContent = 'Final price varies based on size';
       } else {
         priceEl.textContent = `₹${sel.unitPrice * bagOptQty}`;
-        hintEl.textContent = bagOptQty > 1 ? `₹${sel.unitPrice} × ${bagOptQty}` : 'Price for selected size';
+        hintEl.textContent = bagOptQty > 1
+          ? `₹${sel.unitPrice} × ${bagOptQty} · Final price varies based on size`
+          : 'Final price varies based on size';
       }
     }
 
@@ -1400,7 +1405,6 @@
       const pal = getPreviewPalette(sel.colorSel);
       const rawLower = sel.rawSizeLabel.toLowerCase();
 
-      // Determine photo frame dimensions in SVG space
       let frameW = 104, frameH = 104, isPolaroid = false;
       if (rawLower.includes('instax'))       { frameW = 74;  frameH = 112; }
       else if (rawLower.includes('polaroid')){ frameW = 92;  frameH = 112; isPolaroid = true; }
@@ -1410,7 +1414,6 @@
       else if (rawLower.includes('5×7') || rawLower.includes('5x7')) { frameW = 98; frameH = 128; }
       else                                   { frameW = 96;  frameH = 114; }
 
-      // Determine compartment width & count based on Overall Size
       let compW = 148, compCount = 2, dimBadge = 'Standard Overall Fit';
       if (sel.overallSel.startsWith('Compact')) {
         compW = 114; compCount = 1; dimBadge = 'Compact · ~18–20 cm wide';
@@ -1434,7 +1437,6 @@
       const innerImgX = frameX + 11;
       const innerImgY = frameY + 11;
 
-      // Compartment divider lines
       let dividersSvg = '';
       if (compCount > 1) {
         for (let i = 1; i < compCount; i++) {
@@ -1443,12 +1445,10 @@
         }
       }
 
-      // Nameplate text sizing
       const showName = sel.printNames && sel.printNames.toLowerCase() !== 'none';
       const displayName = showName ? sel.printNames.toUpperCase() : '';
       const nameFontSize = displayName.length > 16 ? 13 : (displayName.length > 10 ? 16 : 20);
 
-      // Photo slot content (uploaded test photo or scenic placeholder)
       const photoContent = previewPhotoDataUrl
         ? `<image href="${previewPhotoDataUrl}" x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
         : `<rect x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" rx="4" fill="#eef2f6" />
@@ -1466,35 +1466,19 @@
               <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#2e3528" flood-opacity="0.18"/>
             </filter>
           </defs>
-
-          <!-- Soft tabletop shadow -->
           <ellipse cx="220" cy="285" rx="${Math.min(200, totalW * 0.54)}" ry="14" fill="#2e3528" opacity="0.12" />
-
           <g filter="url(#dropSh)">
-            <!-- Back tall pen/tool compartments -->
             <rect x="${compX}" y="${baseY - 38}" width="${compW}" height="${baseH + 34}" rx="12" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
-            <!-- Top inner lip of back compartments -->
             <rect x="${compX + 6}" y="${baseY - 32}" width="${compW - 12}" height="32" rx="7" fill="${pal.bodyShade}" opacity="0.75" />
-            <!-- Decorative pens / ruler inside compartments -->
             <rect x="${compX + 18}" y="${baseY - 68}" width="9" height="44" rx="4" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1" transform="rotate(-7 ${compX + 22} ${baseY - 40})" />
             <rect x="${compX + 36}" y="${baseY - 76}" width="8" height="52" rx="3" fill="${pal.frame}" transform="rotate(5 ${compX + 40} ${baseY - 40})" />
             ${compCount >= 2 ? `<rect x="${compX + compW - 34}" y="${baseY - 62}" width="11" height="38" rx="3" fill="${pal.accent}" opacity="0.9" stroke="${pal.stroke}" stroke-width="1" />` : ''}
             ${dividersSvg}
-
-            <!-- Main Base Body connecting Frame + Compartments -->
             <rect x="${startX}" y="${baseY + 12}" width="${totalW}" height="${baseH - 12}" rx="14" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
-
-            <!-- Front Accent Tray under Compartments -->
             <rect x="${compX}" y="${baseY + 26}" width="${compW}" height="${baseH - 32}" rx="10" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1.5" opacity="0.95" />
-
-            <!-- Photo Frame Housing (Left side, top-loading slot) -->
             <rect x="${frameX}" y="${frameY}" width="${outerFrameW}" height="${outerFrameH}" rx="12" fill="${pal.frame}" stroke="${pal.stroke}" stroke-width="2" />
-            <!-- Top photo slide-in groove indicator -->
             <rect x="${frameX + outerFrameW * 0.28}" y="${frameY + 2.5}" width="${outerFrameW * 0.44}" height="4" rx="2" fill="#000000" opacity="0.22" />
-            <!-- Photo Window -->
             ${photoContent}
-
-            <!-- Raised 3D Nameplate Strip across front -->
             ${showName ? `
               <rect x="${compX + 8}" y="${baseY + 48}" width="${compW - 16}" height="34" rx="8" fill="${pal.plate}" stroke="${pal.frame}" stroke-width="2" />
               <text x="${compX + compW / 2}" y="${baseY + 71}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="${nameFontSize}" font-weight="700" fill="${pal.text}" letter-spacing="1">${escHtml(displayName)}</text>
@@ -1502,8 +1486,6 @@
               <text x="${compX + compW / 2}" y="${baseY + 67}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${pal.text}" opacity="0.65">Plain Front (No Name)</text>
             `}
           </g>
-
-          <!-- Dimension Guide Pill -->
           <rect x="${220 - 115}" y="290" width="230" height="22" rx="11" fill="#ffffff" stroke="#e6dece" stroke-width="1" />
           <text x="220" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#435038">${escHtml(dimBadge)}</text>
         </svg>
@@ -1521,11 +1503,13 @@
       const pVal = document.getElementById('previewPriceVal');
       const pHint = document.getElementById('previewPriceHint');
       if (sel.unitPrice === 0) {
-        pVal.textContent = sel.baseUnit > 0 ? `From ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
-        pHint.textContent = 'Final quote on WhatsApp';
+        pVal.textContent = sel.baseUnit > 0 ? `Starts from ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
+        pHint.textContent = 'Final price varies based on size';
       } else {
         pVal.textContent = `₹${sel.unitPrice * bagOptQty}`;
-        pHint.textContent = bagOptQty > 1 ? `₹${sel.unitPrice} × ${bagOptQty}` : 'Selected size price';
+        pHint.textContent = bagOptQty > 1
+          ? `₹${sel.unitPrice} × ${bagOptQty} · Final price varies based on size`
+          : 'Final price varies based on size';
       }
     }
 
@@ -1569,7 +1553,6 @@
       if (bagOptQty < 50) { bagOptQty++; document.getElementById('bagOptQtyVal').textContent = String(bagOptQty); updateBagOptLivePrice(); }
     });
 
-    // Preview button validates selections and shows live visual mockup
     document.getElementById('bagOptPreviewBtn').addEventListener('click', () => {
       const form = document.getElementById('bagOptionsForm');
       if (!form.reportValidity()) return;
@@ -1585,7 +1568,6 @@
       commitConfiguredItemToBag();
     });
 
-    // Optional Test Photo inside Preview
     document.getElementById('testPhotoBtn').addEventListener('click', () => document.getElementById('testPhotoInput').click());
     document.getElementById('testPhotoInput').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
@@ -1637,7 +1619,7 @@
             <p>${escHtml(sl.subtitle || '')}</p>
             <div class="hero-cta-row">
               <button type="button" class="hero-cta-btn" onclick="triggerHeroSlide(${i})">${escHtml(sl.cta || 'Shop Now →')}</button>
-              ${sl.priceText ? `<span class="hero-price-tag">${escHtml(sl.priceText)}</span>` : ''}
+              ${sl.priceText ? `<div class="hero-price-box"><span class="hero-price-tag">${escHtml(sl.priceText)}</span><span class="hero-price-sub">Final price varies based on size</span></div>` : ''}
             </div>
           </div>
           <div class="hero-slide-visual"><img src="${sl.img}" alt="${escHtml(sl.title)}" /></div>
@@ -1684,7 +1666,8 @@
         return `<div class="drawer-item">
           <img src="${p.images[0]}" alt="${escHtml(p.title)}" />
           <div class="drawer-item-info">
-            <strong>${escHtml(p.title)}</strong><small>${pi.text}</small>
+            <strong>${escHtml(p.title)}</strong>
+            <small>${pi.text}${pi.varies ? ' · Final price varies based on size' : ''}</small>
             <div><button type="button" class="btn-primary" style="padding:6px 12px;font-size:0.76rem;margin-top:6px;" onclick="closeDrawer('shortlistDrawer'); handlePrimaryAction('${p.id}')">${lbl}</button></div>
           </div>
           <button type="button" class="close-x" onclick="toggleShortlist('${p.id}')">&times;</button>
@@ -1703,7 +1686,7 @@
       saveUserBags(); updateHeaderCounts(); renderBagDrawer();
     };
     function renderBagDrawer() {
-      const body = document.getElementById('bagBody'), foot = document.getElementById('bagFoot'), qn = document.getElementById('bagQuoteNote');
+      const body = document.getElementById('bagBody'), foot = document.getElementById('bagFoot');
       let total = 0, hasQuote = false;
       const valid = bag.map((b, idx) => ({ b, idx, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
       if (!valid.length) {
@@ -1737,7 +1720,6 @@
         </div>`;
       }).join('');
       document.getElementById('bagTotalText').textContent = hasQuote ? (total > 0 ? `₹${total} + Quote` : 'Custom Quote') : `₹${total}`;
-      qn.classList.toggle('hidden', !hasQuote);
     }
 
     document.getElementById('openShortlistBtn').addEventListener('click', () => { renderShortlistDrawer(); document.getElementById('shortlistDrawer').classList.remove('hidden'); });
@@ -1760,7 +1742,7 @@
           b.options.colorPref ? `   • Colors: ${b.options.colorPref}` : ''
         ].filter(Boolean).join('\n');
       });
-      const totLine = hasQuote ? (total > 0 ? `*Estimated Total: ₹${total} + Custom Quote item(s)*` : `*Total: Custom Quote*`) : `*Total: ₹${total}*`;
+      const totLine = hasQuote ? (total > 0 ? `*Estimated Total: ₹${total} + Custom Quote item(s)*` : `*Total: Custom Quote*`) : `*Estimated Total: ₹${total}*`;
       const msg = [
         'Hi TinyTusk! I would like to place this order:',
         '',
@@ -1768,8 +1750,9 @@
         ...lines,
         '',
         totLine,
+        '_Note: Final price varies based on size._',
         '',
-        'Please confirm availability and payment details.'
+        'Please confirm final price, availability, and payment details.'
       ].join('\n');
 
       closeDrawer('bagDrawer');
@@ -1854,7 +1837,12 @@
         const saved = shortlist.includes(p.id), multi = p.images.length > 1;
         const curIdx = (cardSlideIndices[p.id] || 0) % p.images.length; cardSlideIndices[p.id] = curIdx;
         const pInfo = getDisplayPriceInfo(p);
-        const priceHtml = pInfo.num > 0 ? `<span class="prod-price-txt">${pInfo.html}</span>` : `<span class="prod-price-txt quote-txt">Custom Quote</span>`;
+        const priceMain = pInfo.num > 0
+          ? `<span class="prod-price-txt">${pInfo.html}</span>`
+          : `<span class="prod-price-txt quote-txt">Custom Quote</span>`;
+        const varySub = pInfo.varies
+          ? `<span class="price-vary-note">Final price varies based on size</span>`
+          : '';
         const adminControls = isAdmin ? `<div class="admin-card-bar">
           <button type="button" class="admin-mini-btn" onclick="openPhotoMgr(${origIdx})" title="Photos">📷+</button>
           <button type="button" class="admin-mini-btn" onclick="openEditProd(${origIdx})" title="Edit">✏️</button>
@@ -1880,7 +1868,10 @@
           </div>
           <div class="prod-meta-row">
             <span class="type-pill ${p.type === 'readymade' ? 'type-ready' : 'type-custom'}">${p.hasOptions ? 'Multiple Sizes' : (p.type === 'readymade' ? 'Ready-Made' : 'Customizable 3D')}</span>
-            ${priceHtml}
+            <div class="price-stack">
+              ${priceMain}
+              ${varySub}
+            </div>
           </div>
           <h3 class="prod-title">${escHtml(p.title)}</h3>
           <p class="prod-desc">${escHtml(p.desc || '')}</p>
