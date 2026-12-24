@@ -1,32 +1,27 @@
+index.html
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk | Personalized 3D Printed Gifts</title>
-
-  <!-- Google Search & Browser Favicon Tags -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://tinytusk.in/favicon.png" id="siteFavicon" />
-  <link rel="icon" type="image/png" sizes="48x48" href="https://tinytusk.in/favicon.png" />
-  <link rel="shortcut icon" href="https://tinytusk.in/favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="https://tinytusk.in/favicon.png" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "TinyTusk",
-    "url": "https://tinytusk.in",
-    "logo": "https://tinytusk.in/favicon.png"
-  }
-  </script>
-
+  <title>TinyTusk | Custom 3D Printed Gifts, Lithophanes, Shadow Lamps, Keychains, Piggy Banks &amp; Magnets</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    window.LOGO_CANDIDATES = ['favicon.png', 'logo.jpg', 'logo.jpeg', 'logo.png', 'Logo.jpg', 'Logo.png'];
+    window.LOGO_CANDIDATES = [
+      'logo.jpg',
+      'logo.jpeg',
+      'logo.png',
+      'Logo.jpg',
+      'Logo.png',
+      'logo.JPG',
+      'logo.PNG',
+      'WhatsApp%20Image%202026-11-29%20at%208.04.17%20AM.jpg'
+    ];
     window.FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
       '<circle cx="60" cy="60" r="58" fill="#faf6ee" stroke="#566649" stroke-width="4"/>' +
@@ -44,2086 +39,1672 @@
       }
     };
   </script>
-
   <style>
     :root {
       --bg: #faf6ee;
       --bg-header: #f5eee2;
-      --bg-soft: #f1e9da;
+      --bg-soft: #f0e7d8;
       --surface: #ffffff;
       --text: #2e3528;
-      --muted: #6c7465;
+      --muted: #687061;
       --olive: #566649;
       --olive-dark: #435038;
       --terra: #b1653c;
       --terra-dark: #94512d;
-      --love: #e11d48;
       --wa: #16a34a;
       --wa-dark: #15803d;
-      --border: #e6dece;
-      --shadow: 0 14px 34px -14px rgba(46, 53, 40, 0.16);
+      --border: #e5dccb;
+      --shadow: 0 12px 30px -12px rgba(46, 53, 40, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55;
-      display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
     .hidden { display: none !important; }
 
-    /* Header & Action Icons */
+    /* Top Navigation Bar */
     header {
-      background: rgba(245, 238, 226, 0.95); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 120;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
+
     .nav-container {
-      max-width: 1180px; margin: 0 auto; padding: 10px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
+
     .brand {
-      display: flex; align-items: center; gap: 10px; text-decoration: none;
-      color: var(--olive-dark); font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.42rem; font-weight: 700; letter-spacing: -0.4px; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--olive);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
     }
+
     .brand span { color: var(--terra); }
+
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: contain;
-      padding: 2px; background: #fff; border: 1.5px solid rgba(86, 102, 73, 0.25);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 2px;
+      background: #faf7f2;
+      border: 1.5px solid rgba(86, 102, 73, 0.25);
     }
-    nav.desktop-nav { display: flex; align-items: center; gap: 22px; }
-    nav.desktop-nav a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
-    nav.desktop-nav a:hover { color: var(--terra); }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-action-btn {
-      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 40px; min-width: 40px; padding: 0 11px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
-    }
-    .icon-action-btn:hover { border-color: var(--terra); color: var(--terra); transform: translateY(-1px); }
-    .icon-action-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .icon-badge {
-      position: absolute; top: -5px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
-      border-radius: 999px; background: var(--terra); color: #fff; font-size: 0.68rem; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--bg-header);
-    }
-    .icon-badge.love-bg { background: var(--love); }
-    .icon-badge.bag-bg { background: var(--olive); }
 
-    /* Big Expandable Search Bar */
-    .big-search-overlay {
-      background: var(--surface); border-bottom: 2px solid var(--terra);
-      box-shadow: 0 22px 44px -18px rgba(46, 53, 40, 0.25); padding: 20px 20px 22px;
-      animation: slideDown 0.2s ease-out;
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-    .big-search-inner { max-width: 860px; margin: 0 auto; }
-    .big-search-row {
-      display: flex; align-items: center; gap: 10px; background: var(--bg);
-      border: 2px solid var(--olive); border-radius: 999px; padding: 6px 10px 6px 20px;
-    }
-    .big-search-row input {
-      flex: 1; border: none; background: transparent; font-family: inherit; font-size: 1.1rem;
-      font-weight: 500; color: var(--text); padding: 10px 4px; outline: none; min-width: 0;
-    }
-    .big-search-clear, .big-search-close {
-      border: none; background: transparent; color: var(--muted); font-weight: 700;
-      cursor: pointer; padding: 8px 12px; border-radius: 999px; font-size: 0.88rem;
-    }
-    .big-search-close { background: var(--olive); color: #fff; padding: 10px 18px; }
-    .big-search-close:hover { background: var(--olive-dark); }
-    .search-quick-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
-    .quick-tag-btn {
-      background: var(--bg-soft); border: 1px solid var(--border); color: var(--olive-dark);
-      padding: 4px 12px; border-radius: 999px; font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
-    }
-    .quick-tag-btn:hover { background: var(--terra); color: #fff; border-color: var(--terra); }
 
-    /* Main Layout */
-    main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 20px 72px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-    /* Hero Best Sellers Slideshow */
-    .hero-slider-wrap {
-      position: relative; border-radius: 26px; overflow: hidden;
-      background: linear-gradient(135deg, #2d3627 0%, #48563f 60%, #7d4c31 100%);
-      border: 1px solid var(--border); box-shadow: 0 20px 44px -18px rgba(46, 53, 40, 0.28); margin-bottom: 40px;
+    nav a:hover, nav a.active { color: var(--terra); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .hero-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .hero-slide {
-      min-width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center;
-      gap: 24px; padding: 36px 56px; min-height: 315px; color: #fff; position: relative;
+
+    .nav-pill-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--text);
+      border-radius: 999px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
     }
-    .hero-slide-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; z-index: 2; }
-    .hero-bs-pill {
-      display: inline-flex; align-items: center; gap: 6px; background: #fde047; color: #422006;
-      padding: 5px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.7px; animation: bestsellerBlink 1.5s infinite ease-in-out;
+
+    .nav-pill-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
     }
-    .hero-slide-text h2 { font-size: clamp(1.65rem, 3.4vw, 2.5rem); line-height: 1.14; color: #fffdf8; }
-    .hero-slide-text p { font-size: 0.94rem; color: rgba(255, 250, 240, 0.88); max-width: 480px; }
-    .hero-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-    .hero-cta-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px;
-      background: var(--terra); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.92rem;
-      text-decoration: none; border: none; cursor: pointer; box-shadow: 0 10px 22px -8px rgba(0,0,0,0.45);
+
+    .search-toggle {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+      padding: 6px;
+    }
+
+    .search-bar-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 14px;
+    }
+
+    .search-bar-wrap input {
+      width: 100%;
+      max-width: 440px;
+      display: block;
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-bar-wrap input:focus { border-color: var(--olive); }
+
+    /* Main Content Wrapper */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 22px 72px;
+      position: relative;
+    }
+
+    /* Decorative Botanical Leaves */
+    .botanical-left, .botanical-right {
+      position: absolute;
+      top: 16px;
+      width: 96px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .botanical-left { left: 4px; }
+    .botanical-right { right: 4px; transform: scaleX(-1); }
+
+    /* Section Heading */
+    .shop-header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shop-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--terra);
+      background: #f8ece3;
+      border: 1px solid rgba(177, 101, 60, 0.22);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .shop-header h1 {
+      font-size: clamp(1.95rem, 4vw, 2.75rem);
+      color: var(--olive-dark);
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
+    }
+
+    .shop-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 22px 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid #d6cbb8;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--terra);
+      color: var(--terra);
+    }
+
+    .filter-btn.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(177, 101, 60, 0.55);
+    }
+
+    /* Product Cards Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 24px -12px rgba(46, 53, 40, 0.1);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(177, 101, 60, 0.42);
+    }
+
+    .prod-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .prod-card:hover .prod-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .prod-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .badge-bestseller { background: #fce694; color: #5b4506; }
+    .badge-custom { background: #cfeecb; color: #245721; }
+    .badge-magnet { background: #cfe4fa; color: #1f4870; }
+    .badge-piggy { background: #fde2d2; color: #7c3515; }
+    .badge-shadow { background: #fde68a; color: #78350f; }
+    .badge-new { background: #f8ddd0; color: #7a3817; }
+
+    .prod-title {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .prod-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       transition: background 0.2s, transform 0.15s;
     }
-    .hero-cta-btn:hover { background: var(--terra-dark); transform: translateY(-2px); }
-    .hero-price-box { display: flex; flex-direction: column; }
-    .hero-price-tag { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 700; color: #fde68a; line-height: 1.2; }
-    .hero-price-sub { font-size: 0.72rem; color: rgba(255, 250, 240, 0.8); font-weight: 600; }
-    .hero-slide-visual { display: flex; justify-content: center; align-items: center; }
-    .hero-slide-visual img {
-      width: 100%; max-width: 270px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px;
-      border: 4px solid rgba(255, 255, 255, 0.24); box-shadow: 0 20px 38px rgba(0, 0, 0, 0.35); background: var(--bg-soft);
-    }
-    .hero-nav-btn {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px); color: #fff;
-      font-size: 1.35rem; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center;
-    }
-    .hero-nav-btn:hover { background: rgba(255,255,255,0.4); }
-    .hero-prev { left: 12px; }
-    .hero-next { right: 12px; }
-    .hero-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
-    .hero-dot { width: 9px; height: 9px; border-radius: 999px; border: none; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.25s; }
-    .hero-dot.active { width: 26px; background: #fde047; }
-    .hero-admin-bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 8; }
 
-    /* Best Seller Blink & Glow */
-    @keyframes bestsellerBlink {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-      50% { opacity: 0.78; transform: scale(1.05); box-shadow: 0 0 14px 4px rgba(245, 158, 11, 0.55); }
-    }
-    @keyframes cardGlowBorder {
-      0%, 100% { border-color: rgba(245, 158, 11, 0.45); box-shadow: 0 10px 26px -12px rgba(217, 119, 6, 0.25); }
-      50% { border-color: rgba(234, 88, 12, 0.85); box-shadow: 0 12px 30px -10px rgba(234, 88, 12, 0.4); }
-    }
-    .prod-card.is-bestseller { border-width: 2px; animation: cardGlowBorder 2.4s infinite ease-in-out; }
-    .bs-blink-badge {
-      position: absolute; top: 10px; right: 10px; z-index: 5;
-      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
-      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 4px 10px; border-radius: 999px; animation: bestsellerBlink 1.35s infinite ease-in-out; pointer-events: none;
+    .buy-btn:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
     }
 
-    /* Shop Header & Filters */
-    .shop-header { text-align: center; max-width: 620px; margin: 0 auto 22px; }
-    .shop-header h1 { font-size: clamp(1.9rem, 3.8vw, 2.55rem); color: var(--olive-dark); margin-bottom: 8px; user-select: none; }
-    .shop-header p { color: var(--muted); font-size: 0.94rem; }
-    .category-pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .filter-btn {
-      background: var(--surface); border: 1px solid #d9cfbe; color: var(--text);
-      padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
     }
-    .filter-btn:hover { border-color: var(--terra); color: var(--terra); }
-    .filter-btn.active { background: var(--terra); border-color: var(--terra); color: #fff; box-shadow: 0 6px 14px -6px rgba(177,101,60,0.55); }
-    .advanced-filter-bar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; margin-bottom: 28px;
-    }
-    .filter-controls-group { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .filter-select-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-    .filter-select-wrap select {
-      background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 12px;
-      border-radius: 10px; font-family: inherit; font-size: 0.84rem; font-weight: 600; outline: none; cursor: pointer;
-    }
-    .filter-meta { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .reset-filter-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-    /* Product Grid & Multi-Pic Card Slider */
-    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
-    .prod-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px;
-      display: flex; flex-direction: column; position: relative;
-      box-shadow: 0 8px 24px -14px rgba(46, 53, 40, 0.12); transition: transform 0.22s, box-shadow 0.22s;
+    /* Prominent Custom Requirement Banner (Public -> custom.html) */
+    .custom-req-banner {
+      background: linear-gradient(135deg, #4d5d41 0%, #3d4b33 100%);
+      color: #faf6ee;
+      border-radius: 24px;
+      padding: 30px 32px;
+      margin-bottom: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 36px -14px rgba(46, 53, 40, 0.35);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
     }
-    .prod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .card-slider-wrap {
-      width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden;
-      background: var(--bg-soft); position: relative; margin-bottom: 12px;
-    }
-    .card-slider-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-    .card-slider-track img { min-width: 100%; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-    .card-slide-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,0.9); color: var(--olive-dark); font-weight: 800; font-size: 1rem;
-      cursor: pointer; z-index: 4; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.16);
-    }
-    .card-slide-prev { left: 8px; }
-    .card-slide-next { right: 8px; }
-    .card-slide-dots {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px;
-      z-index: 4; background: rgba(0,0,0,0.35); padding: 4px 8px; border-radius: 999px;
-    }
-    .card-slide-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.55); border: none; cursor: pointer; padding: 0; }
-    .card-slide-dot.active { background: #fff; transform: scale(1.25); }
-    .heart-btn {
-      position: absolute; top: 10px; left: 10px; z-index: 5; width: 34px; height: 34px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,0.92); color: var(--muted); font-size: 1.15rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: transform 0.16s;
-    }
-    .heart-btn:hover { transform: scale(1.12); }
-    .heart-btn.saved { color: var(--love); }
-    .prod-meta-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .type-pill { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; margin-top: 2px; }
-    .type-custom { background: #e8f3e4; color: #2b5424; }
-    .type-ready { background: #e0f2fe; color: #075985; }
-    .price-stack { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.25; }
-    .prod-price-txt { font-family: 'Fraunces', Georgia, serif; font-size: 1.04rem; font-weight: 700; color: var(--terra-dark); }
-    .prod-price-txt .starts-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-right: 3px; }
-    .prod-price-txt.quote-txt { font-family: inherit; font-size: 0.78rem; color: var(--terra); font-weight: 700; }
-    .price-vary-note { font-size: 0.69rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
-    .prod-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 700; color: var(--olive-dark); line-height: 1.25; margin-bottom: 6px; }
-    .prod-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.46; margin-bottom: 14px; flex: 1; }
-    .card-btn-row { display: flex; gap: 8px; }
-    .btn-primary {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px;
-      border-radius: 999px; background: var(--olive); color: #fff; text-decoration: none; font-family: inherit;
-      font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
-    .btn-terra { background: var(--terra); }
-    .btn-terra:hover { background: var(--terra-dark); }
-    .btn-wa { background: var(--wa); }
-    .btn-wa:hover { background: var(--wa-dark); }
-    .btn-outline {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 13px;
-      border-radius: 999px; background: var(--bg); color: var(--olive-dark); border: 1.5px solid var(--border);
-      font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.18s; white-space: nowrap;
-    }
-    .btn-outline:hover { border-color: var(--terra); color: var(--terra); }
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 18px; }
 
-    /* Custom Banner & Steps */
-    .custom-banner {
-      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 22px; padding: 28px 30px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 56px;
+    .custom-req-banner::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(177, 101, 60, 0.22);
+      pointer-events: none;
     }
-    .custom-banner h2 { font-size: 1.4rem; color: var(--olive-dark); margin-bottom: 4px; }
-    .custom-banner p { font-size: 0.9rem; color: var(--muted); max-width: 560px; }
-    .banner-btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--terra); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
-    .banner-btn:hover { background: var(--terra-dark); }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; text-align: center; }
-    .step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--terra); color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-    .step-card h3 { font-size: 1.04rem; color: var(--olive-dark); margin-bottom: 6px; }
-    .step-card p { font-size: 0.85rem; color: var(--muted); }
 
-    /* Admin Studio */
-    .admin-studio { background: #232a1f; color: #f8fafc; border: 2px dashed #93a884; border-radius: 22px; padding: 22px; margin-bottom: 32px; }
-    .admin-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .admin-head h3 { color: #d7e3ce; font-size: 1.18rem; }
-    .admin-backup-bar {
-      background: #2c3627; border: 1px solid #4e6145; border-radius: 12px; padding: 12px 14px;
-      margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    .custom-req-copy {
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
     }
-    .admin-backup-bar p { font-size: 0.78rem; color: #dbe6d5; max-width: 520px; }
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid #3c4836; padding-bottom: 12px; }
-    .admin-tab-btn { background: #2f382a; color: #cbd5c8; border: 1px solid #485641; padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .admin-tab-btn.active { background: var(--terra); color: #fff; border-color: var(--terra); }
-    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .admin-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; color: #dce4d8; }
-    .admin-field input, .admin-field select, .admin-field textarea { background: #2f382a; border: 1px solid #485641; color: #fff; padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 0.86rem; }
-    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-admin { padding: 9px 13px; border-radius: 10px; border: none; font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+
+    .custom-req-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #fde3d2;
+      background: rgba(177, 101, 60, 0.45);
+      border: 1px solid rgba(253, 227, 210, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .custom-req-copy h2 {
+      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.22;
+    }
+
+    .custom-req-copy p {
+      font-size: 0.92rem;
+      color: #e4eadf;
+      line-height: 1.5;
+    }
+
+    .custom-req-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--terra);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .custom-req-btn:hover {
+      background: var(--terra-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Admin Controls on Cards (Hidden until unlocked via PIN 6039) */
+    .admin-card-bar {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 4px;
+      z-index: 6;
+    }
+
+    .admin-mini-btn {
+      background: rgba(34, 40, 30, 0.92);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-mini-btn.del { background: #dc2626; }
+
+    /* Hidden Admin Store Manager */
+    .admin-studio {
+      background: #232a1f;
+      color: #f8fafc;
+      border: 2px dashed #93a884;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .admin-studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-studio-head h3 {
+      color: #d7e3ce;
+      font-size: 1.25rem;
+    }
+
+    .admin-head-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-logo-box {
+      background: #2f382a;
+      border: 1px solid #485641;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: #dce4d8;
+    }
+
+    .admin-field input, .admin-field select {
+      background: #2f382a;
+      border: 1px solid #485641;
+      color: #fff;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-admin {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
     .btn-admin-terra { background: var(--terra); }
     .btn-admin-green { background: #16a34a; }
-    .btn-admin-blue { background: #2563eb; }
-    .btn-admin-amber { background: #d97706; }
+    .btn-admin-olive { background: var(--olive); }
     .btn-admin-muted { background: #475569; }
-    .admin-card-bar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 4px; z-index: 8; }
-    .admin-mini-btn { background: rgba(25,32,22,0.92); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 5px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .admin-mini-btn.del { background: #dc2626; }
-    .admin-mini-btn.star-on { background: #d97706; }
-    .slide-list-admin { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .slide-admin-row { display: flex; align-items: center; gap: 10px; background: #2f382a; border: 1px solid #485641; border-radius: 10px; padding: 8px 10px; }
-    .slide-admin-row img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #fff; }
-    .slide-admin-row-info { flex: 1; min-width: 0; }
-    .slide-admin-row-info strong { display: block; font-size: 0.86rem; color: #fff; }
-    .slide-admin-row-info small { color: #cbd5c8; font-size: 0.74rem; }
 
-    /* Drawers & Modals */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.65); backdrop-filter: blur(3px); display: flex; justify-content: flex-end; z-index: 260; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(25,30,22,0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 320; }
-    .drawer-panel { width: 100%; max-width: 420px; background: var(--surface); height: 100%; display: flex; flex-direction: column; box-shadow: -14px 0 40px rgba(0,0,0,0.25); animation: slideLeft 0.22s ease-out; }
-    @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
-    .drawer-head { padding: 18px 20px; background: var(--bg-header); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-head h3 { font-size: 1.25rem; color: var(--olive-dark); }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
-    .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border); background: var(--bg); }
-    .drawer-item { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
-    .drawer-item img { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-    .drawer-item-info { flex: 1; min-width: 0; }
-    .drawer-item-info strong { display: block; font-size: 0.9rem; color: var(--olive-dark); }
-    .drawer-item-info small { color: var(--terra); font-weight: 700; font-size: 0.82rem; }
-    .bag-opt-summary { margin-top: 5px; padding: 6px 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
-    .bag-opt-summary span { display: block; }
-    .bag-opt-summary b { color: var(--text); }
-    .qty-controls { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
-    .modal-box { background: var(--surface); border-radius: 24px; width: 100%; max-width: 540px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.34); max-height: 92vh; overflow-y: auto; }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .modal-head h3 { font-size: 1.32rem; color: var(--olive-dark); line-height: 1.22; }
-    .modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
-    .close-x { background: var(--bg); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text); flex-shrink: 0; }
-
-    /* Configure & Live Preview Styles */
-    .size-option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
-    .size-choice-btn {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px;
-      border-radius: 12px; background: var(--bg); border: 1.5px solid var(--border);
-      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.15s;
+    .admin-tip {
+      font-size: 0.8rem;
+      color: #cbd5c8;
+      margin-top: 12px;
+      line-height: 1.45;
     }
-    .size-choice-btn strong { font-size: 0.84rem; color: var(--olive-dark); }
-    .size-choice-btn span { font-size: 0.78rem; font-weight: 700; color: var(--terra); }
-    .size-choice-btn:hover { border-color: var(--terra); background: #fff; }
-    .size-choice-btn.active { background: #f6ede0; border-color: var(--terra); box-shadow: 0 0 0 2px rgba(177,101,60,0.2); }
 
-    .custom-color-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    /* How It Works & Story Sections */
+    .info-section {
+      margin-bottom: 64px;
     }
-    .custom-color-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-    .custom-color-item input[type="color"] { width: 42px; height: 28px; border: 1px solid var(--border); border-radius: 6px; padding: 1px; background: #fff; cursor: pointer; }
 
-    .bag-opt-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .bag-opt-price-box { display: flex; flex-direction: column; }
-    .bag-opt-price-box small { font-size: 0.72rem; color: var(--terra); font-weight: 700; }
-    .bag-opt-price-box strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; color: var(--terra-dark); line-height: 1.2; }
-
-    .bag-opt-actions { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 4px; }
-
-    /* Live Preview Stage */
-    .preview-stage {
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efe6d6 100%);
-      border: 1.5px solid var(--border); border-radius: 18px; padding: 14px 12px 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
     }
-    .preview-stage svg { width: 100%; max-width: 440px; height: auto; display: block; }
-    .preview-photo-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
-    .preview-photo-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
-      background: #fff; border: 1px solid var(--border); color: var(--olive-dark);
-      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+
+    .section-head .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--terra);
+      margin-bottom: 6px;
     }
-    .preview-photo-btn:hover { border-color: var(--terra); color: var(--terra); }
-    .preview-spec-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      color: var(--olive-dark);
+      margin-bottom: 6px;
     }
-    .preview-spec-item small { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
-    .preview-spec-item strong { font-size: 0.86rem; color: var(--olive-dark); }
-    .preview-note { font-size: 0.75rem; color: var(--muted); text-align: center; }
 
-    .form-stack { display: flex; flex-direction: column; gap: 12px; }
-    .modal-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text); }
-    .modal-field .field-hint { font-weight: 500; font-size: 0.74rem; color: var(--muted); }
-    .modal-field input, .modal-field textarea, .modal-field select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.9rem; background: #fdfbf7; color: var(--text); outline: none; }
-    .modal-field input:focus, .modal-field textarea:focus, .modal-field select:focus { border-color: var(--olive); }
-    .modal-field textarea { resize: vertical; min-height: 60px; }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
-    .style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
-    .style-option { display: flex; flex-direction: column; gap: 5px; padding: 14px; border-radius: 16px; background: var(--bg); border: 1.5px solid var(--border); text-decoration: none; color: var(--text); transition: all 0.18s; }
-    .style-option:hover { border-color: var(--terra); background: #fff; transform: translateY(-2px); }
-    .style-option strong { font-size: 0.92rem; color: var(--olive-dark); }
-    .style-option small { font-size: 0.76rem; color: var(--muted); }
-    .style-cta { font-size: 0.76rem; font-weight: 700; color: var(--terra); margin-top: 3px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
 
-    .photo-mgr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
-    .photo-mgr-item { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-    .photo-mgr-item img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-mgr-del { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(220,38,38,0.92); color: #fff; font-weight: 800; cursor: pointer; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
 
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--olive-dark); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.28); z-index: 450; text-align: center; max-width: 90vw; }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
 
-    footer { background: var(--bg-header); border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
-    .footer-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
-    .footer-links a { color: var(--olive-dark); text-decoration: none; font-weight: 600; }
-    .footer-links a:hover { color: var(--terra); }
-    #copyrightTrigger { user-select: none; display: inline-block; padding: 4px 8px; }
+    .step-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--olive-dark);
+    }
 
-    @media (max-width: 1020px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 780px) {
-      nav.desktop-nav { display: none; }
-      .hero-slide { grid-template-columns: 1fr; text-align: center; padding: 28px 22px 46px; }
-      .hero-slide-text { align-items: center; }
-      .hero-slide-visual { order: -1; }
-      .hero-slide-visual img { max-width: 210px; }
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .story-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .story-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 4px;
+      background: #fff;
+      border: 2px solid var(--border);
+    }
+
+    .story-box h2 {
+      font-size: 1.6rem;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .story-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Product Action Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 30, 22, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .choice-modal {
+      background: var(--surface);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .choice-hero {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: var(--bg-soft);
+    }
+
+    .choice-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .choice-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .choice-body {
+      padding: 22px;
+    }
+
+    .choice-title-row {
+      margin-bottom: 6px;
+    }
+
+    .choice-title-row h3 {
+      font-size: 1.3rem;
+      color: var(--olive-dark);
+      line-height: 1.22;
+    }
+
+    .choice-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .choice-note {
+      font-size: 0.8rem;
+      color: var(--terra);
+      background: #f9efe7;
+      border: 1px solid rgba(177, 101, 60, 0.22);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .choice-prompt {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--olive);
+      margin-bottom: 12px;
+    }
+
+    .choice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .choice-btn:hover { transform: translateY(-1px); }
+
+    .choice-btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      gap: 1px;
+    }
+
+    .choice-btn-text small {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .choice-btn-customize {
+      background: var(--olive);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(67, 80, 56, 0.5);
+    }
+
+    .choice-btn-customize:hover { background: var(--olive-dark); }
+
+    .choice-btn-contact {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .choice-btn-contact:hover { background: var(--wa-dark); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-header);
+      border-top: 1px solid var(--border);
+      padding: 32px 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--olive);
+    }
+
+    .footer-brand span { color: var(--terra); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--olive-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--terra); text-decoration: underline; }
+
+    #copyrightTrigger {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      display: inline-block;
+      padding: 6px 10px;
+    }
+
+    @media (max-width: 960px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .botanical-left, .botanical-right { display: none; }
       .steps-grid { grid-template-columns: 1fr; }
-      .custom-banner { text-align: center; justify-content: center; }
+      .story-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .nav-container { justify-content: center; }
+      nav { justify-content: center; gap: 15px; }
+      .custom-req-banner { padding: 24px 20px; text-align: center; justify-content: center; }
     }
-    @media (max-width: 540px) {
-      .catalog-grid, .style-grid, .size-option-grid, .preview-spec-grid { grid-template-columns: 1fr; }
-      .big-search-row input { font-size: 0.98rem; }
+
+    @media (max-width: 520px) {
+      .catalog-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- Navigation Bar -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <img id="headerLogo" src="favicon.png" alt="TinyTusk Logo" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
+        <img src="logo.jpg" alt="TinyTusk Logo" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
         Tiny<span>Tusk</span>
       </a>
-
-      <nav class="desktop-nav">
-        <a href="#bestsellers">Best Sellers</a>
-        <a href="#products">Products</a>
+      <nav>
+        <a href="#products" class="active">What We Print</a>
         <a href="custom.html">Describe Requirement</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#our-story">Our Story</a>
+        <a href="#contact">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="icon-action-btn" id="openSearchBtn" title="Search products" aria-label="Search">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-
-        <button type="button" class="icon-action-btn" id="openShortlistBtn" title="Shortlist" aria-label="Shortlist">
-          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span id="shortlistBadge" class="icon-badge love-bg hidden">0</span>
-        </button>
-
-        <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
-          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span id="bagBadge" class="icon-badge bag-bg hidden">0</span>
-        </button>
+      <div class="nav-right">
+        <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20products." target="_blank" class="nav-pill-btn">Contact Us</a>
+        <button type="button" class="search-toggle" id="searchToggleBtn" title="Search products" aria-label="Search products">🔍</button>
       </div>
     </div>
-
-    <!-- BIG EXPANDABLE SEARCH BAR -->
-    <div id="bigSearchOverlay" class="big-search-overlay hidden">
-      <div class="big-search-inner">
-        <div class="big-search-row">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#566649" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="bigSearchInput" placeholder="Search lithophanes, piggy bank, photo frame organizer, magnets, keychains..." />
-          <button type="button" id="clearSearchBtn" class="big-search-clear hidden">Clear</button>
-          <button type="button" id="closeSearchBtn" class="big-search-close">Search</button>
-        </div>
-        <div class="search-quick-tags">
-          <span>Popular:</span>
-          <button type="button" class="quick-tag-btn" data-q="Lithophane">Lithophane</button>
-          <button type="button" class="quick-tag-btn" data-q="Piggy Bank">Piggy Bank</button>
-          <button type="button" class="quick-tag-btn" data-q="Organizer">Photo Desk Organizer</button>
-          <button type="button" class="quick-tag-btn" data-q="Magnet">Fridge Magnet</button>
-          <button type="button" class="quick-tag-btn" data-q="Keychain">Keychain</button>
-        </div>
-      </div>
+    <div id="searchWrap" class="search-bar-wrap hidden">
+      <input type="text" id="searchInput" placeholder="Search lithophanes, shadow lamps, keychains, piggy banks, magnets..." />
     </div>
   </header>
 
+  <!-- Main Storefront -->
   <main>
 
-    <!-- HIDDEN ADMIN STUDIO (PIN 6039) -->
+    <!-- Subtle Botanical Accents -->
+    <svg class="botanical-left" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 170 C24 120, 42 75, 92 18" stroke="#566649" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="118" rx="16" ry="7" transform="rotate(-35 42 118)" fill="#8fa080"/>
+      <ellipse cx="26" cy="96" rx="14" ry="6" transform="rotate(28 26 96)" fill="#b1653c" opacity="0.65"/>
+      <ellipse cx="62" cy="76" rx="16" ry="7" transform="rotate(-40 62 76)" fill="#566649" opacity="0.8"/>
+      <ellipse cx="46" cy="54" rx="13" ry="6" transform="rotate(20 46 54)" fill="#8fa080"/>
+      <ellipse cx="82" cy="36" rx="14" ry="6" transform="rotate(-30 82 36)" fill="#b1653c" opacity="0.7"/>
+    </svg>
+    <svg class="botanical-right" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 170 C24 120, 42 75, 92 18" stroke="#566649" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="118" rx="16" ry="7" transform="rotate(-35 42 118)" fill="#8fa080"/>
+      <ellipse cx="26" cy="96" rx="14" ry="6" transform="rotate(28 26 96)" fill="#b1653c" opacity="0.65"/>
+      <ellipse cx="62" cy="76" rx="16" ry="7" transform="rotate(-40 62 76)" fill="#566649" opacity="0.8"/>
+      <ellipse cx="46" cy="54" rx="13" ry="6" transform="rotate(20 46 54)" fill="#8fa080"/>
+      <ellipse cx="82" cy="36" rx="14" ry="6" transform="rotate(-30 82 36)" fill="#b1653c" opacity="0.7"/>
+    </svg>
+
+    <!-- Hidden photo-swap picker for 1-tap card photo replacement in Admin Mode -->
+    <input type="file" id="cardPhotoReplacer" accept="image/*" class="hidden" />
+
+    <!-- INVISIBLE ADMIN MANAGER (Unlock via ?admin=6039, #admin=6039, or 5 taps on copyright) -->
     <section id="adminStudio" class="admin-studio hidden">
-      <div class="admin-head">
-        <h3>🛠️ TinyTusk Admin Manager</h3>
-        <div class="admin-actions">
-          <a href="custom.html?admin=6039" class="btn-admin btn-admin-blue">⚡ Prompt-to-STL</a>
-          <button type="button" id="copyHtmlBtn" class="btn-admin btn-admin-green">📋 Copy index.html</button>
-          <button type="button" id="downloadHtmlBtn" class="btn-admin btn-admin-green">⬇ Download index.html</button>
-          <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock</button>
+      <div class="admin-studio-head">
+        <h3>🛠️ Admin Store Manager (Upload Real Print Photos &amp; Logo)</h3>
+        <div class="admin-head-actions">
+          <a href="shadow-lamp.html?admin=6039" class="btn-admin btn-admin-terra">🪔 Shadow Lamp STL Studio</a>
+          <a href="custom.html?admin=6039" class="btn-admin btn-admin-olive">⚡ Prompt-to-STL Studio</a>
+          <button type="button" id="adminLockBtn" class="btn-admin btn-admin-muted">Lock Admin</button>
         </div>
       </div>
 
-      <div class="admin-backup-bar">
-        <p>
-          <strong>Keep Your Photos Across Script Updates:</strong> Tap <b>Export Backup</b> before updating code, then tap <b>Restore Backup</b> on the new script to bring back all photos, slides &amp; prices in 1 second.
-        </p>
-        <div class="admin-actions">
-          <button type="button" id="exportBackupBtn" class="btn-admin btn-admin-amber">💾 Export Backup</button>
-          <button type="button" id="importBackupBtn" class="btn-admin btn-admin-blue">📂 Restore Backup</button>
-          <button type="button" id="downloadFaviconBtn" class="btn-admin btn-admin-terra">🌐 Download Google favicon.png</button>
-          <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
-        </div>
+      <div class="admin-logo-box">
+        <label class="admin-field" style="flex:1;">
+          Upload / Embed TinyTusk Logo Directly (Shows on all devices)
+          <input type="file" id="brandLogoFile" accept="image/*" />
+        </label>
+        <button type="button" id="clearLogoBtn" class="btn-admin btn-admin-muted">Use GitHub logo.jpg</button>
       </div>
 
-      <div class="admin-tabs">
-        <button type="button" class="admin-tab-btn active" data-atab="products">📦 Add Product &amp; Logo</button>
-        <button type="button" class="admin-tab-btn" data-atab="slides">🎞️ Best Sellers Slideshow</button>
+      <div class="admin-form-grid">
+        <label class="admin-field">
+          Upload Printed Product Photo
+          <input type="file" id="prodImgFile" accept="image/*" />
+        </label>
+        <label class="admin-field">
+          OR GitHub Image Filename (Optional)
+          <input type="text" id="prodImgUrl" placeholder="e.g. shadow-lamp.jpg" />
+        </label>
+        <label class="admin-field">
+          Product Type / Name *
+          <input type="text" id="prodTitle" placeholder="e.g. 3D Wall Shadow Lamp" />
+        </label>
+        <label class="admin-field">
+          Category Filter
+          <select id="prodCat">
+            <option value="lithophanes">Lithophanes, Nightlights, 360° Lamps</option>
+            <option value="shadowlamps">Shadow Lamps</option>
+            <option value="keychains">Keychains</option>
+            <option value="piggybanks">3D Piggy Banks</option>
+            <option value="magnets">Magnets</option>
+          </select>
+        </label>
+        <label class="admin-field">
+          Customize Page Link
+          <select id="prodAction">
+            <option value="lithophane.html?s=flat">3D Studio: Flat Lithophane</option>
+            <option value="lithophane.html?s=nightlight&w=80">3D Studio: Night Light</option>
+            <option value="lithophane.html?s=cylinder">3D Studio: 360° Lamp</option>
+            <option value="lithophane.html?s=round">3D Studio: Round Lithophane</option>
+            <option value="shadow-lamp.html">3D Studio: 3D Wall Shadow Lamp</option>
+            <option value="keychain.html">3D Studio: Name Keychain</option>
+            <option value="piggybank.html">3D Studio: Custom Piggy Bank</option>
+            <option value="magnet.html?mt=removable">3D Studio: Removable Photo Magnet</option>
+            <option value="magnet.html?mt=cover&cs=themed">3D Studio: Themed 3D Magnet</option>
+            <option value="magnet.html?mt=cover&cs=relief">3D Studio: Photo-Relief Magnet Cover</option>
+            <option value="custom.html">Custom Request: Describe Requirement</option>
+            <option value="direct">Direct Contact Only (No 3D Customizer)</option>
+          </select>
+        </label>
+        <label class="admin-field">
+          Badge Label
+          <select id="prodBadge">
+            <option value="Bestseller">Bestseller</option>
+            <option value="Customizable">Customizable</option>
+            <option value="New Arrival">New Arrival</option>
+            <option value="Available Now">Available Now</option>
+          </select>
+        </label>
+        <label class="admin-field" style="grid-column: 1 / -1;">
+          Short Description
+          <input type="text" id="prodDesc" placeholder="e.g. Personalized 3D gift printed to order." />
+        </label>
       </div>
 
-      <div id="adminTabProducts">
-        <div class="admin-form-grid">
-          <label class="admin-field">Embed TinyTusk Logo <input type="file" id="logoFileInput" accept="image/*" /></label>
-          <label class="admin-field">Product Photos (1 or Multiple) <input type="file" id="prodImgFiles" accept="image/*" multiple /></label>
-          <label class="admin-field">Product Name * <input type="text" id="prodTitle" placeholder="e.g. Photo Frame Desk Organizer" /></label>
-          <label class="admin-field">
-            Product Type
-            <select id="prodType">
-              <option value="customizable">Customizable 3D</option>
-              <option value="readymade">Ready-Made (Add to Bag)</option>
-            </select>
-          </label>
-          <label class="admin-field">Starting Price ₹ (0 = Quote) <input type="number" id="prodPrice" placeholder="e.g. 499" min="0" /></label>
-          <label class="admin-field">
-            "Starts from" Size Popup?
-            <select id="prodHasOptions">
-              <option value="no">No (Single Fixed Price)</option>
-              <option value="yes">Yes (Ask Size, Name, Overall Size + Preview)</option>
-            </select>
-          </label>
-          <label class="admin-field">
-            Category
-            <select id="prodCat">
-              <option value="lithophanes">Lithophanes</option>
-              <option value="piggybanks">Piggy Banks</option>
-              <option value="magnets">Magnets</option>
-              <option value="keychains">Keychains</option>
-              <option value="gifts">Desk &amp; Gifts</option>
-            </select>
-          </label>
-          <label class="admin-field">
-            Customize Link / Action
-            <select id="prodAction">
-              <option value="litho-picker">Lithophane 4-Style Picker</option>
-              <option value="piggybank.html">3D Studio: Piggy Bank</option>
-              <option value="magnet.html">3D Studio: Fridge Magnet</option>
-              <option value="keychain.html">3D Studio: Keychain</option>
-              <option value="custom.html">Describe Requirement Page</option>
-              <option value="readymade">Ready-Made (Bag / Options)</option>
-            </select>
-          </label>
-          <label class="admin-field">
-            Highlight as Best Seller?
-            <select id="prodBestseller">
-              <option value="no">No (Standard)</option>
-              <option value="yes">Yes (Glowing Blink Badge)</option>
-            </select>
-          </label>
-          <label class="admin-field" style="grid-column:1 / -1;">Short Description <input type="text" id="prodDesc" placeholder="Brief 1-line summary..." /></label>
-        </div>
-        <div class="admin-actions">
-          <button type="button" id="addProdBtn" class="btn-admin btn-admin-terra">+ Add Product</button>
-          <button type="button" id="resetAllBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
-        </div>
-        <p style="font-size:0.76rem;color:#cbd5c8;margin-top:10px;">
-          On any product card below, tap <strong>📷+</strong> to add multiple sliding photos, <strong>✏️</strong> to edit sizes &amp; per-size prices, or <strong>⭐</strong> to toggle Best Seller blink.
-        </p>
+      <div class="admin-bar-actions">
+        <button type="button" id="addProdBtn" class="btn-admin btn-admin-terra">+ Add Product</button>
+        <button type="button" id="downloadHtmlBtn" class="btn-admin btn-admin-green">⬇️ Download Updated index.html</button>
+        <button type="button" id="copyHtmlBtn" class="btn-admin btn-admin-olive">📋 Copy Updated index.html</button>
+        <button type="button" id="resetProdBtn" class="btn-admin btn-admin-muted">Reset Defaults</button>
       </div>
-
-      <div id="adminTabSlides" class="hidden">
-        <div class="admin-form-grid">
-          <label class="admin-field">Slide Image <input type="file" id="slideImgFile" accept="image/*" /></label>
-          <label class="admin-field">Badge Text <input type="text" id="slideBadge" value="🔥 Best Seller" /></label>
-          <label class="admin-field">Slide Headline * <input type="text" id="slideTitle" placeholder="e.g. Glowing 3D Photo Lithophanes" /></label>
-          <label class="admin-field">Price / Highlight <input type="text" id="slidePrice" placeholder="e.g. Starts from ₹499" /></label>
-          <label class="admin-field">Button Label <input type="text" id="slideCta" value="Customize Now →" /></label>
-          <label class="admin-field">
-            Button Destination
-            <select id="slideAction">
-              <option value="litho-picker">Open Lithophane 4-Style Picker</option>
-              <option value="piggybank.html">Open Piggy Bank Studio</option>
-              <option value="options:p-org">Open Photo Frame Organizer Size Picker</option>
-              <option value="magnet.html">Open Fridge Magnet Studio</option>
-              <option value="keychain.html">Open Keychain Studio</option>
-              <option value="custom.html">Open Describe Requirement</option>
-              <option value="#products">Scroll to Products</option>
-            </select>
-          </label>
-          <label class="admin-field" style="grid-column:1 / -1;">Short Subtitle <input type="text" id="slideSub" placeholder="Short catchy description..." /></label>
-        </div>
-        <div class="admin-actions">
-          <button type="button" id="saveSlideBtn" class="btn-admin btn-admin-terra">+ Add Slide</button>
-          <button type="button" id="cancelSlideEditBtn" class="btn-admin btn-admin-muted hidden">Cancel Edit</button>
-        </div>
-        <div class="slide-list-admin" id="adminSlideList"></div>
-      </div>
+      <p class="admin-tip">
+        <strong>Tip:</strong> Tap <strong>📷</strong> on any product card below to upload a real photo of what you 3D printed. Then tap <strong>Download Updated index.html</strong> and upload it to GitHub (or tap <strong>Copy</strong> and paste).
+      </p>
     </section>
 
-    <!-- BEST SELLERS HERO SLIDESHOW -->
-    <section id="bestsellers" class="hero-slider-wrap">
-      <div id="heroAdminBar" class="hero-admin-bar hidden">
-        <button type="button" class="admin-mini-btn" id="heroQuickEditBtn">✏️ Edit Slide</button>
-        <button type="button" class="admin-mini-btn" id="heroQuickAddBtn">➕ Add</button>
-        <button type="button" class="admin-mini-btn del" id="heroQuickDelBtn">🗑️ Remove</button>
-      </div>
-      <div class="hero-track" id="heroTrack"></div>
-      <button type="button" class="hero-nav-btn hero-prev" id="heroPrev" aria-label="Previous slide">&lsaquo;</button>
-      <button type="button" class="hero-nav-btn hero-next" id="heroNext" aria-label="Next slide">&rsaquo;</button>
-      <div class="hero-dots" id="heroDots"></div>
-    </section>
-
-    <!-- PRODUCTS & FILTERS -->
+    <!-- WHAT WE 3D PRINT SHOWCASE -->
     <section id="products">
       <div class="shop-header">
-        <h1 id="productsHeading">Our Products</h1>
-        <p>Shop ready-made 3D gifts or customize your own live in 3D. Final price varies based on size.</p>
+        <span class="shop-eyebrow">✨ Custom 3D Printing Studio</span>
+        <h1>What We 3D Print</h1>
+        <p>Explore the personalized 3D gifts we print at TinyTusk. Select any product or tap <strong>Buy Now</strong> to get started.</p>
       </div>
 
-      <div class="category-pills" id="categoryPills">
-        <button type="button" class="filter-btn active" data-cat="all">All</button>
-        <button type="button" class="filter-btn" data-cat="lithophanes">Lithophanes</button>
-        <button type="button" class="filter-btn" data-cat="piggybanks">Piggy Banks</button>
-        <button type="button" class="filter-btn" data-cat="magnets">Magnets</button>
-        <button type="button" class="filter-btn" data-cat="keychains">Keychains</button>
-        <button type="button" class="filter-btn" data-cat="gifts">Desk &amp; Gifts</button>
-      </div>
-
-      <div class="advanced-filter-bar">
-        <div class="filter-controls-group">
-          <label class="filter-select-wrap">
-            Type:
-            <select id="typeFilter">
-              <option value="all">All Types</option>
-              <option value="customizable">Customizable 3D</option>
-              <option value="readymade">Ready-Made (Bag)</option>
-              <option value="bestseller">🔥 Best Sellers Only</option>
-            </select>
-          </label>
-          <label class="filter-select-wrap">
-            Price:
-            <select id="priceFilter">
-              <option value="all">All Prices</option>
-              <option value="under300">Under ₹299</option>
-              <option value="300to599">₹300 – ₹599</option>
-              <option value="600plus">₹600 &amp; Above</option>
-              <option value="quote">Custom Quote Only</option>
-            </select>
-          </label>
-          <label class="filter-select-wrap">
-            Sort:
-            <select id="sortFilter">
-              <option value="featured">Best Sellers First</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-          </label>
-        </div>
-        <div class="filter-meta">
-          <span id="resultCountLabel">Showing 0 items</span>
-          <button type="button" id="resetFiltersBtn" class="reset-filter-btn hidden">Reset Filters</button>
-        </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="lithophanes">Lithophanes, Nightlights, 360° Lamps</button>
+        <button type="button" class="filter-btn" data-filter="shadowlamps">Shadow Lamps</button>
+        <button type="button" class="filter-btn" data-filter="keychains">Keychains</button>
+        <button type="button" class="filter-btn" data-filter="piggybanks">3D Piggy Banks</button>
+        <button type="button" class="filter-btn" data-filter="magnets">Magnets</button>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
-    </section>
 
-    <!-- CUSTOM IDEA BANNER -->
-    <section class="custom-banner">
-      <div>
-        <h2>Have a Unique 3D Gift Idea?</h2>
-        <p>Need bulk return gifts, custom corporate logos, or a one-of-a-kind 3D print? Describe your requirement and get a quote.</p>
+      <!-- PUBLIC "DESCRIBE REQUIREMENT" BANNER -->
+      <div class="custom-req-banner">
+        <div class="custom-req-copy">
+          <span class="custom-req-tag">💡 Looking for Something Different?</span>
+          <h2>Have a Custom Idea? Describe Your Requirement</h2>
+          <p>Need a custom 3D-printed gift, desk organizer, logo sign, replacement part, or bulk return gifts? Tell us what you need and share a reference photo—we will bring it to life.</p>
+        </div>
+        <a href="custom.html" class="custom-req-btn">✨ Describe Requirement &rarr;</a>
       </div>
-      <a href="custom.html" class="banner-btn">Describe Your Requirement &rarr;</a>
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how-it-works">
-      <div class="shop-header" style="margin-bottom:8px;">
-        <h2 style="font-size:1.65rem;color:var(--olive-dark);">How Ordering Works</h2>
+    <section id="how-it-works" class="info-section">
+      <div class="section-head">
+        <div class="eyebrow">Simple 3-Step Process</div>
+        <h2>How It Works</h2>
+        <p>Pick your favorite gift, personalize it your way, and let TinyTusk handle the rest.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Browse, Filter &amp; Shortlist</h3>
-          <p>Filter by price or type, swipe through multi-angle product photos, and tap ❤️ to save favorites.</p>
+          <h3>Pick a Product or Share an Idea</h3>
+          <p>Browse our 3D-printed collection above or tap Describe Requirement for something completely unique.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Select Options &amp; Preview Live</h3>
-          <p>Pick photo frame sizes, names to print, colors, and overall dimensions—then preview your design before adding to bag.</p>
+          <h3>Personalize Your Way</h3>
+          <p>Open our live 3D studio to preview your photo, silhouette, or name, or share your details and reference photos on WhatsApp.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Order Directly on WhatsApp</h3>
-          <p>Tap Proceed to Order to send your entire bag directly to our WhatsApp—no account or login needed.</p>
+          <h3>3D Printed &amp; Delivered</h3>
+          <p>We confirm pricing and details with you based on size and design, 3D-print your gift, and ship it safely to your doorstep.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="our-story" class="info-section">
+      <div class="story-box">
+        <img src="logo.jpg" alt="TinyTusk Logo" class="story-logo site-logo" onerror="handleLogoFallback(this)" />
+        <div>
+          <h2>Crafted with Care by TinyTusk</h2>
+          <p>
+            At TinyTusk, we turn your favorite memories into tactile 3D-printed keepsakes—from glowing backlit lithophanes, dramatic wall shadow lamps, cozy plug-in night lights, and 360° photo lamps to custom alphabet piggy banks, signature name keychains, removable slide-in photo magnets, and aesthetic themed fridge magnets. Every piece is printed to order with crisp detail and finished by hand.
+          </p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- SHORTLIST DRAWER -->
-  <div id="shortlistDrawer" class="drawer-backdrop hidden">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h3>❤️ Your Shortlist</h3>
-        <button type="button" class="close-x" onclick="closeDrawer('shortlistDrawer')">&times;</button>
+  <!-- PRODUCT ACTION CHOICE MODAL -->
+  <div id="actionChoiceModal" class="modal-backdrop hidden">
+    <div class="choice-modal" onclick="event.stopPropagation()">
+      <div class="choice-hero">
+        <img id="choiceImg" src="" alt="Selected Product" />
+        <button type="button" class="choice-close" id="closeChoiceModal" aria-label="Close">&times;</button>
       </div>
-      <div class="drawer-body" id="shortlistBody"></div>
-    </div>
-  </div>
-
-  <!-- SHOPPING BAG DRAWER (DIRECT TO WHATSAPP) -->
-  <div id="bagDrawer" class="drawer-backdrop hidden">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h3>🛍️ Shopping Bag</h3>
-        <button type="button" class="close-x" onclick="closeDrawer('bagDrawer')">&times;</button>
-      </div>
-      <div class="drawer-body" id="bagBody"></div>
-      <div class="drawer-foot" id="bagFoot">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-weight:700;">
-          <span>Estimated Total</span>
-          <span id="bagTotalText" style="font-family:'Fraunces',serif;font-size:1.25rem;color:var(--terra-dark);">₹0</span>
+      <div class="choice-body">
+        <div class="choice-title-row">
+          <h3 id="choiceTitle">Product Name</h3>
         </div>
-        <div id="bagQuoteNote" style="font-size:0.74rem;color:var(--terra);margin-bottom:10px;font-weight:600;">
-          * Final price varies based on size (confirmed on WhatsApp).
+        <p class="choice-desc" id="choiceDesc"></p>
+        <div class="choice-note">Pricing varies based on your chosen size, colors &amp; custom design.</div>
+
+        <div class="choice-prompt">How would you like to proceed?</div>
+        <div class="choice-actions">
+          <a href="#" id="choiceCustomizeBtn" class="choice-btn choice-btn-customize">
+            <span class="choice-btn-text">
+              <span>🎨 Customize in 3D</span>
+              <small>Open live 3D studio, preview &amp; personalize</small>
+            </span>
+            <span>&rarr;</span>
+          </a>
+          <a href="#" id="choiceContactBtn" target="_blank" class="choice-btn choice-btn-contact">
+            <span class="choice-btn-text">
+              <span>💬 Contact Us Directly</span>
+              <small>Send your photo, name &amp; details on WhatsApp</small>
+            </span>
+            <span>&rarr;</span>
+          </a>
         </div>
-        <button type="button" id="checkoutBagBtn" class="btn-primary btn-wa" style="width:100%;padding:13px;margin-top:4px;">
-          💬 Proceed to Order on WhatsApp &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONFIGURE & LIVE PREVIEW MODAL (PHOTO FRAME DESK ORGANIZER & MULTI-SIZE ITEMS) -->
-  <div id="bagOptionsModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3 id="bagOptTitle">Configure Product</h3>
-          <p class="modal-sub" id="bagOptSub">Select your photo frame size, name(s) to print, overall size &amp; colors.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('bagOptionsModal')">&times;</button>
-      </div>
-
-      <!-- STEP 1: SELECTION FORM -->
-      <form id="bagOptionsForm" class="form-stack">
-        <div class="modal-field">
-          <span>1. Photo Frame Size *</span>
-          <span class="field-hint">Final price varies based on size</span>
-          <div class="size-option-grid" id="bagOptSizeGrid"></div>
-          <input type="text" id="bagOptCustomFrame" class="hidden" placeholder="Enter custom photo size (e.g. 6×8 in or 150×200 mm)" style="margin-top:6px;" />
-        </div>
-
-        <label class="modal-field">
-          <span>2. Name(s) to be Printed *</span>
-          <span class="field-hint">Type the name(s) for the front (or write "None" for plain)</span>
-          <input type="text" id="bagOptNames" required placeholder="e.g. ISHA, TinyTusk, or Aarav &amp; Diya" maxlength="45" />
-        </label>
-
-        <label class="modal-field">
-          <span>3. Overall Size Required *</span>
-          <select id="bagOptOverallSelect" required>
-            <option value="Standard (Matched to selected Photo Frame Size)">Standard (Matched to selected Photo Frame Size)</option>
-            <option value="Compact Desk (~18–20 cm wide)">Compact Desk (~18–20 cm wide)</option>
-            <option value="Medium Desk (~22–25 cm wide)">Medium Desk (~22–25 cm wide)</option>
-            <option value="Large / Extra Compartments (~26–30 cm wide)">Large / Extra Compartments (~26–30 cm wide)</option>
-            <option value="Custom">Custom Overall Dimensions (Specify below)</option>
-          </select>
-          <input type="text" id="bagOptCustomOverall" class="hidden" placeholder="Enter required overall L × W × H (e.g. 24 × 13 × 11 cm)" style="margin-top:6px;" />
-        </label>
-
-        <label class="modal-field">
-          <span>4. Preferred Color Combination *</span>
-          <select id="bagOptColorSelect">
-            <option value="White + Orange + Sky Blue">White + Orange + Sky Blue</option>
-            <option value="Baby Pink + Magenta + White">Baby Pink + Magenta + White</option>
-            <option value="Black + Yellow + White">Black + Yellow + White</option>
-            <option value="Sky Blue + Yellow + White">Sky Blue + Yellow + White</option>
-            <option value="Grey + Orange + White">Grey + Orange + White</option>
-            <option value="Red + White">Red + White</option>
-            <option value="Custom">Custom Color Combo (Pick colors below)</option>
-          </select>
-          <input type="text" id="bagOptCustomColor" class="hidden" placeholder="Describe color combo (e.g. Cream body, Forest Green frame)" style="margin-top:6px;" />
-          <div id="customColorPickers" class="custom-color-row hidden">
-            <label class="custom-color-item">Body <input type="color" id="custColBody" value="#ffffff" /></label>
-            <label class="custom-color-item">Frame Trim <input type="color" id="custColFrame" value="#b1653c" /></label>
-            <label class="custom-color-item">Name Text <input type="color" id="custColText" value="#435038" /></label>
-          </div>
-        </label>
-
-        <div class="bag-opt-footer">
-          <div class="bag-opt-price-box">
-            <strong id="bagOptLivePrice">₹499</strong>
-            <small id="bagOptPriceHint">Final price varies based on size</small>
-          </div>
-          <div class="qty-controls" style="margin-top:0;">
-            <button type="button" class="qty-btn" id="bagOptQtyMinus">−</button>
-            <span id="bagOptQtyVal" style="font-weight:800;min-width:20px;text-align:center;">1</span>
-            <button type="button" class="qty-btn" id="bagOptQtyPlus">+</button>
-          </div>
-          <div class="bag-opt-actions">
-            <button type="button" id="bagOptPreviewBtn" class="btn-primary btn-terra" style="padding:11px 16px;">
-              👁️ Preview Design
-            </button>
-            <button type="submit" class="btn-primary" style="padding:11px 16px;">
-              🛍️ Add to Bag
-            </button>
-          </div>
-        </div>
-      </form>
-
-      <!-- STEP 2: LIVE DESIGN PREVIEW -->
-      <div id="bagOptPreviewStep" class="form-stack hidden">
-        <div class="preview-stage">
-          <div id="previewSvgContainer" style="width:100%;"></div>
-          <div class="preview-photo-bar">
-            <button type="button" class="preview-photo-btn" id="testPhotoBtn">📷 Test Your Photo in Frame</button>
-            <button type="button" class="preview-photo-btn hidden" id="clearTestPhotoBtn">✕ Clear Photo</button>
-            <input type="file" id="testPhotoInput" accept="image/*" class="hidden" />
-          </div>
-        </div>
-
-        <div class="preview-spec-grid" id="previewSpecGrid"></div>
-        <p class="preview-note">Visual mockup preview — final price varies based on size and is confirmed with you on WhatsApp.</p>
-
-        <div class="bag-opt-footer" style="margin-top:0;">
-          <div class="bag-opt-price-box">
-            <strong id="previewPriceVal">₹499</strong>
-            <small id="previewPriceHint">Final price varies based on size</small>
-          </div>
-          <div class="bag-opt-actions" style="width:auto;margin-top:0;flex:1;justify-content:flex-end;">
-            <button type="button" id="backToEditOptBtn" class="btn-outline" style="padding:10px 15px;">&larr; Edit Options</button>
-            <button type="button" id="confirmPreviewAddBtn" class="btn-primary" style="padding:11px 18px;flex:0 1 auto;">🛍️ Confirm &amp; Add to Bag</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- LITHOPHANE 4-STYLE PICKER MODAL -->
-  <div id="lithoPickerModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3>Choose Your Lithophane Style</h3>
-          <p class="modal-sub">Select a style below to upload your photo and preview in 3D. Final price varies based on size.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('lithoPickerModal')">&times;</button>
-      </div>
-      <div class="style-grid">
-        <a href="lithophane.html?s=flat" class="style-option">
-          <span style="font-size:1.6rem;">🖼️</span>
-          <strong>Flat LED Lightbox</strong>
-          <small>Rounded backlit photo frame with wall hook, desk stand &amp; optional 3D text.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-        <a href="lithophane.html?s=nightlight&w=80" class="style-option">
-          <span style="font-size:1.6rem;">🌙</span>
-          <strong>Plug-In Night Light</strong>
-          <small>Curved glowing photo shield built to plug straight into a wall socket.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-        <a href="lithophane.html?s=cylinder" class="style-option">
-          <span style="font-size:1.6rem;">🏮</span>
-          <strong>360° Photo Lamp</strong>
-          <small>Wrap-around cylindrical desk lamp displaying 1 or 2 photos all around.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-        <a href="lithophane.html?s=round" class="style-option">
-          <span style="font-size:1.6rem;">⭕</span>
-          <strong>Round Circle Frame</strong>
-          <small>Circular LED lightbox with snap-on bezel, wall hook, or desk stand.</small>
-          <span class="style-cta">Customize Now &rarr;</span>
-        </a>
-      </div>
-      <button type="button" class="btn-outline" style="width:100%;" onclick="closeModal('lithoPickerModal'); openQuoteForItem('3D Photo Lithophanes');">
-        💬 Need a Custom Quote? Ask on WhatsApp
-      </button>
-    </div>
-  </div>
-
-  <!-- DIRECT QUOTE MODAL -->
-  <div id="quoteModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <div>
-          <h3 id="quoteProdTitle">Get Quote / Order</h3>
-          <p class="modal-sub">Final price varies based on size — share your details on WhatsApp for an exact quote.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('quoteModal')">&times;</button>
-      </div>
-      <div class="form-stack">
-        <label class="modal-field">
-          Your Name (Optional)
-          <input type="text" id="quoteCustName" placeholder="Enter your name" />
-        </label>
-        <label class="modal-field">
-          Preferred Size, Colors, Name &amp; Quantity *
-          <textarea id="quoteNotesInput" placeholder="e.g. Size 4x6, White &amp; Gold, Name 'ISHA', Qty 1"></textarea>
-        </label>
-        <button type="button" id="submitQuoteBtn" class="btn-primary btn-wa" style="padding:12px;">💬 Send Request on WhatsApp &rarr;</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN MULTI-PHOTO MANAGER MODAL -->
-  <div id="photoMgrModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3>📷 Manage Product Photos</h3>
-          <p class="modal-sub" id="photoMgrSubtitle">Upload multiple photos — they will automatically slide on the card.</p>
-        </div>
-        <button type="button" class="close-x" onclick="closeModal('photoMgrModal')">&times;</button>
-      </div>
-      <label class="modal-field">Add More Photos (Select 1 or Multiple) <input type="file" id="photoMgrInput" accept="image/*" multiple /></label>
-      <div class="photo-mgr-grid" id="photoMgrGrid"></div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('photoMgrModal')">Done</button>
+  <!-- Footer / Contact (No visible Admin button) -->
+  <footer id="contact">
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="TinyTusk" class="brand-logo site-logo" style="width:38px;height:38px;" onerror="handleLogoFallback(this)" />
+      Tiny<span>Tusk</span>
     </div>
-  </div>
-
-  <!-- ADMIN EDIT PRODUCT MODAL -->
-  <div id="editProdModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>✏️ Edit Product</h3>
-        <button type="button" class="close-x" onclick="closeModal('editProdModal')">&times;</button>
-      </div>
-      <div class="form-stack">
-        <label class="modal-field">Product Name <input type="text" id="epTitle" /></label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label class="modal-field">Type
-            <select id="epType">
-              <option value="customizable">Customizable 3D</option>
-              <option value="readymade">Ready-Made (Bag)</option>
-            </select>
-          </label>
-          <label class="modal-field">Base Price ₹ (0 = Quote) <input type="number" id="epPrice" min="0" /></label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label class="modal-field">Category
-            <select id="epCat">
-              <option value="lithophanes">Lithophanes</option>
-              <option value="piggybanks">Piggy Banks</option>
-              <option value="magnets">Magnets</option>
-              <option value="keychains">Keychains</option>
-              <option value="gifts">Desk &amp; Gifts</option>
-            </select>
-          </label>
-          <label class="modal-field">Best Seller Blink?
-            <select id="epBest">
-              <option value="no">No</option>
-              <option value="yes">Yes 🔥</option>
-            </select>
-          </label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label class="modal-field">Action / Link
-            <select id="epAction">
-              <option value="litho-picker">Lithophane 4-Style Picker</option>
-              <option value="piggybank.html">3D Studio: Piggy Bank</option>
-              <option value="magnet.html">3D Studio: Fridge Magnet</option>
-              <option value="keychain.html">3D Studio: Keychain</option>
-              <option value="custom.html">Describe Requirement Page</option>
-              <option value="readymade">Ready-Made (Bag / Options)</option>
-            </select>
-          </label>
-          <label class="modal-field">"Starts from" Size Popup?
-            <select id="epHasOptions">
-              <option value="no">No (Single Fixed Price)</option>
-              <option value="yes">Yes (Ask Size, Name, Overall Size + Preview)</option>
-            </select>
-          </label>
-        </div>
-        <label class="modal-field" id="epSizeOptionsWrap">
-          <span>Photo Frame Sizes &amp; Prices (one per line: <code>Label : Price</code>, use <code>0</code> for Quote)</span>
-          <textarea id="epSizeOptions" rows="5"></textarea>
-        </label>
-        <label class="modal-field">Description <textarea id="epDesc"></textarea></label>
-        <button type="button" id="saveEditProdBtn" class="btn-primary" style="padding:12px;">Save Changes</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toastEl" class="toast hidden"></div>
-
-  <footer>
     <div class="footer-links">
-      <a href="#bestsellers">Best Sellers</a>
-      <a href="#products">Products</a>
+      <a href="#products">What We Print</a>
       <a href="custom.html">Describe Requirement</a>
+      <a href="#how-it-works">How It Works</a>
       <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
-      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20have%20a%20question." target="_blank">WhatsApp +91 90211 70724</a>
+      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20send%20my%20details%20for%20a%20custom%203D%20print." target="_blank">Contact +91 90211 70724</a>
     </div>
     <p id="copyrightTrigger">&copy; 2026 TinyTusk. Custom 3D Printing &amp; Personalized Gifting.</p>
   </footer>
 
   <script>
-    // DEFAULT_LOGO_START
-    const DEFAULT_LOGO = "";
-    // DEFAULT_LOGO_END
+    // BRAND_LOGO_START
+    const CUSTOM_LOGO_DATA = "";
+    // BRAND_LOGO_END
 
-    const WA_PHONE = '919021170724';
-    const ADMIN_PIN = '6039';
-
-    const DEFAULT_FRAME_SIZE_OPTIONS = [
-      { label: 'Instax Mini (54×86 mm)', price: 499 },
-      { label: 'Polaroid (88×107 mm)', price: 549 },
-      { label: '3×4 in Portrait', price: 549 },
-      { label: '4×4 in Square', price: 699 },
-      { label: '4×6 in Portrait / Landscape', price: 799 },
-      { label: '5×7 in Portrait', price: 899 },
-      { label: 'Custom Photo Size', price: 0, isCustom: true }
-    ];
-
-    const COLOR_COMBOS = {
-      'White + Orange + Sky Blue':   { body: '#f8fafc', bodyShade: '#e2e8f0', frame: '#f97316', accent: '#38bdf8', text: '#1e293b', plate: '#ffffff', stroke: '#cbd5e1' },
-      'Baby Pink + Magenta + White': { body: '#fbcfe8', bodyShade: '#f472b6', frame: '#db2777', accent: '#ffffff', text: '#831843', plate: '#fdf2f8', stroke: '#f472b6' },
-      'Black + Yellow + White':      { body: '#1f2937', bodyShade: '#111827', frame: '#facc15', accent: '#f8fafc', text: '#facc15', plate: '#111827', stroke: '#374151' },
-      'Sky Blue + Yellow + White':   { body: '#7dd3fc', bodyShade: '#38bdf8', frame: '#facc15', accent: '#ffffff', text: '#0c4a6e', plate: '#f0f9ff', stroke: '#38bdf8' },
-      'Grey + Orange + White':       { body: '#94a3b8', bodyShade: '#64748b', frame: '#f97316', accent: '#ffffff', text: '#0f172a', plate: '#f1f5f9', stroke: '#64748b' },
-      'Red + White':                 { body: '#dc2626', bodyShade: '#991b1b', frame: '#ffffff', accent: '#fee2e2', text: '#ffffff', plate: '#b91c1c', stroke: '#991b1b' }
-    };
+    const WHATSAPP_NUMBER = '919021170724';
 
     function makeProductSvg(bg, accent, emoji, subtitle) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
-        <defs><radialGradient id="g" cx="50%" cy="44%" r="58%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/><stop offset="100%" stop-color="${bg}" stop-opacity="1"/>
-        </radialGradient></defs>
+        <defs>
+          <radialGradient id="g" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="${bg}" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
         <rect width="500" height="500" fill="url(#g)"/>
-        <circle cx="250" cy="212" r="108" fill="#ffffff" opacity="0.72"/>
-        <text x="250" y="242" text-anchor="middle" font-size="90">${emoji}</text>
+        <circle cx="250" cy="215" r="110" fill="#ffffff" opacity="0.65"/>
+        <text x="250" y="242" text-anchor="middle" font-size="94">${emoji}</text>
         <text x="250" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // DEFAULT_SLIDES_START
-    const DEFAULT_SLIDES = [
-      {
-        id: 'sl-1', badge: '🔥 #1 Best Seller', title: 'Glowing 3D Photo Lithophanes',
-        subtitle: 'Turn cherished photos into backlit LED keepsakes — Lightbox, Night Light, 360° Lamp, or Round Frame.',
-        priceText: 'Starts from ₹499', cta: 'Customize Style →', action: 'litho-picker',
-        img: makeProductSvg('#f2e2ca', '#435038', '💡', '3D Photo Lithophane')
-      },
-      {
-        id: 'sl-2', badge: '🔥 Kids Favorite', title: 'Custom 3D Name Piggy Bank',
-        subtitle: 'Chunky cloud-outline piggy bank with colorful 3D raised letters, top coin slot & snap-in back lid.',
-        priceText: 'Starts from ₹499', cta: 'Design Name Bank →', action: 'piggybank.html',
-        img: makeProductSvg('#f8e4d8', '#b1653c', '🪙', '3D Name Piggy Bank')
-      },
-      {
-        id: 'sl-3', badge: '🔥 Multiple Sizes', title: 'Photo Frame Desk Organizer',
-        subtitle: '3D printed desk caddy in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 sizes with custom name, preview & overall size choice.',
-        priceText: 'Starts from ₹499', cta: 'Select Size & Preview →', action: 'options:p-org',
-        img: makeProductSvg('#e5eef6', '#335370', '🖼️', 'Photo Desk Organizer')
-      }
-    ];
-    // DEFAULT_SLIDES_END
-
     // DEFAULT_PRODUCTS_START
     const DEFAULT_PRODUCTS = [
       {
-        id: 'p-litho', title: '3D Photo Lithophanes', category: 'lithophanes', type: 'customizable',
-        price: 499, startsFrom: true, bestseller: true, buyAction: 'litho-picker',
-        desc: 'All 4 styles inside: Flat LED Lightbox, Plug-In Night Light, 360° Photo Lamp & Round Frame.',
-        images: [makeProductSvg('#f2e2ca', '#435038', '💡', 'Flat LED Lightbox'), makeProductSvg('#efe3d0', '#b1653c', '🌙', 'Night Light & 360° Lamp')]
+        title: '3D Wall Shadow Lamp',
+        category: 'shadowlamps',
+        badge: 'New Arrival',
+        desc: 'Palm-sized 15 cm LED wall lamp that projects a dramatic ~70 cm custom silhouette shadow across your room.',
+        buyAction: 'shadow-lamp.html',
+        img: makeProductSvg('#f6dca8', '#6b3416', '🪔', '3D Shadow Lamp')
       },
       {
-        id: 'p-piggy', title: 'Custom 3D Name Piggy Bank', category: 'piggybanks', type: 'customizable',
-        price: 499, startsFrom: true, bestseller: true, buyAction: 'piggybank.html',
-        desc: 'Personalized cloud-outline piggy bank with colorful 3D letters, top coin slot & removable back lid.',
-        images: [makeProductSvg('#f8e4d8', '#b1653c', '🪙', '3D Name Piggy Bank'), makeProductSvg('#f3e8dc', '#435038', '🎁', 'Rainbow & Pastel Colors')]
+        title: 'Glowing Photo Lightbox Frame',
+        category: 'lithophanes',
+        badge: 'Bestseller',
+        desc: 'Your favorite memories in a rounded LED lightbox frame with optional 3D frame text.',
+        buyAction: 'lithophane.html?s=flat',
+        img: makeProductSvg('#f3e3cc', '#435038', '🖼️', 'Photo Lightbox')
       },
       {
-        id: 'p-org', title: 'Photo Frame Desk Organizer', category: 'gifts', type: 'readymade',
-        price: 499, startsFrom: true, hasOptions: true,
-        sizeOptions: JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS)),
-        bestseller: true, buyAction: 'readymade',
-        desc: 'Available in Instax, Polaroid, 3×4, 4×4, 4×6 & 5×7 frame sizes with custom printed name, overall size & live preview.',
-        images: [makeProductSvg('#e5eef6', '#335370', '🗂️', 'Multiple Photo Sizes'), makeProductSvg('#fce7f3', '#9d174d', '🎀', 'Custom Name & Colors')]
+        title: 'Curved Lithophane Night Light',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'A gentle glowing curved photo shield with a built-in wall plug-in adapter.',
+        buyAction: 'lithophane.html?s=nightlight&w=80',
+        img: makeProductSvg('#efe5d6', '#b1653c', '🌙', 'Plug-In Night Light')
       },
       {
-        id: 'p-magnet', title: 'Custom 3D Fridge Magnets', category: 'magnets', type: 'customizable',
-        price: 199, startsFrom: true, bestseller: false, buyAction: 'magnet.html',
-        desc: 'Personalized Polaroid, Wavy, Boho Arch & Retro TV 3D magnets with strong neodymium backing.',
-        images: [makeProductSvg('#e5eef6', '#335370', '🧲', '3D Fridge Magnet')]
+        title: '360° Cylindrical Photo Lamp',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'Wrap-around 360° desk lamp displaying 1 or 2 custom photos from every angle.',
+        buyAction: 'lithophane.html?s=cylinder',
+        img: makeProductSvg('#eadbc8', '#435038', '🏮', '360° Photo Lamp')
       },
       {
-        id: 'p-key-ready', title: 'Ready-Made Cute 3D Keychain', category: 'keychains', type: 'readymade',
-        price: 149, startsFrom: false, hasOptions: false, bestseller: false, buyAction: 'readymade',
-        desc: 'Ready-to-ship vibrant two-tone 3D printed charm keychain—add directly to your shopping bag.',
-        images: [makeProductSvg('#e7efe2', '#435038', '🔑', 'Ready-Made Keychain')]
+        title: 'Round Circle LED Lightbox',
+        category: 'lithophanes',
+        badge: 'Customizable',
+        desc: 'Modern full-round LED photo frame with snap-on bezel, wall hook, or desk stand.',
+        buyAction: 'lithophane.html?s=round',
+        img: makeProductSvg('#f4e8d8', '#b1653c', '⭕', 'Round LED Frame')
       },
       {
-        id: 'p-key-custom', title: 'Custom 3D Name Keychains', category: 'keychains', type: 'customizable',
-        price: 0, startsFrom: false, bestseller: false, buyAction: 'keychain.html',
-        desc: 'Custom name tags & return gift bulk packs—price depends on size, style, and quantity.',
-        images: [makeProductSvg('#f4ece0', '#b1653c', '✨', 'Custom Name Keychain')]
+        title: 'Custom 3D Name Keychain',
+        category: 'keychains',
+        badge: 'Bestseller',
+        desc: 'Clean contour tags, puffy cloud, cursive script, locking flexi hinged, bubble pop & cutout charm styles.',
+        buyAction: 'keychain.html',
+        img: makeProductSvg('#fce7f3', '#9d174d', '🔑', '3D Name Keychain')
+      },
+      {
+        title: 'Personalized 3D Piggy Bank',
+        category: 'piggybanks',
+        badge: 'New Arrival',
+        desc: 'Custom Alphabet Letter, Baby Elephant, Piggy, or House coin bank with 3D name & rear plug.',
+        buyAction: 'piggybank.html',
+        img: makeProductSvg('#f6e7d8', '#b1653c', '🐷', '3D Piggy Bank')
+      },
+      {
+        title: 'Removable Photo Frame Magnet',
+        category: 'magnets',
+        badge: 'New Arrival',
+        desc: 'Trendy Polaroid, Wavy Squiggle, Boho Arch & Retro TV frames with slide-in photo slot & 3D name.',
+        buyAction: 'magnet.html?mt=removable',
+        img: makeProductSvg('#e6eef5', '#345573', '🧲', 'Photo Frame Magnet')
+      },
+      {
+        title: 'Themed & 3D Photo-Relief Magnet',
+        category: 'magnets',
+        badge: 'Customizable',
+        desc: 'Aesthetic 3D themed wording & icons or your photo sculpted into a boutique magnet cover.',
+        buyAction: 'magnet.html?mt=cover',
+        img: makeProductSvg('#eef2e6', '#435038', '✨', 'Themed 3D Magnet')
       }
     ];
     // DEFAULT_PRODUCTS_END
 
-    const KEYS = {
-      products: 'tinytusk_products_permanent',
-      slides: 'tinytusk_slides_permanent',
-      logo: 'tinytusk_logo_permanent',
-      admin: 'tinytusk_admin_v6',
-      shortlist: 'tinytusk_shortlist_v6',
-      bag: 'tinytusk_bag_v7'
-    };
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_index_admin';
+    const STORAGE_KEY = 'tinytusk_catalog_final_v4';
+    const LOGO_STORAGE_KEY = 'tinytusk_custom_logo_v1';
 
-    let isAdmin = false, products = [], slides = [], currentLogo = DEFAULT_LOGO;
-    let shortlist = [], bag = [];
-    let activeCat = 'all', activeType = 'all', activePrice = 'all', activeSort = 'featured', searchTerm = '';
-    let heroIdx = 0, heroTimer = null, cardSlideIndices = {}, cardAutoTimer = null;
-    let activeBagOptProd = null, selectedSizeOptIdx = 0, bagOptQty = 1, previewPhotoDataUrl = '';
-    let newProdImages = [], editingSlideIdx = -1, pendingSlideImg = '', photoMgrProdIdx = -1, editingProdIdx = -1;
-    let activeQuoteItemTitle = '';
+    let isAdmin = false;
+    let currentFilter = 'all';
+    let searchTerm = '';
+    let uploadedCompressedDataUrl = '';
+    let pendingPhotoReplaceIdx = -1;
+    let currentLogoData = CUSTOM_LOGO_DATA;
+    let products = [];
 
-    function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-    function getDisplayPriceInfo(p) {
-      if (p.hasOptions && Array.isArray(p.sizeOptions) && p.sizeOptions.length) {
-        const pos = p.sizeOptions.map(o => Number(o.price) || 0).filter(n => n > 0);
-        if (pos.length) {
-          const minP = Math.min(...pos);
-          return { num: minP, text: `Starts from ₹${minP}`, html: `<span class="starts-lbl">Starts from</span>₹${minP}`, varies: true };
-        }
-        return { num: 0, text: 'Custom Quote', html: 'Custom Quote', varies: true };
-      }
-      const pr = Number(p.price) || 0;
-      if (pr > 0) {
-        if (p.startsFrom || p.type === 'customizable') {
-          return { num: pr, text: `Starts from ₹${pr}`, html: `<span class="starts-lbl">Starts from</span>₹${pr}`, varies: true };
-        }
-        return { num: pr, text: `₹${pr}`, html: `₹${pr}`, varies: false };
-      }
-      return { num: 0, text: 'Custom Quote', html: 'Custom Quote', varies: true };
+    try {
+      const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      if (savedLogo) currentLogoData = savedLogo;
+      const saved = localStorage.getItem(STORAGE_KEY);
+      products = saved ? JSON.parse(saved) : [...DEFAULT_PRODUCTS];
+    } catch (_) {
+      products = [...DEFAULT_PRODUCTS];
     }
 
-    function normalizeProducts(arr) {
-      return arr.map((p, idx) => {
-        const item = { ...p };
-        if (!item.id) item.id = 'p-' + Date.now() + '-' + idx;
-        if (!Array.isArray(item.images) || !item.images.length) {
-          item.images = [item.img || makeProductSvg('#f2e2ca', '#435038', '🎁', item.title || 'TinyTusk')];
-        }
-        if (item.hasOptions && (!Array.isArray(item.sizeOptions) || !item.sizeOptions.length)) {
-          item.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
-        }
-        return item;
-      });
-    }
-
-    function findFirstStored(keyList) {
-      for (const k of keyList) {
-        const v = localStorage.getItem(k);
-        if (v) return v;
+    function applyBrandLogo() {
+      const logos = document.querySelectorAll('.site-logo');
+      const fav = document.getElementById('siteFavicon');
+      if (currentLogoData) {
+        logos.forEach((img) => {
+          img.removeAttribute('data-try-idx');
+          img.removeAttribute('data-fallback-done');
+          img.src = currentLogoData;
+        });
+        if (fav) fav.href = currentLogoData;
+      } else {
+        logos.forEach((img) => {
+          img.dataset.tryIdx = '0';
+          img.removeAttribute('data-fallback-done');
+          img.src = 'logo.jpg';
+        });
+        if (fav) fav.href = 'logo.jpg';
       }
-      return null;
     }
 
-    function loadState() {
+    applyBrandLogo();
+
+    function saveProducts() {
       try {
-        const sLogo = findFirstStored([KEYS.logo, 'tinytusk_logo_v6', 'tinytusk_custom_logo_v1', 'tinytusk_logo_v1']);
-        if (sLogo) currentLogo = sLogo;
-
-        const sProds = findFirstStored([KEYS.products, 'tinytusk_products_v7', 'tinytusk_products_v6']);
-        products = normalizeProducts(sProds ? JSON.parse(sProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-
-        const sSlides = findFirstStored([KEYS.slides, 'tinytusk_slides_v7', 'tinytusk_slides_v6']);
-        slides = sSlides ? JSON.parse(sSlides) : JSON.parse(JSON.stringify(DEFAULT_SLIDES));
-
-        shortlist = JSON.parse(localStorage.getItem(KEYS.shortlist) || '[]');
-        bag = JSON.parse(localStorage.getItem(KEYS.bag) || '[]');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       } catch (_) {
-        products = normalizeProducts(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-        slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
+        alert('Browser storage is full. Tap "Download Updated index.html" to save permanently.');
       }
     }
 
-    function saveCatalog() {
-      try {
-        localStorage.setItem(KEYS.products, JSON.stringify(products));
-        localStorage.setItem(KEYS.slides, JSON.stringify(slides));
-      } catch (_) {
-        showToast('Browser storage full — tap "Export Backup" & "Download index.html" to save!');
-      }
-    }
-
-    function saveUserBags() {
-      try { localStorage.setItem(KEYS.shortlist, JSON.stringify(shortlist)); localStorage.setItem(KEYS.bag, JSON.stringify(bag)); } catch (_) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastEl');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
-
-    function compressImageFile(file, maxSide, cb) {
+    function compressImageFile(file, maxSide, quality, bgHex, cb) {
       const img = new Image();
       img.onload = () => {
         let w = img.width, h = img.height;
         if (w > maxSide || h > maxSide) {
-          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+          if (w > h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
         }
-        const c = document.createElement('canvas'); c.width = w; c.height = h;
-        const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-        cb(c.toDataURL('image/jpeg', 0.8));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', quality));
       };
       img.src = URL.createObjectURL(file);
     }
 
-    function applyBrandLogo() {
-      const src = currentLogo || 'favicon.png';
-      document.querySelectorAll('.site-logo').forEach(img => { img.src = src; });
+    function getBadgeClass(badgeText, category) {
+      const b = (badgeText || '').toLowerCase();
+      if (b.includes('best')) return 'badge-bestseller';
+      if (category === 'shadowlamps') return 'badge-shadow';
+      if (category === 'magnets') return 'badge-magnet';
+      if (category === 'piggybanks') return 'badge-piggy';
+      if (b.includes('custom')) return 'badge-custom';
+      return 'badge-new';
     }
 
-    window.closeModal = id => document.getElementById(id).classList.add('hidden');
-    window.closeDrawer = id => document.getElementById(id).classList.add('hidden');
-    ['lithoPickerModal','quoteModal','photoMgrModal','editProdModal','bagOptionsModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
-    });
-    ['shortlistDrawer','bagDrawer'].forEach(id => {
-      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeDrawer(id); });
-    });
+    // Open Product Choice Modal when a product card or Buy Now is clicked
+    const choiceModal = document.getElementById('actionChoiceModal');
+    const choiceCustomizeBtn = document.getElementById('choiceCustomizeBtn');
+    const choiceContactBtn = document.getElementById('choiceContactBtn');
 
-    // ================= CONFIGURE & LIVE PREVIEW MODAL =================
-    function showBagOptStep(step) {
-      const isPreview = step === 'preview';
-      document.getElementById('bagOptionsForm').classList.toggle('hidden', isPreview);
-      document.getElementById('bagOptPreviewStep').classList.toggle('hidden', !isPreview);
-      document.getElementById('bagOptSub').textContent = isPreview
-        ? 'Review your customized layout, photo proportion, colors & printed name below.'
-        : 'Select your photo frame size, name(s) to print, overall size & colors.';
-    }
+    window.openProductChoice = function(idx) {
+      const item = products[idx];
+      if (!item) return;
 
-    window.openBagOptionsModal = function(prodId) {
-      const prod = products.find(p => p.id === prodId);
-      if (!prod) return;
-      activeBagOptProd = prod;
-      if (!Array.isArray(prod.sizeOptions) || !prod.sizeOptions.length) {
-        prod.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
-      }
-      selectedSizeOptIdx = 0;
-      bagOptQty = 1;
-      previewPhotoDataUrl = '';
-      document.getElementById('clearTestPhotoBtn').classList.add('hidden');
-      document.getElementById('testPhotoInput').value = '';
+      document.getElementById('choiceImg').src = item.img;
+      document.getElementById('choiceTitle').textContent = item.title;
+      document.getElementById('choiceDesc').textContent = item.desc || '';
 
-      document.getElementById('bagOptTitle').textContent = prod.title;
-      document.getElementById('bagOptNames').value = '';
-      document.getElementById('bagOptCustomFrame').value = '';
-      document.getElementById('bagOptCustomFrame').classList.add('hidden');
-      document.getElementById('bagOptCustomFrame').required = false;
-      document.getElementById('bagOptOverallSelect').selectedIndex = 0;
-      document.getElementById('bagOptCustomOverall').value = '';
-      document.getElementById('bagOptCustomOverall').classList.add('hidden');
-      document.getElementById('bagOptCustomOverall').required = false;
-      document.getElementById('bagOptColorSelect').selectedIndex = 0;
-      document.getElementById('bagOptCustomColor').value = '';
-      document.getElementById('bagOptCustomColor').classList.add('hidden');
-      document.getElementById('customColorPickers').classList.add('hidden');
-      document.getElementById('bagOptQtyVal').textContent = '1';
-
-      showBagOptStep('form');
-      renderBagOptSizes();
-      updateBagOptLivePrice();
-      document.getElementById('bagOptionsModal').classList.remove('hidden');
-    };
-
-    function renderBagOptSizes() {
-      const grid = document.getElementById('bagOptSizeGrid');
-      grid.innerHTML = (activeBagOptProd.sizeOptions || []).map((opt, idx) => `
-        <button type="button" class="size-choice-btn ${idx === selectedSizeOptIdx ? 'active' : ''}" onclick="selectBagOptSize(${idx})">
-          <strong>${escHtml(opt.label)}</strong>
-          <span>${opt.price > 0 ? '₹' + opt.price : 'Custom Quote'}</span>
-        </button>
-      `).join('');
-    }
-
-    window.selectBagOptSize = function(idx) {
-      selectedSizeOptIdx = idx;
-      renderBagOptSizes();
-      const opt = activeBagOptProd.sizeOptions[idx];
-      const inp = document.getElementById('bagOptCustomFrame');
-      const isCust = opt && (opt.isCustom || opt.label.toLowerCase().includes('custom') || Number(opt.price) === 0);
-      inp.classList.toggle('hidden', !isCust); inp.required = !!isCust;
-      if (isCust) inp.focus();
-      updateBagOptLivePrice();
-    };
-
-    function collectBagSelections() {
-      const sizeOpt = activeBagOptProd.sizeOptions[selectedSizeOptIdx];
-      let frameSizeLabel = sizeOpt ? sizeOpt.label : 'Standard';
-      const customFrameVal = document.getElementById('bagOptCustomFrame').value.trim();
-      if (!document.getElementById('bagOptCustomFrame').classList.contains('hidden') && customFrameVal) {
-        frameSizeLabel = `Custom (${customFrameVal})`;
-      }
-
-      const printNames = document.getElementById('bagOptNames').value.trim() || 'None';
-      const overallSel = document.getElementById('bagOptOverallSelect').value;
-      const customOverallVal = document.getElementById('bagOptCustomOverall').value.trim();
-      const overallSize = overallSel === 'Custom' ? `Custom (${customOverallVal || 'To confirm'})` : overallSel;
-
-      const colorSel = document.getElementById('bagOptColorSelect').value;
-      const customColorVal = document.getElementById('bagOptCustomColor').value.trim();
-      let colorPref = colorSel;
-      if (colorSel === 'Custom') {
-        const cb = document.getElementById('custColBody').value;
-        const cf = document.getElementById('custColFrame').value;
-        const ct = document.getElementById('custColText').value;
-        colorPref = customColorVal ? `${customColorVal} (${cb}/${cf}/${ct})` : `Custom (${cb}, ${cf}, ${ct})`;
-      }
-
-      const baseUnit = Number(sizeOpt ? sizeOpt.price : activeBagOptProd.price) || 0;
-      const unitPrice = (overallSel === 'Custom') ? 0 : baseUnit;
-
-      return {
-        rawSizeLabel: sizeOpt ? sizeOpt.label : 'Standard',
-        frameSizeLabel,
-        printNames,
-        overallSel,
-        overallSize,
-        colorSel,
-        colorPref,
-        unitPrice,
-        baseUnit
-      };
-    }
-
-    function updateBagOptLivePrice() {
-      if (!activeBagOptProd) return;
-      const sel = collectBagSelections();
-      const priceEl = document.getElementById('bagOptLivePrice');
-      const hintEl = document.getElementById('bagOptPriceHint');
-      if (sel.unitPrice === 0) {
-        priceEl.textContent = sel.baseUnit > 0 ? `Starts from ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
-        hintEl.textContent = 'Final price varies based on size';
+      const hasCustomizer = item.buyAction && item.buyAction !== 'direct';
+      if (hasCustomizer) {
+        choiceCustomizeBtn.href = item.buyAction;
+        choiceCustomizeBtn.classList.remove('hidden');
       } else {
-        priceEl.textContent = `₹${sel.unitPrice * bagOptQty}`;
-        hintEl.textContent = bagOptQty > 1
-          ? `₹${sel.unitPrice} × ${bagOptQty} · Final price varies based on size`
-          : 'Final price varies based on size';
-      }
-    }
-
-    function getPreviewPalette(colorSel) {
-      if (colorSel === 'Custom') {
-        const body = document.getElementById('custColBody').value;
-        const frame = document.getElementById('custColFrame').value;
-        const text = document.getElementById('custColText').value;
-        return { body, bodyShade: body, frame, accent: frame, text, plate: body, stroke: '#94a3b8' };
-      }
-      return COLOR_COMBOS[colorSel] || COLOR_COMBOS['White + Orange + Sky Blue'];
-    }
-
-    function renderLiveOrganizerPreview() {
-      const sel = collectBagSelections();
-      const pal = getPreviewPalette(sel.colorSel);
-      const rawLower = sel.rawSizeLabel.toLowerCase();
-
-      let frameW = 104, frameH = 104, isPolaroid = false;
-      if (rawLower.includes('instax'))       { frameW = 74;  frameH = 112; }
-      else if (rawLower.includes('polaroid')){ frameW = 92;  frameH = 112; isPolaroid = true; }
-      else if (rawLower.includes('3×4') || rawLower.includes('3x4')) { frameW = 84; frameH = 112; }
-      else if (rawLower.includes('4×4') || rawLower.includes('4x4')) { frameW = 104; frameH = 104; }
-      else if (rawLower.includes('4×6') || rawLower.includes('4x6')) { frameW = 88; frameH = 122; }
-      else if (rawLower.includes('5×7') || rawLower.includes('5x7')) { frameW = 98; frameH = 128; }
-      else                                   { frameW = 96;  frameH = 114; }
-
-      let compW = 148, compCount = 2, dimBadge = 'Standard Overall Fit';
-      if (sel.overallSel.startsWith('Compact')) {
-        compW = 114; compCount = 1; dimBadge = 'Compact · ~18–20 cm wide';
-      } else if (sel.overallSel.startsWith('Medium')) {
-        compW = 152; compCount = 2; dimBadge = 'Medium · ~22–25 cm wide';
-      } else if (sel.overallSel.startsWith('Large')) {
-        compW = 196; compCount = 3; dimBadge = 'Large · ~26–30 cm wide';
-      } else if (sel.overallSel === 'Custom') {
-        compW = 164; compCount = 2; dimBadge = sel.overallSize;
+        choiceCustomizeBtn.classList.add('hidden');
       }
 
-      const outerFrameW = frameW + 22;
-      const outerFrameH = frameH + (isPolaroid ? 30 : 22);
-      const baseH = 92;
-      const totalW = outerFrameW + compW + 20;
-      const startX = Math.max(24, (440 - totalW) / 2);
-      const baseY = 186;
-      const frameX = startX + 8;
-      const frameY = baseY + baseH - outerFrameH - 12;
-      const compX = frameX + outerFrameW + 8;
-      const innerImgX = frameX + 11;
-      const innerImgY = frameY + 11;
-
-      let dividersSvg = '';
-      if (compCount > 1) {
-        for (let i = 1; i < compCount; i++) {
-          const dx = compX + (compW / compCount) * i;
-          dividersSvg += `<line x1="${dx}" y1="${baseY - 12}" x2="${dx}" y2="${baseY + 34}" stroke="${pal.stroke}" stroke-width="2" opacity="0.7" />`;
-        }
-      }
-
-      const showName = sel.printNames && sel.printNames.toLowerCase() !== 'none';
-      const displayName = showName ? sel.printNames.toUpperCase() : '';
-      const nameFontSize = displayName.length > 16 ? 13 : (displayName.length > 10 ? 16 : 20);
-
-      const photoContent = previewPhotoDataUrl
-        ? `<image href="${previewPhotoDataUrl}" x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
-        : `<rect x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" rx="4" fill="#eef2f6" />
-           <circle cx="${innerImgX + frameW * 0.32}" cy="${innerImgY + frameH * 0.34}" r="${Math.min(frameW, frameH) * 0.13}" fill="#fbbf24" opacity="0.85" />
-           <path d="M ${innerImgX} ${innerImgY + frameH} L ${innerImgX + frameW * 0.36} ${innerImgY + frameH * 0.56} L ${innerImgX + frameW * 0.64} ${innerImgY + frameH * 0.78} L ${innerImgX + frameW * 0.82} ${innerImgY + frameH * 0.62} L ${innerImgX + frameW} ${innerImgY + frameH} Z" fill="#86efac" opacity="0.75" />
-           <text x="${innerImgX + frameW / 2}" y="${innerImgY + frameH - 10}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#475569">${escHtml(sel.rawSizeLabel.split('(')[0].trim())}</text>`;
-
-      const svgHtml = `
-        <svg viewBox="0 0 440 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desk Organizer Preview">
-          <defs>
-            <clipPath id="photoClip">
-              <rect x="${innerImgX}" y="${innerImgY}" width="${frameW}" height="${frameH}" rx="4" />
-            </clipPath>
-            <filter id="dropSh" x="-10%" y="-10%" width="125%" height="125%">
-              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#2e3528" flood-opacity="0.18"/>
-            </filter>
-          </defs>
-          <ellipse cx="220" cy="285" rx="${Math.min(200, totalW * 0.54)}" ry="14" fill="#2e3528" opacity="0.12" />
-          <g filter="url(#dropSh)">
-            <rect x="${compX}" y="${baseY - 38}" width="${compW}" height="${baseH + 34}" rx="12" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
-            <rect x="${compX + 6}" y="${baseY - 32}" width="${compW - 12}" height="32" rx="7" fill="${pal.bodyShade}" opacity="0.75" />
-            <rect x="${compX + 18}" y="${baseY - 68}" width="9" height="44" rx="4" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1" transform="rotate(-7 ${compX + 22} ${baseY - 40})" />
-            <rect x="${compX + 36}" y="${baseY - 76}" width="8" height="52" rx="3" fill="${pal.frame}" transform="rotate(5 ${compX + 40} ${baseY - 40})" />
-            ${compCount >= 2 ? `<rect x="${compX + compW - 34}" y="${baseY - 62}" width="11" height="38" rx="3" fill="${pal.accent}" opacity="0.9" stroke="${pal.stroke}" stroke-width="1" />` : ''}
-            ${dividersSvg}
-            <rect x="${startX}" y="${baseY + 12}" width="${totalW}" height="${baseH - 12}" rx="14" fill="${pal.body}" stroke="${pal.stroke}" stroke-width="2" />
-            <rect x="${compX}" y="${baseY + 26}" width="${compW}" height="${baseH - 32}" rx="10" fill="${pal.accent}" stroke="${pal.stroke}" stroke-width="1.5" opacity="0.95" />
-            <rect x="${frameX}" y="${frameY}" width="${outerFrameW}" height="${outerFrameH}" rx="12" fill="${pal.frame}" stroke="${pal.stroke}" stroke-width="2" />
-            <rect x="${frameX + outerFrameW * 0.28}" y="${frameY + 2.5}" width="${outerFrameW * 0.44}" height="4" rx="2" fill="#000000" opacity="0.22" />
-            ${photoContent}
-            ${showName ? `
-              <rect x="${compX + 8}" y="${baseY + 48}" width="${compW - 16}" height="34" rx="8" fill="${pal.plate}" stroke="${pal.frame}" stroke-width="2" />
-              <text x="${compX + compW / 2}" y="${baseY + 71}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="${nameFontSize}" font-weight="700" fill="${pal.text}" letter-spacing="1">${escHtml(displayName)}</text>
-            ` : `
-              <text x="${compX + compW / 2}" y="${baseY + 67}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${pal.text}" opacity="0.65">Plain Front (No Name)</text>
-            `}
-          </g>
-          <rect x="${220 - 115}" y="290" width="230" height="22" rx="11" fill="#ffffff" stroke="#e6dece" stroke-width="1" />
-          <text x="220" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#435038">${escHtml(dimBadge)}</text>
-        </svg>
-      `;
-
-      document.getElementById('previewSvgContainer').innerHTML = svgHtml;
-
-      document.getElementById('previewSpecGrid').innerHTML = `
-        <div class="preview-spec-item"><small>Photo Frame Size</small><strong>${escHtml(sel.frameSizeLabel)}</strong></div>
-        <div class="preview-spec-item"><small>Name(s) to Print</small><strong>${escHtml(sel.printNames)}</strong></div>
-        <div class="preview-spec-item"><small>Overall Size</small><strong>${escHtml(sel.overallSize)}</strong></div>
-        <div class="preview-spec-item"><small>Colors · Qty ${bagOptQty}</small><strong>${escHtml(sel.colorPref)}</strong></div>
-      `;
-
-      const pVal = document.getElementById('previewPriceVal');
-      const pHint = document.getElementById('previewPriceHint');
-      if (sel.unitPrice === 0) {
-        pVal.textContent = sel.baseUnit > 0 ? `Starts from ₹${sel.baseUnit * bagOptQty}` : 'Custom Quote';
-        pHint.textContent = 'Final price varies based on size';
-      } else {
-        pVal.textContent = `₹${sel.unitPrice * bagOptQty}`;
-        pHint.textContent = bagOptQty > 1
-          ? `₹${sel.unitPrice} × ${bagOptQty} · Final price varies based on size`
-          : 'Final price varies based on size';
-      }
-    }
-
-    function commitConfiguredItemToBag() {
-      if (!activeBagOptProd) return;
-      const sel = collectBagSelections();
-      const options = {
-        frameSize: sel.frameSizeLabel,
-        printNames: sel.printNames,
-        overallSize: sel.overallSize,
-        colorPref: sel.colorPref
-      };
-      const cartKey = [activeBagOptProd.id, sel.frameSizeLabel, sel.printNames.toLowerCase(), sel.overallSize, sel.colorPref].join('|');
-
-      const existing = bag.find(b => b.cartKey === cartKey);
-      if (existing) existing.qty += bagOptQty;
-      else bag.push({ cartKey, id: activeBagOptProd.id, qty: bagOptQty, unitPrice: sel.unitPrice, options });
-
-      saveUserBags(); updateHeaderCounts(); renderBagDrawer(); closeModal('bagOptionsModal');
-      showToast(`🛍️ Added "${activeBagOptProd.title}" (${sel.frameSizeLabel}) to Bag!`);
-    }
-
-    document.getElementById('bagOptOverallSelect').addEventListener('change', e => {
-      const isCust = e.target.value === 'Custom';
-      const inp = document.getElementById('bagOptCustomOverall');
-      inp.classList.toggle('hidden', !isCust); inp.required = isCust;
-      if (isCust) inp.focus();
-      updateBagOptLivePrice();
-    });
-
-    document.getElementById('bagOptColorSelect').addEventListener('change', e => {
-      const isCust = e.target.value === 'Custom';
-      document.getElementById('bagOptCustomColor').classList.toggle('hidden', !isCust);
-      document.getElementById('customColorPickers').classList.toggle('hidden', !isCust);
-    });
-
-    document.getElementById('bagOptQtyMinus').addEventListener('click', () => {
-      if (bagOptQty > 1) { bagOptQty--; document.getElementById('bagOptQtyVal').textContent = String(bagOptQty); updateBagOptLivePrice(); }
-    });
-    document.getElementById('bagOptQtyPlus').addEventListener('click', () => {
-      if (bagOptQty < 50) { bagOptQty++; document.getElementById('bagOptQtyVal').textContent = String(bagOptQty); updateBagOptLivePrice(); }
-    });
-
-    document.getElementById('bagOptPreviewBtn').addEventListener('click', () => {
-      const form = document.getElementById('bagOptionsForm');
-      if (!form.reportValidity()) return;
-      renderLiveOrganizerPreview();
-      showBagOptStep('preview');
-    });
-
-    document.getElementById('backToEditOptBtn').addEventListener('click', () => showBagOptStep('form'));
-    document.getElementById('confirmPreviewAddBtn').addEventListener('click', commitConfiguredItemToBag);
-
-    document.getElementById('bagOptionsForm').addEventListener('submit', e => {
-      e.preventDefault();
-      commitConfiguredItemToBag();
-    });
-
-    document.getElementById('testPhotoBtn').addEventListener('click', () => document.getElementById('testPhotoInput').click());
-    document.getElementById('testPhotoInput').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      compressImageFile(f, 450, dataUrl => {
-        previewPhotoDataUrl = dataUrl;
-        document.getElementById('clearTestPhotoBtn').classList.remove('hidden');
-        renderLiveOrganizerPreview();
-      });
-    });
-    document.getElementById('clearTestPhotoBtn').addEventListener('click', () => {
-      previewPhotoDataUrl = '';
-      document.getElementById('testPhotoInput').value = '';
-      document.getElementById('clearTestPhotoBtn').classList.add('hidden');
-      renderLiveOrganizerPreview();
-    });
-
-    // BIG SEARCH BAR
-    const searchOverlay = document.getElementById('bigSearchOverlay'), bigSearchInput = document.getElementById('bigSearchInput'), clearSearchBtn = document.getElementById('clearSearchBtn');
-    function setSearch(val) { searchTerm = val.trim().toLowerCase(); bigSearchInput.value = val; clearSearchBtn.classList.toggle('hidden', !val); renderCatalog(); }
-    document.getElementById('openSearchBtn').addEventListener('click', () => { searchOverlay.classList.toggle('hidden'); if (!searchOverlay.classList.contains('hidden')) bigSearchInput.focus(); });
-    bigSearchInput.addEventListener('input', e => setSearch(e.target.value));
-    bigSearchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { searchOverlay.classList.add('hidden'); document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); } });
-    clearSearchBtn.addEventListener('click', () => { setSearch(''); bigSearchInput.focus(); });
-    document.getElementById('closeSearchBtn').addEventListener('click', () => { searchOverlay.classList.add('hidden'); if (searchTerm) document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); });
-    document.querySelectorAll('.quick-tag-btn').forEach(btn => btn.addEventListener('click', () => { setSearch(btn.dataset.q); searchOverlay.classList.add('hidden'); document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); }));
-
-    // HERO SLIDESHOW
-    function triggerDestination(action, title) {
-      if (action === 'litho-picker') document.getElementById('lithoPickerModal').classList.remove('hidden');
-      else if (action && action.startsWith('options:')) openBagOptionsModal(action.slice(8));
-      else if (action === '#products') document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-      else if (action === 'readymade') openQuoteForItem(title || 'TinyTusk Product');
-      else if (action) window.location.href = action;
-    }
-    function renderHeroSlideshow() {
-      const wrap = document.getElementById('bestsellers'), track = document.getElementById('heroTrack'), dots = document.getElementById('heroDots'), ab = document.getElementById('heroAdminBar');
-      if (!slides.length) {
-        wrap.classList.toggle('hidden', !isAdmin);
-        if (isAdmin) { track.innerHTML = '<div class="hero-slide" style="grid-template-columns:1fr;text-align:center;"><div><h2>No Best Seller Slides Yet</h2><p>Tap "➕ Add" above to create slides.</p></div></div>'; dots.innerHTML = ''; }
-        ab.classList.toggle('hidden', !isAdmin); renderAdminSlideList(); return;
-      }
-      wrap.classList.remove('hidden'); ab.classList.toggle('hidden', !isAdmin);
-      if (heroIdx >= slides.length) heroIdx = 0;
-      track.innerHTML = slides.map((sl, i) => `
-        <div class="hero-slide">
-          <div class="hero-slide-text">
-            <span class="hero-bs-pill">${escHtml(sl.badge || '🔥 Best Seller')}</span>
-            <h2>${escHtml(sl.title)}</h2>
-            <p>${escHtml(sl.subtitle || '')}</p>
-            <div class="hero-cta-row">
-              <button type="button" class="hero-cta-btn" onclick="triggerHeroSlide(${i})">${escHtml(sl.cta || 'Shop Now →')}</button>
-              ${sl.priceText ? `<div class="hero-price-box"><span class="hero-price-tag">${escHtml(sl.priceText)}</span><span class="hero-price-sub">Final price varies based on size</span></div>` : ''}
-            </div>
-          </div>
-          <div class="hero-slide-visual"><img src="${sl.img}" alt="${escHtml(sl.title)}" /></div>
-        </div>
-      `).join('');
-      dots.innerHTML = slides.map((_, i) => `<button type="button" class="hero-dot ${i === heroIdx ? 'active' : ''}" onclick="goHeroSlide(${i})"></button>`).join('');
-      updateHeroTransform(); startHeroAuto(); renderAdminSlideList();
-    }
-    function updateHeroTransform() {
-      document.getElementById('heroTrack').style.transform = `translateX(-${heroIdx * 100}%)`;
-      document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => d.classList.toggle('active', i === heroIdx));
-    }
-    window.goHeroSlide = i => { if (!slides.length) return; heroIdx = (i + slides.length) % slides.length; updateHeroTransform(); };
-    window.triggerHeroSlide = i => { if (slides[i]) triggerDestination(slides[i].action, slides[i].title); };
-    function startHeroAuto() { clearInterval(heroTimer); if (slides.length > 1) heroTimer = setInterval(() => { heroIdx = (heroIdx + 1) % slides.length; updateHeroTransform(); }, 4800); }
-    document.getElementById('heroPrev').addEventListener('click', () => { goHeroSlide(heroIdx - 1); startHeroAuto(); });
-    document.getElementById('heroNext').addEventListener('click', () => { goHeroSlide(heroIdx + 1); startHeroAuto(); });
-    const heroWrap = document.getElementById('bestsellers');
-    heroWrap.addEventListener('mouseenter', () => clearInterval(heroTimer));
-    heroWrap.addEventListener('mouseleave', startHeroAuto);
-    let heroTouchX = 0;
-    heroWrap.addEventListener('touchstart', e => { heroTouchX = e.touches[0].clientX; clearInterval(heroTimer); }, { passive: true });
-    heroWrap.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - heroTouchX; if (Math.abs(d) > 45) goHeroSlide(d < 0 ? heroIdx + 1 : heroIdx - 1); startHeroAuto(); }, { passive: true });
-
-    // SHORTLIST & SHOPPING BAG (DIRECT TO WHATSAPP)
-    function updateHeaderCounts() {
-      const sb = document.getElementById('shortlistBadge'); sb.textContent = shortlist.length; sb.classList.toggle('hidden', shortlist.length === 0);
-      const bc = bag.reduce((a, b) => a + b.qty, 0), bb = document.getElementById('bagBadge'); bb.textContent = bc; bb.classList.toggle('hidden', bc === 0);
-    }
-    window.toggleShortlist = function(prodId, ev) {
-      if (ev) ev.stopPropagation();
-      const idx = shortlist.indexOf(prodId);
-      if (idx >= 0) { shortlist.splice(idx, 1); showToast('Removed from Shortlist'); }
-      else { shortlist.push(prodId); showToast('❤️ Added to Shortlist'); }
-      saveUserBags(); updateHeaderCounts(); renderCatalog(); renderShortlistDrawer();
-    };
-    function renderShortlistDrawer() {
-      const body = document.getElementById('shortlistBody');
-      const items = shortlist.map(id => products.find(p => p.id === id)).filter(Boolean);
-      if (!items.length) { body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);">No shortlisted items yet.<br>Tap ❤️ on any product to save it.</div>'; return; }
-      body.innerHTML = items.map(p => {
-        const pi = getDisplayPriceInfo(p);
-        const lbl = p.type === 'readymade' ? (p.hasOptions ? 'Select Size & Preview' : '+ Add to Bag') : 'Customize →';
-        return `<div class="drawer-item">
-          <img src="${p.images[0]}" alt="${escHtml(p.title)}" />
-          <div class="drawer-item-info">
-            <strong>${escHtml(p.title)}</strong>
-            <small>${pi.text}${pi.varies ? ' · Final price varies based on size' : ''}</small>
-            <div><button type="button" class="btn-primary" style="padding:6px 12px;font-size:0.76rem;margin-top:6px;" onclick="closeDrawer('shortlistDrawer'); handlePrimaryAction('${p.id}')">${lbl}</button></div>
-          </div>
-          <button type="button" class="close-x" onclick="toggleShortlist('${p.id}')">&times;</button>
-        </div>`;
-      }).join('');
-    }
-    window.addToBagDirect = function(prodId) {
-      const prod = products.find(p => p.id === prodId); if (!prod) return;
-      const ex = bag.find(b => (b.cartKey || b.id) === prod.id);
-      if (ex) ex.qty++; else bag.push({ cartKey: prod.id, id: prod.id, qty: 1, unitPrice: Number(prod.price) || 0, options: null });
-      saveUserBags(); updateHeaderCounts(); renderBagDrawer(); showToast(`🛍️ Added "${prod.title}" to Bag`);
-    };
-    window.updateBagQtyByIdx = function(idx, delta) {
-      if (idx < 0 || idx >= bag.length) return;
-      bag[idx].qty += delta; if (bag[idx].qty <= 0) bag.splice(idx, 1);
-      saveUserBags(); updateHeaderCounts(); renderBagDrawer();
-    };
-    function renderBagDrawer() {
-      const body = document.getElementById('bagBody'), foot = document.getElementById('bagFoot');
-      let total = 0, hasQuote = false;
-      const valid = bag.map((b, idx) => ({ b, idx, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
-      if (!valid.length) {
-        body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);">Your Shopping Bag is empty.<br>Add any Ready-Made or multi-size item to order together.</div>';
-        foot.classList.add('hidden'); return;
-      }
-      foot.classList.remove('hidden');
-      body.innerHTML = valid.map(({ b, idx, prod }) => {
-        const up = b.unitPrice !== undefined ? Number(b.unitPrice) : (Number(prod.price) || 0);
-        const lt = up * b.qty;
-        if (up > 0) total += lt; else hasQuote = true;
-        const optHtml = b.options ? `<div class="bag-opt-summary">
-          <span><b>Photo Frame Size:</b> ${escHtml(b.options.frameSize)}</span>
-          <span><b>Name(s) to Print:</b> ${escHtml(b.options.printNames)}</span>
-          <span><b>Overall Size:</b> ${escHtml(b.options.overallSize)}</span>
-          ${b.options.colorPref ? `<span><b>Colors:</b> ${escHtml(b.options.colorPref)}</span>` : ''}
-        </div>` : '';
-        return `<div class="drawer-item">
-          <img src="${prod.images[0]}" alt="${escHtml(prod.title)}" />
-          <div class="drawer-item-info">
-            <strong>${escHtml(prod.title)}</strong>
-            <small>${up > 0 ? `₹${up} × ${b.qty} = ₹${lt}` : `Custom Quote (Qty: ${b.qty})`}</small>
-            ${optHtml}
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="updateBagQtyByIdx(${idx}, -1)">−</button>
-              <span style="font-weight:700;font-size:0.86rem;">${b.qty}</span>
-              <button type="button" class="qty-btn" onclick="updateBagQtyByIdx(${idx}, 1)">+</button>
-            </div>
-          </div>
-          <button type="button" class="close-x" onclick="updateBagQtyByIdx(${idx}, -999)">&times;</button>
-        </div>`;
-      }).join('');
-      document.getElementById('bagTotalText').textContent = hasQuote ? (total > 0 ? `₹${total} + Quote` : 'Custom Quote') : `₹${total}`;
-    }
-
-    document.getElementById('openShortlistBtn').addEventListener('click', () => { renderShortlistDrawer(); document.getElementById('shortlistDrawer').classList.remove('hidden'); });
-    document.getElementById('openBagBtn').addEventListener('click', () => { renderBagDrawer(); document.getElementById('bagDrawer').classList.remove('hidden'); });
-
-    document.getElementById('checkoutBagBtn').addEventListener('click', () => {
-      const valid = bag.map(b => ({ b, prod: products.find(p => p.id === b.id) })).filter(x => x.prod);
-      if (!valid.length) return;
-      let total = 0, hasQuote = false;
-      const lines = valid.map(({ b, prod }, n) => {
-        const up = b.unitPrice !== undefined ? Number(b.unitPrice) : (Number(prod.price) || 0);
-        const lt = up * b.qty; if (up > 0) total += lt; else hasQuote = true;
-        const head = `${n + 1}. *${prod.title}* (Qty: ${b.qty}) — ${up > 0 ? '₹' + lt : 'Custom Quote'}`;
-        if (!b.options) return head;
-        return [
-          head,
-          `   • Photo Frame Size: ${b.options.frameSize}`,
-          `   • Name(s) to Print: ${b.options.printNames}`,
-          `   • Overall Size Required: ${b.options.overallSize}`,
-          b.options.colorPref ? `   • Colors: ${b.options.colorPref}` : ''
-        ].filter(Boolean).join('\n');
-      });
-      const totLine = hasQuote ? (total > 0 ? `*Estimated Total: ₹${total} + Custom Quote item(s)*` : `*Total: Custom Quote*`) : `*Estimated Total: ₹${total}*`;
-      const msg = [
-        'Hi TinyTusk! I would like to place this order:',
-        '',
-        '*SHOPPING BAG ITEMS*',
-        ...lines,
-        '',
-        totLine,
-        '_Note: Final price varies based on size._',
-        '',
-        'Please confirm final price, availability, and payment details.'
+      const contactMsg = [
+        `Hi TinyTusk! I am interested in ordering:`,
+        `• Product: ${item.title}`,
+        ``,
+        `Please share pricing based on my preferred size and design. I will share my custom details / photo here.`
       ].join('\n');
 
-      closeDrawer('bagDrawer');
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    // DIRECT QUOTE MODAL
-    window.openQuoteForItem = function(title) {
-      activeQuoteItemTitle = title;
-      document.getElementById('quoteProdTitle').textContent = `Get Quote: ${title}`;
-      document.getElementById('quoteNotesInput').value = '';
-      document.getElementById('quoteModal').classList.remove('hidden');
-    };
-    document.getElementById('submitQuoteBtn').addEventListener('click', () => {
-      const name = document.getElementById('quoteCustName').value.trim();
-      const notes = document.getElementById('quoteNotesInput').value.trim();
-      if (!notes) { alert('Please enter your preferred size, colors, or details.'); return; }
-      const msg = [
-        'Hi TinyTusk! I would like a quote / to place an order:',
-        '',
-        `*PRODUCT:* ${activeQuoteItemTitle}`,
-        `*REQUIREMENT:* ${notes}`,
-        name ? `*NAME:* ${name}` : ''
-      ].filter(Boolean).join('\n');
-      closeModal('quoteModal');
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    window.handlePrimaryAction = function(prodId) {
-      const p = products.find(x => x.id === prodId); if (!p) return;
-      if (p.type === 'readymade') { if (p.hasOptions) openBagOptionsModal(p.id); else addToBagDirect(p.id); }
-      else if (p.buyAction === 'litho-picker') document.getElementById('lithoPickerModal').classList.remove('hidden');
-      else if (p.hasOptions) openBagOptionsModal(p.id);
-      else if (p.buyAction && p.buyAction !== 'readymade') window.location.href = p.buyAction;
-      else openQuoteForItem(p.title);
+      choiceContactBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contactMsg)}`;
+      choiceModal.classList.remove('hidden');
     };
 
-    // CATALOG & MULTI-IMAGE CARD SLIDER
-    window.stepCardSlide = function(pid, delta, ev) {
-      if (ev) ev.stopPropagation();
-      const prod = products.find(p => p.id === pid); if (!prod || prod.images.length < 2) return;
-      setCardSlide(pid, ((cardSlideIndices[pid] || 0) + delta + prod.images.length) % prod.images.length);
-    };
-    window.setCardSlide = function(pid, idx, ev) {
-      if (ev) ev.stopPropagation();
-      cardSlideIndices[pid] = idx;
-      const tr = document.getElementById(`track-${pid}`); if (tr) tr.style.transform = `translateX(-${idx * 100}%)`;
-      const dw = document.getElementById(`dots-${pid}`); if (dw) [...dw.children].forEach((d, i) => d.classList.toggle('active', i === idx));
-    };
-    function matchesPriceFilter(p) {
-      const pr = getDisplayPriceInfo(p).num;
-      if (activePrice === 'all') return true;
-      if (activePrice === 'quote') return pr === 0;
-      if (activePrice === 'under300') return pr > 0 && pr < 300;
-      if (activePrice === '300to599') return pr >= 300 && pr <= 599;
-      if (activePrice === '600plus') return pr >= 600;
-      return true;
+    function closeChoiceModal() {
+      choiceModal.classList.add('hidden');
     }
+
+    document.getElementById('closeChoiceModal').addEventListener('click', closeChoiceModal);
+    choiceModal.addEventListener('click', closeChoiceModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeChoiceModal();
+    });
+
     function renderCatalog() {
-      const grid = document.getElementById('catalogGrid'); grid.innerHTML = '';
-      let filtered = products.map((p, origIdx) => ({ p, origIdx })).filter(({ p }) => {
-        if (activeCat !== 'all' && p.category !== activeCat) return false;
-        if (activeType === 'customizable' && p.type !== 'customizable') return false;
-        if (activeType === 'readymade' && p.type !== 'readymade') return false;
-        if (activeType === 'bestseller' && !p.bestseller) return false;
-        if (!matchesPriceFilter(p)) return false;
-        if (searchTerm && !`${p.title} ${p.desc} ${p.category} ${p.type}`.toLowerCase().includes(searchTerm)) return false;
-        return true;
-      });
-      if (activeSort === 'featured') filtered.sort((a, b) => (b.p.bestseller ? 1 : 0) - (a.p.bestseller ? 1 : 0));
-      else if (activeSort === 'price-asc') filtered.sort((a, b) => (getDisplayPriceInfo(a.p).num || 999999) - (getDisplayPriceInfo(b.p).num || 999999));
-      else if (activeSort === 'price-desc') filtered.sort((a, b) => (getDisplayPriceInfo(b.p).num || 0) - (getDisplayPriceInfo(a.p).num || 0));
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
 
-      const anyF = activeCat !== 'all' || activeType !== 'all' || activePrice !== 'all' || searchTerm !== '';
-      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !anyF);
-      document.getElementById('resultCountLabel').textContent = `Showing ${filtered.length} of ${products.length} items`;
-      if (!filtered.length) { grid.innerHTML = '<div class="empty-state">No products match your filters. Tap <strong>Reset Filters</strong> to see all gifts.</div>'; return; }
+      let shownCount = 0;
 
-      filtered.forEach(({ p, origIdx }) => {
+      products.forEach((item, index) => {
+        if (currentFilter !== 'all' && item.category !== currentFilter) return;
+        if (searchTerm) {
+          const hay = `${item.title} ${item.desc} ${item.category}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return;
+        }
+        shownCount++;
+
         const card = document.createElement('article');
-        card.className = `prod-card ${p.bestseller ? 'is-bestseller' : ''}`;
-        const saved = shortlist.includes(p.id), multi = p.images.length > 1;
-        const curIdx = (cardSlideIndices[p.id] || 0) % p.images.length; cardSlideIndices[p.id] = curIdx;
-        const pInfo = getDisplayPriceInfo(p);
-        const priceMain = pInfo.num > 0
-          ? `<span class="prod-price-txt">${pInfo.html}</span>`
-          : `<span class="prod-price-txt quote-txt">Custom Quote</span>`;
-        const varySub = pInfo.varies
-          ? `<span class="price-vary-note">Final price varies based on size</span>`
-          : '';
-        const adminControls = isAdmin ? `<div class="admin-card-bar">
-          <button type="button" class="admin-mini-btn" onclick="openPhotoMgr(${origIdx})" title="Photos">📷+</button>
-          <button type="button" class="admin-mini-btn" onclick="openEditProd(${origIdx})" title="Edit">✏️</button>
-          <button type="button" class="admin-mini-btn ${p.bestseller ? 'star-on' : ''}" onclick="toggleBestSeller(${origIdx})" title="Best Seller">⭐</button>
-          <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${origIdx})" title="Delete">✕</button>
-        </div>` : '';
-        const primaryLbl = p.type === 'readymade' ? '🛍️ Add to Bag' : 'Customize →';
-        const safeT = p.title.replace(/'/g, "\\'");
+        card.className = 'prod-card';
+        card.onclick = () => openProductChoice(index);
+
+        const badgeClass = getBadgeClass(item.badge, item.category);
+
+        const adminControls = isAdmin ? `
+          <div class="admin-card-bar" onclick="event.stopPropagation()">
+            <button type="button" class="admin-mini-btn" onclick="replaceCardPhoto(${index})" title="Upload Real Print Photo">📷</button>
+            ${index > 0 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, -1)" title="Move Left">&larr;</button>` : ''}
+            ${index < products.length - 1 ? `<button type="button" class="admin-mini-btn" onclick="moveProduct(${index}, 1)" title="Move Right">&rarr;</button>` : ''}
+            <button type="button" class="admin-mini-btn del" onclick="deleteProduct(${index})" title="Delete">✕</button>
+          </div>
+        ` : '';
 
         card.innerHTML = `
-          <div class="card-slider-wrap" data-pid="${p.id}">
-            <button type="button" class="heart-btn ${saved ? 'saved' : ''}" onclick="toggleShortlist('${p.id}', event)" title="Shortlist">${saved ? '❤️' : '🤍'}</button>
-            ${p.bestseller ? '<span class="bs-blink-badge">🔥 Best Seller</span>' : ''}
-            ${adminControls}
-            <div class="card-slider-track" id="track-${p.id}" style="transform:translateX(-${curIdx * 100}%);">
-              ${p.images.map(src => `<img src="${src}" alt="${escHtml(p.title)}" loading="lazy" onclick="handlePrimaryAction('${p.id}')" />`).join('')}
-            </div>
-            ${multi ? `
-              <button type="button" class="card-slide-arrow card-slide-prev" onclick="stepCardSlide('${p.id}', -1, event)">&lsaquo;</button>
-              <button type="button" class="card-slide-arrow card-slide-next" onclick="stepCardSlide('${p.id}', 1, event)">&rsaquo;</button>
-              <div class="card-slide-dots" id="dots-${p.id}">${p.images.map((_, di) => `<button type="button" class="card-slide-dot ${di === curIdx ? 'active' : ''}" onclick="setCardSlide('${p.id}', ${di}, event)"></button>`).join('')}</div>
-            ` : ''}
+          ${adminControls}
+          <div class="prod-img-wrap">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
           </div>
-          <div class="prod-meta-row">
-            <span class="type-pill ${p.type === 'readymade' ? 'type-ready' : 'type-custom'}">${p.hasOptions ? 'Multiple Sizes' : (p.type === 'readymade' ? 'Ready-Made' : 'Customizable 3D')}</span>
-            <div class="price-stack">
-              ${priceMain}
-              ${varySub}
-            </div>
-          </div>
-          <h3 class="prod-title">${escHtml(p.title)}</h3>
-          <p class="prod-desc">${escHtml(p.desc || '')}</p>
-          <div class="card-btn-row">
-            <button type="button" class="btn-primary" onclick="handlePrimaryAction('${p.id}')">${primaryLbl}</button>
-            <button type="button" class="btn-outline" onclick="openQuoteForItem('${safeT}')">Get Quote</button>
-          </div>
+          <span class="prod-badge ${badgeClass}">${item.badge || 'Available Now'}</span>
+          <h3 class="prod-title">${item.title}</h3>
+          <p class="prod-desc">${item.desc || ''}</p>
+          <button type="button" class="buy-btn" onclick="event.stopPropagation(); openProductChoice(${index})">Buy Now &rarr;</button>
         `;
-        if (multi) {
-          const sw = card.querySelector('.card-slider-wrap'); let tx = 0;
-          sw.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-          sw.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 36) stepCardSlide(p.id, dx < 0 ? 1 : -1); }, { passive: true });
-        }
         grid.appendChild(card);
       });
-      startCardAutoSlide();
-    }
-    function startCardAutoSlide() {
-      clearInterval(cardAutoTimer);
-      cardAutoTimer = setInterval(() => {
-        products.forEach(p => {
-          if (p.images.length > 1) {
-            const w = document.querySelector(`.card-slider-wrap[data-pid="${p.id}"]`);
-            if (w && !w.matches(':hover')) setCardSlide(p.id, ((cardSlideIndices[p.id] || 0) + 1) % p.images.length);
-          }
-        });
-      }, 3600);
+
+      if (shownCount === 0) {
+        grid.innerHTML = '<div class="empty-state">No products found in this category yet.</div>';
+      }
     }
 
-    // FILTERS
-    document.querySelectorAll('#categoryPills .filter-btn').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#categoryPills .filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); activeCat = btn.dataset.cat; renderCatalog();
-    }));
-    document.getElementById('typeFilter').addEventListener('change', e => { activeType = e.target.value; renderCatalog(); });
-    document.getElementById('priceFilter').addEventListener('change', e => { activePrice = e.target.value; renderCatalog(); });
-    document.getElementById('sortFilter').addEventListener('change', e => { activeSort = e.target.value; renderCatalog(); });
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      activeCat = 'all'; activeType = 'all'; activePrice = 'all'; activeSort = 'featured'; setSearch('');
-      document.getElementById('typeFilter').value = 'all'; document.getElementById('priceFilter').value = 'all'; document.getElementById('sortFilter').value = 'featured';
-      document.querySelectorAll('#categoryPills .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+    // 1-Tap Card Photo Replacement in Admin Mode
+    const cardPhotoReplacer = document.getElementById('cardPhotoReplacer');
+    window.replaceCardPhoto = function(idx) {
+      pendingPhotoReplaceIdx = idx;
+      cardPhotoReplacer.value = '';
+      cardPhotoReplacer.click();
+    };
+
+    cardPhotoReplacer.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || pendingPhotoReplaceIdx < 0 || !products[pendingPhotoReplaceIdx]) return;
+      compressImageFile(file, 650, 0.82, '#ffffff', (dataUrl) => {
+        products[pendingPhotoReplaceIdx].img = dataUrl;
+        pendingPhotoReplaceIdx = -1;
+        saveProducts();
+        renderCatalog();
+      });
+    });
+
+    // Direct Brand Logo Upload
+    document.getElementById('brandLogoFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const size = 260;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#faf6ee';
+        ctx.fillRect(0, 0, size, size);
+        const scale = Math.min(size / img.width, size / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+        currentLogoData = canvas.toDataURL('image/jpeg', 0.88);
+        try { localStorage.setItem(LOGO_STORAGE_KEY, currentLogoData); } catch (_) {}
+        applyBrandLogo();
+        alert('Logo updated! Tap "Download Updated index.html" and upload it to GitHub so everyone sees your logo.');
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('clearLogoBtn').addEventListener('click', () => {
+      currentLogoData = '';
+      try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (_) {}
+      applyBrandLogo();
+    });
+
+    // New Product Photo Upload
+    document.getElementById('prodImgFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 650, 0.82, '#ffffff', (dataUrl) => {
+        uploadedCompressedDataUrl = dataUrl;
+      });
+    });
+
+    window.deleteProduct = function(idx) {
+      if (!confirm(`Remove "${products[idx].title}" from the catalog?`)) return;
+      products.splice(idx, 1);
+      saveProducts();
+      renderCatalog();
+    };
+
+    window.moveProduct = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= products.length) return;
+      const temp = products[idx];
+      products[idx] = products[target];
+      products[target] = temp;
+      saveProducts();
+      renderCatalog();
+    };
+
+    document.getElementById('addProdBtn').addEventListener('click', () => {
+      const title = document.getElementById('prodTitle').value.trim();
+      const category = document.getElementById('prodCat').value;
+      const buyAction = document.getElementById('prodAction').value;
+      const badge = document.getElementById('prodBadge').value;
+      const desc = document.getElementById('prodDesc').value.trim();
+      const urlInput = document.getElementById('prodImgUrl').value.trim();
+
+      if (!title) {
+        alert('Please enter the Product Type / Name.');
+        return;
+      }
+
+      const finalImg = uploadedCompressedDataUrl || urlInput || makeProductSvg('#f3e3cc', '#435038', '🎁', title);
+
+      products.unshift({
+        title,
+        category,
+        badge,
+        desc,
+        buyAction,
+        img: finalImg
+      });
+
+      saveProducts();
+      renderCatalog();
+
+      document.getElementById('prodTitle').value = '';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodImgUrl').value = '';
+      document.getElementById('prodImgFile').value = '';
+      uploadedCompressedDataUrl = '';
+    });
+
+    document.getElementById('resetProdBtn').addEventListener('click', () => {
+      if (!confirm('Reset products back to the 9 default TinyTusk products?')) return;
+      products = [...DEFAULT_PRODUCTS];
+      saveProducts();
       renderCatalog();
     });
 
-    // ADMIN BACKUP / RESTORE & GOOGLE FAVICON
-    document.getElementById('exportBackupBtn').addEventListener('click', () => {
-      const payload = { version: 1, exportedAt: new Date().toISOString(), logo: currentLogo, products, slides };
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-      a.download = 'tinytusk-backup.json';
-      a.click();
-      showToast('💾 Saved tinytusk-backup.json!');
-    });
-
-    document.getElementById('importBackupBtn').addEventListener('click', () => document.getElementById('importBackupFile').click());
-    document.getElementById('importBackupFile').addEventListener('change', e => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (data.logo !== undefined) { currentLogo = data.logo; localStorage.setItem(KEYS.logo, currentLogo); }
-          if (Array.isArray(data.products) && data.products.length) products = normalizeProducts(data.products);
-          if (Array.isArray(data.slides)) slides = data.slides;
-          saveCatalog(); applyBrandLogo(); renderHeroSlideshow(); renderCatalog();
-          showToast('✅ All photos, slides & products restored!');
-        } catch (_) { alert('Invalid tinytusk-backup.json file.'); }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById('downloadFaviconBtn').addEventListener('click', () => {
-      const src = currentLogo || document.getElementById('headerLogo').src;
-      const img = new Image(); img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const size = 192, c = document.createElement('canvas'); c.width = size; c.height = size;
-        const ctx = c.getContext('2d'); ctx.fillStyle = '#faf6ee'; ctx.fillRect(0, 0, size, size);
-        const sc = Math.min(size / img.width, size / img.height), dw = img.width * sc, dh = img.height * sc;
-        ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
-        c.toBlob(blob => {
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'favicon.png'; a.click();
-          showToast('🌐 Downloaded 192×192 favicon.png!');
-        }, 'image/png');
-      };
-      img.onerror = () => alert('Upload your TinyTusk logo under "Embed TinyTusk Logo" first.');
-      img.src = src;
-    });
-
-    // ADMIN FUNCTIONS (PIN 6039)
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
-      document.getElementById('adminTabProducts').classList.toggle('hidden', tab !== 'products');
-      document.getElementById('adminTabSlides').classList.toggle('hidden', tab !== 'slides');
-    }
-    document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => switchAdminTab(b.dataset.atab)));
-    document.getElementById('logoFileInput').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      compressImageFile(f, 300, d => { currentLogo = d; try { localStorage.setItem(KEYS.logo, d); } catch (_) {} applyBrandLogo(); showToast('Logo embedded!'); });
-    });
-    document.getElementById('prodImgFiles').addEventListener('change', e => {
-      const files = [...e.target.files]; newProdImages = []; if (!files.length) return;
-      let done = 0;
-      files.forEach((f, idx) => compressImageFile(f, 620, d => { newProdImages[idx] = d; if (++done === files.length) showToast(`${files.length} photo(s) ready!`); }));
-    });
-    document.getElementById('addProdBtn').addEventListener('click', () => {
-      const title = document.getElementById('prodTitle').value.trim(); if (!title) { alert('Please enter a Product Name.'); return; }
-      const type = document.getElementById('prodType').value, price = Math.max(0, parseInt(document.getElementById('prodPrice').value || '0', 10));
-      const hasOptions = document.getElementById('prodHasOptions').value === 'yes';
-      const imgs = newProdImages.filter(Boolean); if (!imgs.length) imgs.push(makeProductSvg('#f2e2ca', '#435038', '🎁', title));
-      const np = {
-        id: 'p-' + Date.now(), title, category: document.getElementById('prodCat').value, type, price,
-        startsFrom: hasOptions || type === 'customizable', hasOptions,
-        bestseller: document.getElementById('prodBestseller').value === 'yes',
-        desc: document.getElementById('prodDesc').value.trim(),
-        buyAction: type === 'readymade' ? 'readymade' : document.getElementById('prodAction').value, images: imgs
-      };
-      if (hasOptions) np.sizeOptions = JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS));
-      products.unshift(np); saveCatalog(); renderCatalog();
-      document.getElementById('prodTitle').value = ''; document.getElementById('prodPrice').value = ''; document.getElementById('prodDesc').value = ''; document.getElementById('prodImgFiles').value = ''; newProdImages = [];
-      showToast('Product added!');
-    });
-
-    window.openPhotoMgr = idx => { photoMgrProdIdx = idx; if (!products[idx]) return; renderPhotoMgrGrid(); document.getElementById('photoMgrModal').classList.remove('hidden'); };
-    function renderPhotoMgrGrid() {
-      const p = products[photoMgrProdIdx]; if (!p) return;
-      document.getElementById('photoMgrSubtitle').textContent = `Photos for "${p.title}" (${p.images.length} total)`;
-      document.getElementById('photoMgrGrid').innerHTML = p.images.map((src, i) => `<div class="photo-mgr-item"><img src="${src}" />${p.images.length > 1 ? `<button type="button" class="photo-mgr-del" onclick="removeProdPhoto(${i})">&times;</button>` : ''}</div>`).join('');
-    }
-    window.removeProdPhoto = i => { const p = products[photoMgrProdIdx]; if (!p || p.images.length <= 1) return; p.images.splice(i, 1); saveCatalog(); renderPhotoMgrGrid(); renderCatalog(); };
-    document.getElementById('photoMgrInput').addEventListener('change', e => {
-      const p = products[photoMgrProdIdx], files = [...e.target.files]; if (!p || !files.length) return;
-      let done = 0;
-      files.forEach(f => compressImageFile(f, 620, d => { p.images.push(d); if (++done === files.length) { saveCatalog(); renderPhotoMgrGrid(); renderCatalog(); e.target.value = ''; showToast(`Added ${files.length} photo(s)!`); } }));
-    });
-
-    const serializeSizeOptions = arr => (arr || []).map(o => `${o.label} : ${o.price || 0}`).join('\n');
-    const parseSizeOptions = txt => txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-      const [lbl, pr] = l.split(':'); const label = (lbl || '').trim();
-      const price = Math.max(0, parseInt((pr || '0').replace(/[^0-9]/g, ''), 10) || 0);
-      return { label, price, isCustom: label.toLowerCase().includes('custom') || price === 0 };
-    }).filter(o => o.label);
-
-    document.getElementById('epHasOptions').addEventListener('change', e => document.getElementById('epSizeOptionsWrap').classList.toggle('hidden', e.target.value !== 'yes'));
-    window.openEditProd = idx => {
-      editingProdIdx = idx; const p = products[idx]; if (!p) return;
-      document.getElementById('epTitle').value = p.title; document.getElementById('epType').value = p.type;
-      document.getElementById('epPrice').value = p.price || 0; document.getElementById('epCat').value = p.category;
-      document.getElementById('epBest').value = p.bestseller ? 'yes' : 'no'; document.getElementById('epAction').value = p.buyAction || 'readymade';
-      document.getElementById('epHasOptions').value = p.hasOptions ? 'yes' : 'no';
-      document.getElementById('epSizeOptionsWrap').classList.toggle('hidden', !p.hasOptions);
-      document.getElementById('epSizeOptions').value = serializeSizeOptions((p.sizeOptions && p.sizeOptions.length) ? p.sizeOptions : DEFAULT_FRAME_SIZE_OPTIONS);
-      document.getElementById('epDesc').value = p.desc || '';
-      document.getElementById('editProdModal').classList.remove('hidden');
-    };
-    document.getElementById('saveEditProdBtn').addEventListener('click', () => {
-      const p = products[editingProdIdx]; if (!p) return;
-      p.title = document.getElementById('epTitle').value.trim() || p.title;
-      p.type = document.getElementById('epType').value; p.price = Math.max(0, parseInt(document.getElementById('epPrice').value || '0', 10));
-      p.category = document.getElementById('epCat').value; p.bestseller = document.getElementById('epBest').value === 'yes';
-      p.hasOptions = document.getElementById('epHasOptions').value === 'yes'; p.startsFrom = p.hasOptions || p.type === 'customizable';
-      p.buyAction = p.type === 'readymade' ? 'readymade' : document.getElementById('epAction').value;
-      if (p.hasOptions) { const parsed = parseSizeOptions(document.getElementById('epSizeOptions').value); p.sizeOptions = parsed.length ? parsed : JSON.parse(JSON.stringify(DEFAULT_FRAME_SIZE_OPTIONS)); }
-      p.desc = document.getElementById('epDesc').value.trim();
-      saveCatalog(); renderCatalog(); closeModal('editProdModal'); showToast('Product updated!');
-    });
-    window.toggleBestSeller = idx => { products[idx].bestseller = !products[idx].bestseller; saveCatalog(); renderCatalog(); showToast(products[idx].bestseller ? '🔥 Marked Best Seller!' : 'Highlight removed'); };
-    window.deleteProduct = idx => { if (!confirm(`Delete "${products[idx].title}"?`)) return; products.splice(idx, 1); saveCatalog(); renderCatalog(); };
-
-    // SLIDESHOW ADMIN CRUD
-    function renderAdminSlideList() {
-      const w = document.getElementById('adminSlideList'); if (!w) return;
-      w.innerHTML = slides.map((sl, i) => `<div class="slide-admin-row"><img src="${sl.img}" /><div class="slide-admin-row-info"><strong>${i+1}. ${escHtml(sl.title)}</strong><small>${escHtml(sl.badge||'')} · ${escHtml(sl.priceText||'')}</small></div><button type="button" class="admin-mini-btn" onclick="editSlide(${i})">✏️ Edit</button><button type="button" class="admin-mini-btn del" onclick="removeSlide(${i})">🗑️</button></div>`).join('');
-    }
-    document.getElementById('slideImgFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) compressImageFile(f, 700, d => { pendingSlideImg = d; showToast('Slide image ready!'); }); });
-    window.editSlide = i => {
-      const sl = slides[i]; if (!sl) return; editingSlideIdx = i; pendingSlideImg = sl.img; switchAdminTab('slides');
-      document.getElementById('slideBadge').value = sl.badge || ''; document.getElementById('slideTitle').value = sl.title || '';
-      document.getElementById('slidePrice').value = sl.priceText || ''; document.getElementById('slideCta').value = sl.cta || 'Shop Now →';
-      document.getElementById('slideAction').value = sl.action || '#products'; document.getElementById('slideSub').value = sl.subtitle || '';
-      document.getElementById('saveSlideBtn').textContent = '💾 Update Slide'; document.getElementById('cancelSlideEditBtn').classList.remove('hidden');
-      document.getElementById('adminStudio').scrollIntoView({ behavior: 'smooth' });
-    };
-    window.removeSlide = i => { if (!slides[i] || !confirm(`Remove slide "${slides[i].title}"?`)) return; slides.splice(i, 1); if (heroIdx >= slides.length) heroIdx = Math.max(0, slides.length - 1); saveCatalog(); renderHeroSlideshow(); showToast('Slide removed!'); };
-    function resetSlideForm() {
-      editingSlideIdx = -1; pendingSlideImg = ''; document.getElementById('slideImgFile').value = '';
-      document.getElementById('slideBadge').value = '🔥 Best Seller'; document.getElementById('slideTitle').value = '';
-      document.getElementById('slidePrice').value = ''; document.getElementById('slideCta').value = 'Customize Now →';
-      document.getElementById('slideSub').value = ''; document.getElementById('saveSlideBtn').textContent = '+ Add Slide';
-      document.getElementById('cancelSlideEditBtn').classList.add('hidden');
-    }
-    document.getElementById('saveSlideBtn').addEventListener('click', () => {
-      const title = document.getElementById('slideTitle').value.trim(); if (!title) { alert('Please enter a Slide Headline.'); return; }
-      const obj = { id: 'sl-' + Date.now(), badge: document.getElementById('slideBadge').value.trim() || '🔥 Best Seller', title, subtitle: document.getElementById('slideSub').value.trim(), priceText: document.getElementById('slidePrice').value.trim(), cta: document.getElementById('slideCta').value.trim() || 'Shop Now →', action: document.getElementById('slideAction').value, img: pendingSlideImg || makeProductSvg('#f2e2ca', '#435038', '⭐', title) };
-      if (editingSlideIdx >= 0) { slides[editingSlideIdx] = obj; heroIdx = editingSlideIdx; showToast('Slide updated!'); }
-      else { slides.push(obj); heroIdx = slides.length - 1; showToast('Slide added!'); }
-      saveCatalog(); renderHeroSlideshow(); resetSlideForm();
-    });
-    document.getElementById('cancelSlideEditBtn').addEventListener('click', resetSlideForm);
-    document.getElementById('heroQuickEditBtn').addEventListener('click', () => { if (slides.length) editSlide(heroIdx); });
-    document.getElementById('heroQuickAddBtn').addEventListener('click', () => { resetSlideForm(); switchAdminTab('slides'); document.getElementById('adminStudio').scrollIntoView({ behavior: 'smooth' }); });
-    document.getElementById('heroQuickDelBtn').addEventListener('click', () => { if (slides.length) removeSlide(heroIdx); });
-    document.getElementById('resetAllBtn').addEventListener('click', () => {
-      if (!confirm('Reset products and slideshow back to defaults?')) return;
-      products = normalizeProducts(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-      slides = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
-      saveCatalog(); renderHeroSlideshow(); renderCatalog(); showToast('Defaults restored.');
-    });
-
-    // EXPORT CLEAN INDEX.HTML FOR GITHUB
     function buildExportedHtml() {
-      const st = document.getElementById('adminStudio'), ha = document.getElementById('heroAdminBar');
-      const gr = document.getElementById('catalogGrid'), tr = document.getElementById('heroTrack'), dt = document.getElementById('heroDots'), sl = document.getElementById('adminSlideList');
-      const prevSvg = document.getElementById('previewSvgContainer'), prevGrid = document.getElementById('previewSpecGrid');
-      st.classList.add('hidden'); ha.classList.add('hidden');
-      gr.innerHTML = ''; tr.innerHTML = ''; dt.innerHTML = ''; sl.innerHTML = '';
-      prevSvg.innerHTML = ''; prevGrid.innerHTML = '';
-      document.getElementById('bagOptionsModal').classList.add('hidden');
-      document.querySelectorAll('.site-logo').forEach(img => { img.src = 'favicon.png'; });
-      let doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      if (isAdmin) { st.classList.remove('hidden'); ha.classList.remove('hidden'); }
-      applyBrandLogo(); renderHeroSlideshow(); renderCatalog();
-      return doc
-        .replace(/\/\/ DEFAULT_LOGO_START[\s\S]*?\/\/ DEFAULT_LOGO_END/, () => `// DEFAULT_LOGO_START\n    const DEFAULT_LOGO = ${JSON.stringify(currentLogo || '')};\n    // DEFAULT_LOGO_END`)
-        .replace(/\/\/ DEFAULT_SLIDES_START[\s\S]*?\/\/ DEFAULT_SLIDES_END/, () => `// DEFAULT_SLIDES_START\n    const DEFAULT_SLIDES = ${JSON.stringify(slides, null, 2)};\n    // DEFAULT_SLIDES_END`)
-        .replace(/\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/, () => `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};\n    // DEFAULT_PRODUCTS_END`);
+      const grid = document.getElementById('catalogGrid');
+      const studio = document.getElementById('adminStudio');
+      const logos = document.querySelectorAll('.site-logo');
+
+      grid.innerHTML = '';
+      studio.classList.add('hidden');
+      choiceModal.classList.add('hidden');
+      logos.forEach((img) => { img.src = 'logo.jpg'; });
+
+      let updatedDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      studio.classList.remove('hidden');
+      applyBrandLogo();
+      renderCatalog();
+
+      updatedDoc = updatedDoc.replace(
+        /\/\/ BRAND_LOGO_START[\s\S]*?\/\/ BRAND_LOGO_END/,
+        () => `// BRAND_LOGO_START\n    const CUSTOM_LOGO_DATA = ${JSON.stringify(currentLogoData || '')};\n    // BRAND_LOGO_END`
+      );
+      updatedDoc = updatedDoc.replace(
+        /\/\/ DEFAULT_PRODUCTS_START[\s\S]*?\/\/ DEFAULT_PRODUCTS_END/,
+        () => `// DEFAULT_PRODUCTS_START\n    const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};\n    // DEFAULT_PRODUCTS_END`
+      );
+      return updatedDoc;
     }
-    document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
-      const html = buildExportedHtml();
-      try { await navigator.clipboard.writeText(html); alert('Updated index.html copied! Paste into index.html on GitHub and Commit changes.'); }
-      catch (_) { const ta = document.createElement('textarea'); ta.value = html; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('Updated index.html copied!'); }
-    });
+
     document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buildExportedHtml()], { type: 'text/html' })); a.download = 'index.html'; a.click();
+      const updatedDoc = buildExportedHtml();
+      const blob = new Blob([updatedDoc], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'index.html';
+      link.click();
     });
 
-    // INVISIBLE ADMIN UNLOCK (PIN 6039)
-    const adminStudio = document.getElementById('adminStudio');
-    function unlockAdmin(save = true) { isAdmin = true; adminStudio.classList.remove('hidden'); if (save) try { localStorage.setItem(KEYS.admin, ADMIN_PIN); } catch (_) {} renderHeroSlideshow(); renderCatalog(); }
-    function lockAdmin() { isAdmin = false; adminStudio.classList.add('hidden'); try { localStorage.removeItem(KEYS.admin); } catch (_) {} renderHeroSlideshow(); renderCatalog(); }
-    const up = new URLSearchParams(window.location.search);
-    if (up.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) unlockAdmin(true);
-    else try { if (localStorage.getItem(KEYS.admin) === ADMIN_PIN) unlockAdmin(false); } catch (_) {}
+    document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+      const updatedDoc = buildExportedHtml();
+      try {
+        await navigator.clipboard.writeText(updatedDoc);
+        alert('Updated index.html copied! Open index.html on GitHub, Select All, Paste, and Commit changes.');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = updatedDoc;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('Updated index.html copied! Paste it into index.html on GitHub.');
+      }
+    });
 
-    let tapCount = 0, tapTimer = null;
-    ['copyrightTrigger', 'productsHeading'].forEach(id => document.getElementById(id).addEventListener('click', () => {
-      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
-      if (tapCount >= 5) { tapCount = 0; if (prompt('Enter TinyTusk Admin PIN:') === ADMIN_PIN) unlockAdmin(true); }
-    }));
+    // Category filters
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    // Search toggle
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    // Invisible Admin Unlock (?admin=6039, #admin=6039, or 5 taps on copyright line)
+    const adminStudio = document.getElementById('adminStudio');
+
+    function unlockAdmin(save = true) {
+      isAdmin = true;
+      adminStudio.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+      renderCatalog();
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      adminStudio.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+      renderCatalog();
+    }
+
+    function checkAdminTrigger() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hashHasAdmin = window.location.hash === '#admin=' + ADMIN_PIN;
+      if (urlParams.get('admin') === ADMIN_PIN || hashHasAdmin) {
+        unlockAdmin(true);
+      } else {
+        try {
+          if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+        } catch (_) {}
+      }
+    }
+    checkAdminTrigger();
+    window.addEventListener('hashchange', checkAdminTrigger);
+
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('copyrightTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 4000);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
     document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
 
-    loadState(); applyBrandLogo(); updateHeaderCounts(); renderHeroSlideshow(); renderCatalog();
+    renderCatalog();
   </script>
+
 </body>
 </html>
+Displaying index.html.
