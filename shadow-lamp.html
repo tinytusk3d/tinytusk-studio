@@ -1,0 +1,2375 @@
+shadow-lamp.html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Shadow Lamp Studio | TinyTusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --bg-soft: #f0e7d8;
+      --text: #2e3528;
+      --muted: #687061;
+      --olive: #566649;
+      --olive-dark: #435038;
+      --terra: #b1653c;
+      --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e5dccb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 400px;
+      padding: 20px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    #stageWrap {
+      flex: 1;
+      position: relative;
+      background: #141713;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #viewport3D, #shadowCanvasWrap, #wallsCanvasWrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #shadowCanvasWrap, #wallsCanvasWrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 20px 66px;
+      background: radial-gradient(circle at center, #20241e 0%, #111410 100%);
+    }
+
+    #shadowCanvas, #wallsCanvas {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: #171a16;
+    }
+
+    .back-link {
+      color: var(--terra);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.42rem;
+      color: var(--olive-dark);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .loaded-banner {
+      background: #e6f2e4;
+      border: 1px solid #82b37d;
+      color: #264a23;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--terra);
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Live Quality Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .metric-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--olive-dark);
+    }
+
+    .metric-pill strong.good { color: #15803d; }
+    .metric-pill strong.warn { color: #b45309; }
+
+    .metric-pill small {
+      font-size: 0.67rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.83rem;
+      font-weight: 600;
+      gap: 5px;
+      color: var(--text);
+    }
+
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-row span {
+      color: var(--terra);
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="file"], textarea, select {
+      background: #fdfbf7;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      color: var(--text);
+      border: 1px solid #d9ceb9;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--olive);
+    }
+
+    textarea { resize: vertical; min-height: 56px; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--olive);
+    }
+
+    /* Silhouette Preset Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-card {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .preset-card:hover { border-color: var(--terra); }
+    .preset-card.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+    .preset-card .ico { font-size: 1.15rem; }
+    .preset-card span { font-size: 0.72rem; font-weight: 700; }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .soft-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #d4c6ae;
+      background: var(--bg-soft);
+      color: var(--olive-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .soft-btn:hover { background: var(--olive); color: #fff; border-color: var(--olive); }
+
+    /* LED Color Swatches */
+    .led-swatches {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .led-dot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid #d9ceb9;
+      background: #fdfbf7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .led-dot-btn.active {
+      border-color: var(--terra);
+      background: #f9ebe3;
+      color: var(--terra-dark);
+    }
+
+    .led-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .tip-box {
+      background: #f9ebe3;
+      border: 1px solid rgba(177, 101, 60, 0.28);
+      color: #6b3416;
+      font-size: 0.77rem;
+      padding: 9px 11px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Viewport HUD Overlays */
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .dims-badge {
+      background: rgba(20, 24, 19, 0.9);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .legend-badge {
+      background: rgba(20, 24, 19, 0.9);
+      color: #e4eadf;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .view-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      background: rgba(20, 24, 19, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 13px;
+      z-index: 15;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .view-btn {
+      background: transparent;
+      color: #d6ddd1;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .view-btn.active {
+      background: var(--terra);
+      color: #ffffff;
+    }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .wa-btn:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    /* Invisible Admin Panel (PIN 6039) */
+    .admin-box {
+      border: 2px dashed var(--olive);
+      background: #21281e;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-label {
+      font-size: 0.74rem;
+      color: #b7d1a8;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-lock-btn {
+      background: #3a4534;
+      border: none;
+      color: #e2e8df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-spec {
+      font-size: 0.77rem;
+      color: #d3ddd0;
+      line-height: 1.45;
+      background: #2d3629;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .admin-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    .btn-stl {
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .btn-stl:hover { background: var(--terra-dark); }
+    .btn-stl-sec { background: #46573d; }
+    .btn-stl-sec:hover { background: #36452e; }
+
+    @media (max-width: 820px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #stageWrap {
+        order: 1;
+        height: 48vh;
+        min-height: 320px;
+        width: 100%;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+      .hud-top { flex-direction: column; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Shadow Lamp Studio</h2>
+    <p class="hint">Upload any silhouette (SVG, PNG, or JPG) or pick a preset to see how a palm-sized 15 cm wall lamp projects a dramatic ~70 cm shadow across your room wall.</p>
+
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer shadow lamp settings loaded! Ready to inspect or export the print-ready STL kit.
+    </div>
+
+    <!-- LIVE ACCURACY METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-pill">
+        <strong id="metricMatch" class="good">96%</strong>
+        <small>Shadow Match</small>
+      </div>
+      <div class="metric-pill">
+        <strong id="metricReach">68 cm</strong>
+        <small>Shadow Size</small>
+      </div>
+      <div class="metric-pill">
+        <strong id="metricBridges">0</strong>
+        <small>Auto Bridges</small>
+      </div>
+    </div>
+
+    <!-- STEP 1: SILHOUETTE ARTWORK -->
+    <div class="section-title">1. Silhouette Artwork</div>
+
+    <div class="card-box">
+      <label>
+        Ready-Made Silhouettes (Tap to Preview)
+        <div class="preset-grid" id="presetGrid">
+          <button type="button" class="preset-card active" data-preset="ganesha"><span class="ico">🙏</span><span>Ganesha</span></button>
+          <button type="button" class="preset-card" data-preset="om"><span class="ico">🕉️</span><span>Om Lotus</span></button>
+          <button type="button" class="preset-card" data-preset="diwali"><span class="ico">🪔</span><span>Diwali Diya</span></button>
+          <button type="button" class="preset-card" data-preset="elephant"><span class="ico">🐘</span><span>TinyTusk</span></button>
+          <button type="button" class="preset-card" data-preset="moon"><span class="ico">🦋</span><span>Moon &amp; Wings</span></button>
+          <button type="button" class="preset-card" data-preset="love"><span class="ico">❤️</span><span>Love Tree</span></button>
+        </div>
+      </label>
+
+      <label>
+        OR Upload Your Own Silhouette (SVG / PNG / JPG)
+        <input type="file" id="artInput" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" />
+      </label>
+
+      <div class="btn-row-2">
+        <button type="button" id="fitLampBtn" class="soft-btn">🎯 Fit to Lamp</button>
+        <button type="button" id="centerArtBtn" class="soft-btn">⊕ Re-Center</button>
+      </div>
+
+      <label>
+        <div class="val-row">Shadow Height on Wall (cm) <span id="shVal">68 cm</span></div>
+        <input type="range" id="shadowHeight" min="34" max="82" step="1" value="68" />
+      </label>
+
+      <label>
+        <div class="val-row">Shift Left / Right (cm) <span id="oxVal">0 cm</span></div>
+        <input type="range" id="offsetX" min="-18" max="18" step="1" value="0" />
+      </label>
+
+      <label>
+        <div class="val-row">Shift Up / Down (cm) <span id="oyVal">0 cm</span></div>
+        <input type="range" id="offsetY" min="-18" max="18" step="1" value="0" />
+      </label>
+
+      <label>
+        <div class="val-row">Silhouette Threshold <span id="thVal">128</span></div>
+        <input type="range" id="artThreshold" min="25" max="230" step="5" value="128" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="invertArt" />
+        Invert Artwork (Light Shape on Dark Background)
+      </label>
+
+      <div class="tip-box">
+        <strong>Tips for a sharp shadow:</strong> Use bold dark silhouettes covering the center box. Thin white lines inside the shape become glowing strokes on your wall! Switch to <strong>Wall Shadow</strong> view to check for red missed spots.
+      </div>
+    </div>
+
+    <!-- STEP 2: LAMP HARDWARE & FRONT PLAQUE -->
+    <div class="section-title">2. Lamp Lighting, Power &amp; Front Panel</div>
+
+    <div class="card-box">
+      <label>
+        LED Glow Color
+        <div class="led-swatches" id="ledSwatches">
+          <button type="button" class="led-dot-btn active" data-hex="#ffae42"><span class="led-dot" style="background:#ffae42"></span>Warm Amber</button>
+          <button type="button" class="led-dot-btn" data-hex="#ffd76a"><span class="led-dot" style="background:#ffd76a"></span>Golden</button>
+          <button type="button" class="led-dot-btn" data-hex="#fff6e0"><span class="led-dot" style="background:#fff6e0"></span>Warm White</button>
+          <button type="button" class="led-dot-btn" data-hex="#ff5a36"><span class="led-dot" style="background:#ff5a36"></span>Sacred Orange</button>
+          <button type="button" class="led-dot-btn" data-hex="#72b7ff"><span class="led-dot" style="background:#72b7ff"></span>Moon Blue</button>
+        </div>
+      </label>
+
+      <label>
+        Power Option
+        <select id="batteryType">
+          <option value="18650" selected>18650 Rechargeable Lithium (USB-C Charging)</option>
+          <option value="aa">2× AA Battery Holder (Standard Cells)</option>
+          <option value="usb">Direct USB Cable Powered (5V)</option>
+        </select>
+      </label>
+
+      <label>
+        LED Bulb Type
+        <select id="ledSize">
+          <option value="5mm" selected>5 mm LED (Razor-Sharp Shadow — Standard)</option>
+          <option value="8mm">8 mm LED (Brighter Glow, Slightly Softer Edge)</option>
+        </select>
+      </label>
+
+      <label>
+        Front Panel Text (Two-Color Plaque — Optional)
+        <input type="text" id="plaqueText" maxlength="18" value="TinyTusk" placeholder="e.g. Jai Shri Ram, Om, Family Name" />
+      </label>
+
+      <label>
+        <div class="val-row">Wall Projection Depth (mm) <span id="wdVal">76</span></div>
+        <input type="range" id="wallDepth" min="60" max="82" step="1" value="76" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="ledPower" checked />
+        Switch LED Light ON (Preview Shadow)
+      </label>
+    </div>
+
+    <!-- STEP 3: ORDER FORM -->
+    <div class="section-title">3. Order Custom Shadow Lamp</div>
+
+    <div class="card-box">
+      <label>
+        Your Name *
+        <input type="text" id="custName" placeholder="Enter your full name" />
+      </label>
+
+      <label>
+        Delivery Address *
+        <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+      </label>
+
+      <label>
+        Pincode *
+        <input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" />
+      </label>
+
+      <label>
+        Notes / Front Poster Artwork Details (Optional)
+        <input type="text" id="custNotes" placeholder="e.g. Plain black front, gift wrap, custom front photo" />
+      </label>
+
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Shadow Lamp on WhatsApp &rarr;</button>
+    </div>
+
+    <!-- INVISIBLE ADMIN PANEL (Unlock via ?admin=6039, #admin=6039, or 5 taps on heading) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (Print-Ready STL Kit)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Lock</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Lamp Box: 120 × 150 × 22 mm • LED at Z = 95 mm • Print 4 walls flat in Black PLA at 100% infill so zero light leaks through.
+      </div>
+      <div class="admin-btn-grid">
+        <button type="button" id="exportAllWallsBtn" class="btn-stl full-span">⬇️ All 4 Shadow Walls (Flat Plate STL)</button>
+        <button type="button" id="exportTopWallBtn" class="btn-stl btn-stl-sec">Top Wall STL</button>
+        <button type="button" id="exportBotWallBtn" class="btn-stl btn-stl-sec">Bottom Wall STL</button>
+        <button type="button" id="exportLeftWallBtn" class="btn-stl btn-stl-sec">Left Wall STL</button>
+        <button type="button" id="exportRightWallBtn" class="btn-stl btn-stl-sec">Right Wall STL</button>
+        <button type="button" id="exportBoxBtn" class="btn-stl btn-stl-sec">Lamp Box + Keyhole STL</button>
+        <button type="button" id="exportStandBtn" class="btn-stl btn-stl-sec">LED Stand &amp; Front Cover STL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <div class="hud-top">
+      <div class="dims-badge" id="dimsBadge">15 × 12 × 9.5 cm Lamp &rarr; ~68 cm Wall Shadow</div>
+      <div class="legend-badge hidden" id="diffLegend">
+        <span class="leg-item"><span class="leg-sw" style="background:#101210;border:1px solid #555"></span>Matched Shadow</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#ef4444"></span>Missed / Out of Reach</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#d97706"></span>Bridge Shadow</span>
+      </div>
+    </div>
+
+    <div id="viewport3D"></div>
+
+    <div id="shadowCanvasWrap" class="hidden">
+      <canvas id="shadowCanvas" width="840" height="840"></canvas>
+    </div>
+
+    <div id="wallsCanvasWrap" class="hidden">
+      <canvas id="wallsCanvas" width="960" height="680"></canvas>
+    </div>
+
+    <div class="view-bar">
+      <button type="button" class="view-btn active" data-view="3d">🛋️ 3D Room View</button>
+      <button type="button" class="view-btn" data-view="shadow">🎯 Wall Shadow</button>
+      <button type="button" class="view-btn" data-view="walls">🧩 4 Wall Pieces</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_sl_admin';
+
+    // =========================================================================
+    // PHYSICAL LAMP CONSTANTS (Matches 15cm x 12cm x ~10cm Shadow Lamp Spec)
+    // =========================================================================
+    const BOX_W = 120;      // Lamp width (X: -60 to +60 mm)
+    const BOX_H = 150;      // Lamp height (Y: -75 to +75 mm)
+    const HALF_W = BOX_W / 2;
+    const HALF_H = BOX_H / 2;
+    const BOX_D = 22;       // Shallow electronics box depth (fits 18650 or 2xAA)
+    const LED_Z = 95;       // Point LED distance from room wall (mm)
+    const WALL_THICK = 2.0; // Printed black PLA wall thickness (mm)
+    const BASE_FOOT = 6.0;  // Solid bottom mounting rail height along Z=0..6mm
+
+    const WALL_U_RES = 200; // Pixels along wall length (120mm or 150mm)
+    const WALL_Z_RES = 120; // Pixels along wall depth (0..wallDepth)
+    const WALL_SPAN_MM = 920; // Room wall preview area: 92cm x 92cm
+
+    const PRESET_NAMES = {
+      ganesha: 'Lord Ganesha',
+      om: 'Om Lotus',
+      diwali: 'Happy Diwali Diya',
+      elephant: 'TinyTusk Elephant',
+      moon: 'Moon & Butterfly',
+      love: 'Love Heart Tree'
+    };
+
+    let currentPreset = 'ganesha';
+    let currentView = '3d';
+    let ledHex = '#ffae42';
+    let uploadedImg = null;
+    let uploadedFileName = 'Preset: Lord Ganesha';
+    let loadedFont = null;
+    let rebuildTimer = null;
+
+    // Last computed wall geometry data for instant STL exports
+    let lastWallsData = null; // { top, bottom, left, right } each with { shapes, lenMM, depthMM, mask, bridgeMask, gridW, gridH }
+    let shadowTexture = null;
+    let lamp3DGroup = null;
+    let wallPlaneMesh = null;
+    let roomPointLight = null;
+    let ledBulbMesh = null;
+
+    // Invisible Admin Unlock (?admin=6039, #admin=6039, or 5 taps on heading)
+    const adminPanel = document.getElementById('adminPanel');
+
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) {
+        try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+      }
+    }
+
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(true);
+    } else {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false);
+      } catch (_) {}
+    }
+
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let titleTaps = 0;
+    let titleTapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      titleTaps++;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(() => { titleTaps = 0; }, 3500);
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    function applyURLConfig() {
+      if (!urlParams.has('pr') && !urlParams.has('sh')) return;
+      if (urlParams.has('pr') && PRESET_NAMES[urlParams.get('pr')]) {
+        currentPreset = urlParams.get('pr');
+        uploadedFileName = 'Preset: ' + PRESET_NAMES[currentPreset];
+      }
+      if (urlParams.has('sh')) document.getElementById('shadowHeight').value = urlParams.get('sh');
+      if (urlParams.has('ox')) document.getElementById('offsetX').value = urlParams.get('ox');
+      if (urlParams.has('oy')) document.getElementById('offsetY').value = urlParams.get('oy');
+      if (urlParams.has('th')) document.getElementById('artThreshold').value = urlParams.get('th');
+      if (urlParams.has('inv')) document.getElementById('invertArt').checked = urlParams.get('inv') === '1';
+      if (urlParams.has('led')) ledHex = '#' + urlParams.get('led').replace('#', '');
+      if (urlParams.has('bat')) document.getElementById('batteryType').value = urlParams.get('bat');
+      if (urlParams.has('ls')) document.getElementById('ledSize').value = urlParams.get('ls');
+      if (urlParams.has('pt')) document.getElementById('plaqueText').value = urlParams.get('pt');
+      if (urlParams.has('wd')) document.getElementById('wallDepth').value = urlParams.get('wd');
+      if (urlParams.has('sh')) document.getElementById('loadedBanner').classList.remove('hidden');
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('pr', uploadedImg ? 'custom' : currentPreset);
+      q.set('sh', document.getElementById('shadowHeight').value);
+      q.set('ox', document.getElementById('offsetX').value);
+      q.set('oy', document.getElementById('offsetY').value);
+      q.set('th', document.getElementById('artThreshold').value);
+      q.set('inv', document.getElementById('invertArt').checked ? '1' : '0');
+      q.set('led', ledHex.replace('#', ''));
+      q.set('bat', document.getElementById('batteryType').value);
+      q.set('ls', document.getElementById('ledSize').value);
+      q.set('pt', document.getElementById('plaqueText').value.trim());
+      q.set('wd', document.getElementById('wallDepth').value);
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
+
+    // Load vector font for optional 3D front plaque text
+    async function ensureFont() {
+      if (loadedFont) return loadedFont;
+      if (!window.opentype) return null;
+      const urls = [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
+      ];
+      for (const u of urls) {
+        try {
+          const r = await fetch(u);
+          if (!r.ok) continue;
+          loadedFont = window.opentype.parse(await r.arrayBuffer());
+          if (loadedFont) return loadedFont;
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 1. BUILT-IN HIGH-CONTRAST SILHOUETTE PRESET GENERATOR (Black on White)
+    // =========================================================================
+    function createPresetArtworkCanvas(preset) {
+      const S = 720;
+      const c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, S, S);
+      ctx.save();
+      ctx.translate(S / 2, S / 2);
+
+      const solid = '#000000';
+      const cut = '#ffffff';
+      ctx.fillStyle = solid;
+      ctx.strokeStyle = solid;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (preset === 'ganesha') {
+        // Bold Devotional Ganesha Silhouette with Radiant Halo & Glowing Inner Lines!
+        // Halo arch ring around head
+        ctx.lineWidth = 26;
+        ctx.beginPath();
+        ctx.arc(0, -105, 195, Math.PI * 0.96, Math.PI * 2.04);
+        ctx.stroke();
+
+        // Decorative lotus petal bumps around halo
+        for (let i = 0; i < 9; i++) {
+          const a = Math.PI * (1.05 + 0.90 * (i / 8));
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * 212, -105 + Math.sin(a) * 212, 22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Broad seated body / lotus base
+        ctx.beginPath();
+        ctx.ellipse(0, 145, 225, 115, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(-245, 195, 490, 62, 31);
+        ctx.fill();
+
+        // Torso & shoulders
+        ctx.beginPath();
+        ctx.ellipse(0, 48, 138, 128, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Big elephant ears (left & right)
+        ctx.beginPath();
+        ctx.ellipse(-132, -88, 68, 92, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(132, -88, 68, 92, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(0, -96, 86, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tall Mukut (Crown)
+        ctx.beginPath();
+        ctx.moveTo(-64, -158);
+        ctx.lineTo(-42, -238);
+        ctx.lineTo(0, -295);
+        ctx.lineTo(42, -238);
+        ctx.lineTo(64, -158);
+        ctx.closePath();
+        ctx.fill();
+
+        // Curved trunk curling to left
+        ctx.lineWidth = 42;
+        ctx.beginPath();
+        ctx.moveTo(0, -68);
+        ctx.bezierCurveTo(6, 26, -34, 62, -74, 34);
+        ctx.stroke();
+
+        // Raised blessing hands on left & right
+        ctx.lineWidth = 38;
+        ctx.beginPath();
+        ctx.moveTo(-105, 45);
+        ctx.quadraticCurveTo(-195, 20, -185, -45);
+        ctx.moveTo(105, 45);
+        ctx.quadraticCurveTo(195, 20, 185, -45);
+        ctx.stroke();
+
+        // Glowing inner character lines (Tilak, crown bands, eyes, sacred thread!)
+        ctx.strokeStyle = cut;
+        ctx.fillStyle = cut;
+        ctx.lineWidth = 10;
+        // Crown tiers
+        ctx.beginPath();
+        ctx.moveTo(-46, -182); ctx.lineTo(46, -182);
+        ctx.moveTo(-32, -220); ctx.lineTo(32, -220);
+        ctx.stroke();
+        // Tilak on forehead
+        ctx.beginPath();
+        ctx.moveTo(0, -152); ctx.lineTo(0, -118);
+        ctx.moveTo(-16, -138); ctx.quadraticCurveTo(0, -126, 16, -138);
+        ctx.stroke();
+        // Peaceful curved eyes
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.arc(-32, -96, 14, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(32, -96, 14, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        // Inner ear arcs
+        ctx.beginPath();
+        ctx.arc(-132, -88, 36, -0.8, 1.4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(132, -88, 36, Math.PI - 1.4, Math.PI + 0.8);
+        ctx.stroke();
+        // Sacred garland curve across chest
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(-78, 12);
+        ctx.quadraticCurveTo(0, 118, 78, 12);
+        ctx.stroke();
+
+      } else if (preset === 'om') {
+        // Bold Mandala Lotus + Sacred Om Silhouette
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(0, -175);
+          ctx.quadraticCurveTo(64, -238, 0, -305);
+          ctx.quadraticCurveTo(-64, -238, 0, -175);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 215, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing Mandala inner ring
+        ctx.strokeStyle = cut;
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(0, 0, 174, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Glowing Om glyph carved inside!
+        ctx.fillStyle = cut;
+        ctx.font = 'bold 235px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, 14);
+
+      } else if (preset === 'diwali') {
+        // Radiant Festive Diya with Big Flame & Sunburst Rays!
+        // Sunburst rays around flame
+        for (let i = 0; i < 11; i++) {
+          const a = Math.PI * (1.06 + 0.88 * (i / 10));
+          ctx.save();
+          ctx.translate(0, -85);
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.roundRect(128, -11, i % 2 === 0 ? 132 : 88, 22, 11);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Bold teardrop flame
+        ctx.beginPath();
+        ctx.moveTo(0, -295);
+        ctx.bezierCurveTo(105, -175, 108, -55, 0, -25);
+        ctx.bezierCurveTo(-108, -55, -105, -175, 0, -295);
+        ctx.fill();
+        // Ornate wide Diya bowl
+        ctx.beginPath();
+        ctx.moveTo(-275, 45);
+        ctx.quadraticCurveTo(0, 95, 275, 45);
+        ctx.bezierCurveTo(235, 215, -235, 215, -275, 45);
+        ctx.closePath();
+        ctx.fill();
+        // Pedestal base
+        ctx.beginPath();
+        ctx.roundRect(-125, 195, 250, 48, 22);
+        ctx.fill();
+
+        // Glowing inner flame & bowl pattern
+        ctx.fillStyle = cut;
+        ctx.beginPath();
+        ctx.moveTo(0, -205);
+        ctx.bezierCurveTo(44, -135, 44, -75, 0, -56);
+        ctx.bezierCurveTo(-44, -75, -44, -135, 0, -205);
+        ctx.fill();
+
+        ctx.strokeStyle = cut;
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(-185, 92);
+        ctx.quadraticCurveTo(0, 152, 185, 92);
+        ctx.stroke();
+
+      } else if (preset === 'elephant') {
+        // Signature TinyTusk Baby Elephant under Radiant Heart
+        ctx.beginPath();
+        ctx.ellipse(-55, 45, 175, 138, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(105, -35, 112, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(24, -42, 76, 108, -0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 54;
+        ctx.beginPath();
+        ctx.moveTo(185, -12);
+        ctx.bezierCurveTo(275, -8, 295, -110, 245, -155);
+        ctx.stroke();
+        // Sturdy legs
+        ctx.beginPath();
+        ctx.roundRect(-185, 100, 88, 165, 30);
+        ctx.roundRect(-5, 100, 88, 165, 30);
+        ctx.fill();
+        // Floating heart connected by subtle glowing arch
+        ctx.beginPath();
+        const hx = 195, hy = -220, hs = 72;
+        for (let i = 0; i <= 48; i++) {
+          const t = (i / 48) * Math.PI * 2;
+          const px = hx + (16 * Math.pow(Math.sin(t), 3)) / 16 * hs;
+          const py = hy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 * hs;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.fill();
+        // Glowing ear line + happy eye
+        ctx.strokeStyle = cut;
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.arc(24, -42, 54, -0.7, 1.3);
+        ctx.stroke();
+        ctx.fillStyle = cut;
+        ctx.beginPath();
+        ctx.arc(135, -60, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+      } else if (preset === 'moon') {
+        // Bold Crescent Moon + Butterfly Wings
+        ctx.beginPath();
+        ctx.arc(-20, 0, 265, 0, Math.PI * 2);
+        ctx.fill();
+        // Butterfly perched on right curve
+        ctx.beginPath();
+        ctx.ellipse(155, -85, 120, 82, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(145, 55, 92, 68, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        // Inner crescent cutout (keeps center covered so lamp box stands firmly!)
+        ctx.fillStyle = cut;
+        ctx.beginPath();
+        ctx.arc(-88, -32, 138, 0, Math.PI * 2);
+        ctx.fill();
+        // Wing glowing dots
+        ctx.beginPath();
+        ctx.arc(165, -85, 28, 0, Math.PI * 2);
+        ctx.arc(145, 55, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+      } else {
+        // Romantic Love Heart Tree Silhouette
+        const hs = 265;
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const t = (i / 72) * Math.PI * 2;
+          const px = (16 * Math.pow(Math.sin(t), 3)) / 16 * hs;
+          const py = -45 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 * hs;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        // Sturdy pedestal ground
+        ctx.beginPath();
+        ctx.ellipse(0, 235, 235, 52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Tree trunk
+        ctx.beginPath();
+        ctx.roundRect(-48, 85, 96, 155, 20);
+        ctx.fill();
+        // Glowing inner heart outline & branches
+        ctx.strokeStyle = cut;
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const t = (i / 60) * Math.PI * 2;
+          const px = (16 * Math.pow(Math.sin(t), 3)) / 16 * (hs * 0.64);
+          const py = -45 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 * (hs * 0.64);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      ctx.restore();
+      return c;
+    }
+
+    // =========================================================================
+    // 2. FAST 2D EDT + AUTO-BRIDGE GENERATOR (Eliminates Every Floating Island!)
+    // =========================================================================
+    const INF = 1e12;
+
+    function edt1D(f, n, d, v, z) {
+      let k = 0;
+      v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (let q = 1; q < n; q++) {
+        let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        while (s <= z[k]) {
+          k--;
+          s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        }
+        k++;
+        v[k] = q; z[k] = s; z[k + 1] = INF;
+      }
+      k = 0;
+      for (let q = 0; q < n; q++) {
+        while (z[k + 1] < q) k++;
+        const dx = q - v[k];
+        d[q] = dx * dx + f[v[k]];
+      }
+    }
+
+    function computeEDTWithNearest(binaryMask, W, H) {
+      const N = W * H;
+      const dist = new Float32Array(N);
+      for (let i = 0; i < N; i++) dist[i] = binaryMask[i] ? 0 : INF;
+      const maxDim = Math.max(W, H);
+      const f = new Float32Array(maxDim), d = new Float32Array(maxDim);
+      const v = new Int32Array(maxDim), z = new Float32Array(maxDim + 1);
+      for (let x = 0; x < W; x++) {
+        for (let y = 0; y < H; y++) f[y] = dist[y * W + x];
+        edt1D(f, H, d, v, z);
+        for (let y = 0; y < H; y++) dist[y * W + x] = d[y];
+      }
+      for (let y = 0; y < H; y++) {
+        const r = y * W;
+        for (let x = 0; x < W; x++) f[x] = dist[r + x];
+        edt1D(f, W, d, v, z);
+        for (let x = 0; x < W; x++) dist[r + x] = Math.sqrt(d[x]);
+      }
+      return dist;
+    }
+
+    // Automatically bridges every disconnected floating island to the anchored wall body
+    function autoBridgeWallMask(mask, W, H, lenMM, depthMM) {
+      const bridgeMask = new Uint8Array(W * H);
+      const footRows = Math.max(4, Math.round((BASE_FOOT / depthMM) * H));
+
+      // Solid mounting foot along z = 0..BASE_FOOT (row y = 0..footRows-1)
+      for (let y = 0; y < footRows; y++) {
+        const r = y * W;
+        for (let x = 0; x < W; x++) mask[r + x] = 1;
+      }
+
+      const qx = new Int32Array(W * H);
+      const qy = new Int32Array(W * H);
+      let bridgeCount = 0;
+      const bridgeHalfPx = Math.max(1.2, (0.8 / lenMM) * W); // ~1.6mm wide print-safe bridge
+
+      for (let iter = 0; iter < 24; iter++) {
+        const labels = new Int32Array(W * H);
+        let nextLabel = 1;
+        const comps = [];
+
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const idx = y * W + x;
+            if (mask[idx] === 0 || labels[idx] !== 0) continue;
+            const lbl = nextLabel++;
+            let head = 0, tail = 0;
+            qx[tail] = x; qy[tail] = y; tail++;
+            labels[idx] = lbl;
+            let touchesBase = false;
+            const pixels = [];
+
+            while (head < tail) {
+              const cx = qx[head], cy = qy[head]; head++;
+              if (cy === 0) touchesBase = true;
+              pixels.push(cy * W + cx);
+              if (cx + 1 < W && mask[cy * W + cx + 1] && !labels[cy * W + cx + 1]) { labels[cy * W + cx + 1] = lbl; qx[tail] = cx + 1; qy[tail] = cy; tail++; }
+              if (cx - 1 >= 0 && mask[cy * W + cx - 1] && !labels[cy * W + cx - 1]) { labels[cy * W + cx - 1] = lbl; qx[tail] = cx - 1; qy[tail] = cy; tail++; }
+              if (cy + 1 < H && mask[(cy + 1) * W + cx] && !labels[(cy + 1) * W + cx]) { labels[(cy + 1) * W + cx] = lbl; qx[tail] = cx; qy[tail] = cy + 1; tail++; }
+              if (cy - 1 >= 0 && mask[(cy - 1) * W + cx] && !labels[(cy - 1) * W + cx]) { labels[(cy - 1) * W + cx] = lbl; qx[tail] = cx; qy[tail] = cy - 1; tail++; }
+            }
+            comps.push({ lbl, touchesBase, pixels });
+          }
+        }
+
+        const anchoredMask = new Uint8Array(W * H);
+        const islands = [];
+        for (const c of comps) {
+          if (c.touchesBase) {
+            for (const p of c.pixels) anchoredMask[p] = 1;
+          } else if (c.pixels.length < 10) {
+            // Remove tiny unprintable dust specks
+            for (const p of c.pixels) mask[p] = 0;
+          } else {
+            islands.push(c);
+          }
+        }
+
+        if (islands.length === 0) break;
+
+        // Distance to anchored solid body
+        const distToAnchored = computeEDTWithNearest(anchoredMask, W, H);
+
+        // Pick closest island to connect first
+        let bestIsland = null, bestPx = -1, bestDist = INF;
+        for (const isl of islands) {
+          for (const p of isl.pixels) {
+            if (distToAnchored[p] < bestDist) {
+              bestDist = distToAnchored[p];
+              bestPx = p;
+              bestIsland = isl;
+            }
+          }
+        }
+        if (!bestIsland || bestPx < 0) break;
+
+        const ix = bestPx % W, iy = Math.floor(bestPx / W);
+        // Find exact nearest anchored pixel
+        let ax = ix, ay = 0, minD2 = INF;
+        const searchR = Math.ceil(bestDist) + 2;
+        const x0 = Math.max(0, ix - searchR), x1 = Math.min(W - 1, ix + searchR);
+        const y0 = Math.max(0, iy - searchR), y1 = Math.min(H - 1, iy + searchR);
+        for (let y = y0; y <= y1; y++) {
+          const r = y * W;
+          for (let x = x0; x <= x1; x++) {
+            if (anchoredMask[r + x]) {
+              const d2 = (x - ix) * (x - ix) + (y - iy) * (y - iy);
+              if (d2 < minD2) { minD2 = d2; ax = x; ay = y; }
+            }
+          }
+        }
+
+        // Rasterize clean structural bridge segment between (ix, iy) and (ax, ay)
+        const steps = Math.max(4, Math.ceil(Math.hypot(ax - ix, ay - iy) * 2));
+        const rPx = Math.ceil(bridgeHalfPx);
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const bx = Math.round(ix + (ax - ix) * t);
+          const by = Math.round(iy + (ay - iy) * t);
+          for (let dy = -rPx; dy <= rPx; dy++) {
+            for (let dx = -rPx; dx <= rPx; dx++) {
+              if (dx * dx + dy * dy <= bridgeHalfPx * bridgeHalfPx + 0.5) {
+                const nx = bx + dx, ny = by + dy;
+                if (nx >= 0 && nx < W && ny >= 0 && ny < H) {
+                  if (!mask[ny * W + nx]) bridgeMask[ny * W + nx] = 1;
+                  mask[ny * W + nx] = 1;
+                }
+              }
+            }
+          }
+        }
+        bridgeCount++;
+      }
+
+      return { bridgeMask, bridgeCount };
+    }
+
+    // =========================================================================
+    // 3. WATERTIGHT MARCHING SQUARES CONTOUR TRACER (2D Wall Mask -> THREE.Shape[])
+    // =========================================================================
+    function polygonArea(pts) {
+      let a = 0;
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        a += p.x * q.y - q.x * p.y;
+      }
+      return a * 0.5;
+    }
+
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+        if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function simplifyRDP(pts, eps) {
+      if (pts.length <= 4) return pts;
+      const eps2 = eps * eps;
+      function rdp(list, start, end, out) {
+        let maxD = 0, idx = start;
+        const a = list[start], b = list[end];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        for (let i = start + 1; i < end; i++) {
+          const p = list[i];
+          let t = len2 > 1e-9 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2 : 0;
+          t = Math.max(0, Math.min(1, t));
+          const px = a.x + t * dx, py = a.y + t * dy;
+          const d2 = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py);
+          if (d2 > maxD) { maxD = d2; idx = i; }
+        }
+        if (maxD > eps2 && idx > start && idx < end) {
+          rdp(list, start, idx, out);
+          rdp(list, idx, end, out);
+        } else {
+          out.push(a);
+        }
+      }
+      const res = [];
+      rdp(pts, 0, pts.length - 1, res);
+      res.push(pts[pts.length - 1]);
+      return res;
+    }
+
+    function traceWallMaskToShapes(mask, W, H, lenMM, depthMM) {
+      // Pad by 2 empty cells on all 4 sides so every contour is 100% closed and manifold!
+      const PW = W + 4, PH = H + 4;
+      const field = new Float32Array(PW * PH);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          field[(y + 2) * PW + (x + 2)] = mask[y * W + x] ? 1.0 : 0.0;
+        }
+      }
+
+      const iso = 0.5;
+      const nextEdge = new Map();
+      const edgePt = new Map();
+
+      function addSeg(k1, p1, k2, p2) {
+        nextEdge.set(k1, k2);
+        if (!edgePt.has(k1)) edgePt.set(k1, p1);
+        if (!edgePt.has(k2)) edgePt.set(k2, p2);
+      }
+
+      for (let y = 0; y < PH - 1; y++) {
+        const r0 = y * PW, r1 = (y + 1) * PW;
+        for (let x = 0; x < PW - 1; x++) {
+          const v0 = field[r0 + x], v1 = field[r0 + x + 1];
+          const v2 = field[r1 + x + 1], v3 = field[r1 + x];
+          const m = (v0 >= iso ? 8 : 0) | (v1 >= iso ? 4 : 0) | (v2 >= iso ? 2 : 0) | (v3 >= iso ? 1 : 0);
+          if (m === 0 || m === 15) continue;
+
+          const kT = `H_${x}_${y}`, kB = `H_${x}_${y + 1}`;
+          const kL = `V_${x}_${y}`, kR = `V_${x + 1}_${y}`;
+          const pT = () => ({ x: x + 0.5, y });
+          const pB = () => ({ x: x + 0.5, y: y + 1 });
+          const pL = () => ({ x, y: y + 0.5 });
+          const pR = () => ({ x: x + 1, y: y + 0.5 });
+
+          switch (m) {
+            case 1:  addSeg(kB, pB(), kL, pL()); break;
+            case 2:  addSeg(kR, pR(), kB, pB()); break;
+            case 3:  addSeg(kR, pR(), kL, pL()); break;
+            case 4:  addSeg(kT, pT(), kR, pR()); break;
+            case 5:  addSeg(kT, pT(), kR, pR()); addSeg(kB, pB(), kL, pL()); break;
+            case 6:  addSeg(kT, pT(), kB, pB()); break;
+            case 7:  addSeg(kT, pT(), kL, pL()); break;
+            case 8:  addSeg(kL, pL(), kT, pT()); break;
+            case 9:  addSeg(kB, pB(), kT, pT()); break;
+            case 10: addSeg(kL, pL(), kT, pT()); addSeg(kR, pR(), kB, pB()); break;
+            case 11: addSeg(kR, pR(), kT, pT()); break;
+            case 12: addSeg(kL, pL(), kR, pR()); break;
+            case 13: addSeg(kB, pB(), kR, pR()); break;
+            case 14: addSeg(kL, pL(), kB, pB()); break;
+          }
+        }
+      }
+
+      const visited = new Set();
+      const loops = [];
+      for (const startKey of nextEdge.keys()) {
+        if (visited.has(startKey)) continue;
+        const raw = [];
+        let cur = startKey, guard = 0;
+        while (cur && !visited.has(cur) && guard < 200000) {
+          visited.add(cur);
+          const pt = edgePt.get(cur);
+          if (pt) {
+            // Map padded grid coords back to wall local mm: X in [-lenMM/2, +lenMM/2], Y in [0, depthMM]
+            const uMM = ((pt.x - 2) / (W - 1) - 0.5) * lenMM;
+            const zMM = Math.max(0, Math.min(depthMM, ((pt.y - 2) / (H - 1)) * depthMM));
+            raw.push({ x: uMM, y: zMM });
+          }
+          cur = nextEdge.get(cur);
+          guard++;
+        }
+        if (raw.length >= 6) {
+          const pts = simplifyRDP(raw, 0.32);
+          if (pts.length >= 3) {
+            const area = polygonArea(pts);
+            if (Math.abs(area) >= 1.2) loops.push({ pts, area, absArea: Math.abs(area) });
+          }
+        }
+      }
+
+      const infos = loops.map((l, idx) => {
+        let depth = 0, parentIdx = -1, parentArea = Infinity;
+        const pt = l.pts[0];
+        for (let j = 0; j < loops.length; j++) {
+          if (j === idx || loops[j].absArea <= l.absArea) continue;
+          if (pointInPoly(pt, loops[j].pts)) {
+            depth++;
+            if (loops[j].absArea < parentArea) { parentArea = loops[j].absArea; parentIdx = j; }
+          }
+        }
+        return { ...l, depth, parentIdx };
+      });
+
+      const shapeMap = new Map();
+      const shapes = [];
+      infos.forEach((info, idx) => {
+        if (info.depth % 2 === 0) {
+          const pts = info.area < 0 ? [...info.pts].reverse() : info.pts;
+          const s = new THREE.Shape();
+          s.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) s.lineTo(pts[i].x, pts[i].y);
+          s.closePath();
+          shapeMap.set(idx, s);
+          shapes.push(s);
+        }
+      });
+
+      infos.forEach((info) => {
+        if (info.depth % 2 === 1 && shapeMap.has(info.parentIdx)) {
+          const pts = info.area > 0 ? [...info.pts].reverse() : info.pts;
+          const hole = new THREE.Path();
+          hole.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) hole.lineTo(pts[i].x, pts[i].y);
+          hole.closePath();
+          shapeMap.get(info.parentIdx).holes.push(hole);
+        }
+      });
+
+      return shapes;
+    }
+
+    // =========================================================================
+    // 4. CORE SHADOW LAMP PROJECTIVE SOLVER (Exact LED-to-Wall Ray Math!)
+    // =========================================================================
+    function buildArtworkWallSampler(artSource, p) {
+      // Render uploaded/preset silhouette onto a virtual room wall (WALL_SPAN_MM x WALL_SPAN_MM)
+      const S = 520;
+      const c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = p.invertArt ? '#000000' : '#ffffff';
+      ctx.fillRect(0, 0, S, S);
+
+      const targetHmm = p.shadowHeightCm * 10;
+      const srcAsp = artSource.width / Math.max(1, artSource.height);
+      const drawHpx = (targetHmm / WALL_SPAN_MM) * S;
+      const drawWpx = drawHpx * srcAsp;
+      const cx = S / 2 + (p.offsetXcm * 10 / WALL_SPAN_MM) * S;
+      const cy = S / 2 - (p.offsetYcm * 10 / WALL_SPAN_MM) * S;
+
+      ctx.drawImage(artSource, cx - drawWpx / 2, cy - drawHpx / 2, drawWpx, drawHpx);
+      const data = ctx.getImageData(0, 0, S, S).data;
+      const thresh = p.artThreshold;
+      const inv = p.invertArt;
+
+      return {
+        S,
+        isShadowAtWallMM(X, Y) {
+          const px = Math.round(((X / WALL_SPAN_MM) + 0.5) * S);
+          const py = Math.round((0.5 - (Y / WALL_SPAN_MM)) * S);
+          if (px < 0 || px >= S || py < 0 || py >= S) return false;
+          const idx = (py * S + px) * 4;
+          const a = data[idx + 3];
+          if (a < 64) return false;
+          const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+          return inv ? (lum > thresh) : (lum < thresh);
+        }
+      };
+    }
+
+    function solveShadowLamp(artSource, p) {
+      const sampler = buildArtworkWallSampler(artSource, p);
+      const depthMM = p.wallDepth;
+
+      // Project room-wall silhouette backward toward LED (0, 0, LED_Z) onto each of the 4 lamp walls!
+      const wallDefs = [
+        { key: 'top',    label: 'TOP WALL (120 mm)',    lenMM: BOX_W, mapToRoom: (u, s) => [u * s,  HALF_H * s] },
+        { key: 'bottom', label: 'BOTTOM WALL (120 mm)', lenMM: BOX_W, mapToRoom: (u, s) => [u * s, -HALF_H * s] },
+        { key: 'left',   label: 'LEFT WALL (150 mm)',   lenMM: BOX_H, mapToRoom: (u, s) => [-HALF_W * s, u * s] },
+        { key: 'right',  label: 'RIGHT WALL (150 mm)',  lenMM: BOX_H, mapToRoom: (u, s) => [ HALF_W * s, u * s] }
+      ];
+
+      const walls = {};
+      let totalBridges = 0;
+
+      for (const wd of wallDefs) {
+        const gw = WALL_U_RES;
+        const gh = WALL_Z_RES;
+        const mask = new Uint8Array(gw * gh);
+
+        for (let iz = 0; iz < gh; iz++) {
+          const z = (iz / (gh - 1)) * depthMM;
+          const mag = LED_Z / (LED_Z - z);
+          const rowOff = iz * gw;
+          for (let iu = 0; iu < gw; iu++) {
+            const u = (iu / (gw - 1) - 0.5) * wd.lenMM;
+            const [X, Y] = wd.mapToRoom(u, mag);
+            if (sampler.isShadowAtWallMM(X, Y)) {
+              mask[rowOff + iu] = 1;
+            }
+          }
+        }
+
+        const { bridgeMask, bridgeCount } = autoBridgeWallMask(mask, gw, gh, wd.lenMM, depthMM);
+        totalBridges += bridgeCount;
+        const shapes = traceWallMaskToShapes(mask, gw, gh, wd.lenMM, depthMM);
+
+        walls[wd.key] = {
+          key: wd.key,
+          label: wd.label,
+          lenMM: wd.lenMM,
+          depthMM,
+          gridW: gw,
+          gridH: gh,
+          mask,
+          bridgeMask,
+          bridgeCount,
+          shapes
+        };
+      }
+
+      // Forward Ray-Trace from LED through the 4 ACTUAL bridged walls + Box -> Room Wall!
+      // Produces both the realistic 3D Room Wall glow texture & the exact Accuracy Diff canvas!
+      const RT = 560;
+      const glowCanvas = document.createElement('canvas');
+      glowCanvas.width = RT; glowCanvas.height = RT;
+      const gCtx = glowCanvas.getContext('2d');
+      const gImg = gCtx.createImageData(RT, RT);
+      const gd = gImg.data;
+
+      const diffCanvas = document.getElementById('shadowCanvas');
+      const dCtx = diffCanvas.getContext('2d');
+      const diffImg = dCtx.createImageData(RT, RT);
+      const dd = diffImg.data;
+
+      const ledCol = new THREE.Color(ledHex);
+      const lr = Math.round(ledCol.r * 255);
+      const lg = Math.round(ledCol.g * 255);
+      const lb = Math.round(ledCol.b * 255);
+      const ledOn = p.ledPower;
+
+      let artShadowPixels = 0;
+      let matchedPixels = 0;
+      let unionPixels = 0;
+
+      const boxShadowHalfW = HALF_W * (LED_Z / (LED_Z - BOX_D));
+      const boxShadowHalfH = HALF_H * (LED_Z / (LED_Z - BOX_D));
+
+      for (let py = 0; py < RT; py++) {
+        const Y = (0.5 - py / (RT - 1)) * WALL_SPAN_MM;
+        const rowOff = py * RT;
+        for (let px = 0; px < RT; px++) {
+          const X = (px / (RT - 1) - 0.5) * WALL_SPAN_MM;
+
+          const wantShadow = sampler.isShadowAtWallMM(X, Y);
+          let hitSolid = false;
+          let hitBridge = false;
+
+          // 1. Central Lamp Box Shadow
+          if (Math.abs(X) <= boxShadowHalfW && Math.abs(Y) <= boxShadowHalfH) {
+            hitSolid = true;
+          } else {
+            // 2. Ray intersection with the 4 vertical walls from LED (0, 0, LED_Z)
+            const tx = Math.abs(X) > 1e-4 ? HALF_W / Math.abs(X) : 999;
+            const ty = Math.abs(Y) > 1e-4 ? HALF_H / Math.abs(Y) : 999;
+            const t = Math.min(tx, ty);
+            const zHit = LED_Z * (1 - t);
+
+            if (zHit >= 0 && zHit <= depthMM) {
+              let wallObj, uHit;
+              if (tx <= ty) {
+                wallObj = X > 0 ? walls.right : walls.left;
+                uHit = t * Y;
+              } else {
+                wallObj = Y > 0 ? walls.top : walls.bottom;
+                uHit = t * X;
+              }
+              const iu = Math.round((uHit / wallObj.lenMM + 0.5) * (wallObj.gridW - 1));
+              const iz = Math.round((zHit / depthMM) * (wallObj.gridH - 1));
+              if (iu >= 0 && iu < wallObj.gridW && iz >= 0 && iz < wallObj.gridH) {
+                const wIdx = iz * wallObj.gridW + iu;
+                if (wallObj.mask[wIdx]) {
+                  hitSolid = true;
+                  if (wallObj.bridgeMask[wIdx]) hitBridge = true;
+                }
+              }
+            }
+          }
+
+          if (wantShadow) artShadowPixels++;
+          if (wantShadow && hitSolid) matchedPixels++;
+          if (wantShadow || hitSolid) unionPixels++;
+
+          // Realistic inverse-square + cosine room wall illumination
+          const dist2 = X * X + Y * Y + LED_Z * LED_Z;
+          const cosTheta = LED_Z / Math.sqrt(dist2);
+          const falloff = Math.min(1.0, Math.pow(cosTheta, 1.35) * 1.45);
+          const idx = (rowOff + px) * 4;
+
+          if (!ledOn) {
+            // Daylight matte plaster wall
+            gd[idx] = 44; gd[idx + 1] = 46; gd[idx + 2] = 42; gd[idx + 3] = 255;
+          } else if (hitSolid) {
+            // Deep atmospheric shadow on warm wall
+            gd[idx] = Math.round(14 + lr * 0.05 * falloff);
+            gd[idx + 1] = Math.round(14 + lg * 0.05 * falloff);
+            gd[idx + 2] = Math.round(16 + lb * 0.05 * falloff);
+            gd[idx + 3] = 255;
+          } else {
+            // Bright warm LED glow spilling across wall
+            gd[idx] = Math.min(255, Math.round(22 + lr * 0.96 * falloff));
+            gd[idx + 1] = Math.min(255, Math.round(21 + lg * 0.96 * falloff));
+            gd[idx + 2] = Math.min(255, Math.round(20 + lb * 0.96 * falloff));
+            gd[idx + 3] = 255;
+          }
+
+          // Wall Shadow Accuracy Diff Image
+          if (wantShadow && hitSolid) {
+            dd[idx] = 18; dd[idx + 1] = 20; dd[idx + 2] = 18; dd[idx + 3] = 255; // Exact shadow match
+          } else if (wantShadow && !hitSolid) {
+            dd[idx] = 239; dd[idx + 1] = 68; dd[idx + 2] = 68; dd[idx + 3] = 255; // RED = missed / outside reach
+          } else if (!wantShadow && hitBridge) {
+            dd[idx] = 217; dd[idx + 1] = 119; dd[idx + 2] = 6; dd[idx + 3] = 255; // AMBER = structural bridge shadow
+          } else if (!wantShadow && hitSolid) {
+            dd[idx] = 74; dd[idx + 1] = 84; dd[idx + 2] = 72; dd[idx + 3] = 255; // Center box / base rail shadow
+          } else {
+            dd[idx] = Math.min(255, Math.round(40 + lr * 0.85 * falloff));
+            dd[idx + 1] = Math.min(255, Math.round(38 + lg * 0.85 * falloff));
+            dd[idx + 2] = Math.min(255, Math.round(35 + lb * 0.85 * falloff));
+            dd[idx + 3] = 255;
+          }
+        }
+      }
+
+      gCtx.putImageData(gImg, 0, 0);
+
+      // Soften slightly if 8mm LED is selected (physical penumbra!)
+      const finalGlowCanvas = document.createElement('canvas');
+      finalGlowCanvas.width = RT; finalGlowCanvas.height = RT;
+      const fgCtx = finalGlowCanvas.getContext('2d');
+      fgCtx.filter = p.ledSize === '8mm' ? 'blur(3.2px)' : 'blur(1.1px)';
+      fgCtx.drawImage(glowCanvas, 0, 0);
+
+      // Draw Accuracy Diff Canvas (scaled cleanly to 840x840 with Reach Frame & Lamp Box outline!)
+      const tmpDiff = document.createElement('canvas');
+      tmpDiff.width = RT; tmpDiff.height = RT;
+      tmpDiff.getContext('2d').putImageData(diffImg, 0, 0);
+      dCtx.clearRect(0, 0, diffCanvas.width, diffCanvas.height);
+      dCtx.drawImage(tmpDiff, 0, 0, diffCanvas.width, diffCanvas.height);
+
+      // Draw Max Reach Boundary dashed box & Lamp Box center indicator
+      const maxMag = LED_Z / (LED_Z - depthMM);
+      const reachWpx = ((BOX_W * maxMag) / WALL_SPAN_MM) * diffCanvas.width;
+      const reachHpx = ((BOX_H * maxMag) / WALL_SPAN_MM) * diffCanvas.height;
+      dCtx.save();
+      dCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      dCtx.setLineDash([8, 6]);
+      dCtx.lineWidth = 2;
+      dCtx.strokeRect((diffCanvas.width - reachWpx) / 2, (diffCanvas.height - reachHpx) / 2, reachWpx, reachHpx);
+
+      const boxWpx = (BOX_W / WALL_SPAN_MM) * diffCanvas.width;
+      const boxHpx = (BOX_H / WALL_SPAN_MM) * diffCanvas.height;
+      dCtx.setLineDash([]);
+      dCtx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+      dCtx.lineWidth = 2.5;
+      dCtx.strokeRect((diffCanvas.width - boxWpx) / 2, (diffCanvas.height - boxHpx) / 2, boxWpx, boxHpx);
+      dCtx.restore();
+
+      // Render 4 Wall Pieces Inspection Canvas
+      drawWallsFlatCanvas(walls);
+
+      const matchPct = artShadowPixels > 0 ? Math.min(99.9, (matchedPixels / artShadowPixels) * 100) : 0;
+      const maxReachCm = Math.round((BOX_H * maxMag) / 10);
+
+      return {
+        walls,
+        glowCanvas: finalGlowCanvas,
+        matchPct,
+        totalBridges,
+        maxReachCm
+      };
+    }
+
+    function drawWallsFlatCanvas(walls) {
+      const c = document.getElementById('wallsCanvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#171b16';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const cells = [
+        { obj: walls.top,    x: 40,  y: 36,  w: 420, h: 280 },
+        { obj: walls.bottom, x: 500, y: 36,  w: 420, h: 280 },
+        { obj: walls.left,   x: 40,  y: 360, w: 420, h: 280 },
+        { obj: walls.right,  x: 500, y: 360, w: 420, h: 280 }
+      ];
+
+      cells.forEach(({ obj, x, y, w, h }) => {
+        ctx.fillStyle = '#222820';
+        ctx.strokeStyle = '#3c4838';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e5dccb';
+        ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${obj.label}  •  ${obj.lenMM} × ${obj.depthMM} mm  •  ${obj.bridgeCount} bridge(s)`, x + 16, y + 28);
+
+        // Draw rasterized wall mask cleanly centered inside cell
+        const pad = 22;
+        const availW = w - pad * 2;
+        const availH = h - 56;
+        const scale = Math.min(availW / obj.lenMM, availH / obj.depthMM);
+        const drawW = obj.lenMM * scale;
+        const drawH = obj.depthMM * scale;
+        const ox = x + (w - drawW) / 2;
+        const oy = y + 44 + (availH - drawH) / 2;
+
+        const tmp = document.createElement('canvas');
+        tmp.width = obj.gridW; tmp.height = obj.gridH;
+        const tCtx = tmp.getContext('2d');
+        const img = tCtx.createImageData(obj.gridW, obj.gridH);
+        const d = img.data;
+        for (let iz = 0; iz < obj.gridH; iz++) {
+          const drawRow = obj.gridH - 1 - iz; // Base foot at bottom!
+          for (let iu = 0; iu < obj.gridW; iu++) {
+            const mIdx = iz * obj.gridW + iu;
+            const pIdx = (drawRow * obj.gridW + iu) * 4;
+            if (obj.bridgeMask[mIdx]) {
+              d[pIdx] = 217; d[pIdx + 1] = 119; d[pIdx + 2] = 6; d[pIdx + 3] = 255; // Terracotta/Amber bridge
+            } else if (obj.mask[mIdx]) {
+              d[pIdx] = 240; d[pIdx + 1] = 235; d[pIdx + 2] = 224; d[pIdx + 3] = 255; // Solid wall plastic
+            } else {
+              d[pIdx] = 26; d[pIdx + 1] = 31; d[pIdx + 2] = 24; d[pIdx + 3] = 255; // Light cutout
+            }
+          }
+        }
+        tCtx.putImageData(img, 0, 0);
+        ctx.drawImage(tmp, ox, oy, drawW, drawH);
+      });
+    }
+
+    // =========================================================================
+    // 5. THREE.JS 3D ROOM & PRINTABLE LAMP BUILDER
+    // =========================================================================
+    const vp3D = document.getElementById('viewport3D');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x111410);
+
+    const camera = new THREE.PerspectiveCamera(42, vp3D.clientWidth / Math.max(1, vp3D.clientHeight), 1, 3000);
+    camera.position.set(170, 85, 760);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp3D.clientWidth, vp3D.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    vp3D.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 0, 20);
+    controls.minDistance = 180;
+    controls.maxDistance = 1350;
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0xf6f0e4, 0.42));
+    const roomKey = new THREE.DirectionalLight(0xfff8ec, 0.55);
+    roomKey.position.set(220, 320, 420);
+    scene.add(roomKey);
+
+    roomPointLight = new THREE.PointLight(0xffae42, 1.8, 900, 1.5);
+    roomPointLight.position.set(0, 0, LED_Z);
+    scene.add(roomPointLight);
+
+    // Subtle wooden baseboard shelf below room wall for home scale
+    const shelf = new THREE.Mesh(
+      new THREE.BoxGeometry(1020, 18, 120),
+      new THREE.MeshStandardMaterial({ color: 0x3b2c20, roughness: 0.85 })
+    );
+    shelf.position.set(0, -WALL_SPAN_MM / 2 - 9, 55);
+    scene.add(shelf);
+
+    // Helper: Build Printable Housing Box Mesh (with Keyhole Slot & 4 Perimeter Wall Grooves)
+    function createRoundedRect(w, h, r, cx = 0, cy = 0) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+
+    function createRoundedRectHole(w, h, r, cx = 0, cy = 0) {
+      const p = new THREE.Path();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      p.moveTo(x + rad, y);
+      p.quadraticCurveTo(x, y, x, y + rad);
+      p.lineTo(x, y + h - rad);
+      p.quadraticCurveTo(x, y + h, x + rad, y + h);
+      p.lineTo(x + w - rad, y + h);
+      p.quadraticCurveTo(x + w, y + h, x + w, y + h - rad);
+      p.lineTo(x + w, y + rad);
+      p.quadraticCurveTo(x + w, y, x + w - rad, y);
+      p.closePath();
+      return p;
+    }
+
+    function buildLampBoxGroup(mat) {
+      const g = new THREE.Group();
+      // Back plate (Z = 0..3mm) with Keyhole Wall-Hanger Slot
+      const backPlate = createRoundedRect(BOX_W, BOX_H, 4.0);
+      const keyhole = new THREE.Path();
+      keyhole.absarc(0, HALF_H - 24, 5.2, 0, Math.PI * 2, true);
+      backPlate.holes.push(keyhole);
+      const keySlot = createRoundedRectHole(5.4, 12, 2.5, 0, HALF_H - 16);
+      backPlate.holes.push(keySlot);
+
+      g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(backPlate, { depth: 3.0, bevelEnabled: false, curveSegments: 20 }), mat));
+
+      // Hollow Electronics Box Walls (Z = 3..BOX_D) with inner cavity for 18650 / AA & switch
+      const shell = createRoundedRect(BOX_W - WALL_THICK * 2 - 0.6, BOX_H - WALL_THICK * 2 - 0.6, 3.0);
+      shell.holes.push(createRoundedRectHole(BOX_W - 14, BOX_H - 14, 2.5));
+      const shellMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shell, { depth: BOX_D - 2.8, bevelEnabled: false }), mat);
+      shellMesh.position.z = 2.8;
+      g.add(shellMesh);
+
+      return g;
+    }
+
+    function buildVectorTextGroup(font, str, targetH, maxW, depth, mat) {
+      if (!font || !str) return null;
+      const sample = font.getPath('H', 0, 0, 100);
+      const sbb = sample.getBoundingBox();
+      let fontSize = (targetH / Math.max(28, sbb.y2 - sbb.y1)) * 100;
+      const tbb = font.getPath(str, 0, 0, fontSize).getBoundingBox();
+      const rawW = Math.max(1, tbb.x2 - tbb.x1);
+      if (rawW > maxW) fontSize *= (maxW / rawW);
+
+      const g = new THREE.Group();
+      const glyphs = font.stringToGlyphs(str);
+      let cursorX = 0;
+
+      for (let i = 0; i < glyphs.length; i++) {
+        const gl = glyphs[i];
+        if (i > 0) cursorX += (font.getKerningValue(glyphs[i - 1], gl) / font.unitsPerEm) * fontSize;
+        const otPath = gl.getPath(cursorX, 0, fontSize);
+        const contours = [];
+        let cur = null;
+        for (const cmd of otPath.commands) {
+          if (cmd.type === 'M') { if (cur && cur.curves.length) contours.push(cur); cur = new THREE.Path(); cur.moveTo(cmd.x, -cmd.y); }
+          else if (!cur) continue;
+          else if (cmd.type === 'L') cur.lineTo(cmd.x, -cmd.y);
+          else if (cmd.type === 'Q') cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+          else if (cmd.type === 'C') cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+          else if (cmd.type === 'Z') { cur.closePath(); if (cur.curves.length) contours.push(cur); cur = null; }
+        }
+        if (cur && cur.curves.length) { cur.closePath(); contours.push(cur); }
+
+        const sampled = contours.map((p) => {
+          const pts = p.getSpacedPoints(Math.min(48, Math.max(16, p.curves.length * 6)));
+          return { p, pts, absArea: Math.abs(polygonArea(pts)) };
+        }).filter((c) => c.absArea > 0.04);
+
+        const shapeMap = new Map();
+        sampled.forEach((c, idx) => {
+          let depthCnt = 0, parentIdx = -1, parentArea = Infinity;
+          for (let j = 0; j < sampled.length; j++) {
+            if (j === idx || sampled[j].absArea <= c.absArea) continue;
+            if (pointInPoly(c.pts[0], sampled[j].pts)) {
+              depthCnt++;
+              if (sampled[j].absArea < parentArea) { parentArea = sampled[j].absArea; parentIdx = j; }
+            }
+          }
+          c.depthCnt = depthCnt; c.parentIdx = parentIdx;
+          if (depthCnt % 2 === 0) {
+            const sh = new THREE.Shape();
+            sh.curves = c.p.curves.slice();
+            sh.currentPoint.copy(c.p.currentPoint);
+            shapeMap.set(idx, sh);
+          }
+        });
+        sampled.forEach((c) => {
+          if (c.depthCnt % 2 === 1 && shapeMap.has(c.parentIdx)) shapeMap.get(c.parentIdx).holes.push(c.p);
+        });
+        shapeMap.forEach((sh) => {
+          g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 14 }), mat));
+        });
+        cursorX += ((gl.advanceWidth || 0) / font.unitsPerEm) * fontSize;
+      }
+
+      const box = new THREE.Box3().setFromObject(g);
+      if (box.isEmpty()) return null;
+      const ctr = new THREE.Vector3();
+      box.getCenter(ctr);
+      g.children.forEach((m) => { m.position.x -= ctr.x; m.position.y -= ctr.y; });
+      return g;
+    }
+
+    function buildFrontCoverAndLedStandGroup(p, font, blackMat, whiteMat) {
+      const g = new THREE.Group();
+      // Front plaque plate (sits at Z = BOX_D)
+      const coverShape = createRoundedRect(BOX_W - 5, BOX_H - 5, 3.0);
+      // Center wire pass-through hole for LED stalk
+      const wireHole = new THREE.Path();
+      wireHole.absarc(0, 0, 2.6, 0, Math.PI * 2, true);
+      coverShape.holes.push(wireHole);
+      g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(coverShape, { depth: 2.2, bevelEnabled: false }), blackMat));
+
+      // Raised border trim + Optional Two-Color Front Plaque Text
+      const rim = createRoundedRect(BOX_W - 10, BOX_H - 10, 2.5);
+      rim.holes.push(createRoundedRectHole(BOX_W - 15, BOX_H - 15, 2.0));
+      const rimM = new THREE.Mesh(new THREE.ExtrudeGeometry(rim, { depth: 1.2, bevelEnabled: false }), whiteMat);
+      rimM.position.z = 2.0;
+      g.add(rimM);
+
+      if (p.plaqueText && font) {
+        const tg = buildVectorTextGroup(font, p.plaqueText, 12, BOX_W - 24, 1.4, whiteMat);
+        if (tg) {
+          tg.position.set(0, -HALF_H + 24, 2.0);
+          g.add(tg);
+        }
+      }
+
+      // Tapered Center LED Stand Stalk (holds 5mm or 8mm LED cleanly at Z = LED_Z!)
+      const stalkLen = LED_Z - BOX_D - 5;
+      const ledR = p.ledSize === '8mm' ? 4.2 : 2.7;
+      const stalk = new THREE.Mesh(
+        new THREE.CylinderGeometry(ledR + 1.4, 7.5, stalkLen, 24),
+        blackMat
+      );
+      stalk.rotation.x = Math.PI / 2;
+      stalk.position.z = 2.0 + stalkLen / 2;
+      g.add(stalk);
+
+      return g;
+    }
+
+    function extrudeWallShapes(shapes, mat) {
+      const g = new THREE.Group();
+      shapes.forEach((sh) => {
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: WALL_THICK, bevelEnabled: false, curveSegments: 8 });
+        g.add(new THREE.Mesh(geo, mat));
+      });
+      return g;
+    }
+
+    function build3DScene(res, p, font) {
+      // Update room wall shadow texture
+      if (shadowTexture) shadowTexture.dispose();
+      shadowTexture = new THREE.Texture(res.glowCanvas);
+      shadowTexture.colorSpace = THREE.SRGBColorSpace;
+      shadowTexture.needsUpdate = true;
+
+      if (!wallPlaneMesh) {
+        wallPlaneMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(WALL_SPAN_MM, WALL_SPAN_MM),
+          new THREE.MeshBasicMaterial({ map: shadowTexture })
+        );
+        wallPlaneMesh.position.z = -0.5;
+        scene.add(wallPlaneMesh);
+      } else {
+        wallPlaneMesh.material.map = shadowTexture;
+        wallPlaneMesh.material.needsUpdate = true;
+      }
+
+      roomPointLight.color.set(ledHex);
+      roomPointLight.intensity = p.ledPower ? 1.8 : 0.0;
+
+      // Clear previous 3D lamp
+      if (lamp3DGroup) {
+        scene.remove(lamp3DGroup);
+        lamp3DGroup.traverse((c) => { if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); } });
+      }
+
+      lamp3DGroup = new THREE.Group();
+      const blackPla = new THREE.MeshStandardMaterial({ color: 0x1e211e, roughness: 0.55, metalness: 0.08 });
+      const whitePla = new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.42, metalness: 0.04 });
+
+      // 1. Housing Box
+      lamp3DGroup.add(buildLampBoxGroup(blackPla));
+
+      // 2. Front Cover Plaque + Center LED Stalk
+      const frontAndStand = buildFrontCoverAndLedStandGroup(p, font, blackPla, whitePla);
+      frontAndStand.position.z = BOX_D;
+      lamp3DGroup.add(frontAndStand);
+
+      // 3. Glowing LED Bulb at exact focal point (0, 0, LED_Z)
+      const bulbR = p.ledSize === '8mm' ? 4.2 : 2.8;
+      ledBulbMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(bulbR, 20, 16),
+        new THREE.MeshBasicMaterial({ color: p.ledPower ? ledHex : 0x555555 })
+      );
+      ledBulbMesh.position.set(0, 0, LED_Z);
+      lamp3DGroup.add(ledBulbMesh);
+
+      // 4. Mount All 4 Extruded Shadow Walls on the 4 Sides of the Lamp Box!
+      // Wall local coords: X = u in [-len/2, +len/2], Y = z in [0, wallDepth], Z = thickness [0, WALL_THICK]
+      const wTop = extrudeWallShapes(res.walls.top.shapes, blackPla);
+      wTop.rotation.x = Math.PI / 2;
+      wTop.position.set(0, HALF_H, 0);
+      lamp3DGroup.add(wTop);
+
+      const wBot = extrudeWallShapes(res.walls.bottom.shapes, blackPla);
+      wBot.rotation.x = Math.PI / 2;
+      wBot.position.set(0, -HALF_H + WALL_THICK, 0);
+      lamp3DGroup.add(wBot);
+
+      const wLeft = extrudeWallShapes(res.walls.left.shapes, blackPla);
+      wLeft.rotation.x = Math.PI / 2;
+      wLeft.rotation.y = Math.PI / 2;
+      wLeft.position.set(-HALF_W, 0, 0);
+      lamp3DGroup.add(wLeft);
+
+      const wRight = extrudeWallShapes(res.walls.right.shapes, blackPla);
+      wRight.rotation.x = Math.PI / 2;
+      wRight.rotation.y = Math.PI / 2;
+      wRight.position.set(HALF_W - WALL_THICK, 0, 0);
+      lamp3DGroup.add(wRight);
+
+      scene.add(lamp3DGroup);
+    }
+
+    function getParams() {
+      return {
+        preset: currentPreset,
+        shadowHeightCm: parseFloat(document.getElementById('shadowHeight').value),
+        offsetXcm: parseFloat(document.getElementById('offsetX').value),
+        offsetYcm: parseFloat(document.getElementById('offsetY').value),
+        artThreshold: parseInt(document.getElementById('artThreshold').value, 10),
+        invertArt: document.getElementById('invertArt').checked,
+        batteryType: document.getElementById('batteryType').value,
+        ledSize: document.getElementById('ledSize').value,
+        plaqueText: document.getElementById('plaqueText').value.trim(),
+        wallDepth: parseFloat(document.getElementById('wallDepth').value),
+        ledPower: document.getElementById('ledPower').checked
+      };
+    }
+
+    function updateUI() {
+      document.querySelectorAll('.preset-card').forEach((b) => {
+        b.classList.toggle('active', !uploadedImg && b.dataset.preset === currentPreset);
+      });
+      document.querySelectorAll('.led-dot-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hex.toLowerCase() === ledHex.toLowerCase());
+      });
+      document.getElementById('shVal').textContent = document.getElementById('shadowHeight').value + ' cm';
+      document.getElementById('oxVal').textContent = document.getElementById('offsetX').value + ' cm';
+      document.getElementById('oyVal').textContent = document.getElementById('offsetY').value + ' cm';
+      document.getElementById('thVal').textContent = document.getElementById('artThreshold').value;
+      document.getElementById('wdVal').textContent = document.getElementById('wallDepth').value;
+    }
+
+    async function regenerate() {
+      updateUI();
+      const p = getParams();
+      const artSource = uploadedImg || createPresetArtworkCanvas(currentPreset);
+      const font = p.plaqueText ? await ensureFont() : null;
+
+      const res = solveShadowLamp(artSource, p);
+      lastWallsData = res.walls;
+      build3DScene(res, p, font);
+
+      const matchEl = document.getElementById('metricMatch');
+      matchEl.textContent = `${res.matchPct.toFixed(0)}%`;
+      matchEl.className = res.matchPct >= 88 ? 'good' : 'warn';
+
+      document.getElementById('metricReach').textContent = `${p.shadowHeightCm} cm`;
+      document.getElementById('metricBridges').textContent = String(res.totalBridges);
+
+      document.getElementById('dimsBadge').textContent =
+        `15 × 12 × ${(LED_Z / 10).toFixed(1)} cm Lamp → ${p.shadowHeightCm} cm Shadow (Max Reach ${res.maxReachCm} cm)`;
+
+      document.getElementById('adminSpec').innerHTML =
+        `<strong>Shadow Match:</strong> ${res.matchPct.toFixed(1)}% • <strong>Auto-Bridges:</strong> ${res.totalBridges}<br>` +
+        `<strong>Print Setup:</strong> 4 walls (${p.wallDepth}mm deep, ${WALL_THICK}mm thick) flat in <strong>Black PLA, 100% infill</strong> • LED focal Z = ${LED_Z} mm (${p.ledSize}, ${p.batteryType.toUpperCase()}).`;
+    }
+
+    function scheduleRegenerate() {
+      updateUI();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 130);
+    }
+
+    // View Switcher (3D Room | Wall Shadow | 4 Wall Pieces)
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === currentView));
+        document.getElementById('viewport3D').classList.toggle('hidden', currentView !== '3d');
+        document.getElementById('shadowCanvasWrap').classList.toggle('hidden', currentView !== 'shadow');
+        document.getElementById('wallsCanvasWrap').classList.toggle('hidden', currentView !== 'walls');
+        document.getElementById('diffLegend').classList.toggle('hidden', currentView !== 'shadow');
+      });
+    });
+
+    // Presets & File Upload
+    document.querySelectorAll('.preset-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uploadedImg = null;
+        currentPreset = btn.dataset.preset;
+        uploadedFileName = 'Preset: ' + PRESET_NAMES[currentPreset];
+        document.getElementById('artInput').value = '';
+        regenerate();
+      });
+    });
+
+    document.getElementById('artInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedFileName = file.name;
+      const img = new Image();
+      img.onload = () => {
+        uploadedImg = img;
+        // Automatically fit uploaded silhouette to optimal lamp reach
+        const wd = parseFloat(document.getElementById('wallDepth').value);
+        const maxHcm = Math.floor((BOX_H * (LED_Z / (LED_Z - wd))) / 10 * 0.88);
+        document.getElementById('shadowHeight').value = Math.max(40, Math.min(76, maxHcm));
+        document.getElementById('offsetX').value = 0;
+        document.getElementById('offsetY').value = 0;
+        regenerate();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('fitLampBtn').addEventListener('click', () => {
+      const wd = parseFloat(document.getElementById('wallDepth').value);
+      const maxHcm = Math.floor((BOX_H * (LED_Z / (LED_Z - wd))) / 10 * 0.90);
+      document.getElementById('shadowHeight').value = Math.max(40, Math.min(80, maxHcm));
+      document.getElementById('offsetX').value = 0;
+      document.getElementById('offsetY').value = 0;
+      regenerate();
+    });
+
+    document.getElementById('centerArtBtn').addEventListener('click', () => {
+      document.getElementById('offsetX').value = 0;
+      document.getElementById('offsetY').value = 0;
+      regenerate();
+    });
+
+    document.querySelectorAll('.led-dot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ledHex = btn.dataset.hex;
+        regenerate();
+      });
+    });
+
+    // =========================================================================
+    // 6. ADMIN BINARY STL EXPORTERS (All Flat on Print Bed Z=0, Z-Up!)
+    // =========================================================================
+    function downloadBinarySTL(groupObj, filename) {
+      groupObj.updateMatrixWorld(true);
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(groupObj, { binary: true });
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    function exportSingleWallSTL(wallKey) {
+      if (!lastWallsData || !lastWallsData[wallKey]) return;
+      const wObj = lastWallsData[wallKey];
+      const tempMat = new THREE.MeshBasicMaterial();
+      const g = extrudeWallShapes(wObj.shapes, tempMat);
+      downloadBinarySTL(g, `tinytusk-shadowlamp-${wallKey}-wall.stl`);
+      g.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      tempMat.dispose();
+    }
+
+    document.getElementById('exportAllWallsBtn').addEventListener('click', () => {
+      if (!lastWallsData) return;
+      const plate = new THREE.Group();
+      const tempMat = new THREE.MeshBasicMaterial();
+      const gap = 12;
+      const d = lastWallsData.top.depthMM;
+
+      const placements = [
+        { obj: lastWallsData.top,    x: -(BOX_W / 2 + gap), y: 10 },
+        { obj: lastWallsData.bottom, x:  (BOX_W / 2 + gap), y: 10 },
+        { obj: lastWallsData.left,   x: -(BOX_H / 2 + gap), y: -(d + 18) },
+        { obj: lastWallsData.right,  x:  (BOX_H / 2 + gap), y: -(d + 18) }
+      ];
+
+      placements.forEach(({ obj, x, y }) => {
+        const g = extrudeWallShapes(obj.shapes, tempMat);
+        g.position.set(x, y, 0);
+        plate.add(g);
+      });
+
+      downloadBinarySTL(plate, `tinytusk-shadowlamp-all-4-walls-plate.stl`);
+      plate.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      tempMat.dispose();
+    });
+
+    document.getElementById('exportTopWallBtn').addEventListener('click', () => exportSingleWallSTL('top'));
+    document.getElementById('exportBotWallBtn').addEventListener('click', () => exportSingleWallSTL('bottom'));
+    document.getElementById('exportLeftWallBtn').addEventListener('click', () => exportSingleWallSTL('left'));
+    document.getElementById('exportRightWallBtn').addEventListener('click', () => exportSingleWallSTL('right'));
+
+    document.getElementById('exportBoxBtn').addEventListener('click', () => {
+      const m = new THREE.MeshBasicMaterial();
+      const boxG = buildLampBoxGroup(m);
+      downloadBinarySTL(boxG, `tinytusk-shadowlamp-housing-box.stl`);
+      boxG.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    document.getElementById('exportStandBtn').addEventListener('click', async () => {
+      const p = getParams();
+      const font = p.plaqueText ? await ensureFont() : null;
+      const m = new THREE.MeshBasicMaterial();
+      const standG = buildFrontCoverAndLedStandGroup(p, font, m, m);
+      downloadBinarySTL(standG, `tinytusk-shadowlamp-front-cover-led-stand.stl`);
+      standG.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    // =========================================================================
+    // 7. WHATSAPP ORDER HANDLER
+    // =========================================================================
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const custName = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!custName || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+
+      const p = getParams();
+      const configLink = buildConfigURL();
+
+      const msg = [
+        'Hi TinyTusk! I want to order a Custom 3D Shadow Lamp:',
+        '',
+        '*SHADOW LAMP DESIGN*',
+        `• Silhouette Artwork: ${uploadedFileName}`,
+        `• Wall Shadow Size: ~${p.shadowHeightCm} cm`,
+        `• LED Glow Color: ${ledHex}`,
+        `• Power Option: ${p.batteryType === '18650' ? '18650 USB-C Rechargeable' : (p.batteryType === 'aa' ? '2× AA Batteries' : 'Direct 5V USB')}`,
+        `• LED Bulb: ${p.ledSize}`,
+        p.plaqueText ? `• Front Plaque Text: "${p.plaqueText}"` : '• Front Panel: Plain Black',
+        notes ? `• Extra Notes: ${notes}` : '',
+        '',
+        '*DESIGN SETTINGS LINK (For TinyTusk)*',
+        configLink,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${custName}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`,
+        uploadedImg ? '\n_(I am attaching my silhouette image below in this chat)_' : ''
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    [
+      'shadowHeight', 'offsetX', 'offsetY', 'artThreshold', 'invertArt',
+      'batteryType', 'ledSize', 'plaqueText', 'wallDepth', 'ledPower'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+    });
+
+    window.addEventListener('resize', () => {
+      const w = Math.max(100, vp3D.clientWidth);
+      const h = Math.max(100, vp3D.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    regenerate();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
+Displaying shadow-lamp.html.
