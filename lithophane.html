@@ -5,7 +5,7 @@ lithophane.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk Admin | Classic White 3D Lithophane Maker</title>
+  <title>TinyTusk Admin | 3D Lithophane Studio</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,7 @@ lithophane.html
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; }
     .hidden { display: none !important; }
 
-    /* Admin Gate Overlay (Blocks public users cleanly) */
+    /* Admin Gate Overlay */
     #adminGate {
       position: fixed;
       inset: 0;
@@ -100,8 +100,8 @@ lithophane.html
 
     /* Sidebar */
     #sidebar {
-      width: 375px;
-      padding: 18px 20px 30px;
+      width: 385px;
+      padding: 18px 20px 32px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
@@ -119,12 +119,7 @@ lithophane.html
       border-bottom: 1px solid var(--border);
     }
 
-    .back-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 700; }
     .back-link:hover { color: #fff; }
 
     .admin-pill {
@@ -140,7 +135,7 @@ lithophane.html
     }
 
     h2 { font-size: 1.32rem; color: #fffdf7; line-height: 1.2; }
-    .hint { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .hint { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
 
     .section-title {
       font-size: 0.74rem;
@@ -156,70 +151,47 @@ lithophane.html
     label {
       display: flex;
       flex-direction: column;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       gap: 5px;
       color: #e6ebe2;
     }
 
-    .val-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .val-row { display: flex; justify-content: space-between; align-items: center; }
     .val-row span { color: var(--accent); font-weight: 700; }
 
-    input[type="file"], input[type="text"], input[type="number"], select {
+    input[type="file"], input[type="text"], input[type="number"], select, textarea {
       background: var(--card);
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--text);
       border: 1px solid var(--border);
       width: 100%;
       font-family: inherit;
       outline: none;
     }
-    input[type="text"]:focus, input[type="number"]:focus, select:focus { border-color: var(--terra); }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: var(--terra); }
+    input[type="color"] { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: var(--terra); cursor: pointer; }
 
-    input[type="color"] {
-      width: 100%;
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      cursor: pointer;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--terra);
-      cursor: pointer;
-    }
-
-    .checkbox-row {
-      flex-direction: row;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
-      font-weight: 500;
-    }
-    .checkbox-row input { width: 15px; height: 15px; accent-color: var(--terra); }
+    .checkbox-row { flex-direction: row; align-items: center; gap: 9px; cursor: pointer; font-weight: 500; }
+    .checkbox-row input { width: 15px; height: 15px; accent-color: var(--terra); flex-shrink: 0; }
 
     .sub-group { display: flex; flex-direction: column; gap: 10px; }
 
-    .card-panel {
+    .crop-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .card-panel-title {
-      font-size: 0.74rem;
+    .crop-card-title {
+      font-size: 0.73rem;
       font-weight: 800;
       color: #d7e5cd;
       text-transform: uppercase;
@@ -241,12 +213,12 @@ lithophane.html
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     button {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: none;
       border-radius: 10px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       text-align: center;
       transition: background 0.18s, transform 0.12s;
@@ -263,19 +235,19 @@ lithophane.html
     .btn-lock { background: #3f2b2b; color: #fecaca; padding: 5px 10px; font-size: 0.74rem; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .export-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .export-status {
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #171c15;
+      border: 1px solid var(--border);
+      color: #d7e5cd;
+      line-height: 1.4;
     }
-    .full-width { grid-column: 1 / -1; }
 
     /* 3D Viewport */
-    #viewport {
-      flex: 1;
-      position: relative;
-      min-height: 300px;
-    }
+    #viewport { flex: 1; position: relative; min-height: 300px; }
 
     .dims-badge {
       position: absolute;
@@ -336,11 +308,11 @@ lithophane.html
 </head>
 <body>
 
-  <!-- ADMIN-ONLY ACCESS GATE (BLOCKS PUBLIC VISITORS) -->
+  <!-- ADMIN-ONLY ACCESS GATE (PIN 6039) -->
   <div id="adminGate">
     <div class="gate-card">
       <h1>🔒 TinyTusk Admin Maker</h1>
-      <p>The 3D Lithophane STL generator is private for TinyTusk admin use. Customers can preview and order directly from the main store.</p>
+      <p>The 3D Lithophane STL studio is private for TinyTusk admin use. Customers can preview and order from the main storefront.</p>
       <input type="password" id="gatePinInput" placeholder="ADMIN PIN" maxlength="8" />
       <div class="gate-btn-row">
         <a href="index.html" class="gate-link">&larr; Back to Store</a>
@@ -349,7 +321,7 @@ lithophane.html
     </div>
   </div>
 
-  <!-- ADMIN SIDEBAR CONTROLS -->
+  <!-- SIDEBAR -->
   <aside id="sidebar">
     <div class="top-bar">
       <a href="index.html?admin=6039" class="back-link">&larr; Back to Admin Store</a>
@@ -359,17 +331,17 @@ lithophane.html
       </div>
     </div>
 
-    <h2>White 3D Lithophane Maker</h2>
-    <p class="hint">Pure white PLA lithophane STL generator with regularly used standard photo sizes, Custom size option, classic stepped frames, and 5-Sided Cube support.</p>
+    <h2>3D Lithophane Studio</h2>
+    <p class="hint">Full white 3D lithophane generator with regularly used standard photo sizes (+ Custom), Night Light, 360° Lamp, Round, 5-Sided Cube, 3D Frame Text, Breakaway Stabilizers &amp; fast Binary STL export.</p>
 
     <!-- 1. SHAPE & STANDARD PHOTO SIZE -->
     <div class="section-title">1. Shape &amp; Standard Frame Size</div>
 
     <label>
-      Lithophane Shape
+      Lithophane Style
       <select id="lithoShape">
-        <option value="flat" selected>Classic Rectangle / Square Lightbox</option>
-        <option value="round">Classic Round Circle Lightbox</option>
+        <option value="flat" selected>Flat Rounded Lightbox</option>
+        <option value="round">Round Circle Lightbox (3-Part)</option>
         <option value="cube">5-Sided Lithophane Cube Lamp</option>
         <option value="nightlight">Plug-In Night Light (Curved)</option>
         <option value="cylinder">Full 360° Cylinder Lamp</option>
@@ -384,7 +356,7 @@ lithophane.html
       </select>
     </label>
 
-    <!-- REGULARLY USED STANDARD PHOTO SIZES ONLY + CUSTOM AT THE END -->
+    <!-- REGULARLY USED STANDARD PHOTO SIZES ONLY + CUSTOM LAST -->
     <label>
       Standard Frame Size
       <select id="photoSizePreset">
@@ -404,81 +376,139 @@ lithophane.html
       </select>
     </label>
 
-    <!-- CUSTOM SIZE CONTROLS (SHOWN ONLY WHEN "Custom Size" IS SELECTED) -->
-    <div id="customSizeBox" class="card-panel hidden">
-      <div class="card-panel-title">Custom Photo Dimensions (mm)</div>
+    <!-- CUSTOM SIZE CONTROLS (ONLY WHEN CUSTOM IS SELECTED) -->
+    <div id="customSizeBox" class="crop-card hidden">
+      <div class="crop-card-title">Custom Dimensions (mm)</div>
       <label>
-        <div class="val-row"><span id="customWLabel" style="color:#e6ebe2;">Photo Width (mm)</span> <span id="wVal">102</span></div>
-        <input type="range" id="customWidthMM" min="55" max="220" step="1" value="102" />
+        <div class="val-row"><span id="customWLabel" style="color:#e6ebe2;">Width (mm)</span> <span id="wVal">102</span></div>
+        <input type="range" id="customWidthMM" min="50" max="220" step="1" value="102" />
       </label>
       <label id="customHRow">
-        <div class="val-row">Photo Height (mm) <span id="hVal">152</span></div>
-        <input type="range" id="customHeightMM" min="55" max="240" step="1" value="152" />
+        <div class="val-row">Height (mm) <span id="hVal">152</span></div>
+        <input type="range" id="customHeightMM" min="50" max="240" step="1" value="152" />
       </label>
     </div>
 
     <div class="size-info-pill">
-      <span>Active Photo Opening:</span>
-      <strong id="activeSizeDisplay">102 × 152 mm</strong>
+      <span>Active Photo Size:</span>
+      <strong id="activeSizeDisplay">4×6 in (102 × 152 mm)</strong>
     </div>
 
-    <!-- 2. PHOTO UPLOAD & CROP -->
-    <div class="section-title">2. Upload Photo(s) &amp; Crop</div>
+    <!-- NIGHT LIGHT ADAPTER CONTROLS (PRESERVED FROM ORIGINAL) -->
+    <div id="nightlightBox" class="crop-card hidden">
+      <div class="crop-card-title">Plug-In Night Light Settings</div>
+      <div class="two-col">
+        <label>
+          <div class="val-row">Curve Radius <span id="nlRadVal">80</span></div>
+          <input type="range" id="nlRadius" min="45" max="150" step="5" value="80" />
+        </label>
+        <label>
+          <div class="val-row">Border (mm) <span id="nlBorVal">5</span></div>
+          <input type="range" id="nlBorder" min="2" max="12" step="0.5" value="5" />
+        </label>
+      </div>
+      <div class="two-col">
+        <label>
+          <div class="val-row">Light Spacing <span id="nlSpcVal">30</span></div>
+          <input type="range" id="nlSpacing" min="18" max="45" step="1" value="30" />
+        </label>
+        <label>
+          <div class="val-row">Slot W (mm) <span id="nlSwVal">17</span></div>
+          <input type="range" id="nlSlotW" min="12" max="26" step="0.5" value="17" />
+        </label>
+      </div>
+      <div class="two-col">
+        <label>
+          <div class="val-row">Slot D (mm) <span id="nlSdVal">18</span></div>
+          <input type="range" id="nlSlotD" min="12" max="28" step="0.5" value="18" />
+        </label>
+        <label>
+          <div class="val-row">Adapter T <span id="nlAtVal">2.0</span></div>
+          <input type="range" id="nlAdapterT" min="1.4" max="3.6" step="0.2" value="2.0" />
+        </label>
+      </div>
+    </div>
+
+    <!-- 2. LITHOPHANE CONTENT (PHOTO OR TEXT) -->
+    <div class="section-title">2. Photo or Custom Text Content</div>
 
     <label>
-      Upload Photo 1 (Front / All Sides)
-      <input type="file" id="imgInput" accept="image/*" />
+      Lithophane Content
+      <select id="lithoContent">
+        <option value="photo" selected>Upload Photo (PNG / JPG)</option>
+        <option value="text">Custom Glowing Text Lithophane</option>
+      </select>
     </label>
 
-    <div id="secondPhotoWrap" class="sub-group hidden">
+    <div id="textLithoBox" class="crop-card hidden">
+      <div class="crop-card-title">Glowing Lithophane Text</div>
       <label>
-        Back / Other Side Photo Mode
-        <select id="backPhotoMode">
-          <option value="repeat" selected>Use Same Photo</option>
-          <option value="second">Upload 2nd Photo</option>
-        </select>
+        Text Lines (press Enter for new line)
+        <textarea id="lithoTextInput" rows="2">Happy Birthday
+TinyTusk</textarea>
       </label>
-      <label id="img2Row" class="hidden">
-        Upload Photo 2 (Back / Other Side)
-        <input type="file" id="imgInput2" accept="image/*" />
+      <label>
+        <div class="val-row">Font Scale <span id="ltSizeVal">100%</span></div>
+        <input type="range" id="lithoTextScale" min="50" max="160" step="5" value="100" />
       </label>
     </div>
 
-    <div class="card-panel">
-      <div class="card-panel-title" id="crop1Title">Photo 1 Position &amp; Crop</div>
+    <div id="photoUploadWrap" class="sub-group">
       <label>
-        <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
-        <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+        Upload Photo 1 (Front / All Sides)
+        <input type="file" id="imgInput" accept="image/*" />
       </label>
-      <label>
-        <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
-        <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
-      </label>
-      <label>
-        <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
-        <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
-      </label>
-      <button type="button" id="resetCropBtn" class="btn-reset">Reset Photo 1 Crop</button>
+
+      <div id="secondPhotoWrap" class="sub-group hidden">
+        <label>
+          Other Side Photo Mode
+          <select id="backPhotoMode">
+            <option value="repeat" selected>Repeat Photo 1</option>
+            <option value="second">Upload 2nd Photo</option>
+          </select>
+        </label>
+        <label id="img2Row" class="hidden">
+          Upload Photo 2 (Back / Other Side)
+          <input type="file" id="imgInput2" accept="image/*" />
+        </label>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-title" id="crop1Title">Photo 1 Position &amp; Crop</div>
+        <label>
+          <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
+          <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+        </label>
+        <label>
+          <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
+          <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
+        </label>
+        <label>
+          <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
+          <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
+        </label>
+        <button type="button" id="resetCropBtn" class="btn-reset">Reset Photo 1 Crop</button>
+      </div>
+
+      <div id="crop2Card" class="crop-card hidden">
+        <div class="crop-card-title">Photo 2 Position &amp; Crop</div>
+        <label>
+          <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
+          <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
+        </label>
+        <label>
+          <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
+          <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
+        </label>
+        <label>
+          <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
+          <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
+        </label>
+        <button type="button" id="resetCrop2Btn" class="btn-reset">Reset Photo 2 Crop</button>
+      </div>
     </div>
 
-    <div id="crop2Card" class="card-panel hidden">
-      <div class="card-panel-title">Photo 2 Position &amp; Crop</div>
-      <label>
-        <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
-        <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-      </label>
-      <label>
-        <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
-        <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
-      </label>
-      <label>
-        <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
-        <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
-      </label>
-      <button type="button" id="resetCrop2Btn" class="btn-reset">Reset Photo 2 Crop</button>
-    </div>
-
-    <!-- 3. WHITE LITHOPHANE THICKNESS & DETAIL -->
+    <!-- 3. THICKNESS & DETAIL -->
     <div class="section-title">3. White Lithophane Thickness &amp; Detail</div>
 
     <div class="two-col">
@@ -502,18 +532,18 @@ lithophane.html
       Positive Lithophane Mode (dark pixels = thick white PLA)
     </label>
 
-    <!-- 4. CLASSIC FRAME, BASE & LIGHTING -->
-    <div class="section-title">4. Classic Frame, Base &amp; Lighting</div>
+    <!-- 4. FRAME, STAND, 3D FRAME TEXT & LIGHTING -->
+    <div class="section-title">4. Frame, Mounts &amp; 3D Frame Text</div>
 
     <label class="checkbox-row">
       <input type="checkbox" id="enableFrame" checked />
-      <span id="frameCheckLabel">Include Classic Stepped Lightbox Frame</span>
+      <span id="frameCheckLabel">Include Separate Lightbox Frame / Stand</span>
     </label>
 
     <div id="frameOpts" class="sub-group">
       <div class="two-col">
         <label id="borderRow">
-          <div class="val-row">Bezel (mm) <span id="fwVal">9</span></div>
+          <div class="val-row">Border (mm) <span id="fwVal">9</span></div>
           <input type="range" id="frameWidth" min="6" max="16" step="0.5" value="9" />
         </label>
         <label id="depthRow">
@@ -527,8 +557,8 @@ lithophane.html
         <select id="mountStyle">
           <option value="compact_base" selected>Compact Classic Pedestal Base (Slim)</option>
           <option value="kickstand">Single Rear Tilting Kickstand</option>
-          <option value="wall_keyhole">Rear Wall-Pin Keyhole Only</option>
-          <option value="base_keyhole">Compact Base + Rear Keyhole</option>
+          <option value="wall_hook">Backside Wall-Hanging Hook</option>
+          <option value="base_hook">Compact Base + Backside Wall Hook</option>
           <option value="none">Clean Frame Only</option>
         </select>
       </label>
@@ -546,16 +576,38 @@ lithophane.html
         <input type="range" id="lightHoleDia" min="18" max="55" step="2" value="34" />
       </label>
 
-      <div id="baseTextBox" class="card-panel">
-        <div class="card-panel-title">Base / Frame 3D Text (Optional)</div>
+      <!-- RESTORED FULL 3D FRAME TEXT CONTROLS -->
+      <div class="crop-card">
+        <div class="crop-card-title">3D Frame / Base Text (Optional)</div>
         <label>
-          Text on Compact Base
-          <input type="text" id="baseText" value="TINYTUSK" maxlength="24" placeholder="e.g. TINYTUSK or leave blank" />
+          Text on / above Frame or Base
+          <input type="text" id="frameText" value="TINYTUSK" maxlength="24" placeholder="e.g. Forever Yours, 2026" />
         </label>
         <label>
-          <div class="val-row">Text Size (mm) <span id="tsVal">6.0</span></div>
-          <input type="range" id="baseTextSize" min="3.5" max="10.0" step="0.5" value="6.0" />
+          Text Placement
+          <select id="frameTextPos">
+            <option value="bottom" selected>On Bottom Border / Base</option>
+            <option value="top">On Top Border</option>
+            <option value="above">Above Frame (3D Topper Plaque)</option>
+            <option value="below">Below Frame (3D Bottom Plaque)</option>
+            <option value="left">On Left Border (Vertical)</option>
+            <option value="right">On Right Border (Vertical)</option>
+          </select>
         </label>
+        <label>
+          <div class="val-row">Frame Text Size (mm) <span id="ftsVal">6.0</span></div>
+          <input type="range" id="frameTextSize" min="3.0" max="12.0" step="0.5" value="6.0" />
+        </label>
+        <div class="two-col">
+          <label>
+            <div class="val-row">Left / Right <span id="ftxVal">0</span></div>
+            <input type="range" id="frameTextOffX" min="-40" max="40" step="1" value="0" />
+          </label>
+          <label>
+            <div class="val-row">Up / Down <span id="ftyVal">0</span></div>
+            <input type="range" id="frameTextOffY" min="-40" max="40" step="1" value="0" />
+          </label>
+        </div>
       </div>
 
       <div class="two-col">
@@ -571,48 +623,53 @@ lithophane.html
 
       <label class="checkbox-row">
         <input type="checkbox" id="addWire" checked />
-        Add Bottom USB LED Wire Channel
+        Add Bottom USB LED Wire Cutout
       </label>
 
       <label class="checkbox-row">
         <input type="checkbox" id="explodeView" />
-        Exploded / Slide-Out Fit Inspection
+        Slide-Out / Exploded Fit Preview
       </label>
     </div>
 
-    <!-- 5. ADMIN STL EXPORTS -->
+    <!-- 5. ADMIN BINARY STL EXPORTS -->
     <div class="section-title">5. Admin Binary STL Exports</div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="standUprightStab" checked />
+      Stand Upright (Z-Up) + Breakaway Stabilizers (Best Print Detail)
+    </label>
 
     <label>
       STL Export Resolution (White Lithophane)
       <select id="stlExportRes">
-        <option value="0">Same as Preview</option>
-        <option value="400">High (400 px)</option>
-        <option value="600" selected>Ultra HD (600 px — Best for 0.4mm)</option>
-        <option value="1000">Super HD (1000 px)</option>
-        <option value="2000">Extreme (2000 px — Desktop)</option>
-        <option value="3500">Insane (3500 px — High RAM)</option>
+        <option value="0">Same as Preview (Fastest)</option>
+        <option value="400" selected>High HD (400 px — Fast &amp; Crisp)</option>
+        <option value="600">Ultra HD (600 px — Best for 0.4mm)</option>
+        <option value="1000">Super HD (1000 px — Desktop)</option>
+        <option value="2000">Extreme (2000 px — High RAM Desktop)</option>
+        <option value="3500">Insane (3500 px — Desktop Only)</option>
         <option value="5000">Max (5000 px — Experimental)</option>
       </select>
     </label>
 
     <div class="export-grid">
-      <button type="button" id="exportLithoBtn" class="btn-primary" disabled>⬇ Lithophane 1 STL</button>
-      <button type="button" id="exportLitho2Btn" class="btn-primary hidden" disabled>⬇ Lithophane 2 STL</button>
-      <button type="button" id="exportBoxBtn" class="btn-olive" disabled>⬇ Lightbox / Cube STL</button>
-      <button type="button" id="exportBezelBtn" class="btn-secondary" disabled>⬇ Snap-Fit Bezel STL</button>
-      <button type="button" id="exportBaseBtn" class="btn-secondary" disabled>⬇ Compact Base STL</button>
-      <button type="button" id="exportExtraBtn" class="btn-secondary hidden" disabled>⬇ Kickstand / Lid STL</button>
+      <button type="button" id="exportLithoBtn" class="btn-primary">⬇ Lithophane 1 STL</button>
+      <button type="button" id="exportLitho2Btn" class="btn-primary hidden">⬇ Lithophane 2 STL</button>
+      <button type="button" id="exportBoxBtn" class="btn-olive">⬇ Frame / Box STL</button>
+      <button type="button" id="exportBezelBtn" class="btn-secondary">⬇ Front Bezel STL</button>
+      <button type="button" id="exportBaseBtn" class="btn-secondary">⬇ Base Stand STL</button>
+      <button type="button" id="exportExtraBtn" class="btn-secondary hidden">⬇ Kickstand / Lid STL</button>
     </div>
-    <p class="hint" id="exportTip">Upload a photo (or preview with sample relief) to enable separate zero-support binary STL downloads.</p>
+    <div class="export-status" id="exportStatus">Ready — upload a photo (or test with sample relief) and click any STL button above.</div>
   </aside>
 
   <!-- 3D VIEWPORT -->
   <main id="viewport">
-    <div class="dims-badge" id="dimsBadge">Classic White Lithophane · 4×6 in (102 × 152 mm)</div>
+    <div class="dims-badge" id="dimsBadge">Flat Rounded Lightbox · 4×6 in (102 × 152 mm)</div>
     <div class="preview-bar">
-      <button type="button" class="preview-btn active" data-mode="warm">💡 Warm White LED</button>
-      <button type="button" class="preview-btn" data-mode="cool">❄️ Cool White LED</button>
+      <button type="button" class="preview-btn active" data-mode="warm">💡 Warm LED</button>
+      <button type="button" class="preview-btn" data-mode="cool">❄️ Cool LED</button>
       <button type="button" class="preview-btn" data-mode="plastic">🧊 3D Surface</button>
     </div>
   </main>
@@ -622,7 +679,6 @@ lithophane.html
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { FontLoader } from 'three/addons/loaders/FontLoader.js';
     import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
-    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
     // ================= ADMIN ACCESS GATE (PIN 6039) =================
     const ADMIN_PIN = '6039';
@@ -635,11 +691,7 @@ lithophane.html
         try { ADMIN_KEYS.forEach(k => localStorage.setItem(k, ADMIN_PIN)); } catch (_) {}
         return true;
       }
-      try {
-        return ADMIN_KEYS.some(k => localStorage.getItem(k) === ADMIN_PIN);
-      } catch (_) {
-        return false;
-      }
+      try { return ADMIN_KEYS.some(k => localStorage.getItem(k) === ADMIN_PIN); } catch (_) { return false; }
     }
 
     if (isAdminUnlocked()) adminGate.classList.add('hidden');
@@ -660,7 +712,7 @@ lithophane.html
       window.location.href = 'index.html';
     });
 
-    // ================= REGULARLY USED STANDARD PHOTO SIZES ONLY =================
+    // ================= REGULARLY USED STANDARD PHOTO SIZES ONLY + CUSTOM LAST =================
     const STD_PHOTO_SIZES = {
       '4x4': { w: 101.6, h: 101.6, sq: 101.6, label: '4×4 in' },
       '4x6': { w: 101.6, h: 152.4, sq: 101.6, label: '4×6 in' },
@@ -698,19 +750,19 @@ lithophane.html
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0c0e0b);
 
-    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.5, 2000);
-    camera.position.set(28, 18, 250);
+    const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.5, 2500);
+    camera.position.set(28, 18, 255);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
 
-    const ambLight = new THREE.AmbientLight(0xffffff, 0.48);
+    const ambLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambLight);
     const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
     keyLight.position.set(90, 120, 160);
@@ -726,25 +778,22 @@ lithophane.html
     let previewMode = 'warm';
     let rebuildTimer = null;
 
-    // Exportable Part Groups
     let rootGroup = null;
     let partLitho1 = null;
     let partLitho2 = null;
     let partBox = null;
     let partBezel = null;
     let partBase = null;
-    let partExtra = null; // Kickstand or 360° Top Cover
+    let partExtra = null;
     let lithoMeshList = [];
 
-    // Sample procedural canvas image so admin can inspect the classic frame immediately before uploading
+    // Sample preview canvas
     function createSamplePhotoCanvas() {
       const c = document.createElement('canvas');
       c.width = 240; c.height = 300;
       const ctx = c.getContext('2d');
       const g = ctx.createLinearGradient(0, 0, 0, 300);
-      g.addColorStop(0, '#f4f4f4');
-      g.addColorStop(0.55, '#dcdcdc');
-      g.addColorStop(1, '#6a6a6a');
+      g.addColorStop(0, '#f4f4f4'); g.addColorStop(0.55, '#dcdcdc'); g.addColorStop(1, '#6a6a6a');
       ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 300);
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(120, 88, 36, 0, Math.PI * 2); ctx.fill();
@@ -758,6 +807,38 @@ lithophane.html
       return c;
     }
     const sampleCanvas = createSamplePhotoCanvas();
+
+    function createTextLithoCanvas(textStr, scalePct) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#141414';
+      ctx.fillRect(0, 0, 512, 512);
+      const lines = (textStr || 'TinyTusk').split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) lines.push('TinyTusk');
+      const maxChars = Math.max(...lines.map(l => l.length), 5);
+      const fontSize = Math.min(110, Math.round((420 / maxChars) * 1.45 * (scalePct / 100)));
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${fontSize}px Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lineH = fontSize * 1.28;
+      const startY = 256 - ((lines.length - 1) * lineH) / 2;
+      lines.forEach((line, idx) => ctx.fillText(line, 256, startY + idx * lineH));
+      return c;
+    }
+
+    function getSourceImage(which = 1, p = null) {
+      const content = document.getElementById('lithoContent').value;
+      if (content === 'text') {
+        return createTextLithoCanvas(
+          document.getElementById('lithoTextInput').value,
+          parseFloat(document.getElementById('lithoTextScale').value)
+        );
+      }
+      if (which === 2 && p && p.backPhotoMode === 'second' && loadedImage2) return loadedImage2;
+      return loadedImage || sampleCanvas;
+    }
 
     function drawCroppedPhoto(ctx, img, dx, dy, dw, dh, zoom, offXPct, offYPct) {
       ctx.save();
@@ -788,15 +869,19 @@ lithophane.html
       coolArr[idxB] = coolArr[idxF]; coolArr[idxB + 1] = coolArr[idxF + 1]; coolArr[idxB + 2] = coolArr[idxF + 2];
     }
 
-    function createLithoMeshFromGeo(geometry, warmColors, coolColors) {
+    function createLithoMeshFromGeo(geometry, warmColors, coolColors, forExport) {
+      if (forExport) {
+        return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+      }
       const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
       mesh.userData.warmAttr = new THREE.BufferAttribute(warmColors, 3);
       mesh.userData.coolAttr = new THREE.BufferAttribute(coolColors, 3);
       return mesh;
     }
 
-    // ================= WATERTIGHT LITHOPHANE GENERATORS =================
-    function buildFlatLithoMesh(img, widthMM, heightMM, p, resOverride = 0) {
+    // ================= FAST TYPED-ARRAY WATERTIGHT LITHOPHANE GENERATORS =================
+    // Uses pre-allocated Uint32Array indices and skips vertex color allocation when forExport=true
+    function buildFlatLithoMesh(img, widthMM, heightMM, p, resOverride = 0, forExport = false) {
       const lip = 2.6;
       const totalW = widthMM + 2 * lip;
       const totalH = heightMM + 2 * lip;
@@ -814,8 +899,8 @@ lithophane.html
 
       const vCount = cols * rows;
       const pos = new Float32Array(vCount * 2 * 3);
-      const warm = new Float32Array(vCount * 2 * 3);
-      const cool = new Float32Array(vCount * 2 * 3);
+      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
+      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
       const range = Math.max(0.05, p.maxThick - p.minThick);
 
       for (let r = 0; r < rows; r++) {
@@ -834,39 +919,48 @@ lithophane.html
           const b = (i + vCount) * 3;
           pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
           pos[b]     = x; pos[b + 1]     = y; pos[b + 2]     = 0;
-          setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
         }
       }
 
-      const idx = [];
+      const triCount = (rows - 1) * (cols - 1) * 4 + (cols - 1) * 4 + (rows - 1) * 4;
+      const idx = new Uint32Array(triCount * 3);
+      let k = 0;
+
       for (let r = 0; r < rows - 1; r++) {
         for (let c = 0; c < cols - 1; c++) {
           const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
-          idx.push(a, d, b, b, d, e);
-          idx.push(a + vCount, b + vCount, d + vCount, b + vCount, e + vCount, d + vCount);
+          idx[k++] = a; idx[k++] = d; idx[k++] = b;
+          idx[k++] = b; idx[k++] = d; idx[k++] = e;
+          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
+          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
         }
       }
       for (let c = 0; c < cols - 1; c++) {
         const tA = c, tB = c + 1;
-        idx.push(tA, tB, tB + vCount, tA, tB + vCount, tA + vCount);
+        idx[k++] = tA; idx[k++] = tB; idx[k++] = tB + vCount;
+        idx[k++] = tA; idx[k++] = tB + vCount; idx[k++] = tA + vCount;
         const bA = (rows - 1) * cols + c, bB = bA + 1;
-        idx.push(bA, bB + vCount, bB, bA, bA + vCount, bB + vCount);
+        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
+        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
       }
       for (let r = 0; r < rows - 1; r++) {
         const lA = r * cols, lD = lA + cols;
-        idx.push(lA, lA + vCount, lD, lA + vCount, lD + vCount, lD);
+        idx[k++] = lA; idx[k++] = lA + vCount; idx[k++] = lD;
+        idx[k++] = lA + vCount; idx[k++] = lD + vCount; idx[k++] = lD;
         const rA = r * cols + cols - 1, rD = rA + cols;
-        idx.push(rA, rD, rA + vCount, rA + vCount, rD, rD + vCount);
+        idx[k++] = rA; idx[k++] = rD; idx[k++] = rA + vCount;
+        idx[k++] = rA + vCount; idx[k++] = rD; idx[k++] = rD + vCount;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(idx);
-      geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool);
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      if (!forExport) geo.computeVertexNormals();
+      return createLithoMeshFromGeo(geo, warm, cool, forExport);
     }
 
-    function buildRoundLithoMesh(img, diaMM, p, resOverride = 0) {
+    function buildRoundLithoMesh(img, diaMM, p, resOverride = 0, forExport = false) {
       const lip = 2.6;
       const totalR = diaMM / 2 + lip;
       const winR = diaMM / 2;
@@ -893,12 +987,12 @@ lithophane.html
 
       const vPer = 1 + rings * sectors;
       const pos = new Float32Array(vPer * 2 * 3);
-      const warm = new Float32Array(vPer * 2 * 3);
-      const cool = new Float32Array(vPer * 2 * 3);
+      const warm = forExport ? null : new Float32Array(vPer * 2 * 3);
+      const cool = forExport ? null : new Float32Array(vPer * 2 * 3);
 
       const z0 = sampleZ(0, 0);
       pos[2] = z0;
-      setGlowColors(warm, cool, 0, vPer * 3, z0, p.minThick, range);
+      if (!forExport) setGlowColors(warm, cool, 0, vPer * 3, z0, p.minThick, range);
 
       for (let r = 1; r <= rings; r++) {
         const rad = (r / rings) * totalR;
@@ -910,42 +1004,48 @@ lithophane.html
           pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
           const b = (i + vPer) * 3;
           pos[b] = x; pos[b + 1] = y; pos[b + 2] = 0;
-          setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
         }
       }
 
-      const idx = [];
+      const triCount = sectors * 2 + (rings - 1) * sectors * 4 + sectors * 2;
+      const idx = new Uint32Array(triCount * 3);
+      let k = 0;
+
       for (let s = 0; s < sectors; s++) {
         const sn = (s + 1) % sectors;
-        idx.push(0, 1 + s, 1 + sn);
-        idx.push(vPer, 1 + sn + vPer, 1 + s + vPer);
+        idx[k++] = 0; idx[k++] = 1 + s; idx[k++] = 1 + sn;
+        idx[k++] = vPer; idx[k++] = 1 + sn + vPer; idx[k++] = 1 + s + vPer;
       }
       for (let r = 1; r < rings; r++) {
         for (let s = 0; s < sectors; s++) {
           const sn = (s + 1) % sectors;
           const a = 1 + (r - 1) * sectors + s, b = 1 + (r - 1) * sectors + sn;
           const c = 1 + r * sectors + s, d = 1 + r * sectors + sn;
-          idx.push(a, c, b, b, c, d);
-          idx.push(a + vPer, b + vPer, c + vPer, b + vPer, d + vPer, c + vPer);
+          idx[k++] = a; idx[k++] = c; idx[k++] = b;
+          idx[k++] = b; idx[k++] = c; idx[k++] = d;
+          idx[k++] = a + vPer; idx[k++] = b + vPer; idx[k++] = c + vPer;
+          idx[k++] = b + vPer; idx[k++] = d + vPer; idx[k++] = c + vPer;
         }
       }
       const out0 = 1 + (rings - 1) * sectors;
       for (let s = 0; s < sectors; s++) {
         const sn = (s + 1) % sectors;
         const a = out0 + s, b = out0 + sn;
-        idx.push(a, a + vPer, b, b, a + vPer, b + vPer);
+        idx[k++] = a; idx[k++] = a + vPer; idx[k++] = b;
+        idx[k++] = b; idx[k++] = a + vPer; idx[k++] = b + vPer;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(idx);
-      geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool);
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      if (!forExport) geo.computeVertexNormals();
+      return createLithoMeshFromGeo(geo, warm, cool, forExport);
     }
 
-    function buildCurvedNightlightMesh(img, widthMM, heightMM, p, resOverride = 0) {
-      const radius = Math.max(widthMM * 0.72, 72);
-      const border = 4.0;
+    function buildCurvedNightlightMesh(img, widthMM, heightMM, p, resOverride = 0, forExport = false) {
+      const radius = Math.max(p.nlRadius, widthMM * 0.55);
+      const border = p.nlBorder;
       const cols = Math.max(48, resOverride || p.maxCols);
       const rows = Math.max(36, Math.round(cols * (heightMM / widthMM)));
 
@@ -957,8 +1057,8 @@ lithophane.html
 
       const vCount = cols * rows;
       const pos = new Float32Array(vCount * 2 * 3);
-      const warm = new Float32Array(vCount * 2 * 3);
-      const cool = new Float32Array(vCount * 2 * 3);
+      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
+      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
       const range = Math.max(0.05, p.maxThick - p.minThick);
       const arcAngle = widthMM / radius;
 
@@ -977,48 +1077,51 @@ lithophane.html
           }
           const th = u * arcAngle;
           const sinT = Math.sin(th), cosT = Math.cos(th);
-          // Convex front facing +Z, concave rear facing -Z (where nightlight bulb sits!)
           const rOut = radius + z, rIn = radius;
-          pos[i * 3]     = rOut * sinT;
-          pos[i * 3 + 1] = y;
-          pos[i * 3 + 2] = rOut * cosT - radius;
+          pos[i * 3] = rOut * sinT; pos[i * 3 + 1] = y; pos[i * 3 + 2] = rOut * cosT - radius;
           const b = (i + vCount) * 3;
-          pos[b]     = rIn * sinT;
-          pos[b + 1] = y;
-          pos[b + 2] = rIn * cosT - radius;
-          setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          pos[b] = rIn * sinT; pos[b + 1] = y; pos[b + 2] = rIn * cosT - radius;
+          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
         }
       }
 
-      const idx = [];
+      const triCount = (rows - 1) * (cols - 1) * 4 + (cols - 1) * 4 + (rows - 1) * 4;
+      const idx = new Uint32Array(triCount * 3);
+      let k = 0;
       for (let r = 0; r < rows - 1; r++) {
         for (let c = 0; c < cols - 1; c++) {
           const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
-          idx.push(a, d, b, b, d, e);
-          idx.push(a + vCount, b + vCount, d + vCount, b + vCount, e + vCount, d + vCount);
+          idx[k++] = a; idx[k++] = d; idx[k++] = b;
+          idx[k++] = b; idx[k++] = d; idx[k++] = e;
+          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
+          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
         }
       }
       for (let c = 0; c < cols - 1; c++) {
         const tA = c, tB = c + 1;
-        idx.push(tA, tB, tB + vCount, tA, tB + vCount, tA + vCount);
+        idx[k++] = tA; idx[k++] = tB; idx[k++] = tB + vCount;
+        idx[k++] = tA; idx[k++] = tB + vCount; idx[k++] = tA + vCount;
         const bA = (rows - 1) * cols + c, bB = bA + 1;
-        idx.push(bA, bB + vCount, bB, bA, bA + vCount, bB + vCount);
+        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
+        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
       }
       for (let r = 0; r < rows - 1; r++) {
         const lA = r * cols, lD = lA + cols;
-        idx.push(lA, lA + vCount, lD, lA + vCount, lD + vCount, lD);
+        idx[k++] = lA; idx[k++] = lA + vCount; idx[k++] = lD;
+        idx[k++] = lA + vCount; idx[k++] = lD + vCount; idx[k++] = lD;
         const rA = r * cols + cols - 1, rD = rA + cols;
-        idx.push(rA, rD, rA + vCount, rA + vCount, rD, rD + vCount);
+        idx[k++] = rA; idx[k++] = rD; idx[k++] = rA + vCount;
+        idx[k++] = rA + vCount; idx[k++] = rD; idx[k++] = rD + vCount;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(idx);
-      geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool);
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      if (!forExport) geo.computeVertexNormals();
+      return createLithoMeshFromGeo(geo, warm, cool, forExport);
     }
 
-    function buildCylinderLithoMesh(img1, img2, diaMM, heightMM, p, resOverride = 0) {
+    function buildCylinderLithoMesh(img1, img2, diaMM, heightMM, p, resOverride = 0, forExport = false) {
       const radius = diaMM / 2;
       const circum = Math.PI * diaMM;
       const cols = Math.max(80, resOverride || p.maxCols);
@@ -1035,8 +1138,8 @@ lithophane.html
 
       const vCount = cols * rows;
       const pos = new Float32Array(vCount * 2 * 3);
-      const warm = new Float32Array(vCount * 2 * 3);
-      const cool = new Float32Array(vCount * 2 * 3);
+      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
+      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
       const range = Math.max(0.05, p.maxThick - p.minThick);
 
       for (let r = 0; r < rows; r++) {
@@ -1050,37 +1153,89 @@ lithophane.html
           pos[i * 3] = (radius + z) * sinT; pos[i * 3 + 1] = y; pos[i * 3 + 2] = (radius + z) * cosT;
           const b = (i + vCount) * 3;
           pos[b] = radius * sinT; pos[b + 1] = y; pos[b + 2] = radius * cosT;
-          setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
         }
       }
 
-      const idx = [];
+      const triCount = (rows - 1) * cols * 4 + cols * 4;
+      const idx = new Uint32Array(triCount * 3);
+      let k = 0;
       for (let r = 0; r < rows - 1; r++) {
         for (let c = 0; c < cols; c++) {
           const cn = (c + 1) % cols;
           const a = r * cols + c, b = r * cols + cn, d = a + cols, e = (r + 1) * cols + cn;
-          idx.push(a, d, b, b, d, e);
-          idx.push(a + vCount, b + vCount, d + vCount, b + vCount, e + vCount, d + vCount);
+          idx[k++] = a; idx[k++] = d; idx[k++] = b;
+          idx[k++] = b; idx[k++] = d; idx[k++] = e;
+          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
+          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
         }
       }
       for (let c = 0; c < cols; c++) {
         const cn = (c + 1) % cols;
-        idx.push(c, cn, cn + vCount, c, cn + vCount, c + vCount);
+        idx[k++] = c; idx[k++] = cn; idx[k++] = cn + vCount;
+        idx[k++] = c; idx[k++] = cn + vCount; idx[k++] = c + vCount;
         const bA = (rows - 1) * cols + c, bB = (rows - 1) * cols + cn;
-        idx.push(bA, bB + vCount, bB, bA, bA + vCount, bB + vCount);
+        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
+        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(idx);
-      geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool);
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      if (!forExport) geo.computeVertexNormals();
+      return createLithoMeshFromGeo(geo, warm, cool, forExport);
     }
 
-    // ================= CLASSIC GEOMETRY HELPERS (HOUSING, STEPPED BEZEL, COMPACT BASE, KICKSTAND) =================
-    function makeRectRingMesh(ow, oh, iw, ih, depth, mat) {
+    // ================= BREAKAWAY SIDE STABILIZERS (FOR UPRIGHT Z-UP PRINTING) =================
+    function attachBreakawayStabilizers(lithoMesh, totalW, totalH, maxT) {
+      const grp = new THREE.Group();
+      grp.add(lithoMesh);
+      const stabMat = new THREE.MeshBasicMaterial();
+      const stabH = Math.max(24, totalH * 0.58);
+      const botDepth = 28, topDepth = 8;
+
+      // Tapered vertical triangle fin + flat 0.6mm bed adhesion pad on both left & right edges
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-botDepth / 2, 0);
+      finShape.lineTo(botDepth / 2, 0);
+      finShape.lineTo(topDepth / 2, stabH);
+      finShape.lineTo(-topDepth / 2, stabH);
+      finShape.closePath();
+
+      for (const sx of [-1, 1]) {
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 1.2, bevelEnabled: false });
+        const fin = new THREE.Mesh(finGeo, stabMat);
+        // Orient fin perpendicular to lithophane face (along Z depth) touching edge with 0.25mm snap contact
+        fin.rotation.y = Math.PI / 2;
+        fin.position.set(sx * (totalW / 2 - 0.25) - (sx > 0 ? 0 : 1.2), -totalH / 2, maxT / 2);
+        grp.add(fin);
+
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(8, 0.6, botDepth), stabMat);
+        pad.position.set(sx * (totalW / 2 + 2.8), -totalH / 2 + 0.3, maxT / 2);
+        grp.add(pad);
+      }
+      return grp;
+    }
+
+    // ================= FRAME, BEZEL, 3D TEXT & BASE GEOMETRY HELPERS =================
+    function createRoundedRectShape(w, h, r) {
+      const rr = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
       const sh = new THREE.Shape();
-      sh.moveTo(-ow / 2, -oh / 2); sh.lineTo(ow / 2, -oh / 2); sh.lineTo(ow / 2, oh / 2); sh.lineTo(-ow / 2, oh / 2); sh.closePath();
+      const x = -w / 2, y = -h / 2;
+      sh.moveTo(x + rr, y);
+      sh.lineTo(x + w - rr, y);
+      sh.quadraticCurveTo(x + w, y, x + w, y + rr);
+      sh.lineTo(x + w, y + h - rr);
+      sh.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      sh.lineTo(x + rr, y + h);
+      sh.quadraticCurveTo(x, y + h, x, y + h - rr);
+      sh.lineTo(x, y + rr);
+      sh.quadraticCurveTo(x, y, x + rr, y);
+      return sh;
+    }
+
+    function makeRectRingMesh(ow, oh, iw, ih, depth, mat, rOut = 2.0) {
+      const sh = createRoundedRectShape(ow, oh, rOut);
       const hl = new THREE.Path();
       hl.moveTo(-iw / 2, -ih / 2); hl.lineTo(-iw / 2, ih / 2); hl.lineTo(iw / 2, ih / 2); hl.lineTo(iw / 2, -ih / 2); hl.closePath();
       sh.holes.push(hl);
@@ -1096,53 +1251,95 @@ lithophane.html
       return new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 64 }), mat);
     }
 
+    function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo, offX = 0, offY = 0) {
+      if (!loadedFont || !textStr) return;
+      const textGeo = new TextGeometry(textStr, {
+        font: loadedFont,
+        size: fontSize,
+        depth: 1.6,
+        curveSegments: 6,
+        bevelEnabled: false
+      });
+      textGeo.computeBoundingBox();
+      const bb = textGeo.boundingBox;
+      const tw = bb.max.x - bb.min.x;
+      const th = bb.max.y - bb.min.y;
+      textGeo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, 0);
+
+      const textMesh = new THREE.Mesh(textGeo, accentMat);
+      const frontZ = (geomInfo.frontZ ?? 3.8) + 0.1;
+
+      if (posType === 'above' || posType === 'below') {
+        const plaqueW = Math.max(tw + 14, 38);
+        const plaqueH = th + 8;
+        const plaqueD = 4.0;
+        const pGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(plaqueW, plaqueH, 3.5), { depth: plaqueD, bevelEnabled: false });
+        const plaqueMesh = new THREE.Mesh(pGeo, mat);
+        const baseY = posType === 'above'
+          ? (geomInfo.aboveY + plaqueH / 2 - 1.5)
+          : ((geomInfo.belowY ?? -geomInfo.aboveY) - plaqueH / 2 + 1.5);
+        plaqueMesh.position.set(offX, baseY + offY, frontZ - plaqueD);
+        targetGroup.add(plaqueMesh);
+        textMesh.position.set(offX, baseY + offY, frontZ - 0.1);
+        targetGroup.add(textMesh);
+      } else if (posType === 'top') {
+        textMesh.position.set(offX, (geomInfo.topTextY ?? 0) + offY, frontZ);
+        targetGroup.add(textMesh);
+      } else if (posType === 'bottom') {
+        textMesh.position.set(offX, (geomInfo.botTextY ?? 0) + offY, frontZ);
+        targetGroup.add(textMesh);
+      } else if (posType === 'left') {
+        textMesh.rotation.z = Math.PI / 2;
+        textMesh.position.set((geomInfo.leftTextX ?? -geomInfo.topTextY) + offX, offY, frontZ);
+        targetGroup.add(textMesh);
+      } else if (posType === 'right') {
+        textMesh.rotation.z = -Math.PI / 2;
+        textMesh.position.set((geomInfo.rightTextX ?? geomInfo.topTextY) + offX, offY, frontZ);
+        targetGroup.add(textMesh);
+      }
+    }
+
     function buildClassicSteppedBezel(isRound, outerW, outerH, winW, winH, rabbetW, rabbetH, tol, mat) {
       const g = new THREE.Group();
       const skirtD = 3.0, frontT = 3.8;
-      // 1. Precision snap-fit tongue (Z = -skirtD .. 0)
       if (isRound) {
         const tOut = rabbetW / 2 - tol, tIn = Math.max(winW / 2 + 0.5, tOut - 2.2);
         const tongue = makeCircleRingMesh(tOut, tIn, skirtD + 0.1, mat);
         tongue.position.z = -skirtD;
         g.add(tongue);
         const bw = (outerW - winW) / 2;
-        const m1 = makeCircleRingMesh(outerW / 2, winW / 2, frontT * 0.48, mat);
-        const m2 = makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.66, frontT * 0.74, mat);
-        const m3 = makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.34, frontT, mat);
-        g.add(m1, m2, m3);
+        g.add(makeCircleRingMesh(outerW / 2, winW / 2, frontT * 0.48, mat));
+        g.add(makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.66, frontT * 0.74, mat));
+        g.add(makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.34, frontT, mat));
       } else {
         const tOW = rabbetW - 2 * tol, tOH = rabbetH - 2 * tol;
         const tIW = Math.max(winW + 0.8, tOW - 4.4), tIH = Math.max(winH + 0.8, tOH - 4.4);
-        const tongue = makeRectRingMesh(tOW, tOH, tIW, tIH, skirtD + 0.1, mat);
+        const tongue = makeRectRingMesh(tOW, tOH, tIW, tIH, skirtD + 0.1, mat, 1.2);
         tongue.position.z = -skirtD;
         g.add(tongue);
         const bw = (outerW - winW) / 2;
-        const m1 = makeRectRingMesh(outerW, outerH, winW, winH, frontT * 0.48, mat);
-        const m2 = makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.66, outerH - 2 * bw * 0.66, frontT * 0.74, mat);
-        const m3 = makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.34, outerH - 2 * bw * 0.34, frontT, mat);
-        g.add(m1, m2, m3);
+        g.add(makeRectRingMesh(outerW, outerH, winW, winH, frontT * 0.48, mat, 2.0));
+        g.add(makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.66, outerH - 2 * bw * 0.66, frontT * 0.74, mat, 2.0));
+        g.add(makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.34, outerH - 2 * bw * 0.34, frontT, mat, 2.0));
       }
       return g;
     }
 
-    function buildCompactPedestalBase(outerW, boxD, isRound, isCube, p, mat) {
+    function buildCompactPedestalBase(outerW, boxD, isRound, isCube, p, mat, textAccentMat) {
       const g = new THREE.Group();
       const baseH = 12.5;
       const baseW = isRound ? Math.max(outerW * 0.72, outerW - 14) : (outerW + 16);
       const baseD = isCube ? (outerW + 16) : (boxD + 14);
       const t1 = baseH * 0.66, t2 = baseH * 0.34;
 
-      // Lower plinth tier
       const m1 = new THREE.Mesh(new THREE.BoxGeometry(baseW, t1, baseD), mat);
       m1.position.y = t1 / 2;
       g.add(m1);
 
-      // Upper stepped architectural collar
       const m2 = new THREE.Mesh(new THREE.BoxGeometry(baseW - 7, t2, baseD - 6), mat);
       m2.position.y = t1 + t2 / 2;
       g.add(m2);
 
-      // 5-Sided Cube Central Octagonal LED Light Post!
       if (isCube) {
         const postH = Math.max(36, outerW * 0.66);
         const postR = Math.min(13, outerW * 0.13);
@@ -1154,23 +1351,11 @@ lithophane.html
         g.add(cap);
       }
 
-      // Optional 3D Raised Base Text on front fascia (+Z)
-      const txt = p.baseText.trim();
-      if (txt && loadedFont) {
-        const tGeo = new TextGeometry(txt, {
-          font: loadedFont,
-          size: Math.min(p.baseTextSize, t1 * 0.62),
-          depth: 1.0,
-          curveSegments: 6,
-          bevelEnabled: false
-        });
-        tGeo.computeBoundingBox();
-        const bb = tGeo.boundingBox;
-        tGeo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, 0);
-        const tMat = new THREE.MeshStandardMaterial({ color: 0xfaf6ee, roughness: 0.45 });
-        const tMesh = new THREE.Mesh(tGeo, tMat);
-        tMesh.position.set(0, t1 * 0.50, baseD / 2 - 0.15);
-        g.add(tMesh);
+      if (p.frameText && p.frameTextPos === 'bottom' && loadedFont) {
+        add3DFrameText(g, p.frameText, Math.min(p.frameTextSize, t1 * 0.62), 'bottom', mat, textAccentMat, {
+          botTextY: t1 * 0.50,
+          frontZ: baseD / 2 - 0.15
+        }, p.frameTextOffX, p.frameTextOffY);
       }
 
       return { group: g, baseH };
@@ -1188,7 +1373,7 @@ lithophane.html
       return g;
     }
 
-    // ================= MASTER 3D ASSEMBLY BUILDER =================
+    // ================= MASTER 3D SCENE BUILDER =================
     function disposeSceneObjects() {
       if (rootGroup) {
         scene.remove(rootGroup);
@@ -1232,6 +1417,12 @@ lithophane.html
         photoW: dims.w,
         photoH: dims.h,
         sizeLabel: dims.label,
+        nlRadius: parseFloat(document.getElementById('nlRadius').value),
+        nlBorder: parseFloat(document.getElementById('nlBorder').value),
+        nlSpacing: parseFloat(document.getElementById('nlSpacing').value),
+        nlSlotW: parseFloat(document.getElementById('nlSlotW').value),
+        nlSlotD: parseFloat(document.getElementById('nlSlotD').value),
+        nlAdapterT: parseFloat(document.getElementById('nlAdapterT').value),
         backPhotoMode: document.getElementById('backPhotoMode').value,
         zoom: parseFloat(document.getElementById('photoZoom').value),
         offX: parseFloat(document.getElementById('photoOffX').value),
@@ -1249,21 +1440,26 @@ lithophane.html
         mountStyle: document.getElementById('mountStyle').value,
         topCoverStyle: document.getElementById('topCoverStyle').value,
         lightHoleDia: parseFloat(document.getElementById('lightHoleDia').value),
-        baseText: document.getElementById('baseText').value,
-        baseTextSize: parseFloat(document.getElementById('baseTextSize').value),
+        frameText: document.getElementById('frameText').value.trim(),
+        frameTextPos: document.getElementById('frameTextPos').value,
+        frameTextSize: parseFloat(document.getElementById('frameTextSize').value),
+        frameTextOffX: parseFloat(document.getElementById('frameTextOffX').value),
+        frameTextOffY: parseFloat(document.getElementById('frameTextOffY').value),
         frameColor: document.getElementById('frameColor').value,
         tol: parseFloat(document.getElementById('fitClearance').value),
         addWire: document.getElementById('addWire').checked,
-        explode: document.getElementById('explodeView').checked
+        explode: document.getElementById('explodeView').checked,
+        standUprightStab: document.getElementById('standUprightStab').checked
       };
     }
 
     function updateUIState() {
-      const shape  = document.getElementById('lithoShape').value;
-      const preset = document.getElementById('photoSizePreset').value;
-      const isSq   = (shape === 'round' || shape === 'cube');
-      const isCyl  = (shape === 'cylinder');
-      const isNL   = (shape === 'nightlight');
+      const shape   = document.getElementById('lithoShape').value;
+      const preset  = document.getElementById('photoSizePreset').value;
+      const content = document.getElementById('lithoContent').value;
+      const isSq    = (shape === 'round' || shape === 'cube');
+      const isCyl   = (shape === 'cylinder');
+      const isNL    = (shape === 'nightlight');
       const isDouble = (shape === 'flat' || shape === 'round') && document.getElementById('displaySides').value === 'double';
       const enFrame = document.getElementById('enableFrame').checked;
       const showImg2Wrap = isDouble || isCyl || shape === 'cube';
@@ -1273,8 +1469,11 @@ lithophane.html
       document.getElementById('orientRow').classList.toggle('hidden', isSq || preset === '4x4' || preset === 'custom');
       document.getElementById('customSizeBox').classList.toggle('hidden', preset !== 'custom');
       document.getElementById('customHRow').classList.toggle('hidden', isSq);
-      document.getElementById('customWLabel').textContent = isSq ? (shape === 'round' ? 'Round Diameter (mm)' : 'Cube Face Side (mm)') : 'Photo Width (mm)';
+      document.getElementById('customWLabel').textContent = isSq ? (shape === 'round' ? 'Round Diameter (mm)' : 'Cube Face Side (mm)') : 'Width (mm)';
+      document.getElementById('nightlightBox').classList.toggle('hidden', !isNL);
 
+      document.getElementById('textLithoBox').classList.toggle('hidden', content !== 'text');
+      document.getElementById('photoUploadWrap').classList.toggle('hidden', content === 'text');
       document.getElementById('secondPhotoWrap').classList.toggle('hidden', !showImg2Wrap);
       document.getElementById('img2Row').classList.toggle('hidden', !showImg2);
       document.getElementById('crop2Card').classList.toggle('hidden', !showImg2);
@@ -1287,15 +1486,17 @@ lithophane.html
       document.getElementById('topCoverRow').classList.toggle('hidden', !isCyl);
       document.getElementById('lightHoleRow').classList.toggle('hidden', !isCyl);
 
-      const mountVal = document.getElementById('mountStyle').value;
-      const hasBase = shape === 'cube' || isCyl || (!isNL && (mountVal === 'compact_base' || mountVal === 'base_keyhole' || isDouble));
-      document.getElementById('baseTextBox').classList.toggle('hidden', !hasBase || isCyl);
-
-      // Update live numbers
       const dims = getActivePhotoDims();
       document.getElementById('activeSizeDisplay').textContent = dims.label;
       document.getElementById('wVal').textContent = document.getElementById('customWidthMM').value;
       document.getElementById('hVal').textContent = document.getElementById('customHeightMM').value;
+      document.getElementById('nlRadVal').textContent = document.getElementById('nlRadius').value;
+      document.getElementById('nlBorVal').textContent = document.getElementById('nlBorder').value;
+      document.getElementById('nlSpcVal').textContent = document.getElementById('nlSpacing').value;
+      document.getElementById('nlSwVal').textContent = document.getElementById('nlSlotW').value;
+      document.getElementById('nlSdVal').textContent = document.getElementById('nlSlotD').value;
+      document.getElementById('nlAtVal').textContent = document.getElementById('nlAdapterT').value;
+      document.getElementById('ltSizeVal').textContent = document.getElementById('lithoTextScale').value + '%';
       document.getElementById('zoomVal').textContent = Math.round(parseFloat(document.getElementById('photoZoom').value) * 100) + '%';
       document.getElementById('offXVal').textContent = document.getElementById('photoOffX').value + '%';
       document.getElementById('offYVal').textContent = document.getElementById('photoOffY').value + '%';
@@ -1308,7 +1509,9 @@ lithophane.html
       document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
       document.getElementById('fdVal').textContent = document.getElementById('boxDepth').value;
       document.getElementById('lhVal').textContent = document.getElementById('lightHoleDia').value;
-      document.getElementById('tsVal').textContent = document.getElementById('baseTextSize').value;
+      document.getElementById('ftsVal').textContent = document.getElementById('frameTextSize').value;
+      document.getElementById('ftxVal').textContent = document.getElementById('frameTextOffX').value;
+      document.getElementById('ftyVal').textContent = document.getElementById('frameTextOffY').value;
       document.getElementById('tolVal').textContent = document.getElementById('fitClearance').value;
     }
 
@@ -1317,9 +1520,10 @@ lithophane.html
       disposeSceneObjects();
 
       const p = readParams();
-      const img1 = loadedImage || sampleCanvas;
-      const img2 = (p.backPhotoMode === 'second' && loadedImage2) ? loadedImage2 : img1;
+      const img1 = getSourceImage(1, p);
+      const img2 = getSourceImage(2, p);
       const mat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.56 });
+      const textAccentMat = new THREE.MeshStandardMaterial({ color: 0xfaf6ee, roughness: 0.45 });
       const exp = p.explode ? 24 : 0;
 
       if (p.shape === 'flat' || p.shape === 'round') {
@@ -1329,11 +1533,11 @@ lithophane.html
         const outerW = p.photoW + 2 * bw;
         const outerH = p.photoH + 2 * bw;
         const boxD = Math.max(p.boxDepth, isDouble ? 30 : 22);
-        const useBase = isDouble || p.mountStyle === 'compact_base' || p.mountStyle === 'base_keyhole';
+        const useBase = isDouble || p.mountStyle === 'compact_base' || p.mountStyle === 'base_hook';
         const useKick = !isDouble && p.mountStyle === 'kickstand';
+        const useHook = !isDouble && (p.mountStyle === 'wall_hook' || p.mountStyle === 'base_hook');
         const liftY = (p.enableFrame && useBase) ? 9.5 : 0;
 
-        // 1. Front White Lithophane Plate
         partLitho1 = isRound
           ? buildRoundLithoMesh(img1, p.photoW, p)
           : buildFlatLithoMesh(img1, p.photoW, p.photoH, p);
@@ -1341,7 +1545,6 @@ lithophane.html
         rootGroup.add(partLitho1);
         lithoMeshList.push(partLitho1);
 
-        // 2. Back Lithophane (Double-Sided)
         if (isDouble) {
           partLitho2 = isRound
             ? buildRoundLithoMesh(img2, p.photoW, p)
@@ -1353,15 +1556,23 @@ lithophane.html
         }
 
         if (p.enableFrame) {
-          // 3. Lightbox Housing
           partBox = new THREE.Group();
           const wall = 2.6;
           const cavW = p.photoW - 1.6, cavH = p.photoH - 1.6;
+          // Main hollow housing body
           const shell = isRound
             ? makeCircleRingMesh(outerW / 2, cavW / 2, boxD, mat)
-            : makeRectRingMesh(outerW, outerH, cavW, cavH, boxD, mat);
+            : makeRectRingMesh(outerW, outerH, cavW, cavH, boxD, mat, 2.0);
           shell.position.z = -boxD / 2;
           partBox.add(shell);
+
+          // Inner seating shelf ledge for lithophane
+          const shelf = isRound
+            ? makeCircleRingMesh(outerW / 2 - wall, cavW / 2, 2.2, mat)
+            : makeRectRingMesh(outerW - 2 * wall, outerH - 2 * wall, cavW, cavH, 2.2, mat, 1.4);
+          shelf.position.z = boxD / 2 - p.maxThick - 5.2;
+          partBox.add(shelf);
+
           if (!isDouble) {
             const backWall = isRound
               ? new THREE.Mesh(new THREE.CylinderGeometry(outerW / 2, outerW / 2, 2.4, 64), mat)
@@ -1369,25 +1580,44 @@ lithophane.html
             if (isRound) backWall.rotation.x = Math.PI / 2;
             backWall.position.z = -boxD / 2 + 1.2;
             partBox.add(backWall);
+
+            // Backside wall hanging hook bracket (flush on upper rear, never sticking out above top)
+            if (useHook) {
+              const hookTab = makeRectRingMesh(18, 16, 8, 8, 3.0, mat, 3.0);
+              hookTab.position.set(0, outerH * 0.30, -boxD / 2 - 2.8);
+              partBox.add(hookTab);
+            }
           }
           partBox.position.set(0, liftY + outerH / 2, 0);
           rootGroup.add(partBox);
 
-          // 4. Snap-Fit Classic Stepped Outer Bezel
           partBezel = buildClassicSteppedBezel(isRound, outerW, outerH, p.photoW, p.photoH, outerW - 2 * wall, outerH - 2 * wall, p.tol, mat);
+          // Attach 3D Frame Text to front bezel if not on compact base bottom
+          if (p.frameText && !(useBase && p.frameTextPos === 'bottom')) {
+            const borderY = (outerH / 2 + p.photoH / 2) / 2;
+            const borderX = (outerW / 2 + p.photoW / 2) / 2;
+            add3DFrameText(partBezel, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
+              aboveY: outerH / 2,
+              belowY: -outerH / 2,
+              topTextY: borderY,
+              botTextY: -borderY,
+              leftTextX: -borderX,
+              rightTextX: borderX,
+              frontZ: 3.85
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
           partBezel.position.set(0, liftY + outerH / 2, boxD / 2 + exp * 1.75);
           rootGroup.add(partBezel);
 
           if (isDouble) {
-            const backBezel = partBezel.clone();
+            const backBezel = buildClassicSteppedBezel(isRound, outerW, outerH, p.photoW, p.photoH, outerW - 2 * wall, outerH - 2 * wall, p.tol, mat);
             backBezel.rotation.y = Math.PI;
             backBezel.position.set(0, liftY + outerH / 2, -(boxD / 2 + exp * 1.75));
             rootGroup.add(backBezel);
           }
 
-          // 5. Compact Classic Base OR Rear Tilting Kickstand
           if (useBase) {
-            const b = buildCompactPedestalBase(outerW, boxD, isRound, false, p, mat);
+            const b = buildCompactPedestalBase(outerW, boxD, isRound, false, p, mat, textAccentMat);
             partBase = b.group;
             partBase.position.set(0, -exp * 0.6, 0);
             rootGroup.add(partBase);
@@ -1401,16 +1631,14 @@ lithophane.html
 
         rootGroup.position.y = -(outerH + liftY) * 0.48;
         document.getElementById('dimsBadge').textContent =
-          `${isRound ? 'Round' : 'Classic'} ${isDouble ? 'Double-Sided' : 'White'} Lithophane · ${p.sizeLabel} · Box ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${boxD.toFixed(0)} mm`;
+          `${isRound ? 'Round' : 'Flat'} ${isDouble ? 'Double-Sided' : 'Lightbox'} · ${p.sizeLabel} · Box ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${boxD.toFixed(0)} mm`;
 
       } else if (p.shape === 'cube') {
-        // 5-SIDED LITHOPHANE CUBE LAMP
         const face = p.photoW;
         const bw = Math.max(p.frameWidth, 10.0);
         const S = face + 2 * bw;
         const liftY = 9.0;
 
-        // 1. Primary white lithophane plate (reused across all 5 faces in assembly)
         partLitho1 = buildFlatLithoMesh(img1, face, face, p);
         lithoMeshList.push(partLitho1);
         if (p.backPhotoMode === 'second' && loadedImage2) {
@@ -1425,17 +1653,13 @@ lithophane.html
           { pos: [0, liftY + S, 0], rot: [-Math.PI / 2, 0, 0], dir: [0, 1, 0], mesh: partLitho1 }
         ];
 
-        // 2. Open-bottom 5-Window Cube Housing (12 crisp corner beams)
         partBox = new THREE.Group();
-        const beam = bw;
-        const hS = S / 2;
-        // 4 vertical corner posts
+        const beam = bw, hS = S / 2;
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
           const post = new THREE.Mesh(new THREE.BoxGeometry(beam, S, beam), mat);
           post.position.set(sx * (hS - beam / 2), liftY + hS, sz * (hS - beam / 2));
           partBox.add(post);
         }
-        // 8 horizontal perimeter rails (top & bottom)
         for (const sy of [beam / 2, S - beam / 2]) {
           for (const s of [-1, 1]) {
             const rx = new THREE.Mesh(new THREE.BoxGeometry(S - 2 * beam, beam, beam), mat);
@@ -1448,10 +1672,8 @@ lithophane.html
         }
         rootGroup.add(partBox);
 
-        // 3. Snap-Fit Stepped Bezel template
         partBezel = buildClassicSteppedBezel(false, S - 0.8, S - 0.8, face, face, S - 7.6, S - 7.6, p.tol, mat);
 
-        // Place all 5 faces
         faceTransforms.forEach((ft, idx) => {
           const lm = idx === 0 ? partLitho1 : ft.mesh.clone();
           if (idx > 0) {
@@ -1477,31 +1699,30 @@ lithophane.html
           rootGroup.add(bz);
         });
 
-        // 4. Compact Bottom Light Base with Central Octagonal LED Post
-        const b = buildCompactPedestalBase(S, S, false, true, p, mat);
+        const b = buildCompactPedestalBase(S, S, false, true, p, mat, textAccentMat);
         partBase = b.group;
         partBase.position.set(0, -exp * 0.9, 0);
         rootGroup.add(partBase);
 
         rootGroup.position.y = -(S + liftY) * 0.48;
         document.getElementById('dimsBadge').textContent =
-          `5-Sided White Lithophane Cube · ${p.sizeLabel} · Cube ${S.toFixed(0)}×${S.toFixed(0)}×${S.toFixed(0)} mm`;
+          `5-Sided Cube Lamp · ${p.sizeLabel} · Cube ${S.toFixed(0)}×${S.toFixed(0)}×${S.toFixed(0)} mm`;
 
       } else if (p.shape === 'nightlight') {
-        // PLUG-IN CURVED NIGHT LIGHT (CONCAVE REAR ADAPTER)
         partLitho1 = buildCurvedNightlightMesh(img1, p.photoW, p.photoH, p);
         rootGroup.add(partLitho1);
         lithoMeshList.push(partLitho1);
 
         if (p.enableFrame) {
           partBox = new THREE.Group();
-          const baseW = p.photoW * 0.65, baseD = 34;
-          const adapter = new THREE.Mesh(new THREE.BoxGeometry(baseW, 4.0, baseD), mat);
-          adapter.position.set(0, -p.photoH / 2 + 2, -baseD / 2 - 2);
+          const baseW = Math.max(p.photoW * 0.62, p.nlSlotW + 14);
+          const baseD = p.nlSpacing + p.nlSlotD / 2;
+          const adapter = new THREE.Mesh(new THREE.BoxGeometry(baseW, p.nlAdapterT + 1.8, baseD), mat);
+          adapter.position.set(0, -p.photoH / 2 + (p.nlAdapterT + 1.8) / 2, -baseD / 2 - 1);
           partBox.add(adapter);
-          const socketCollar = makeRectRingMesh(26, 26, 17.4, 18.4, 10, mat);
+          const socketCollar = makeRectRingMesh(p.nlSlotW + 7, p.nlSlotD + 7, p.nlSlotW + 0.4, p.nlSlotD + 0.4, 9.5, mat, 2.0);
           socketCollar.rotation.x = Math.PI / 2;
-          socketCollar.position.set(0, -p.photoH / 2 + 12, -baseD + 13);
+          socketCollar.position.set(0, -p.photoH / 2 + 11, -p.nlSpacing);
           partBox.add(socketCollar);
           partBox.position.z = -exp * 0.8;
           rootGroup.add(partBox);
@@ -1510,9 +1731,7 @@ lithophane.html
           `Plug-In Night Light · ${p.sizeLabel} (${p.photoW.toFixed(0)}×${p.photoH.toFixed(0)} mm)`;
 
       } else if (p.shape === 'cylinder') {
-        // FULL 360° CYLINDER LAMP
-        const dia = p.photoW;
-        const h = p.photoH;
+        const dia = p.photoW, h = p.photoH;
         partLitho1 = buildCylinderLithoMesh(img1, img2, dia, h, p);
         rootGroup.add(partLitho1);
         lithoMeshList.push(partLitho1);
@@ -1554,7 +1773,7 @@ lithophane.html
 
       applyPreviewMode();
 
-      // Update Export Button states
+      // Update Export Buttons immediately
       document.getElementById('exportLithoBtn').disabled = !partLitho1;
       document.getElementById('exportLitho2Btn').classList.toggle('hidden', !partLitho2);
       document.getElementById('exportLitho2Btn').disabled = !partLitho2;
@@ -1567,81 +1786,222 @@ lithophane.html
         document.getElementById('exportExtraBtn').textContent =
           p.shape === 'cylinder' ? '⬇ Top Cover STL' : '⬇ Tilting Kickstand STL';
       }
-      document.getElementById('exportTip').textContent = loadedImage
-        ? 'Your uploaded photo is active — click any part above to export binary STL.'
-        : 'Previewing sample relief. Upload your customer photo in Step 2 before exporting the final Lithophane STL.';
     }
 
     function scheduleRegenerate() {
       updateUIState();
       clearTimeout(rebuildTimer);
-      rebuildTimer = setTimeout(regenerate, 180);
+      rebuildTimer = setTimeout(regenerate, 160);
     }
 
-    // ================= BINARY STL EXPORTS (Z-UP BUILD-PLATE ORIENTED + HD BOOST) =================
-    function downloadSTL(obj, filename, rotX = 0, rotY = 0, rotZ = 0) {
+    // ================= BULLETPROOF SELF-CONTAINED BINARY STL SERIALIZER =================
+    // Zero STLExporter addon quirks, handles indexed + non-indexed meshes & Groups,
+    // writes directly into a single ArrayBuffer, and appends <a> to DOM for 100% browser support.
+    function serializeObjectToBinarySTL(rootObj) {
+      rootObj.updateMatrixWorld(true);
+      const meshes = [];
+      let totalTriangles = 0;
+
+      rootObj.traverse(node => {
+        if (!node.isMesh || !node.geometry) return;
+        const geo = node.geometry;
+        const pos = geo.getAttribute('position');
+        if (!pos || pos.count < 3) return;
+        const idx = geo.getIndex();
+        const tris = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
+        if (tris > 0) {
+          meshes.push({ node, pos, idx, tris });
+          totalTriangles += tris;
+        }
+      });
+
+      if (totalTriangles === 0) throw new Error('No 3D triangles found to export.');
+
+      const bufferLen = 84 + totalTriangles * 50;
+      const buffer = new ArrayBuffer(bufferLen);
+      const view = new DataView(buffer);
+
+      // 80-byte ASCII header
+      const header = 'TinyTusk Binary STL';
+      for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i));
+      view.setUint32(80, totalTriangles, true);
+
+      let offset = 84;
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+
+      for (let m = 0; m < meshes.length; m++) {
+        const { node, pos, idx, tris } = meshes[m];
+        const matW = node.matrixWorld;
+
+        for (let t = 0; t < tris; t++) {
+          const i0 = idx ? idx.getX(t * 3)     : (t * 3);
+          const i1 = idx ? idx.getX(t * 3 + 1) : (t * 3 + 1);
+          const i2 = idx ? idx.getX(t * 3 + 2) : (t * 3 + 2);
+
+          vA.fromBufferAttribute(pos, i0).applyMatrix4(matW);
+          vB.fromBufferAttribute(pos, i1).applyMatrix4(matW);
+          vC.fromBufferAttribute(pos, i2).applyMatrix4(matW);
+
+          cb.subVectors(vC, vB);
+          ab.subVectors(vA, vB);
+          cb.cross(ab).normalize();
+
+          view.setFloat32(offset, cb.x, true); offset += 4;
+          view.setFloat32(offset, cb.y, true); offset += 4;
+          view.setFloat32(offset, cb.z, true); offset += 4;
+
+          view.setFloat32(offset, vA.x, true); offset += 4;
+          view.setFloat32(offset, vA.y, true); offset += 4;
+          view.setFloat32(offset, vA.z, true); offset += 4;
+
+          view.setFloat32(offset, vB.x, true); offset += 4;
+          view.setFloat32(offset, vB.y, true); offset += 4;
+          view.setFloat32(offset, vB.z, true); offset += 4;
+
+          view.setFloat32(offset, vC.x, true); offset += 4;
+          view.setFloat32(offset, vC.y, true); offset += 4;
+          view.setFloat32(offset, vC.z, true); offset += 4;
+
+          view.setUint16(offset, 0, true); offset += 2;
+        }
+      }
+
+      return { buffer, totalTriangles };
+    }
+
+    function setExportStatus(msg) {
+      document.getElementById('exportStatus').textContent = msg;
+    }
+
+    function downloadSTLObject(obj, filename, rotX = 0, rotY = 0, rotZ = 0) {
+      const wrap = new THREE.Group();
       const clone = obj.clone(true);
       clone.position.set(0, 0, 0);
       clone.rotation.set(rotX, rotY, rotZ);
-      clone.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(clone);
-      clone.position.set(-(box.min.x + box.max.x) / 2, -(box.min.y + box.max.y) / 2, -box.min.z);
-      clone.updateMatrixWorld(true);
+      clone.scale.set(1, 1, 1);
+      wrap.add(clone);
+      wrap.updateMatrixWorld(true);
 
-      const exporter = new STLExporter();
-      const bin = exporter.parse(clone, { binary: true });
+      const box = new THREE.Box3().setFromObject(wrap);
+      clone.position.set(
+        -(box.min.x + box.max.x) / 2,
+        -(box.min.y + box.max.y) / 2,
+        -box.min.z
+      );
+      wrap.updateMatrixWorld(true);
+
+      const { buffer, totalTriangles } = serializeObjectToBinarySTL(wrap);
+      const blob = new Blob([new Uint8Array(buffer)], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([bin], { type: 'application/octet-stream' }));
+      a.style.display = 'none';
+      a.href = url;
       a.download = filename;
+      document.body.appendChild(a);
       a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 4000);
+
+      const mb = (buffer.byteLength / (1024 * 1024)).toFixed(2);
+      setExportStatus(`✅ Downloaded ${filename} (${mb} MB · ${totalTriangles.toLocaleString()} triangles)`);
     }
 
-    function exportHighResLitho(isSecond = false) {
+    function runAsyncExport(btnEl, label, taskFn) {
+      const origText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = '⏳ Generating...';
+      setExportStatus(`⏳ Building ${label} binary STL — please wait...`);
+
+      setTimeout(() => {
+        try {
+          taskFn();
+        } catch (err) {
+          console.error('STL Export Error:', err);
+          setExportStatus(`❌ Export failed: ${err.message || err}. If using 2000–5000 px on mobile, switch STL Export Resolution to 400 or 600 px.`);
+          alert(`STL Export failed (${err.message || err}). Try lowering STL Export Resolution to 400 or 600 px.`);
+        } finally {
+          btnEl.textContent = origText;
+          btnEl.disabled = false;
+        }
+      }, 45);
+    }
+
+    function exportLithophanePart(btnEl, isSecond = false) {
       const p = readParams();
       const boostRes = parseInt(document.getElementById('stlExportRes').value, 10);
       const targetRes = boostRes > 0 ? boostRes : parseInt(document.getElementById('resolution').value, 10);
-      const img = isSecond ? (loadedImage2 || loadedImage || sampleCanvas) : (loadedImage || sampleCanvas);
-      let mesh, rotX = 0;
-      if (p.shape === 'round') {
-        mesh = buildRoundLithoMesh(img, p.photoW, p, targetRes);
-      } else if (p.shape === 'nightlight') {
-        mesh = buildCurvedNightlightMesh(img, p.photoW, p.photoH, p, targetRes);
-        rotX = Math.PI / 2; // stand upright on build plate
-      } else if (p.shape === 'cylinder') {
-        mesh = buildCylinderLithoMesh(loadedImage || sampleCanvas, loadedImage2, p.photoW, p.photoH, p, targetRes);
-        rotX = Math.PI / 2; // stand upright on build plate
-      } else {
-        mesh = buildFlatLithoMesh(img, p.photoW, p.shape === 'cube' ? p.photoW : p.photoH, p, targetRes);
-      }
-
       const tag = document.getElementById('photoSizePreset').value;
-      downloadSTL(mesh, `tinytusk-${p.shape}-${tag}-litho${isSecond ? '2' : '1'}.stl`, rotX);
-      mesh.geometry.dispose(); mesh.material.dispose();
+
+      runAsyncExport(btnEl, `Lithophane ${isSecond ? '2' : '1'} (${targetRes} px)`, () => {
+        const img = getSourceImage(isSecond ? 2 : 1, p);
+        let exportObj = null;
+        let rotX = 0;
+
+        if (p.shape === 'round') {
+          const mesh = buildRoundLithoMesh(img, p.photoW, p, targetRes, true);
+          if (p.standUprightStab) {
+            exportObj = attachBreakawayStabilizers(mesh, p.photoW + 5.2, p.photoW + 5.2, p.maxThick);
+            rotX = Math.PI / 2; // stands vertically upright at Z = 0
+          } else {
+            exportObj = mesh;
+          }
+        } else if (p.shape === 'nightlight') {
+          exportObj = buildCurvedNightlightMesh(img, p.photoW, p.photoH, p, targetRes, true);
+          rotX = Math.PI / 2;
+        } else if (p.shape === 'cylinder') {
+          exportObj = buildCylinderLithoMesh(getSourceImage(1, p), getSourceImage(2, p), p.photoW, p.photoH, p, targetRes, true);
+          rotX = Math.PI / 2;
+        } else {
+          const hTarget = p.shape === 'cube' ? p.photoW : p.photoH;
+          const mesh = buildFlatLithoMesh(img, p.photoW, hTarget, p, targetRes, true);
+          if (p.standUprightStab) {
+            exportObj = attachBreakawayStabilizers(mesh, p.photoW + 5.2, hTarget + 5.2, p.maxThick);
+            rotX = Math.PI / 2; // stands vertically upright at Z = 0
+          } else {
+            exportObj = mesh;
+          }
+        }
+
+        downloadSTLObject(exportObj, `tinytusk-${p.shape}-${tag}-litho${isSecond ? '2' : '1'}.stl`, rotX);
+        exportObj.traverse(c => {
+          if (c.isMesh) {
+            if (c.geometry) c.geometry.dispose();
+            if (c.material) c.material.dispose();
+          }
+        });
+      });
     }
 
-    document.getElementById('exportLithoBtn').addEventListener('click', () => exportHighResLitho(false));
-    document.getElementById('exportLitho2Btn').addEventListener('click', () => exportHighResLitho(true));
-    document.getElementById('exportBoxBtn').addEventListener('click', () => {
+    document.getElementById('exportLithoBtn').addEventListener('click', e => exportLithophanePart(e.currentTarget, false));
+    document.getElementById('exportLitho2Btn').addEventListener('click', e => exportLithophanePart(e.currentTarget, true));
+
+    document.getElementById('exportBoxBtn').addEventListener('click', e => {
       if (!partBox) return;
       const sh = readParams().shape;
       const rotX = (sh === 'cube' || sh === 'nightlight') ? Math.PI / 2 : 0;
-      downloadSTL(partBox, `tinytusk-${sh}-housing.stl`, rotX);
+      runAsyncExport(e.currentTarget, 'Frame / Box', () => downloadSTLObject(partBox, `tinytusk-${sh}-housing.stl`, rotX));
     });
-    document.getElementById('exportBezelBtn').addEventListener('click', () => {
+
+    document.getElementById('exportBezelBtn').addEventListener('click', e => {
       if (!partBezel) return;
-      // Face-down on build plate (snap tongue pointing +Z up -> zero supports!)
-      downloadSTL(partBezel, `tinytusk-${readParams().shape}-bezel.stl`, Math.PI);
+      runAsyncExport(e.currentTarget, 'Front Bezel', () => downloadSTLObject(partBezel, `tinytusk-${readParams().shape}-bezel.stl`, Math.PI));
     });
-    document.getElementById('exportBaseBtn').addEventListener('click', () => {
+
+    document.getElementById('exportBaseBtn').addEventListener('click', e => {
       if (!partBase) return;
-      // Flat bottom on Z = 0, Cube LED post pointing straight +Z up!
-      downloadSTL(partBase, `tinytusk-${readParams().shape}-base.stl`, Math.PI / 2);
+      runAsyncExport(e.currentTarget, 'Base Stand', () => downloadSTLObject(partBase, `tinytusk-${readParams().shape}-base.stl`, Math.PI / 2));
     });
-    document.getElementById('exportExtraBtn').addEventListener('click', () => {
+
+    document.getElementById('exportExtraBtn').addEventListener('click', e => {
       if (!partExtra) return;
       const sh = readParams().shape;
       const rotX = sh === 'cylinder' ? Math.PI / 2 : 0;
-      downloadSTL(partExtra, `tinytusk-${sh}-${sh === 'cylinder' ? 'top-cover' : 'kickstand'}.stl`, rotX);
+      runAsyncExport(e.currentTarget, sh === 'cylinder' ? 'Top Cover' : 'Kickstand', () =>
+        downloadSTLObject(partExtra, `tinytusk-${sh}-${sh === 'cylinder' ? 'top-cover' : 'kickstand'}.stl`, rotX)
+      );
     });
 
     // ================= EVENT LISTENERS =================
@@ -1653,14 +2013,22 @@ lithophane.html
     document.getElementById('imgInput').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const img = new Image();
-      img.onload = () => { loadedImage = img; regenerate(); };
+      img.onload = () => {
+        loadedImage = img;
+        setExportStatus('✅ Photo 1 loaded — ready to export STL.');
+        regenerate();
+      };
       img.src = URL.createObjectURL(f);
     });
 
     document.getElementById('imgInput2').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const img = new Image();
-      img.onload = () => { loadedImage2 = img; regenerate(); };
+      img.onload = () => {
+        loadedImage2 = img;
+        setExportStatus('✅ Photo 2 loaded — ready to export STL.');
+        regenerate();
+      };
       img.src = URL.createObjectURL(f);
     });
 
@@ -1679,16 +2047,19 @@ lithophane.html
 
     [
       'lithoShape','displaySides','photoSizePreset','photoOrientation','customWidthMM','customHeightMM',
+      'nlRadius','nlBorder','nlSpacing','nlSlotW','nlSlotD','nlAdapterT',
+      'lithoContent','lithoTextInput','lithoTextScale',
       'backPhotoMode','photoZoom','photoOffX','photoOffY','photo2Zoom','photo2OffX','photo2OffY',
       'minThick','maxThick','resolution','invert','enableFrame','frameWidth','boxDepth',
-      'mountStyle','topCoverStyle','lightHoleDia','baseText','baseTextSize','frameColor',
-      'fitClearance','addWire','explodeView'
+      'mountStyle','topCoverStyle','lightHoleDia',
+      'frameText','frameTextPos','frameTextSize','frameTextOffX','frameTextOffY',
+      'frameColor','fitClearance','addWire','explodeView'
     ].forEach(id => {
       document.getElementById(id).addEventListener('input', scheduleRegenerate);
       document.getElementById(id).addEventListener('change', scheduleRegenerate);
     });
 
-    // Load URL preset if opened with ?s=...&sz=...
+    // Apply URL query parameters if opened via link
     const urlP = new URLSearchParams(window.location.search);
     if (urlP.get('s') && ['flat','round','cube','nightlight','cylinder'].includes(urlP.get('s'))) {
       document.getElementById('lithoShape').value = urlP.get('s');
@@ -1697,18 +2068,30 @@ lithophane.html
       document.getElementById('photoSizePreset').value = urlP.get('sz');
     }
 
-    // Load 3D font for base text, then render
-    new FontLoader().load(
+    // Build immediately so STL buttons work right away without waiting for external Font CDN!
+    regenerate();
+
+    // Load 3D font with dual-CDN fallback, then refresh frame text cleanly
+    const fontLoader = new FontLoader();
+    const fontUrls = [
       'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
-      font => { loadedFont = font; regenerate(); },
-      undefined,
-      () => { regenerate(); }
-    );
+      'https://unpkg.com/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json'
+    ];
+    function loadFontWithFallback(idx = 0) {
+      if (idx >= fontUrls.length) return;
+      fontLoader.load(
+        fontUrls[idx],
+        font => { loadedFont = font; regenerate(); },
+        undefined,
+        () => loadFontWithFallback(idx + 1)
+      );
+    }
+    loadFontWithFallback(0);
 
     window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.aspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight);
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
     });
 
     function animate() {
