@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){try{var t=localStorage.getItem('tinytusk_theme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:'light');}catch(_){}})();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Stencil Box Projector Studio | TinyTusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --bg-soft: #f0e7d8;
+      --text: #2e3528;
+      --muted: #687061;
+      --olive: #566649;
+      --olive-dark: #435038;
+      --terra: #b1653c;
+      --terra-dark: #94512d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e5dccb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 404px;
+      padding: 20px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    #stageWrap {
+      flex: 1;
+      position: relative;
+      background: #0e110d;
+      min-height: 340px;
+      overflow: hidden;
+    }
+
+    #viewport3D, #stencilViewWrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #stencilViewWrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 20px 66px;
+      background: radial-gradient(circle at center, #1d211b 0%, #0f120e 100%);
+    }
+
+    #stencilCanvas {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: #171b16;
+    }
+
+    .back-link {
+      color: var(--terra);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--olive-dark);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--terra);
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-card {
+      padding: 10px 9px;
+      border-radius: 11px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+
+    .mode-card:hover { border-color: var(--terra); }
+    .mode-card.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(67, 80, 56, 0.5);
+    }
+    .mode-card strong { font-size: 0.82rem; }
+    .mode-card small { font-size: 0.76rem; opacity: 0.86; font-weight: 500; line-height: 1.3; }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      padding: 7px 5px;
+      border-radius: 9px;
+      border: 1.5px solid #dfd5c2;
+      background: #fdfbf7;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover { border-color: var(--terra); }
+    .preset-btn.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .preset-btn .ico { font-size: 1.1rem; }
+    .preset-btn span { font-size: 0.7rem; font-weight: 700; }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 5px;
+      color: var(--text);
+    }
+
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-row span { color: var(--terra); font-weight: 700; }
+
+    input[type="text"], input[type="file"], textarea, select {
+      background: #fdfbf7;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      color: var(--text);
+      border: 1px solid #d9ceb9;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--olive);
+    }
+
+    textarea { resize: vertical; min-height: 54px; }
+    input[type="range"] { width: 100%; accent-color: var(--olive); }
+
+    .led-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .led-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid #d9ceb9;
+      background: #fdfbf7;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .led-btn.active {
+      border-color: var(--terra);
+      background: #f9ebe3;
+      color: var(--terra-dark);
+    }
+
+    .led-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .sub-panel {
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tip-box {
+      background: #f9ebe3;
+      border: 1px solid rgba(177, 101, 60, 0.28);
+      color: #6b3416;
+      font-size: 0.76rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      line-height: 1.45;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Viewport HUD */
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .dims-badge {
+      background: rgba(18, 22, 17, 0.9);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .view-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      background: rgba(18, 22, 17, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 13px;
+      z-index: 15;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .view-btn {
+      background: transparent;
+      color: #d6ddd1;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .view-btn.active { background: var(--terra); color: #ffffff; }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .wa-btn:hover { background: var(--wa-dark); }
+
+    /* Print-Ready STL Box (Auto-visible locally, PIN 6039 when hosted live) */
+    .admin-box {
+      border: 2px dashed var(--olive);
+      background: #21281e;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-label {
+      font-size: 0.74rem;
+      color: #b7d1a8;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-lock-btn {
+      background: #3a4534;
+      border: none;
+      color: #e2e8df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-spec {
+      font-size: 0.77rem;
+      color: #d3ddd0;
+      line-height: 1.45;
+      background: #2d3629;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .admin-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    .btn-stl {
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .btn-stl:hover { background: var(--terra-dark); }
+    .btn-stl-sec { background: #46573d; }
+    .btn-stl-sec:hover { background: #36452e; }
+
+    @media (max-width: 820px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #stageWrap {
+        order: 1;
+        height: 48vh;
+        min-height: 320px;
+        width: 100%;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+    }
+
+  
+    /* === Concept 1 Luxury Craft Atelier (Light) + Obsidian Gold (Dark Mode) === */
+    :root,
+    html[data-theme="light"] {
+      --bg: #faf8f4;
+      --bg-header: #f7f4ee;
+      --bg-soft: #f1ece4;
+      --surface: #ffffff;
+      --text: #1c1f1a;
+      --muted: #5c6157;
+      --olive: #384532;
+      --olive-dark: #283324;
+      --terra: #9a5534;
+      --terra-dark: #7d3e1e;
+      --wa: #2b5c44;
+      --wa-dark: #1f4633;
+      --border: #e5dfd5;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111210;
+      --bg-header: #161815;
+      --bg-soft: #1b1d19;
+      --surface: #1c1e1a;
+      --text: #f3eee5;
+      --muted: #a6a196;
+      --olive: #d8bc7e;
+      --olive-dark: #f3eee5;
+      --terra: #d8bc7e;
+      --terra-dark: #c4a664;
+      --wa: #3a7c5a;
+      --wa-dark: #2f664a;
+      --border: #2a2c27;
+    }
+
+    body {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    html[data-theme="dark"] #sidebar,
+    html[data-theme="dark"] .pub-header,
+    html[data-theme="dark"] .card-box,
+    html[data-theme="dark"] .req-card,
+    html[data-theme="dark"] .guide-modal,
+    html[data-theme="dark"] .metric-pill {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+
+    html[data-theme="dark"] #sidebar {
+      background: var(--bg) !important;
+    }
+
+    html[data-theme="dark"] .sub-panel,
+    html[data-theme="dark"] .sub-box,
+    html[data-theme="dark"] .upload-drop,
+    html[data-theme="dark"] .settings-tabs,
+    html[data-theme="dark"] .seg-bar {
+      background: var(--bg-soft) !important;
+      border-color: var(--border) !important;
+    }
+
+    html[data-theme="dark"] input[type="text"],
+    html[data-theme="dark"] input[type="file"],
+    html[data-theme="dark"] input[type="number"],
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] select {
+      background: #141612 !important;
+      color: #f3eee5 !important;
+      border-color: #363932 !important;
+    }
+
+    html[data-theme="dark"] .style-card,
+    html[data-theme="dark"] .type-card,
+    html[data-theme="dark"] .mode-card,
+    html[data-theme="dark"] .preset-card,
+    html[data-theme="dark"] .preset-btn,
+    html[data-theme="dark"] .seg-card,
+    html[data-theme="dark"] .swatch-btn,
+    html[data-theme="dark"] .led-btn,
+    html[data-theme="dark"] .led-dot-btn,
+    html[data-theme="dark"] .charm-pill,
+    html[data-theme="dark"] .motif-btn,
+    html[data-theme="dark"] .req-chip,
+    html[data-theme="dark"] .soft-btn,
+    html[data-theme="dark"] .mini-reset {
+      background: #161814 !important;
+      color: #f3eee5 !important;
+      border-color: #353831 !important;
+    }
+
+    html[data-theme="dark"] .style-card.active,
+    html[data-theme="dark"] .type-card.active,
+    html[data-theme="dark"] .mode-card.active,
+    html[data-theme="dark"] .preset-card.active,
+    html[data-theme="dark"] .preset-btn.active,
+    html[data-theme="dark"] .seg-card.active,
+    html[data-theme="dark"] .seg-btn.active,
+    html[data-theme="dark"] .tab-btn.active,
+    html[data-theme="dark"] .charm-pill.active,
+    html[data-theme="dark"] .motif-btn.active,
+    html[data-theme="dark"] .req-chip.active,
+    html[data-theme="dark"] .view-btn.active,
+    html[data-theme="dark"] .preview-btn.active {
+      background: #d8bc7e !important;
+      border-color: #d8bc7e !important;
+      color: #141612 !important;
+    }
+
+    html[data-theme="dark"] .btn-stl,
+    html[data-theme="dark"] .btn-gen {
+      background: #d8bc7e !important;
+      color: #141612 !important;
+    }
+
+    html[data-theme="dark"] .btn-stl-sec {
+      background: #2b3027 !important;
+      color: #f3eee5 !important;
+    }
+
+    html[data-theme="dark"] .tip-box,
+    html[data-theme="dark"] .info-chip,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .guide-note,
+    html[data-theme="dark"] .loaded-banner {
+      background: rgba(216, 188, 126, 0.12) !important;
+      border-color: rgba(216, 188, 126, 0.32) !important;
+      color: #ebd6a7 !important;
+    }
+
+    html[data-theme="dark"] .eyebrow,
+    html[data-theme="dark"] .guide-pill-btn {
+      background: rgba(216, 188, 126, 0.14) !important;
+      border-color: rgba(216, 188, 126, 0.32) !important;
+      color: #e9d19c !important;
+    }
+
+    .atelier-theme-fab {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 220;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 18, 16, 0.84);
+      color: #f3eee5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .atelier-theme-fab:hover {
+      background: rgba(216, 188, 126, 0.92);
+      color: #141612;
+      border-color: transparent;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--terra) !important;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 820px) {
+      #viewport, #stageWrap, #adminViewport {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 35 !important;
+        border-bottom: 1px solid #2b2e28;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Stencil Box Projector</h2>
+    <p class="hint">Closed matte-black 3D-printed cube lamp with solid light-tight sides and swappable stencil plates on the <strong>Top Lid</strong> or <strong>Top + Wall Side</strong>.</p>
+
+    <!-- STEP 1: PROJECTION MODE -->
+    <div class="section-title">1. Projection Sides</div>
+
+    <div class="card-box">
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-card active" data-mode="top_side">
+          <strong>🪔 Top + 1 Wall Side</strong>
+          <small>Projects onto wall &amp; ceiling (3 visible sides solid black)</small>
+        </button>
+        <button type="button" class="mode-card" data-mode="top_only">
+          <strong>🌌 Top Lid Only</strong>
+          <small>All 4 vertical sides solid black, shines up to ceiling</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: WALL-FACING SIDE STENCIL (Shown in Top + 1 Side mode) -->
+    <div id="sideStencilSection">
+      <div class="section-title">2. Wall-Facing Side Stencil</div>
+      <div class="card-box">
+        <div class="preset-grid" id="sidePresetGrid">
+          <button type="button" class="preset-btn active" data-p="hanuman"><span class="ico">🙏</span><span>Hanuman Ji</span></button>
+          <button type="button" class="preset-btn" data-p="shiva"><span class="ico">🔱</span><span>Lord Shiva</span></button>
+          <button type="button" class="preset-btn" data-p="ganesha"><span class="ico">🐘</span><span>Ganesha</span></button>
+          <button type="button" class="preset-btn" data-p="om"><span class="ico">🕉️</span><span>Om Lotus</span></button>
+          <button type="button" class="preset-btn" data-p="stars"><span class="ico">🌙</span><span>Moon &amp; Stars</span></button>
+          <button type="button" class="preset-btn" data-p="sunburst"><span class="ico">☀️</span><span>Sunburst</span></button>
+        </div>
+
+        <div class="sub-panel">
+          <label>
+            OR Upload Side Stencil Image (PNG / JPG / SVG)
+            <input type="file" id="sideImgInput" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" />
+          </label>
+          <label>
+            <div class="val-row">Side Threshold <span id="stVal">128</span></div>
+            <input type="range" id="sideThresh" min="30" max="225" step="5" value="128" />
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="sideInvert" />
+            Invert Side Cutout (Swap Light &amp; Shadow)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: TOP LID STENCIL (Ceiling Projection) -->
+    <div class="section-title" id="topSecTitle">3. Top Lid Stencil (Ceiling)</div>
+
+    <div class="card-box">
+      <div class="preset-grid" id="topPresetGrid">
+        <button type="button" class="preset-btn active" data-p="stars"><span class="ico">🌌</span><span>Stars &amp; Moon</span></button>
+        <button type="button" class="preset-btn" data-p="sunburst"><span class="ico">✨</span><span>Sacred Rays</span></button>
+        <button type="button" class="preset-btn" data-p="hanuman"><span class="ico">🙏</span><span>Hanuman Ji</span></button>
+        <button type="button" class="preset-btn" data-p="shiva"><span class="ico">🔱</span><span>Lord Shiva</span></button>
+        <button type="button" class="preset-btn" data-p="om"><span class="ico">🕉️</span><span>Om Lotus</span></button>
+        <button type="button" class="preset-btn" data-p="ganesha"><span class="ico">🐘</span><span>Ganesha</span></button>
+      </div>
+
+      <div class="sub-panel">
+        <label>
+          OR Upload Top Lid Image (PNG / JPG / SVG)
+          <input type="file" id="topImgInput" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" />
+        </label>
+        <label>
+          <div class="val-row">Top Threshold <span id="ttVal">128</span></div>
+          <input type="range" id="topThresh" min="30" max="225" step="5" value="128" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="topInvert" />
+          Invert Top Cutout (Swap Light &amp; Shadow)
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 4: CUBE SIZE, LED & OPTICS -->
+    <div class="section-title">4. Cube Dimensions, LED &amp; Room Preview</div>
+
+    <div class="card-box">
+      <label>
+        LED Glow Color
+        <div class="led-swatches" id="ledSwatches">
+          <button type="button" class="led-btn active" data-hex="#ffae42"><span class="led-dot" style="background:#ffae42"></span>Warm Amber</button>
+          <button type="button" class="led-btn" data-hex="#ffd970"><span class="led-dot" style="background:#ffd970"></span>Golden</button>
+          <button type="button" class="led-btn" data-hex="#fff5e0"><span class="led-dot" style="background:#fff5e0"></span>Warm White</button>
+          <button type="button" class="led-btn" data-hex="#ff6433"><span class="led-dot" style="background:#ff6433"></span>Saffron</button>
+          <button type="button" class="led-btn" data-hex="#7ab8ff"><span class="led-dot" style="background:#7ab8ff"></span>Starlight Blue</button>
+        </div>
+      </label>
+
+      <label>
+        <div class="val-row">Closed Cube Size (mm) <span id="csVal">100 × 100 × 100</span></div>
+        <input type="range" id="cubeSize" min="80" max="150" step="5" value="100" />
+      </label>
+
+      <label>
+        <div class="val-row">Internal LED Height (mm) <span id="lhVal">38 mm</span></div>
+        <input type="range" id="ledHeight" min="24" max="75" step="2" value="38" />
+      </label>
+
+      <label>
+        LED Socket Diameter (Center Riser)
+        <select id="ledSocket">
+          <option value="5" selected>5 mm Point LED (Crispest Shadow — Hole Ø5.3mm)</option>
+          <option value="8">8 mm Straw-Hat LED (Hole Ø8.3mm)</option>
+          <option value="20">20 mm 1W/3W Star LED Base (Flat Pad Ø21mm)</option>
+        </select>
+      </label>
+
+      <label>
+        <div class="val-row">Wall Distance Preview (cm) <span id="wdVal">48 cm</span></div>
+        <input type="range" id="wallDist" min="25" max="90" step="5" value="48" />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="ledPower" checked />
+        Switch Lamp ON (Preview Room Projection)
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="explodeBox" />
+        Explode Lid &amp; Side Slide-In Plate (Inspect Fit)
+      </label>
+
+      <div class="tip-box">
+        <strong>Optics Tip:</strong> Lowering the internal LED moves the wall shadow higher and widens the projection! Always use a <strong>clear point LED</strong> (not a frosted bulb) and print in <strong>matte black PLA</strong> at 100% infill for razor-sharp shadows.
+      </div>
+    </div>
+
+    <!-- PRINT-READY STL EXPORTER (Auto-visible locally, PIN 6039 when hosted live) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Print-Ready STL Kit (Zero Supports)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Hide</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Cube: 100×100×100 mm • 0.3 mm slide-in clearance • Auto-bridged stencil plates print flat on bed (2.0 mm thick).
+      </div>
+      <div class="admin-btn-grid">
+        <button type="button" id="exportKitBtn" class="btn-stl full-span">⬇️ Download Complete Print Plate STL (All Parts)</button>
+        <button type="button" id="exportBoxBtn" class="btn-stl btn-stl-sec">Cube Housing STL</button>
+        <button type="button" id="exportTopBtn" class="btn-stl btn-stl-sec">Top Stencil Lid STL</button>
+        <button type="button" id="exportSideBtn" class="btn-stl btn-stl-sec full-span">Side Slide-In Stencil Plate STL</button>
+      </div>
+    </div>
+
+    <!-- ORDER FORM -->
+    <div class="section-title">5. Order Custom Projector Box</div>
+    <div class="card-box">
+      <label>
+        Your Name *
+        <input type="text" id="custName" placeholder="Enter your full name" />
+      </label>
+      <label>
+        Delivery Address *
+        <textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea>
+      </label>
+      <label>
+        Pincode *
+        <input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" />
+      </label>
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Projector Lamp on WhatsApp &rarr;</button>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <div class="hud-top">
+      <div class="dims-badge" id="dimsBadge">100 mm Closed Cube • Top + 1 Wall Side</div>
+    </div>
+
+    <div id="viewport3D"></div>
+
+    <div id="stencilViewWrap" class="hidden">
+      <canvas id="stencilCanvas" width="960" height="540"></canvas>
+    </div>
+
+    <div class="view-bar">
+      <button type="button" class="view-btn active" data-view="3d">🛋️ 3D Room Projection</button>
+      <button type="button" class="view-btn" data-view="stencils">🧩 Printable Stencil Plates</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_proj_admin';
+
+    const WALL_T = 3.6;        // Solid matte-black outer wall thickness (light-tight!)
+    const RIM_T = 1.6;         // Outer lip & top rim thickness (mm)
+    const PLATE_T = 2.0;       // Swappable stencil plate thickness (mm)
+    const CLEARANCE = 0.30;    // FDM slide-in clearance per side (mm)
+    const FLOOR_T = 3.0;       // Solid bottom floor thickness (mm)
+    const CABLE_ZONE_H = 10.0; // Bottom solid zone with rear USB wire notch (mm)
+    const GRID_RES = 176;      // Stencil plate tracing resolution
+
+    let projMode = 'top_side'; // 'top_side' | 'top_only'
+    let sidePreset = 'hanuman';
+    let topPreset = 'stars';
+    let ledHex = '#ffae42';
+    let currentView = '3d';
+
+    let sideUploadedImg = null;
+    let topUploadedImg = null;
+    let rebuildTimer = null;
+
+    let lastData = null; // Stores shapes + dimensions for STL export
+    let cube3DGroup = null;
+    let wallTex = null;
+    let ceilTex = null;
+    let wallPlane = null;
+    let ceilPlane = null;
+    let pointLight = null;
+
+    // Auto-unlock STL panel when opened locally (file://) for instant test printing;
+    // keep hidden on live HTTPS domain unless ?admin=6039 or 5 taps on heading!
+    const adminPanel = document.getElementById('adminPanel');
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) { try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {} }
+    }
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (window.location.protocol === 'file:' || urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(urlParams.get('admin') === ADMIN_PIN);
+    } else {
+      try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false); } catch (_) {}
+    }
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let taps = 0, tapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { taps = 0; }, 3500);
+      if (taps >= 5) {
+        taps = 0;
+        const entered = prompt('Enter TinyTusk Admin PIN:');
+        if (entered === ADMIN_PIN) unlockAdmin(true);
+        else if (entered !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    // =========================================================================
+    // 1. HIGH-CONTRAST STENCIL ARTWORK GENERATOR (Black = Solid PLA, White = Light Cutout)
+    // =========================================================================
+    function createStencilPresetCanvas(preset) {
+      const S = 520;
+      const c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const ctx = c.getContext('2d');
+
+      const SOLID = '#000000';
+      const LIGHT = '#ffffff';
+
+      ctx.save();
+      ctx.translate(S / 2, S / 2);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (preset === 'stars') {
+        // Dark starry sky plate: solid black lid with bright crescent moon + constellation stars cut out!
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+
+        ctx.fillStyle = LIGHT;
+        // Bold glowing crescent moon
+        ctx.beginPath();
+        ctx.arc(-42, -32, 82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = SOLID;
+        ctx.beginPath();
+        ctx.arc(-10, -54, 70, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp 4-point sparkles & constellation stars
+        ctx.fillStyle = LIGHT;
+        const drawStar = (x, y, rOut, rIn, pts = 4) => {
+          ctx.beginPath();
+          for (let i = 0; i < pts * 2; i++) {
+            const r = i % 2 === 0 ? rOut : rIn;
+            const a = (i / (pts * 2)) * Math.PI * 2 - Math.PI / 2;
+            const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        };
+
+        const bigStars = [
+          [92, -112, 34, 10, 4], [128, 12, 26, 8, 4], [-148, 86, 30, 9, 4],
+          [42, 118, 32, 10, 4], [-138, -126, 22, 7, 4], [146, 132, 22, 7, 4],
+          [-26, 148, 18, 6, 4], [154, -56, 18, 6, 4]
+        ];
+        bigStars.forEach((s) => drawStar(...s));
+
+        // Twinkling round pinholes + delicate constellation dashed lines
+        const dots = [
+          [-182, -45, 7], [-172, 12, 9], [-96, 152, 8], [14, -168, 9],
+          [82, -34, 8], [180, -130, 7], [178, 72, 8], [-74, 54, 9],
+          [38, 38, 7], [-110, -178, 7], [104, 174, 8], [-178, 154, 7],
+          [112, -172, 6], [-20, -182, 6], [190, 12, 6], [-192, -108, 6]
+        ];
+        dots.forEach(([x, y, r]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+      } else if (preset === 'sunburst') {
+        // Sacred Golden Sunburst Rays + Central Starburst
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+        ctx.fillStyle = LIGHT;
+        ctx.strokeStyle = LIGHT;
+
+        const rays = 16;
+        for (let i = 0; i < rays; i++) {
+          const a = (i / rays) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          const len = i % 2 === 0 ? 195 : 145;
+          const w1 = i % 2 === 0 ? 7 : 5;
+          const w2 = i % 2 === 0 ? 18 : 11;
+          ctx.beginPath();
+          ctx.moveTo(46, -w1);
+          ctx.lineTo(len, -w2);
+          ctx.lineTo(len, w2);
+          ctx.lineTo(46, w1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+      } else if (preset === 'hanuman') {
+        // Dramatic Hanuman Ji Devotional Shadow inside Radiant Golden Sunburst Rays!
+        // Start with solid black frame, carve glowing radiant sun-rays around center,
+        // then draw bold solid Hanuman Ji silhouette + glowing inner features!
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+
+        // 1. Glowing radiant background rays (white cutouts)
+        ctx.fillStyle = LIGHT;
+        ctx.beginPath();
+        ctx.arc(0, -10, 155, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rays = 20;
+        for (let i = 0; i < rays; i++) {
+          const a = (i / rays) * Math.PI * 2;
+          ctx.save();
+          ctx.translate(0, -10);
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(135, -7);
+          ctx.lineTo(222, -13);
+          ctx.lineTo(222, 13);
+          ctx.lineTo(135, 7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Bold Solid Black Silhouette of Hanuman Ji (Anchored firmly to bottom border!)
+        ctx.fillStyle = SOLID;
+        ctx.strokeStyle = SOLID;
+
+        // Broad heroic torso & dhoti base anchored to bottom edge
+        ctx.beginPath();
+        ctx.moveTo(-108, 250);
+        ctx.lineTo(-92, 42);
+        ctx.quadraticCurveTo(0, 16, 92, 42);
+        ctx.lineTo(108, 250);
+        ctx.closePath();
+        ctx.fill();
+
+        // Muscular shoulders & arms
+        ctx.beginPath();
+        ctx.ellipse(0, 52, 108, 52, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Heroic Gada (Mace) raised on left side!
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(-76, 86);
+        ctx.lineTo(-142, -92);
+        ctx.stroke();
+        // Ornate Gada head
+        ctx.beginPath();
+        ctx.arc(-152, -118, 46, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-170, -155);
+        ctx.lineTo(-162, -190);
+        ctx.lineTo(-136, -162);
+        ctx.closePath();
+        ctx.fill();
+
+        // Iconic curved tail rising on right side!
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.moveTo(84, 148);
+        ctx.bezierCurveTo(175, 118, 185, -35, 132, -98);
+        ctx.quadraticCurveTo(108, -124, 138, -142);
+        ctx.stroke();
+
+        // Head & Mukut Crown
+        ctx.beginPath();
+        ctx.arc(0, -48, 56, 0, Math.PI * 2);
+        ctx.fill();
+        // Pointed Crown
+        ctx.beginPath();
+        ctx.moveTo(-42, -88);
+        ctx.lineTo(-26, -146);
+        ctx.lineTo(0, -182);
+        ctx.lineTo(26, -146);
+        ctx.lineTo(42, -88);
+        ctx.closePath();
+        ctx.fill();
+
+        // 3. Glowing Inner Stencil Highlights (Tilak, Eyes, Garland, Gada Ribs)
+        ctx.strokeStyle = LIGHT;
+        ctx.fillStyle = LIGHT;
+        ctx.lineWidth = 7;
+        // Forehead Tilak
+        ctx.beginPath();
+        ctx.moveTo(0, -82); ctx.lineTo(0, -58);
+        ctx.stroke();
+        // Crown band
+        ctx.beginPath();
+        ctx.moveTo(-28, -108); ctx.lineTo(28, -108);
+        ctx.stroke();
+        // Calm heroic eyes
+        ctx.beginPath();
+        ctx.ellipse(-20, -48, 8, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(20, -48, 8, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Sacred chest garland arc
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(-48, 22);
+        ctx.quadraticCurveTo(0, 108, 48, 22);
+        ctx.stroke();
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(-34, 16);
+        ctx.quadraticCurveTo(0, 74, 34, 16);
+        ctx.stroke();
+        // Gada decorative grooves
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(-152, -118, 22, 0.3, Math.PI + 0.3);
+        ctx.stroke();
+
+      } else if (preset === 'shiva') {
+        // Meditating Lord Shiva + Trishul + Radiant Golden Sunburst Rays!
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+
+        // 1. Radiant sunburst glow cutout behind Shiva
+        ctx.fillStyle = LIGHT;
+        ctx.beginPath();
+        ctx.arc(0, -16, 152, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rays = 24;
+        for (let i = 0; i < rays; i++) {
+          const a = (i / rays) * Math.PI * 2;
+          ctx.save();
+          ctx.translate(0, -16);
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(132, -6);
+          ctx.lineTo(222, -11);
+          ctx.lineTo(222, 11);
+          ctx.lineTo(132, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Bold Solid Silhouette of Meditating Mahadev
+        ctx.fillStyle = SOLID;
+        ctx.strokeStyle = SOLID;
+
+        // Wide crossed-legs meditating base anchored cleanly to bottom edge!
+        ctx.beginPath();
+        ctx.moveTo(-175, 250);
+        ctx.quadraticCurveTo(-180, 155, -82, 130);
+        ctx.lineTo(82, 130);
+        ctx.quadraticCurveTo(180, 155, 175, 250);
+        ctx.closePath();
+        ctx.fill();
+
+        // Torso & Meditating Arms
+        ctx.beginPath();
+        ctx.moveTo(-66, 148);
+        ctx.lineTo(-82, 18);
+        ctx.quadraticCurveTo(0, -6, 82, 18);
+        ctx.lineTo(66, 148);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.lineWidth = 26;
+        ctx.beginPath();
+        ctx.moveTo(-74, 28);
+        ctx.lineTo(-142, 132);
+        ctx.lineTo(-90, 154);
+        ctx.moveTo(74, 28);
+        ctx.lineTo(142, 132);
+        ctx.lineTo(90, 154);
+        ctx.stroke();
+
+        // Head & Jata Hair Bun
+        ctx.beginPath();
+        ctx.arc(0, -42, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -102, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -134, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crescent Moon on left side of Jata!
+        ctx.beginPath();
+        ctx.arc(-32, -108, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = LIGHT;
+        ctx.beginPath();
+        ctx.arc(-40, -116, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tall Trishul + Damru on left side
+        ctx.fillStyle = SOLID;
+        ctx.strokeStyle = SOLID;
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(-146, 240);
+        ctx.lineTo(-146, -152);
+        ctx.stroke();
+        // Trident prongs
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(-146, -155); ctx.lineTo(-146, -182);
+        ctx.moveTo(-146, -98); ctx.quadraticCurveTo(-182, -110, -176, -158);
+        ctx.moveTo(-146, -98); ctx.quadraticCurveTo(-110, -110, -116, -158);
+        ctx.stroke();
+        // Damru hourglass
+        ctx.beginPath();
+        ctx.moveTo(-170, -64); ctx.lineTo(-122, -46);
+        ctx.lineTo(-122, -64); ctx.lineTo(-170, -46);
+        ctx.closePath();
+        ctx.fill();
+
+        // 3. Glowing Inner Details (Tripundra Tilak, Meditating Eyes, Rudraksha Mala)
+        ctx.strokeStyle = LIGHT;
+        ctx.fillStyle = LIGHT;
+        ctx.lineWidth = 6;
+        // 3 Horizontal Tripundra lines
+        [-64, -54, -44].forEach((ty) => {
+          ctx.beginPath();
+          ctx.moveTo(-18, ty); ctx.lineTo(18, ty);
+          ctx.stroke();
+        });
+        // Serene closed eyes
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(-17, -30, 9, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(17, -30, 9, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+        // Glowing Rudraksha Mala necklace beads
+        for (let i = 0; i < 9; i++) {
+          const t = (i / 8) * Math.PI;
+          const bx = -Math.cos(t) * 38;
+          const by = 18 + Math.sin(t) * 62;
+          ctx.beginPath();
+          ctx.arc(bx, by, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+      } else if (preset === 'om') {
+        // Sacred Glowing Om inside Radiant Lotus Petals
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+        ctx.fillStyle = LIGHT;
+
+        // 12 Radiant Lotus Petal Cutouts around center
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(0, -142);
+          ctx.quadraticCurveTo(32, -182, 0, -218);
+          ctx.quadraticCurveTo(-32, -182, 0, -142);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Glowing Om glyph carved cleanly in the center!
+        ctx.font = 'bold 210px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, 12);
+
+      } else {
+        // Ganesha inside Radiant Golden Arch
+        ctx.fillStyle = SOLID;
+        ctx.fillRect(-S / 2, -S / 2, S, S);
+        ctx.fillStyle = LIGHT;
+        ctx.beginPath();
+        ctx.arc(0, -10, 178, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = SOLID;
+        ctx.strokeStyle = SOLID;
+        ctx.beginPath();
+        ctx.ellipse(0, 125, 165, 92, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-165, 150, 330, 100);
+        ctx.beginPath();
+        ctx.ellipse(0, 34, 96, 88, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(-98, -68, 48, 66, -0.22, 0, Math.PI * 2);
+        ctx.ellipse(98, -68, 48, 66, 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -72, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-46, -118); ctx.lineTo(0, -206); ctx.lineTo(46, -118);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 30;
+        ctx.beginPath();
+        ctx.moveTo(0, -52);
+        ctx.bezierCurveTo(6, 16, -24, 42, -52, 22);
+        ctx.stroke();
+
+        // Glowing Tilak & eyes
+        ctx.strokeStyle = LIGHT;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(0, -110); ctx.lineTo(0, -84);
+        ctx.moveTo(-34, -138); ctx.lineTo(34, -138);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-22, -72, 10, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(22, -72, 10, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+      return c;
+    }
+
+    // =========================================================================
+    // 2. FAST 2D EDT + AUTO-BRIDGE ENGINE (Guarantees 100% Printable Single-Piece Plates!)
+    // =========================================================================
+    const INF = 1e12;
+
+    function edt1D(f, n, d, v, z) {
+      let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (let q = 1; q < n; q++) {
+        let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+        k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+      }
+      k = 0;
+      for (let q = 0; q < n; q++) {
+        while (z[k + 1] < q) k++;
+        const dx = q - v[k];
+        d[q] = dx * dx + f[v[k]];
+      }
+    }
+
+    function computeEDT(mask, W, H) {
+      const N = W * H;
+      const dist = new Float32Array(N);
+      for (let i = 0; i < N; i++) dist[i] = mask[i] ? 0 : INF;
+      const maxD = Math.max(W, H);
+      const f = new Float32Array(maxD), d = new Float32Array(maxD);
+      const v = new Int32Array(maxD), z = new Float32Array(maxD + 1);
+      for (let x = 0; x < W; x++) {
+        for (let y = 0; y < H; y++) f[y] = dist[y * W + x];
+        edt1D(f, H, d, v, z);
+        for (let y = 0; y < H; y++) dist[y * W + x] = d[y];
+      }
+      for (let y = 0; y < H; y++) {
+        const r = y * W;
+        for (let x = 0; x < W; x++) f[x] = dist[r + x];
+        edt1D(f, W, d, v, z);
+        for (let x = 0; x < W; x++) dist[r + x] = Math.sqrt(d[x]);
+      }
+      return dist;
+    }
+
+    function rasterizeAndBridgePlate(imgSource, plateWmm, plateHmm, threshold, invert) {
+      const W = GRID_RES;
+      const H = Math.max(80, Math.round(GRID_RES * (plateHmm / plateWmm)));
+      const borderMM = 4.2; // Solid outer light-tight frame rim on every stencil plate!
+      const bX = Math.max(4, Math.round((borderMM / plateWmm) * W));
+      const bY = Math.max(4, Math.round((borderMM / plateHmm) * H));
+
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = invert ? '#ffffff' : '#000000';
+      ctx.fillRect(0, 0, W, H);
+
+      // Fit artwork cleanly inside inner cutout window
+      const innerW = W - bX * 2, innerH = H - bY * 2;
+      const srcAsp = imgSource.width / Math.max(1, imgSource.height);
+      const dstAsp = innerW / innerH;
+      let dw = innerW, dh = innerH;
+      if (srcAsp > dstAsp) dh = innerW / srcAsp;
+      else dw = innerH * srcAsp;
+
+      ctx.drawImage(imgSource, bX + (innerW - dw) / 2, bY + (innerH - dh) / 2, dw, dh);
+      const data = ctx.getImageData(0, 0, W, H).data;
+
+      // Mask: 1 = Solid Black PLA Plastic, 0 = Cutout Hole (Light passes through!)
+      const mask = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++) {
+        const r = y * W;
+        const onBorder = (y < bY || y >= H - bY);
+        for (let x = 0; x < W; x++) {
+          if (onBorder || x < bX || x >= W - bX) {
+            mask[r + x] = 1;
+          } else {
+            const pIdx = (r + x) * 4;
+            const lum = 0.299 * data[pIdx] + 0.587 * data[pIdx + 1] + 0.114 * data[pIdx + 2];
+            const isDark = data[pIdx + 3] >= 64 && lum < threshold;
+            mask[r + x] = invert ? (isDark ? 0 : 1) : (isDark ? 1 : 0);
+          }
+        }
+      }
+
+      // Auto-Bridge any disconnected floating plastic islands to the outer frame!
+      const bridgeMask = new Uint8Array(W * H);
+      const qx = new Int32Array(W * H);
+      const qy = new Int32Array(W * H);
+      let bridgeCount = 0;
+      const bridgeHalfPx = Math.max(1.3, (0.85 / plateWmm) * W); // ~1.7mm sturdy print bridge
+
+      for (let iter = 0; iter < 28; iter++) {
+        const labels = new Int32Array(W * H);
+        let nextLbl = 1;
+        const comps = [];
+
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const idx = y * W + x;
+            if (!mask[idx] || labels[idx]) continue;
+            const lbl = nextLbl++;
+            let head = 0, tail = 0;
+            qx[tail] = x; qy[tail] = y; tail++;
+            labels[idx] = lbl;
+            let touchesEdge = false;
+            const pixels = [];
+
+            while (head < tail) {
+              const cx = qx[head], cy = qy[head]; head++;
+              if (cx === 0 || cx === W - 1 || cy === 0 || cy === H - 1) touchesEdge = true;
+              pixels.push(cy * W + cx);
+              if (cx + 1 < W && mask[cy * W + cx + 1] && !labels[cy * W + cx + 1]) { labels[cy * W + cx + 1] = lbl; qx[tail] = cx + 1; qy[tail] = cy; tail++; }
+              if (cx - 1 >= 0 && mask[cy * W + cx - 1] && !labels[cy * W + cx - 1]) { labels[cy * W + cx - 1] = lbl; qx[tail] = cx - 1; qy[tail] = cy; tail++; }
+              if (cy + 1 < H && mask[(cy + 1) * W + cx] && !labels[(cy + 1) * W + cx]) { labels[(cy + 1) * W + cx] = lbl; qx[tail] = cx; qy[tail] = cy + 1; tail++; }
+              if (cy - 1 >= 0 && mask[(cy - 1) * W + cx] && !labels[(cy - 1) * W + cx]) { labels[(cy - 1) * W + cx] = lbl; qx[tail] = cx; qy[tail] = cy - 1; tail++; }
+            }
+            comps.push({ lbl, touchesEdge, pixels });
+          }
+        }
+
+        const anchored = new Uint8Array(W * H);
+        const islands = [];
+        for (const comp of comps) {
+          if (comp.touchesEdge) {
+            for (const p of comp.pixels) anchored[p] = 1;
+          } else if (comp.pixels.length < 12) {
+            for (const p of comp.pixels) mask[p] = 0;
+          } else {
+            islands.push(comp);
+          }
+        }
+        if (islands.length === 0) break;
+
+        const dist = computeEDT(anchored, W, H);
+        let bestIsl = null, bestPx = -1, bestD = INF;
+        for (const isl of islands) {
+          for (const p of isl.pixels) {
+            if (dist[p] < bestD) { bestD = dist[p]; bestPx = p; bestIsl = isl; }
+          }
+        }
+        if (!bestIsl || bestPx < 0) break;
+
+        const ix = bestPx % W, iy = Math.floor(bestPx / W);
+        let ax = 0, ay = 0, minD2 = INF;
+        const sr = Math.ceil(bestD) + 2;
+        for (let y = Math.max(0, iy - sr); y <= Math.min(H - 1, iy + sr); y++) {
+          const r = y * W;
+          for (let x = Math.max(0, ix - sr); x <= Math.min(W - 1, ix + sr); x++) {
+            if (anchored[r + x]) {
+              const d2 = (x - ix) * (x - ix) + (y - iy) * (y - iy);
+              if (d2 < minD2) { minD2 = d2; ax = x; ay = y; }
+            }
+          }
+        }
+
+        const steps = Math.max(4, Math.ceil(Math.hypot(ax - ix, ay - iy) * 2));
+        const rPx = Math.ceil(bridgeHalfPx);
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const bx = Math.round(ix + (ax - ix) * t);
+          const by = Math.round(iy + (ay - iy) * t);
+          for (let dy = -rPx; dy <= rPx; dy++) {
+            for (let dx = -rPx; dx <= rPx; dx++) {
+              if (dx * dx + dy * dy <= bridgeHalfPx * bridgeHalfPx + 0.5) {
+                const nx = bx + dx, ny = by + dy;
+                if (nx >= 0 && nx < W && ny >= 0 && ny < H) {
+                  if (!mask[ny * W + nx]) bridgeMask[ny * W + nx] = 1;
+                  mask[ny * W + nx] = 1;
+                }
+              }
+            }
+          }
+        }
+        bridgeCount++;
+      }
+
+      const shapes = tracePlateMaskToShapes(mask, W, H, plateWmm, plateHmm);
+      return { mask, bridgeMask, bridgeCount, W, H, plateWmm, plateHmm, shapes };
+    }
+
+    // =========================================================================
+    // 3. WATERTIGHT MARCHING SQUARES TRACER (2D Plate Mask -> THREE.Shape[])
+    // =========================================================================
+    function polygonArea(pts) {
+      let a = 0;
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        a += p.x * q.y - q.x * p.y;
+      }
+      return a * 0.5;
+    }
+
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+        if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function simplifyRDP(pts, eps) {
+      if (pts.length <= 4) return pts;
+      const eps2 = eps * eps;
+      function rdp(list, start, end, out) {
+        let maxD = 0, idx = start;
+        const a = list[start], b = list[end];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        for (let i = start + 1; i < end; i++) {
+          const p = list[i];
+          let t = len2 > 1e-9 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2 : 0;
+          t = Math.max(0, Math.min(1, t));
+          const px = a.x + t * dx, py = a.y + t * dy;
+          const d2 = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py);
+          if (d2 > maxD) { maxD = d2; idx = i; }
+        }
+        if (maxD > eps2 && idx > start && idx < end) {
+          rdp(list, start, idx, out);
+          rdp(list, idx, end, out);
+        } else {
+          out.push(a);
+        }
+      }
+      const res = [];
+      rdp(pts, 0, pts.length - 1, res);
+      res.push(pts[pts.length - 1]);
+      return res;
+    }
+
+    function tracePlateMaskToShapes(mask, W, H, plateWmm, plateHmm) {
+      const PW = W + 4, PH = H + 4;
+      const field = new Float32Array(PW * PH);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) field[(y + 2) * PW + (x + 2)] = mask[y * W + x] ? 1.0 : 0.0;
+      }
+
+      const iso = 0.5;
+      const nextEdge = new Map();
+      const edgePt = new Map();
+      function addSeg(k1, p1, k2, p2) {
+        nextEdge.set(k1, k2);
+        if (!edgePt.has(k1)) edgePt.set(k1, p1);
+        if (!edgePt.has(k2)) edgePt.set(k2, p2);
+      }
+
+      for (let y = 0; y < PH - 1; y++) {
+        const r0 = y * PW, r1 = (y + 1) * PW;
+        for (let x = 0; x < PW - 1; x++) {
+          const v0 = field[r0 + x], v1 = field[r0 + x + 1];
+          const v2 = field[r1 + x + 1], v3 = field[r1 + x];
+          const m = (v0 >= iso ? 8 : 0) | (v1 >= iso ? 4 : 0) | (v2 >= iso ? 2 : 0) | (v3 >= iso ? 1 : 0);
+          if (m === 0 || m === 15) continue;
+
+          const kT = `H_${x}_${y}`, kB = `H_${x}_${y + 1}`;
+          const kL = `V_${x}_${y}`, kR = `V_${x + 1}_${y}`;
+          const pT = () => ({ x: x + 0.5, y });
+          const pB = () => ({ x: x + 0.5, y: y + 1 });
+          const pL = () => ({ x, y: y + 0.5 });
+          const pR = () => ({ x: x + 1, y: y + 0.5 });
+
+          switch (m) {
+            case 1:  addSeg(kB, pB(), kL, pL()); break;
+            case 2:  addSeg(kR, pR(), kB, pB()); break;
+            case 3:  addSeg(kR, pR(), kL, pL()); break;
+            case 4:  addSeg(kT, pT(), kR, pR()); break;
+            case 5:  addSeg(kT, pT(), kR, pR()); addSeg(kB, pB(), kL, pL()); break;
+            case 6:  addSeg(kT, pT(), kB, pB()); break;
+            case 7:  addSeg(kT, pT(), kL, pL()); break;
+            case 8:  addSeg(kL, pL(), kT, pT()); break;
+            case 9:  addSeg(kB, pB(), kT, pT()); break;
+            case 10: addSeg(kL, pL(), kT, pT()); addSeg(kR, pR(), kB, pB()); break;
+            case 11: addSeg(kR, pR(), kT, pT()); break;
+            case 12: addSeg(kL, pL(), kR, pR()); break;
+            case 13: addSeg(kB, pB(), kR, pR()); break;
+            case 14: addSeg(kL, pL(), kB, pB()); break;
+          }
+        }
+      }
+
+      const visited = new Set();
+      const loops = [];
+      for (const startKey of nextEdge.keys()) {
+        if (visited.has(startKey)) continue;
+        const raw = [];
+        let cur = startKey, guard = 0;
+        while (cur && !visited.has(cur) && guard < 200000) {
+          visited.add(cur);
+          const pt = edgePt.get(cur);
+          if (pt) {
+            // Canvas Y=0 is TOP of stencil (+plateHmm/2 in 3D), Y=H-1 is BOTTOM (-plateHmm/2)
+            const xMM = ((pt.x - 2) / (W - 1) - 0.5) * plateWmm;
+            const yMM = (0.5 - (pt.y - 2) / (H - 1)) * plateHmm;
+            raw.push({ x: xMM, y: yMM });
+          }
+          cur = nextEdge.get(cur);
+          guard++;
+        }
+        if (raw.length >= 6) {
+          const pts = simplifyRDP(raw, 0.28);
+          if (pts.length >= 3) {
+            const area = polygonArea(pts);
+            if (Math.abs(area) >= 0.8) loops.push({ pts, area, absArea: Math.abs(area) });
+          }
+        }
+      }
+
+      const infos = loops.map((l, idx) => {
+        let depth = 0, parentIdx = -1, parentArea = Infinity;
+        const pt = l.pts[0];
+        for (let j = 0; j < loops.length; j++) {
+          if (j === idx || loops[j].absArea <= l.absArea) continue;
+          if (pointInPoly(pt, loops[j].pts)) {
+            depth++;
+            if (loops[j].absArea < parentArea) { parentArea = loops[j].absArea; parentIdx = j; }
+          }
+        }
+        return { ...l, depth, parentIdx };
+      });
+
+      const shapeMap = new Map();
+      const shapes = [];
+      infos.forEach((info, idx) => {
+        if (info.depth % 2 === 0) {
+          const pts = info.area < 0 ? [...info.pts].reverse() : info.pts;
+          const s = new THREE.Shape();
+          s.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) s.lineTo(pts[i].x, pts[i].y);
+          s.closePath();
+          shapeMap.set(idx, s);
+          shapes.push(s);
+        }
+      });
+
+      infos.forEach((info) => {
+        if (info.depth % 2 === 1 && shapeMap.has(info.parentIdx)) {
+          const pts = info.area > 0 ? [...info.pts].reverse() : info.pts;
+          const hole = new THREE.Path();
+          hole.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) hole.lineTo(pts[i].x, pts[i].y);
+          hole.closePath();
+          shapeMap.get(info.parentIdx).holes.push(hole);
+        }
+      });
+
+      return shapes;
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME OPTICAL RAY-TRACER FOR ROOM WALL & CEILING PROJECTION
+    // =========================================================================
+    function renderWallProjectionCanvas(sidePlate, p, wallSpanMM, roomWallCenterY) {
+      const RT = 520;
+      const c = document.createElement('canvas');
+      c.width = RT; c.height = RT;
+      const ctx = c.getContext('2d');
+
+      if (!p.ledPower || p.mode === 'top_only') {
+        ctx.fillStyle = p.ledPower ? '#1b1d19' : '#252823';
+        ctx.fillRect(0, 0, RT, RT);
+        // Subtle warm upward ambient bounce on wall even in top-only mode!
+        if (p.ledPower) {
+          const g = ctx.createRadialGradient(RT * 0.5, RT * 0.72, 10, RT * 0.5, RT * 0.58, RT * 0.45);
+          const col = new THREE.Color(ledHex);
+          g.addColorStop(0, `rgba(${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)},0.36)`);
+          g.addColorStop(1, 'rgba(20,22,19,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, RT, RT);
+        }
+        return c;
+      }
+
+      const img = ctx.createImageData(RT, RT);
+      const d = img.data;
+      const col = new THREE.Color(ledHex);
+      const lr = col.r * 255, lg = col.g * 255, lb = col.b * 255;
+
+      const S = p.cubeSize;
+      const dSide = S / 2 - RIM_T - PLATE_T / 2; // Distance from center LED to side stencil plane
+      const D_wall = p.wallDistCm * 10;          // Distance from LED to room wall (mm)
+      const ledY = p.ledHeight;                  // LED height above table (mm)
+      const sideCenterY = CABLE_ZONE_H + sidePlate.plateHmm / 2;
+      const openHalfW = (S / 2) - 6.5;           // Clear unobstructed slot window width
+
+      for (let py = 0; py < RT; py++) {
+        // World Y above table surface
+        const Yw = roomWallCenterY + (0.5 - py / (RT - 1)) * wallSpanMM;
+        const rowOff = py * RT;
+        for (let px = 0; px < RT; px++) {
+          const Xw = (px / (RT - 1) - 0.5) * wallSpanMM;
+
+          // Ray from LED (0, ledY, 0) to Wall (Xw, Yw, -D_wall) intersects Side Plate at z = -dSide
+          const t = dSide / D_wall;
+          const xp = Xw * t;
+          const yp = ledY + (Yw - ledY) * t;
+
+          let blocked = true;
+          if (Math.abs(xp) <= openHalfW && yp >= CABLE_ZONE_H && yp <= S - 2.4) {
+            const u = xp / sidePlate.plateWmm + 0.5;
+            const v = 0.5 - (yp - sideCenterY) / sidePlate.plateHmm;
+            const ix = Math.round(u * (sidePlate.W - 1));
+            const iy = Math.round(v * (sidePlate.H - 1));
+            if (ix >= 0 && ix < sidePlate.W && iy >= 0 && iy < sidePlate.H) {
+              blocked = sidePlate.mask[iy * sidePlate.W + ix] === 1;
+            }
+          }
+
+          const dist = Math.hypot(Xw, Yw - ledY, D_wall);
+          const cosA = D_wall / dist;
+          const falloff = Math.min(1.0, Math.pow(cosA, 1.55) * 1.42);
+          const idx = (rowOff + px) * 4;
+
+          if (blocked) {
+            d[idx] = Math.round(20 + lr * 0.05 * falloff);
+            d[idx + 1] = Math.round(20 + lg * 0.05 * falloff);
+            d[idx + 2] = Math.round(21 + lb * 0.05 * falloff);
+            d[idx + 3] = 255;
+          } else {
+            d[idx] = Math.min(255, Math.round(24 + lr * 0.96 * falloff));
+            d[idx + 1] = Math.min(255, Math.round(22 + lg * 0.96 * falloff));
+            d[idx + 2] = Math.min(255, Math.round(20 + lb * 0.96 * falloff));
+            d[idx + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      const out = document.createElement('canvas');
+      out.width = RT; out.height = RT;
+      const oCtx = out.getContext('2d');
+      oCtx.filter = p.ledSocket === '5' ? 'blur(1.2px)' : 'blur(2.6px)';
+      oCtx.drawImage(c, 0, 0);
+      return out;
+    }
+
+    function renderCeilingProjectionCanvas(topPlate, p, ceilSpanMM, ceilHeightMM) {
+      const RT = 520;
+      const c = document.createElement('canvas');
+      c.width = RT; c.height = RT;
+      const ctx = c.getContext('2d');
+
+      if (!p.ledPower) {
+        ctx.fillStyle = '#20231e';
+        ctx.fillRect(0, 0, RT, RT);
+        return c;
+      }
+
+      const img = ctx.createImageData(RT, RT);
+      const d = img.data;
+      const col = new THREE.Color(ledHex);
+      const lr = col.r * 255, lg = col.g * 255, lb = col.b * 255;
+
+      const S = p.cubeSize;
+      const ledY = p.ledHeight;
+      const dTop = Math.max(8, (S - PLATE_T / 2) - ledY);
+      const D_ceil = ceilHeightMM - ledY;
+      const openHalf = (S - WALL_T * 2) / 2;
+
+      for (let py = 0; py < RT; py++) {
+        // World Z on ceiling (from -ceilSpan/2 back wall to +ceilSpan/2 toward viewer)
+        const Zw = (py / (RT - 1) - 0.5) * ceilSpanMM;
+        const rowOff = py * RT;
+        for (let px = 0; px < RT; px++) {
+          const Xw = (px / (RT - 1) - 0.5) * ceilSpanMM;
+
+          const t = dTop / D_ceil;
+          const xp = Xw * t;
+          const zp = Zw * t;
+
+          let blocked = true;
+          if (Math.abs(xp) <= openHalf && Math.abs(zp) <= openHalf) {
+            const u = xp / topPlate.plateWmm + 0.5;
+            const v = zp / topPlate.plateHmm + 0.5;
+            const ix = Math.round(u * (topPlate.W - 1));
+            const iy = Math.round(v * (topPlate.H - 1));
+            if (ix >= 0 && ix < topPlate.W && iy >= 0 && iy < topPlate.H) {
+              blocked = topPlate.mask[iy * topPlate.W + ix] === 1;
+            }
+          }
+
+          const dist = Math.hypot(Xw, D_ceil, Zw);
+          const cosA = D_ceil / dist;
+          const falloff = Math.min(1.0, Math.pow(cosA, 1.45) * 1.45);
+          const idx = (rowOff + px) * 4;
+
+          if (blocked) {
+            d[idx] = Math.round(16 + lr * 0.04 * falloff);
+            d[idx + 1] = Math.round(16 + lg * 0.04 * falloff);
+            d[idx + 2] = Math.round(18 + lb * 0.04 * falloff);
+            d[idx + 3] = 255;
+          } else {
+            d[idx] = Math.min(255, Math.round(22 + lr * 0.94 * falloff));
+            d[idx + 1] = Math.min(255, Math.round(21 + lg * 0.94 * falloff));
+            d[idx + 2] = Math.min(255, Math.round(19 + lb * 0.94 * falloff));
+            d[idx + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      const out = document.createElement('canvas');
+      out.width = RT; out.height = RT;
+      const oCtx = out.getContext('2d');
+      oCtx.filter = p.ledSocket === '5' ? 'blur(1.3px)' : 'blur(2.8px)';
+      oCtx.drawImage(c, 0, 0);
+      return out;
+    }
+
+    function drawStencilBlueprintCanvas(topPlate, sidePlate, mode) {
+      const c = document.getElementById('stencilCanvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#151914';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const panels = mode === 'top_side'
+        ? [
+            { title: `TOP LID STENCIL (${topPlate.plateWmm.toFixed(1)} × ${topPlate.plateHmm.toFixed(1)} mm) • ${topPlate.bridgeCount} auto-bridge(s)`, plate: topPlate, x: 34, y: 34, w: 430, h: 472 },
+            { title: `WALL-FACING SIDE PLATE (${sidePlate.plateWmm.toFixed(1)} × ${sidePlate.plateHmm.toFixed(1)} mm) • ${sidePlate.bridgeCount} auto-bridge(s)`, plate: sidePlate, x: 496, y: 34, w: 430, h: 472 }
+          ]
+        : [
+            { title: `TOP LID STENCIL (${topPlate.plateWmm.toFixed(1)} × ${topPlate.plateHmm.toFixed(1)} mm) • ${topPlate.bridgeCount} auto-bridge(s)`, plate: topPlate, x: 240, y: 34, w: 480, h: 472 }
+          ];
+
+      panels.forEach(({ title, plate, x, y, w, h }) => {
+        ctx.fillStyle = '#20261e';
+        ctx.strokeStyle = '#3c4838';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e5dccb';
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(title, x + 16, y + 28);
+
+        const pad = 26;
+        const availW = w - pad * 2, availH = h - 76;
+        const sc = Math.min(availW / plate.plateWmm, availH / plate.plateHmm);
+        const dw = plate.plateWmm * sc, dh = plate.plateHmm * sc;
+        const ox = x + (w - dw) / 2, oy = y + 48 + (availH - dh) / 2;
+
+        const tmp = document.createElement('canvas');
+        tmp.width = plate.W; tmp.height = plate.H;
+        const tCtx = tmp.getContext('2d');
+        const img = tCtx.createImageData(plate.W, plate.H);
+        const d = img.data;
+        for (let i = 0; i < plate.W * plate.H; i++) {
+          const pIdx = i * 4;
+          if (plate.bridgeMask[i]) {
+            d[pIdx] = 217; d[pIdx + 1] = 119; d[pIdx + 2] = 6; d[pIdx + 3] = 255; // Amber auto-bridge
+          } else if (plate.mask[i]) {
+            d[pIdx] = 32; d[pIdx + 1] = 36; d[pIdx + 2] = 32; d[pIdx + 3] = 255; // Solid black PLA
+          } else {
+            d[pIdx] = 255; d[pIdx + 1] = 200; d[pIdx + 2] = 105; d[pIdx + 3] = 255; // Warm light cutout
+          }
+        }
+        tCtx.putImageData(img, 0, 0);
+        ctx.drawImage(tmp, ox, oy, dw, dh);
+
+        ctx.fillStyle = '#aeb9a8';
+        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Dark = Solid Black PLA  •  Gold = Light Cutout  •  Orange = Auto-Bridge', x + 16, y + h - 14);
+      });
+    }
+
+    // =========================================================================
+    // 5. WATERTIGHT ZERO-OVERHANG 3D PRINTABLE CUBE HOUSING & PLATE BUILDERS
+    //    Local Z-Up coordinates (Z = 0 flat on print bed, +Y = back wall-facing!)
+    // =========================================================================
+    function createRectShape(w, h, cx = 0, cy = 0) {
+      const s = new THREE.Shape();
+      s.moveTo(cx - w / 2, cy - h / 2);
+      s.lineTo(cx + w / 2, cy - h / 2);
+      s.lineTo(cx + w / 2, cy + h / 2);
+      s.lineTo(cx - w / 2, cy + h / 2);
+      s.closePath();
+      return s;
+    }
+
+    function createRectHole(w, h, cx = 0, cy = 0) {
+      const p = new THREE.Path();
+      p.moveTo(cx - w / 2, cy - h / 2);
+      p.lineTo(cx - w / 2, cy + h / 2);
+      p.lineTo(cx + w / 2, cy + h / 2);
+      p.lineTo(cx + w / 2, cy - h / 2);
+      p.closePath();
+      return p;
+    }
+
+    function buildCubeHousingGroup(p, mat) {
+      const g = new THREE.Group();
+      const S = p.cubeSize;
+      const half = S / 2;
+      const innerW = S - WALL_T * 2;
+      const topRimH = PLATE_T + 0.35; // 2.35 mm deep top lid pocket
+      const bodyTopZ = S - topRimH;
+
+      // 1. Solid Flat Floor (Z = 0 .. FLOOR_T)
+      g.add(new THREE.Mesh(
+        new THREE.ExtrudeGeometry(createRectShape(S, S), { depth: FLOOR_T + 0.08, bevelEnabled: false }),
+        mat
+      ));
+
+      // 2. Center Point-LED Stand / Socket Riser (Z = FLOOR_T .. p.ledHeight)
+      const riserH = Math.max(8, p.ledHeight - FLOOR_T);
+      const sock = p.ledSocket;
+      if (sock === '20') {
+        // Flat pad for 20mm star-PCB 1W/3W emitter + center wire hole
+        const pad = new THREE.Shape();
+        pad.absarc(0, 0, 11.5, 0, Math.PI * 2, false);
+        const wh = new THREE.Path();
+        wh.absarc(0, 0, 3.0, 0, Math.PI * 2, true);
+        pad.holes.push(wh);
+        const pm = new THREE.Mesh(new THREE.ExtrudeGeometry(pad, { depth: riserH, bevelEnabled: false, curveSegments: 32 }), mat);
+        pm.position.z = FLOOR_T;
+        g.add(pm);
+      } else {
+        // Clean cylindrical socket for 5mm or 8mm clear point LED
+        const rIn = (parseFloat(sock) + 0.3) / 2;
+        const rOut = rIn + 3.2;
+        const post = new THREE.Shape();
+        post.absarc(0, 0, rOut, 0, Math.PI * 2, false);
+        const hole = new THREE.Path();
+        hole.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+        post.holes.push(hole);
+        const pm = new THREE.Mesh(new THREE.ExtrudeGeometry(post, { depth: riserH, bevelEnabled: false, curveSegments: 32 }), mat);
+        pm.position.z = FLOOR_T;
+        g.add(pm);
+      }
+
+      // 3. Lower Wall Zone (Z = FLOOR_T .. CABLE_ZONE_H) with Rear USB Cable Exit Notch (8 mm wide)
+      const notchHalf = 4.2;
+      const lowerWall = new THREE.Shape();
+      // Trace continuous U-ring starting from right of back cable notch -> around right, front, left -> to left of back cable notch
+      lowerWall.moveTo(notchHalf, half);
+      lowerWall.lineTo(half, half);
+      lowerWall.lineTo(half, -half);
+      lowerWall.lineTo(-half, -half);
+      lowerWall.lineTo(-half, half);
+      lowerWall.lineTo(-notchHalf, half);
+      lowerWall.lineTo(-notchHalf, half - WALL_T);
+      lowerWall.lineTo(-half + WALL_T, half - WALL_T);
+      lowerWall.lineTo(-half + WALL_T, -half + WALL_T);
+      lowerWall.lineTo(half - WALL_T, -half + WALL_T);
+      lowerWall.lineTo(half - WALL_T, half - WALL_T);
+      lowerWall.lineTo(notchHalf, half - WALL_T);
+      lowerWall.closePath();
+
+      const lwMesh = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(lowerWall, { depth: (CABLE_ZONE_H - FLOOR_T) + 0.08, bevelEnabled: false }),
+        mat
+      );
+      lwMesh.position.z = FLOOR_T;
+      g.add(lwMesh);
+
+      // 4. Main Vertical Walls (Z = CABLE_ZONE_H .. bodyTopZ)
+      const mainWallH = (bodyTopZ - CABLE_ZONE_H) + 0.08;
+      if (p.mode === 'top_only') {
+        // All 4 vertical sides 100% solid light-tight matte black!
+        const fullRing = createRectShape(S, S);
+        fullRing.holes.push(createRectHole(innerW, innerW));
+        const mw = new THREE.Mesh(new THREE.ExtrudeGeometry(fullRing, { depth: mainWallH, bevelEnabled: false }), mat);
+        mw.position.z = CABLE_ZONE_H;
+        g.add(mw);
+      } else {
+        // Front (-Y), Left (-X), Right (+X) 100% solid + Back (+Y) has vertical U-Groove slide-in channel!
+        const grooveY0 = half - RIM_T - (PLATE_T + 0.4); // Inner back of groove (46.0 for S=100)
+        const grooveY1 = half - RIM_T;                   // Outer back of groove (48.4 for S=100)
+        const tabX = half - 6.5;                         // Retention lip edge (43.5 for S=100)
+        const innerX = half - WALL_T;                    // Inner box side wall (46.4 for S=100)
+
+        const uBody = new THREE.Shape();
+        // Start at right back outer retention tab and trace CCW around whole housing + U-grooves!
+        uBody.moveTo(tabX, half);
+        uBody.lineTo(half, half);
+        uBody.lineTo(half, -half);
+        uBody.lineTo(-half, -half);
+        uBody.lineTo(-half, half);
+        uBody.lineTo(-tabX, half);
+        uBody.lineTo(-tabX, grooveY1);
+        uBody.lineTo(-innerX, grooveY1);
+        uBody.lineTo(-innerX, grooveY0);
+        uBody.lineTo(-tabX, grooveY0);
+        uBody.lineTo(-tabX, grooveY0 - 1.6);
+        uBody.lineTo(-innerX, grooveY0 - 1.6);
+        uBody.lineTo(-innerX, -innerX);
+        uBody.lineTo(innerX, -innerX);
+        uBody.lineTo(innerX, grooveY0 - 1.6);
+        uBody.lineTo(tabX, grooveY0 - 1.6);
+        uBody.lineTo(tabX, grooveY0);
+        uBody.lineTo(innerX, grooveY0);
+        uBody.lineTo(innerX, grooveY1);
+        uBody.lineTo(tabX, grooveY1);
+        uBody.closePath();
+
+        const mw = new THREE.Mesh(new THREE.ExtrudeGeometry(uBody, { depth: mainWallH, bevelEnabled: false }), mat);
+        mw.position.z = CABLE_ZONE_H;
+        g.add(mw);
+      }
+
+      // 5. Recessed Top Lid Rim (Z = bodyTopZ .. S, 1.6 mm thin outer lip -> leaves 2.0mm flat seat ledge!)
+      const topRim = createRectShape(S, S);
+      topRim.holes.push(createRectHole(S - RIM_T * 2, S - RIM_T * 2));
+      const trMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(topRim, { depth: topRimH, bevelEnabled: false }), mat);
+      trMesh.position.z = bodyTopZ;
+      g.add(trMesh);
+
+      return g;
+    }
+
+    function extrudeStencilPlate(plateData, mat) {
+      const g = new THREE.Group();
+      plateData.shapes.forEach((sh) => {
+        g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: PLATE_T, bevelEnabled: false, curveSegments: 8 }), mat));
+      });
+      return g;
+    }
+
+    // =========================================================================
+    // 6. THREE.JS DARK BEDROOM SCENE (Wooden Table + Back Wall + Ceiling)
+    // =========================================================================
+    const vp3D = document.getElementById('viewport3D');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c0f0b);
+
+    const camera = new THREE.PerspectiveCamera(44, vp3D.clientWidth / Math.max(1, vp3D.clientHeight), 1, 5000);
+    camera.position.set(270, 260, 520);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp3D.clientWidth, vp3D.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    vp3D.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 240, -140);
+    controls.minDistance = 140;
+    controls.maxDistance = 1600;
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0xf6f0e4, 0.25));
+    const roomFill = new THREE.DirectionalLight(0xfff5e4, 0.35);
+    roomFill.position.set(220, 350, 380);
+    scene.add(roomFill);
+
+    pointLight = new THREE.PointLight(0xffae42, 2.2, 1600, 1.4);
+    scene.add(pointLight);
+
+    // Warm Wooden Nightstand Table (top surface at World Y = 0)
+    const tableMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(440, 22, 320),
+      new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.78 })
+    );
+    tableMesh.position.set(0, -11, 20);
+    scene.add(tableMesh);
+
+    const WALL_SPAN = 1450;
+    const CEIL_HEIGHT = 960;
+    const WALL_CENTER_Y = 380;
+
+    function build3DRoom(topPlate, sidePlate, p) {
+      const D_wall = p.wallDistCm * 10;
+
+      // Render Ray-Traced Wall & Ceiling Glow Textures
+      const wCanvas = renderWallProjectionCanvas(sidePlate, p, WALL_SPAN, WALL_CENTER_Y);
+      const cCanvas = renderCeilingProjectionCanvas(topPlate, p, WALL_SPAN, CEIL_HEIGHT);
+
+      if (wallTex) wallTex.dispose();
+      wallTex = new THREE.Texture(wCanvas);
+      wallTex.colorSpace = THREE.SRGBColorSpace;
+      wallTex.needsUpdate = true;
+
+      if (ceilTex) ceilTex.dispose();
+      ceilTex = new THREE.Texture(cCanvas);
+      ceilTex.colorSpace = THREE.SRGBColorSpace;
+      ceilTex.needsUpdate = true;
+
+      if (!wallPlane) {
+        wallPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(WALL_SPAN, WALL_SPAN),
+          new THREE.MeshBasicMaterial({ map: wallTex })
+        );
+        scene.add(wallPlane);
+      } else {
+        wallPlane.material.map = wallTex;
+        wallPlane.material.needsUpdate = true;
+      }
+      wallPlane.position.set(0, WALL_CENTER_Y, -D_wall);
+
+      if (!ceilPlane) {
+        ceilPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(WALL_SPAN, WALL_SPAN),
+          new THREE.MeshBasicMaterial({ map: ceilTex })
+        );
+        ceilPlane.rotation.x = Math.PI / 2;
+        scene.add(ceilPlane);
+      } else {
+        ceilPlane.material.map = ceilTex;
+        ceilPlane.material.needsUpdate = true;
+      }
+      ceilPlane.position.set(0, CEIL_HEIGHT, 0);
+
+      // Update internal Point LED Light
+      pointLight.color.set(ledHex);
+      pointLight.intensity = p.ledPower ? 2.4 : 0.0;
+      pointLight.position.set(0, p.ledHeight, 0);
+
+      // Rebuild 3D Matte-Black Closed Cube Lamp on the table (Y = 0)
+      if (cube3DGroup) {
+        scene.remove(cube3DGroup);
+        cube3DGroup.traverse((c) => { if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); } });
+      }
+
+      cube3DGroup = new THREE.Group();
+      const matteBlack = new THREE.MeshStandardMaterial({ color: 0x161816, roughness: 0.72, metalness: 0.06 });
+      const plateMat = new THREE.MeshStandardMaterial({ color: 0x1e221e, roughness: 0.65, metalness: 0.08 });
+
+      // Housing in Z-Up local coordinates -> rotate -90 deg X so Z=up, +Y=back wall (-Z world)!
+      const housing = buildCubeHousingGroup(p, matteBlack);
+      cube3DGroup.add(housing);
+
+      // Glowing Point LED Bulb sitting on center riser
+      const ledBulb = new THREE.Mesh(
+        new THREE.SphereGeometry(p.ledSocket === '5' ? 3.2 : 4.8, 18, 14),
+        new THREE.MeshBasicMaterial({ color: p.ledPower ? ledHex : 0x444444 })
+      );
+      ledBulb.position.set(0, 0, p.ledHeight + 2.0);
+      cube3DGroup.add(ledBulb);
+
+      const S = p.cubeSize;
+      const explodeZ = p.explode ? 38 : 0;
+
+      // Top Stencil Lid resting inside recessed top rim at Z = S - PLATE_T - 0.15
+      const topMesh = extrudeStencilPlate(topPlate, plateMat);
+      topMesh.position.set(0, 0, (S - PLATE_T - 0.15) + explodeZ);
+      cube3DGroup.add(topMesh);
+
+      // Side Slide-In Stencil Plate (when Top + 1 Side mode is active!)
+      if (p.mode === 'top_side' && sidePlate) {
+        const sideMesh = extrudeStencilPlate(sidePlate, plateMat);
+        // Plate local: X = horizontal, Y = vertical (centered), Z = thickness (0..PLATE_T)
+        // Rotate +90 deg X -> local Y becomes +Z (up), local Z becomes -Y (inward from back wall)!
+        sideMesh.rotation.x = Math.PI / 2;
+        sideMesh.position.set(
+          0,
+          S / 2 - RIM_T - 0.2,
+          CABLE_ZONE_H + sidePlate.plateHmm / 2 + (p.explode ? 62 : 0.2)
+        );
+        cube3DGroup.add(sideMesh);
+      }
+
+      cube3DGroup.rotation.x = -Math.PI / 2;
+      scene.add(cube3DGroup);
+    }
+
+    function getParams() {
+      return {
+        mode: projMode,
+        sidePreset,
+        topPreset,
+        sideThresh: parseInt(document.getElementById('sideThresh').value, 10),
+        sideInvert: document.getElementById('sideInvert').checked,
+        topThresh: parseInt(document.getElementById('topThresh').value, 10),
+        topInvert: document.getElementById('topInvert').checked,
+        cubeSize: parseFloat(document.getElementById('cubeSize').value),
+        ledHeight: parseFloat(document.getElementById('ledHeight').value),
+        ledSocket: document.getElementById('ledSocket').value,
+        wallDistCm: parseFloat(document.getElementById('wallDist').value),
+        ledPower: document.getElementById('ledPower').checked,
+        explode: document.getElementById('explodeBox').checked
+      };
+    }
+
+    function updateUI() {
+      const hasSide = projMode === 'top_side';
+      document.querySelectorAll('.mode-card').forEach((b) => b.classList.toggle('active', b.dataset.mode === projMode));
+      document.querySelectorAll('#sidePresetGrid .preset-btn').forEach((b) => b.classList.toggle('active', !sideUploadedImg && b.dataset.p === sidePreset));
+      document.querySelectorAll('#topPresetGrid .preset-btn').forEach((b) => b.classList.toggle('active', !topUploadedImg && b.dataset.p === topPreset));
+      document.querySelectorAll('.led-btn').forEach((b) => b.classList.toggle('active', b.dataset.hex.toLowerCase() === ledHex.toLowerCase()));
+
+      document.getElementById('sideStencilSection').classList.toggle('hidden', !hasSide);
+      document.getElementById('exportSideBtn').classList.toggle('hidden', !hasSide);
+      document.getElementById('topSecTitle').textContent = hasSide ? '3. Top Lid Stencil (Ceiling)' : '2. Top Lid Stencil (Ceiling Projection)';
+
+      const S = document.getElementById('cubeSize').value;
+      document.getElementById('csVal').textContent = `${S} × ${S} × ${S} mm`;
+      document.getElementById('lhVal').textContent = document.getElementById('ledHeight').value + ' mm';
+      document.getElementById('wdVal').textContent = document.getElementById('wallDist').value + ' cm';
+      document.getElementById('stVal').textContent = document.getElementById('sideThresh').value;
+      document.getElementById('ttVal').textContent = document.getElementById('topThresh').value;
+    }
+
+    function regenerate() {
+      updateUI();
+      const p = getParams();
+      const S = p.cubeSize;
+
+      // Exact printable dimensions with 0.3 mm FDM fit clearance
+      const topW = S - RIM_T * 2 - CLEARANCE * 2;
+      const topH = topW;
+      const sideW = S - WALL_T * 2 - CLEARANCE * 2;
+      const sideH = S - CABLE_ZONE_H - (PLATE_T + 0.35) - CLEARANCE;
+
+      const topArt = topUploadedImg || createStencilPresetCanvas(p.topPreset);
+      const topPlate = rasterizeAndBridgePlate(topArt, topW, topH, p.topThresh, p.topInvert);
+
+      let sidePlate = null;
+      if (p.mode === 'top_side') {
+        const sideArt = sideUploadedImg || createStencilPresetCanvas(p.sidePreset);
+        sidePlate = rasterizeAndBridgePlate(sideArt, sideW, sideH, p.sideThresh, p.sideInvert);
+      }
+
+      lastData = { p, topPlate, sidePlate };
+
+      build3DRoom(topPlate, sidePlate, p);
+      drawStencilBlueprintCanvas(topPlate, sidePlate, p.mode);
+
+      const modeTxt = p.mode === 'top_side' ? 'Top + 1 Wall Side' : 'Top Lid Only (All 4 Sides Solid)';
+      document.getElementById('dimsBadge').textContent = `${S} mm Closed Cube • ${modeTxt}`;
+
+      const bridgesTxt = p.mode === 'top_side'
+        ? `Top: ${topPlate.bridgeCount} bridge(s) | Side: ${sidePlate.bridgeCount} bridge(s)`
+        : `Top Lid: ${topPlate.bridgeCount} auto-bridge(s)`;
+
+      document.getElementById('adminSpec').innerHTML =
+        `<strong>Zero-Support Print Kit (${S} mm Cube):</strong> ${bridgesTxt}<br>` +
+        `Top Lid: <strong>${topW.toFixed(1)}×${topH.toFixed(1)}×${PLATE_T} mm</strong>` +
+        (sidePlate ? ` • Side Plate: <strong>${sideW.toFixed(1)}×${sideH.toFixed(1)}×${PLATE_T} mm</strong>` : '') +
+        `<br>Print all parts in <strong>Matte Black PLA</strong> (100% infill on stencil plates).`;
+    }
+
+    function scheduleRegenerate() {
+      updateUI();
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(regenerate, 120);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.mode-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        projMode = btn.dataset.mode;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('#sidePresetGrid .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sideUploadedImg = null;
+        sidePreset = btn.dataset.p;
+        document.getElementById('sideImgInput').value = '';
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('#topPresetGrid .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        topUploadedImg = null;
+        topPreset = btn.dataset.p;
+        document.getElementById('topImgInput').value = '';
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.led-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ledHex = btn.dataset.hex;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === currentView));
+        document.getElementById('viewport3D').classList.toggle('hidden', currentView !== '3d');
+        document.getElementById('stencilViewWrap').classList.toggle('hidden', currentView !== 'stencils');
+      });
+    });
+
+    document.getElementById('sideImgInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { sideUploadedImg = img; regenerate(); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    document.getElementById('topImgInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { topUploadedImg = img; regenerate(); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    [
+      'sideThresh', 'sideInvert', 'topThresh', 'topInvert',
+      'cubeSize', 'ledHeight', 'ledSocket', 'wallDist', 'ledPower', 'explodeBox'
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener('input', scheduleRegenerate);
+      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+    });
+
+    // =========================================================================
+    // 7. BINARY STL EXPORTERS (Flat on Build Plate Z=0, Z-Up!)
+    // =========================================================================
+    function downloadBinarySTL(groupObj, filename) {
+      groupObj.updateMatrixWorld(true);
+      const exporter = new STLExporter();
+      const stlData = exporter.parse(groupObj, { binary: true });
+      const blob = new Blob([stlData], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    document.getElementById('exportBoxBtn').addEventListener('click', () => {
+      if (!lastData) return;
+      const m = new THREE.MeshBasicMaterial();
+      const box = buildCubeHousingGroup(lastData.p, m);
+      downloadBinarySTL(box, `tinytusk-projector-cube-housing-${lastData.p.cubeSize}mm.stl`);
+      box.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    document.getElementById('exportTopBtn').addEventListener('click', () => {
+      if (!lastData) return;
+      const m = new THREE.MeshBasicMaterial();
+      const plate = extrudeStencilPlate(lastData.topPlate, m);
+      downloadBinarySTL(plate, `tinytusk-projector-top-lid-${lastData.p.topPreset}.stl`);
+      plate.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    document.getElementById('exportSideBtn').addEventListener('click', () => {
+      if (!lastData || !lastData.sidePlate) return;
+      const m = new THREE.MeshBasicMaterial();
+      const plate = extrudeStencilPlate(lastData.sidePlate, m);
+      downloadBinarySTL(plate, `tinytusk-projector-side-plate-${lastData.p.sidePreset}.stl`);
+      plate.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    document.getElementById('exportKitBtn').addEventListener('click', () => {
+      if (!lastData) return;
+      const { p, topPlate, sidePlate } = lastData;
+      const S = p.cubeSize;
+      const gap = 14;
+      const m = new THREE.MeshBasicMaterial();
+      const kit = new THREE.Group();
+
+      const box = buildCubeHousingGroup(p, m);
+      box.position.set(-(S / 2 + gap / 2), 0, 0);
+      kit.add(box);
+
+      const topG = extrudeStencilPlate(topPlate, m);
+      topG.position.set(S / 2 + gap / 2, sidePlate ? (S / 2 + gap / 2) : 0, 0);
+      kit.add(topG);
+
+      if (sidePlate) {
+        const sideG = extrudeStencilPlate(sidePlate, m);
+        sideG.position.set(S / 2 + gap / 2, -(S / 2 + gap / 2), 0);
+        kit.add(sideG);
+      }
+
+      downloadBinarySTL(kit, `tinytusk-projector-complete-kit-${S}mm.stl`);
+      kit.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      m.dispose();
+    });
+
+    // WhatsApp Order Button
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const custName = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      if (!custName || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+      const p = getParams();
+      const msg = [
+        'Hi TinyTusk! I want to order a Custom 3D Stencil Projector Box Lamp:',
+        '',
+        '*PROJECTOR BOX DESIGN*',
+        `• Projection Mode: ${p.mode === 'top_side' ? 'Top Lid + 1 Wall Side' : 'Top Lid Only (Ceiling)'}`,
+        p.mode === 'top_side' ? `• Wall Side Stencil: ${sideUploadedImg ? 'Custom Uploaded Image' : p.sidePreset.toUpperCase()}` : '',
+        `• Top Lid Stencil: ${topUploadedImg ? 'Custom Uploaded Image' : p.topPreset.toUpperCase()}`,
+        `• Cube Size: ${p.cubeSize} × ${p.cubeSize} × ${p.cubeSize} mm`,
+        `• LED Glow Color: ${ledHex}`,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${custName}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`,
+        (sideUploadedImg || topUploadedImg) ? '\n_(I am attaching my custom stencil image below in this chat)_' : ''
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/919021170724?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    window.addEventListener('resize', () => {
+      const w = Math.max(100, vp3D.clientWidth);
+      const h = Math.max(100, vp3D.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    regenerate();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+
+  <button type="button" class="atelier-theme-fab" id="atelierThemeFab" aria-label="Toggle Light or Dark Mode">☾ Dark</button>
+  <script>
+    (function() {
+      var btn = document.getElementById('atelierThemeFab');
+      if (!btn) return;
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀ Light' : '☾ Dark';
+      }
+      btn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('tinytusk_theme', next); } catch (_) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+
+</body>
+</html>

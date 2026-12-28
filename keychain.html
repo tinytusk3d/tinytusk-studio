@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function(){try{var t=localStorage.getItem('tinytusk_theme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:'light');}catch(_){}})();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Name Keychain Studio | TinyTusk</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
     :root {
@@ -37,7 +40,7 @@
     }
 
     #sidebar {
-      width: 390px;
+      width: 392px;
       padding: 20px;
       background: var(--bg);
       border-right: 1px solid var(--border);
@@ -172,6 +175,11 @@
       transition: all 0.16s;
     }
 
+    .style-card.featured {
+      grid-column: 1 / -1;
+      border-color: #c8b89b;
+    }
+
     .style-card:hover { border-color: var(--terra); }
 
     .style-card.active {
@@ -190,7 +198,7 @@
 
     .style-card small {
       font-size: 0.7rem;
-      opacity: 0.82;
+      opacity: 0.84;
       font-weight: 500;
     }
 
@@ -438,6 +446,197 @@
         overflow-y: visible;
       }
     }
+
+  
+    /* === Concept 1 Luxury Craft Atelier (Light) + Obsidian Gold (Dark Mode) === */
+    :root,
+    html[data-theme="light"] {
+      --bg: #faf8f4;
+      --bg-header: #f7f4ee;
+      --bg-soft: #f1ece4;
+      --surface: #ffffff;
+      --text: #1c1f1a;
+      --muted: #5c6157;
+      --olive: #384532;
+      --olive-dark: #283324;
+      --terra: #9a5534;
+      --terra-dark: #7d3e1e;
+      --wa: #2b5c44;
+      --wa-dark: #1f4633;
+      --border: #e5dfd5;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111210;
+      --bg-header: #161815;
+      --bg-soft: #1b1d19;
+      --surface: #1c1e1a;
+      --text: #f3eee5;
+      --muted: #a6a196;
+      --olive: #d8bc7e;
+      --olive-dark: #f3eee5;
+      --terra: #d8bc7e;
+      --terra-dark: #c4a664;
+      --wa: #3a7c5a;
+      --wa-dark: #2f664a;
+      --border: #2a2c27;
+    }
+
+    body {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    html[data-theme="dark"] #sidebar,
+    html[data-theme="dark"] .pub-header,
+    html[data-theme="dark"] .card-box,
+    html[data-theme="dark"] .req-card,
+    html[data-theme="dark"] .guide-modal,
+    html[data-theme="dark"] .metric-pill {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+
+    html[data-theme="dark"] #sidebar {
+      background: var(--bg) !important;
+    }
+
+    html[data-theme="dark"] .sub-panel,
+    html[data-theme="dark"] .sub-box,
+    html[data-theme="dark"] .upload-drop,
+    html[data-theme="dark"] .settings-tabs,
+    html[data-theme="dark"] .seg-bar {
+      background: var(--bg-soft) !important;
+      border-color: var(--border) !important;
+    }
+
+    html[data-theme="dark"] input[type="text"],
+    html[data-theme="dark"] input[type="file"],
+    html[data-theme="dark"] input[type="number"],
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] select {
+      background: #141612 !important;
+      color: #f3eee5 !important;
+      border-color: #363932 !important;
+    }
+
+    html[data-theme="dark"] .style-card,
+    html[data-theme="dark"] .type-card,
+    html[data-theme="dark"] .mode-card,
+    html[data-theme="dark"] .preset-card,
+    html[data-theme="dark"] .preset-btn,
+    html[data-theme="dark"] .seg-card,
+    html[data-theme="dark"] .swatch-btn,
+    html[data-theme="dark"] .led-btn,
+    html[data-theme="dark"] .led-dot-btn,
+    html[data-theme="dark"] .charm-pill,
+    html[data-theme="dark"] .motif-btn,
+    html[data-theme="dark"] .req-chip,
+    html[data-theme="dark"] .soft-btn,
+    html[data-theme="dark"] .mini-reset {
+      background: #161814 !important;
+      color: #f3eee5 !important;
+      border-color: #353831 !important;
+    }
+
+    html[data-theme="dark"] .style-card.active,
+    html[data-theme="dark"] .type-card.active,
+    html[data-theme="dark"] .mode-card.active,
+    html[data-theme="dark"] .preset-card.active,
+    html[data-theme="dark"] .preset-btn.active,
+    html[data-theme="dark"] .seg-card.active,
+    html[data-theme="dark"] .seg-btn.active,
+    html[data-theme="dark"] .tab-btn.active,
+    html[data-theme="dark"] .charm-pill.active,
+    html[data-theme="dark"] .motif-btn.active,
+    html[data-theme="dark"] .req-chip.active,
+    html[data-theme="dark"] .view-btn.active,
+    html[data-theme="dark"] .preview-btn.active {
+      background: #d8bc7e !important;
+      border-color: #d8bc7e !important;
+      color: #141612 !important;
+    }
+
+    html[data-theme="dark"] .btn-stl,
+    html[data-theme="dark"] .btn-gen {
+      background: #d8bc7e !important;
+      color: #141612 !important;
+    }
+
+    html[data-theme="dark"] .btn-stl-sec {
+      background: #2b3027 !important;
+      color: #f3eee5 !important;
+    }
+
+    html[data-theme="dark"] .tip-box,
+    html[data-theme="dark"] .info-chip,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .guide-note,
+    html[data-theme="dark"] .loaded-banner {
+      background: rgba(216, 188, 126, 0.12) !important;
+      border-color: rgba(216, 188, 126, 0.32) !important;
+      color: #ebd6a7 !important;
+    }
+
+    html[data-theme="dark"] .eyebrow,
+    html[data-theme="dark"] .guide-pill-btn {
+      background: rgba(216, 188, 126, 0.14) !important;
+      border-color: rgba(216, 188, 126, 0.32) !important;
+      color: #e9d19c !important;
+    }
+
+    .atelier-theme-fab {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 220;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 18, 16, 0.84);
+      color: #f3eee5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .atelier-theme-fab:hover {
+      background: rgba(216, 188, 126, 0.92);
+      color: #141612;
+      border-color: transparent;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--terra) !important;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 820px) {
+      #viewport, #stageWrap, #adminViewport {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 35 !important;
+        border-bottom: 1px solid #2b2e28;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
   <script type="importmap">
     {
@@ -453,7 +652,7 @@
   <div id="sidebar">
     <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
     <h2 id="studioTitle">3D Name Keychain Studio</h2>
-    <p class="hint">Precision vector 3D name keychains: Puffy Cloud, Script Contour, Locking Flexi Hinged, Bubble Pop, and Cutout + Charm.</p>
+    <p class="hint">Type any name, brand, or handle—preview your custom two-tone 3D keychain live with crisp contour backing, integrated keyring hole, or articulated flexi letters.</p>
 
     <div id="loadedBanner" class="loaded-banner hidden">
       Customer keychain settings loaded! Ready to inspect or export the print-ready STL.
@@ -464,7 +663,11 @@
 
     <div class="card-box">
       <div class="style-grid" id="styleGrid">
-        <button type="button" class="style-card active" data-style="puffy">
+        <button type="button" class="style-card featured active" data-style="signature">
+          <strong>✨ Clean Contour Tag (TinyTusk Signature)</strong>
+          <small>Crisp flat-top letters on snug contour base with seamless integrated keyring hole</small>
+        </button>
+        <button type="button" class="style-card" data-style="puffy">
           <strong>☁️ Puffy Cloud</strong>
           <small>Soft rounded pillow letters</small>
         </button>
@@ -481,7 +684,7 @@
           <small>Chunky kids outline tag</small>
         </button>
         <button type="button" class="style-card" data-style="cutout">
-          <strong>✨ Cutout + Charm</strong>
+          <strong>🎀 Cutout + Charm</strong>
           <small>Open script + end charm</small>
         </button>
         <button type="button" class="style-card" data-style="plaque">
@@ -491,19 +694,20 @@
       </div>
 
       <label>
-        Name / Text *
-        <input type="text" id="nameInput" maxlength="14" value="Emily" placeholder="Type any name (e.g. Amelia, Emily, Sofia)" />
+        Name / Brand / Handle *
+        <input type="text" id="nameInput" maxlength="16" value="Tinytusk.in" placeholder="Type any name (e.g. Tinytusk.in, Aarav, Sofia)" />
       </label>
 
       <label>
         Font Style
         <select id="fontSelect">
-          <option value="Chewy" selected>Puffy Rounded (Chewy — Maria / Emily)</option>
+          <option value="Nunito" selected>Clean Rounded Sans (Nunito — Tinytusk.in)</option>
+          <option value="Fredoka">Soft Modern Rounded (Fredoka)</option>
+          <option value="Chewy">Puffy Rounded (Chewy — Maria / Emily)</option>
           <option value="Pacifico">Flowing Cursive (Pacifico — Samantha / Brooke)</option>
           <option value="Titan One">Chunky Bubble (Titan One — ETHAN / DOLLY)</option>
           <option value="Lilita One">Bold Kids Block (Lilita One — AMELIA / LUCAS)</option>
           <option value="Lobster">Bold Script (Lobster — Sandy / Cecilia)</option>
-          <option value="Fredoka">Soft Modern Rounded (Fredoka)</option>
           <option value="Bungee">Heavy Geometric Caps (Bungee)</option>
         </select>
       </label>
@@ -535,62 +739,68 @@
     </div>
 
     <!-- STEP 2: DIMENSIONS & LOOP -->
-    <div class="section-title">2. Size, Spacing &amp; Keyring Loop</div>
+    <div class="section-title">2. Size, Spacing &amp; Keyring Hole</div>
 
     <div class="card-box">
       <label id="loopPosRow">
-        Keyring Loop Position
+        Keyring Hole Position
         <select id="loopPos">
-          <option value="left" selected>Left Side Loop</option>
-          <option value="top">Top Center Loop</option>
-          <option value="right">Right Side Loop</option>
+          <option value="left" selected>Left Integrated Hole (Seamless)</option>
+          <option value="top">Top Center Hole</option>
+          <option value="right">Right Integrated Hole</option>
         </select>
       </label>
 
       <label>
-        <div class="val-row">Letter Height (mm) <span id="lhVal">18</span></div>
-        <input type="range" id="letterHeight" min="12" max="26" step="1" value="18" />
+        <div class="val-row">Letter Height (mm) <span id="lhVal">12.5</span></div>
+        <input type="range" id="letterHeight" min="9" max="26" step="0.5" value="12.5" />
       </label>
 
       <label id="spacingRow">
-        <div class="val-row">Letter Spacing (mm) <span id="spVal">0.0</span></div>
-        <input type="range" id="letterSpacing" min="-1.2" max="3.0" step="0.2" value="0.0" />
+        <div class="val-row">Letter Spacing (mm) <span id="spVal">0.5</span></div>
+        <input type="range" id="letterSpacing" min="-1.0" max="3.0" step="0.1" value="0.5" />
       </label>
 
       <label id="outlineRow">
-        <div class="val-row">Contour Outline Width (mm) <span id="outVal">3.2</span></div>
-        <input type="range" id="outlineWidth" min="1.8" max="5.5" step="0.2" value="3.2" />
+        <div class="val-row">Contour Outline Width (mm) <span id="outVal">3.0</span></div>
+        <input type="range" id="outlineWidth" min="1.8" max="5.5" step="0.2" value="3.0" />
       </label>
 
       <label>
-        <div class="val-row"><span id="btLabel" style="color:var(--text);font-weight:600;">Base Thickness (mm)</span> <span id="btVal">3.0</span></div>
-        <input type="range" id="baseThick" min="2.2" max="10.0" step="0.2" value="3.0" />
+        <div class="val-row"><span id="btLabel" style="color:var(--text);font-weight:600;">Base Thickness (mm)</span> <span id="btVal">2.6</span></div>
+        <input type="range" id="baseThick" min="2.0" max="10.0" step="0.2" value="2.6" />
       </label>
 
       <label id="textHRow">
-        <div class="val-row">Raised Letter Height (mm) <span id="thVal">2.0</span></div>
-        <input type="range" id="textHeight" min="1.0" max="3.6" step="0.2" value="2.0" />
+        <div class="val-row">Raised Letter Height (mm) <span id="thVal">1.4</span></div>
+        <input type="range" id="textHeight" min="0.8" max="3.4" step="0.2" value="1.4" />
       </label>
 
       <label>
-        <div class="val-row">Keyring Hole Diameter (mm) <span id="hdVal">4.8</span></div>
-        <input type="range" id="holeDia" min="3.8" max="6.8" step="0.2" value="4.8" />
+        <div class="val-row">Keyring Hole Diameter (mm) <span id="hdVal">4.4</span></div>
+        <input type="range" id="holeDia" min="3.6" max="6.8" step="0.2" value="4.4" />
       </label>
     </div>
 
     <!-- STEP 3: COLORS -->
-    <div class="section-title">3. Filament Colors</div>
+    <div class="section-title">3. Two-Tone Filament Colors</div>
 
     <div class="card-box">
       <div class="preset-row" id="presetRow">
+        <button type="button" class="swatch-btn" data-b="#f7f5f0" data-t="#272a28" data-c="#272a28">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#f7f5f0"></span><span class="swatch-dot" style="background:#272a28"></span></span>White &amp; Charcoal
+        </button>
+        <button type="button" class="swatch-btn" data-b="#435038" data-t="#faf6ee" data-c="#b1653c">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#435038"></span><span class="swatch-dot" style="background:#faf6ee"></span></span>TinyTusk Olive
+        </button>
+        <button type="button" class="swatch-btn" data-b="#1f1f1f" data-t="#e5b84b" data-c="#e5b84b">
+          <span class="swatch-pair"><span class="swatch-dot" style="background:#1f1f1f"></span><span class="swatch-dot" style="background:#e5b84b"></span></span>Black &amp; Gold
+        </button>
         <button type="button" class="swatch-btn" data-b="#f472b6" data-t="#ffffff" data-c="#9d174d">
           <span class="swatch-pair"><span class="swatch-dot" style="background:#f472b6"></span><span class="swatch-dot" style="background:#fff"></span></span>Pink &amp; White
         </button>
         <button type="button" class="swatch-btn" data-b="#2563eb" data-t="#ffffff" data-c="#facc15">
           <span class="swatch-pair"><span class="swatch-dot" style="background:#2563eb"></span><span class="swatch-dot" style="background:#fff"></span></span>Blue &amp; White
-        </button>
-        <button type="button" class="swatch-btn" data-b="#1f1f1f" data-t="#e5b84b" data-c="#e5b84b">
-          <span class="swatch-pair"><span class="swatch-dot" style="background:#1f1f1f"></span><span class="swatch-dot" style="background:#e5b84b"></span></span>Black &amp; Gold
         </button>
         <button type="button" class="swatch-btn" data-b="#ffffff" data-t="#ec4899" data-c="#f472b6">
           <span class="swatch-pair"><span class="swatch-dot" style="background:#fff"></span><span class="swatch-dot" style="background:#ec4899"></span></span>White &amp; Berry
@@ -598,25 +808,19 @@
         <button type="button" class="swatch-btn" data-b="#86efac" data-t="#ffffff" data-c="#f472b6">
           <span class="swatch-pair"><span class="swatch-dot" style="background:#86efac"></span><span class="swatch-dot" style="background:#fff"></span></span>Mint &amp; White
         </button>
-        <button type="button" class="swatch-btn" data-b="#a855f7" data-t="#f9a8d4" data-c="#4ade80">
-          <span class="swatch-pair"><span class="swatch-dot" style="background:#a855f7"></span><span class="swatch-dot" style="background:#f9a8d4"></span></span>Purple Pop
-        </button>
         <button type="button" class="swatch-btn" data-b="#1d4ed8" data-t="#facc15" data-c="#facc15">
           <span class="swatch-pair"><span class="swatch-dot" style="background:#1d4ed8"></span><span class="swatch-dot" style="background:#facc15"></span></span>Royal &amp; Yellow
-        </button>
-        <button type="button" class="swatch-btn" data-b="#435038" data-t="#faf6ee" data-c="#b1653c">
-          <span class="swatch-pair"><span class="swatch-dot" style="background:#435038"></span><span class="swatch-dot" style="background:#faf6ee"></span></span>TinyTusk
         </button>
       </div>
 
       <div class="color-grid">
         <label id="baseColorWrap">
           <span id="baseColorLabel">Backing Color</span>
-          <input type="color" id="baseColor" value="#f472b6" />
+          <input type="color" id="baseColor" value="#f7f5f0" />
         </label>
         <label id="textColorWrap">
           <span id="textColorLabel">Letter Color</span>
-          <input type="color" id="textColor" value="#ffffff" />
+          <input type="color" id="textColor" value="#272a28" />
         </label>
         <label id="charmColorWrap" class="hidden">
           <span>Charm Color</span>
@@ -642,7 +846,7 @@
 
       <label>
         Bulk / Return Gift Names List (Optional)
-        <textarea id="bulkNames" placeholder="Ordering for a party? List all names here (e.g. Aarav, Meera, Kabir, Diya...)"></textarea>
+        <textarea id="bulkNames" placeholder="Ordering for a party or brand promo? List all names here (e.g. Aarav, Meera, Kabir...)"></textarea>
       </label>
 
       <label>
@@ -679,7 +883,7 @@
   <div id="viewport">
     <div class="dims-badge" id="dimsBadge">Loading vector fonts...</div>
     <div class="preview-bar">
-      <button type="button" class="preview-btn active" data-ring="on">🔑 With Keyring</button>
+      <button type="button" class="preview-btn active" data-ring="on">🔑 With Keyring &amp; Chain</button>
       <button type="button" class="preview-btn" data-ring="off">🧱 Print Bed View</button>
     </div>
   </div>
@@ -693,15 +897,17 @@
     const ADMIN_KEY = 'tinytusk_kc_admin';
 
     const STYLE_DEFAULTS = {
-      puffy:  { font: 'Chewy',      baseColor: '#f472b6', textColor: '#ffffff', charmColor: '#9d174d', loop: 'left', lh: 18, sp: 0.4,  out: 3.4, bt: 3.0, th: 2.0 },
-      script: { font: 'Pacifico',   baseColor: '#1f1f1f', textColor: '#e5b84b', charmColor: '#e5b84b', loop: 'left', lh: 19, sp: 0.0,  out: 3.0, bt: 2.8, th: 1.8 },
-      flexi:  { font: 'Lilita One', baseColor: '#f472b6', textColor: '#f472b6', charmColor: '#f472b6', loop: 'left', lh: 20, sp: 0.0,  out: 2.0, bt: 8.2, th: 0.0 },
-      bubble: { font: 'Titan One',  baseColor: '#ffffff', textColor: '#60a5fa', charmColor: '#60a5fa', loop: 'top',  lh: 18, sp: 0.4,  out: 3.2, bt: 2.8, th: 1.8 },
-      cutout: { font: 'Lobster',    baseColor: '#f472b6', textColor: '#f472b6', charmColor: '#9d174d', loop: 'left', lh: 20, sp: -0.2, out: 2.0, bt: 4.0, th: 0.0 },
-      plaque: { font: 'Fredoka',    baseColor: '#435038', textColor: '#faf6ee', charmColor: '#b1653c', loop: 'left', lh: 15, sp: 0.2,  out: 3.6, bt: 3.0, th: 1.6 }
+      signature: { font: 'Nunito',     baseColor: '#f7f5f0', textColor: '#272a28', charmColor: '#272a28', loop: 'left', lh: 12.5, sp: 0.5,  out: 3.0, bt: 2.6, th: 1.4, hd: 4.4 },
+      puffy:     { font: 'Chewy',      baseColor: '#f472b6', textColor: '#ffffff', charmColor: '#9d174d', loop: 'left', lh: 18.0, sp: 0.4,  out: 3.4, bt: 3.0, th: 2.0, hd: 4.8 },
+      script:    { font: 'Pacifico',   baseColor: '#1f1f1f', textColor: '#e5b84b', charmColor: '#e5b84b', loop: 'left', lh: 19.0, sp: 0.0,  out: 3.0, bt: 2.8, th: 1.8, hd: 4.8 },
+      flexi:     { font: 'Lilita One', baseColor: '#f472b6', textColor: '#f472b6', charmColor: '#f472b6', loop: 'left', lh: 20.0, sp: 0.0,  out: 2.0, bt: 8.2, th: 0.0, hd: 4.8 },
+      bubble:    { font: 'Titan One',  baseColor: '#ffffff', textColor: '#60a5fa', charmColor: '#60a5fa', loop: 'top',  lh: 18.0, sp: 0.4,  out: 3.2, bt: 2.8, th: 1.8, hd: 4.8 },
+      cutout:    { font: 'Lobster',    baseColor: '#f472b6', textColor: '#f472b6', charmColor: '#9d174d', loop: 'left', lh: 20.0, sp: -0.2, out: 2.0, bt: 4.0, th: 0.0, hd: 4.8 },
+      plaque:    { font: 'Fredoka',    baseColor: '#435038', textColor: '#faf6ee', charmColor: '#b1653c', loop: 'left', lh: 15.0, sp: 0.2,  out: 3.6, bt: 3.0, th: 1.6, hd: 4.8 }
     };
 
     const STYLE_LABELS = {
+      signature: 'Clean Contour Tag',
       puffy: 'Puffy Cloud Outline',
       script: 'Script Contour Name',
       flexi: 'Locking Flexi Hinged',
@@ -710,8 +916,17 @@
       plaque: 'Classic Two-Tone Plaque'
     };
 
-    // Verified Fontsource WOFF1 files (parsed directly by opentype.js into exact CAD Bezier vectors!)
+    // Verified Fontsource WOFF1 files parsed directly by opentype.js into exact CAD Bezier vectors
     const FONT_SOURCES = {
+      'Nunito': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-800-normal.woff',
+        'https://unpkg.com/@fontsource/nunito/files/nunito-latin-800-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
+      ],
+      'Fredoka': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
+      ],
       'Chewy': [
         'https://cdn.jsdelivr.net/npm/@fontsource/chewy/files/chewy-latin-400-normal.woff',
         'https://unpkg.com/@fontsource/chewy/files/chewy-latin-400-normal.woff'
@@ -732,10 +947,6 @@
         'https://cdn.jsdelivr.net/npm/@fontsource/lobster/files/lobster-latin-400-normal.woff',
         'https://unpkg.com/@fontsource/lobster/files/lobster-latin-400-normal.woff'
       ],
-      'Fredoka': [
-        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
-        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'
-      ],
       'Bungee': [
         'https://cdn.jsdelivr.net/npm/@fontsource/bungee/files/bungee-latin-400-normal.woff',
         'https://unpkg.com/@fontsource/bungee/files/bungee-latin-400-normal.woff'
@@ -747,7 +958,7 @@
     async function loadVectorFont(fontName) {
       if (parsedFonts[fontName]) return parsedFonts[fontName];
       if (!window.opentype) return null;
-      const urls = FONT_SOURCES[fontName] || FONT_SOURCES['Chewy'];
+      const urls = FONT_SOURCES[fontName] || FONT_SOURCES['Nunito'];
       for (const url of urls) {
         try {
           const resp = await fetch(url);
@@ -763,7 +974,7 @@
       return null;
     }
 
-    let selectedStyle = 'puffy';
+    let selectedStyle = 'signature';
     let selectedCharm = 'heart';
     let showRing = true;
     let keychainGroup = null;
@@ -851,13 +1062,13 @@
 
     applyURLConfig();
 
-    // Three.js Scene (Crisp studio lighting)
+    // Three.js Scene (Warm studio lighting)
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x1a1e18);
 
-    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.5, 1000);
-    camera.position.set(0, 80, 74);
+    const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.5, 1000);
+    camera.position.set(0, 78, 56);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -869,7 +1080,7 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.target.set(0, 2, 0);
+    controls.target.set(-4, 1.5, -4);
     controls.update();
 
     scene.add(new THREE.HemisphereLight(0xfffaf2, 0x3b4238, 0.95));
@@ -881,7 +1092,7 @@
     scene.add(rimLight);
 
     const studioMat = new THREE.Mesh(
-      new THREE.CylinderGeometry(90, 94, 1.2, 64),
+      new THREE.CylinderGeometry(92, 96, 1.2, 64),
       new THREE.MeshStandardMaterial({ color: 0x242a21, roughness: 0.9 })
     );
     studioMat.position.y = -0.65;
@@ -911,7 +1122,6 @@
       return inside;
     }
 
-    // Convert a single opentype.Path into exact Bezier THREE.Shape[] with bulletproof outer/hole nesting
     function opentypePathToShapes(otPath) {
       const contours = [];
       let cur = null;
@@ -946,7 +1156,7 @@
         const pts = path.getSpacedPoints(Math.min(72, Math.max(18, path.curves.length * 6)));
         const area = polygonArea(pts);
         return { path, pts, area, absArea: Math.abs(area) };
-      }).filter((c) => c.absArea > 0.05);
+      }).filter((c) => c.absArea > 0.04);
 
       const classified = sampled.map((c, idx) => {
         let depth = 0, parentIdx = -1, parentArea = Infinity;
@@ -986,7 +1196,6 @@
       return shapes;
     }
 
-    // Measure exact cap height of font so letterHeight slider is true-to-mm
     function computeFontScale(font, targetCapMM) {
       const sample = font.getPath('H', 0, 0, 100);
       const bb = sample.getBoundingBox();
@@ -994,7 +1203,6 @@
       return (targetCapMM / capH) * 100;
     }
 
-    // Build per-glyph exact vector shapes + exact canvas paths (for EDT contour backing!)
     function layoutVectorText(font, text, targetCapMM, letterSpacingMM) {
       const fontSize = computeFontScale(font, targetCapMM);
       const glyphs = [];
@@ -1037,6 +1245,7 @@
       return {
         glyphs,
         fontSize,
+        capHeight: targetCapMM,
         minX, maxX, minY, maxY,
         width: maxX - minX,
         height: maxY - minY,
@@ -1045,12 +1254,11 @@
       };
     }
 
-    // Draw exact opentype Bezier commands onto a Canvas2D context (transformed to mm->px)
     function drawOtPathOnCanvas(ctx, otPath, originXmm, originYmm, pxPerMM) {
       ctx.beginPath();
       for (const cmd of otPath.commands) {
         const x = (cmd.x - originXmm) * pxPerMM;
-        const y = (originYmm + cmd.y) * pxPerMM; // Note: otPath is Y-down, originYmm is top in Y-up!
+        const y = (originYmm + cmd.y) * pxPerMM;
         if (cmd.type === 'M') ctx.moveTo(x, y);
         else if (cmd.type === 'L') ctx.lineTo(x, y);
         else if (cmd.type === 'Q') ctx.quadraticCurveTo((cmd.x1 - originXmm) * pxPerMM, (originYmm + cmd.y1) * pxPerMM, x, y);
@@ -1066,7 +1274,6 @@
 
     // =========================================================================
     // EXACT 2D EUCLIDEAN DISTANCE TRANSFORM (Felzenszwalb-Huttenlocher O(W*H))
-    // Produces silky-smooth CAD offset contours with zero jaggies & closed gaps!
     // =========================================================================
     const INF = 1e12;
 
@@ -1105,13 +1312,11 @@
       const v = new Int32Array(maxDim);
       const z = new Float32Array(maxDim + 1);
 
-      // Columns
       for (let x = 0; x < W; x++) {
         for (let y = 0; y < H; y++) f[y] = grid[y * W + x];
         edt1D(f, H, d, v, z);
         for (let y = 0; y < H; y++) grid[y * W + x] = d[y];
       }
-      // Rows
       for (let y = 0; y < H; y++) {
         const row = y * W;
         for (let x = 0; x < W; x++) f[x] = grid[row + x];
@@ -1165,8 +1370,7 @@
       return cur;
     }
 
-    // Sub-pixel smooth Marching Squares on a continuous scalar field (iso = 0, positive = inside)
-    function traceScalarFieldToShapes(field, W, H, originXmm, originYmm, pxPerMM, minHoleAreaMM2 = 10) {
+    function traceScalarFieldToShapes(field, W, H, originXmm, originYmm, pxPerMM, minHoleAreaMM2 = 8) {
       const iso = 0;
       const nextEdge = new Map();
       const edgePt = new Map();
@@ -1246,7 +1450,7 @@
           guard++;
         }
         if (raw.length >= 6) {
-          let pts = simplifyRDP(raw, 0.16);
+          let pts = simplifyRDP(raw, 0.14);
           pts = chaikinSmooth(pts, 2);
           if (pts.length >= 4) {
             const area = polygonArea(pts);
@@ -1299,7 +1503,7 @@
       return shapes;
     }
 
-    // Pure CAD Vector End Charms (Razor-sharp, zero bitmap jaggies!)
+    // Pure CAD Vector End Charms
     function buildVectorCharmShape(charmType, radius) {
       const s = new THREE.Shape();
 
@@ -1374,7 +1578,6 @@
         return s;
       }
 
-      // Butterfly
       const steps = 90;
       for (let i = 0; i < steps; i++) {
         const a = (i / steps) * Math.PI * 2;
@@ -1424,33 +1627,59 @@
       return p;
     }
 
+    // Realistic Silver Split Keyring + 3-Link Chain Preview (Automatically excluded from STL export)
     function buildMetallicRingPreview(holeX, holeY, ringZ, holeR, loopPos) {
       const g = new THREE.Group();
       const metalMat = new THREE.MeshStandardMaterial({
-        color: 0xd8dde4,
-        metalness: 0.88,
-        roughness: 0.2
+        color: 0xdce1e8,
+        metalness: 0.9,
+        roughness: 0.18
       });
-      const jumpR = Math.max(3.8, ringZ * 0.7 + holeR * 0.45);
-      const jumpRing = new THREE.Mesh(new THREE.TorusGeometry(jumpR, 0.85, 14, 32), metalMat);
-      const mainRing = new THREE.Mesh(new THREE.TorusGeometry(11.5, 1.3, 16, 44), metalMat);
+
+      const jumpR = Math.max(3.3, ringZ * 0.72 + holeR * 0.48);
+      const jumpRing = new THREE.Mesh(new THREE.TorusGeometry(jumpR, 0.78, 12, 28), metalMat);
+      const link1 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.65, 10, 22), metalMat);
+      link1.scale.set(0.72, 1.35, 1);
+      const link2 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.65, 10, 22), metalMat);
+      link2.scale.set(0.72, 1.35, 1);
+      const splitRingA = new THREE.Mesh(new THREE.TorusGeometry(11.8, 1.15, 14, 48), metalMat);
+      const splitRingB = new THREE.Mesh(new THREE.TorusGeometry(11.3, 1.05, 14, 48), metalMat);
+      splitRingB.position.z = 0.85;
+
+      const splitGroup = new THREE.Group();
+      splitGroup.add(splitRingA, splitRingB);
 
       if (loopPos === 'top') {
         jumpRing.rotation.y = Math.PI / 2;
         jumpRing.position.set(holeX, holeY + jumpR * 0.82, ringZ);
-        mainRing.position.set(holeX, holeY + jumpR * 1.55 + 10.5, ringZ);
+        link1.position.set(holeX, holeY + jumpR * 1.55 + 2.2, ringZ);
+        link2.rotation.y = Math.PI / 2;
+        link2.position.set(holeX, holeY + jumpR * 1.55 + 6.4, ringZ);
+        splitGroup.position.set(holeX, holeY + jumpR * 1.55 + 19.6, ringZ);
       } else if (loopPos === 'right') {
         jumpRing.rotation.x = Math.PI / 2;
         jumpRing.position.set(holeX + jumpR * 0.82, holeY, ringZ);
-        mainRing.position.set(holeX + jumpR * 1.55 + 10.5, holeY, ringZ);
+        link1.rotation.z = -0.35;
+        link1.position.set(holeX + jumpR * 1.5 + 1.8, holeY + 3.4, ringZ);
+        link2.rotation.y = Math.PI / 2;
+        link2.position.set(holeX + jumpR * 1.5 + 3.4, holeY + 7.6, ringZ);
+        splitGroup.position.set(holeX + jumpR * 1.5 + 6.2, holeY + 20.6, ringZ);
       } else {
+        // Left side: chain drapes gracefully upward to split ring (matching real Tinytusk.in keychain!)
         jumpRing.rotation.x = Math.PI / 2;
-        jumpRing.position.set(holeX - jumpR * 0.82, holeY, ringZ);
-        mainRing.position.set(holeX - jumpR * 1.55 - 10.5, holeY, ringZ);
+        jumpRing.rotation.y = 0.3;
+        jumpRing.position.set(holeX - jumpR * 0.82, holeY + 0.8, ringZ);
+
+        link1.rotation.z = 0.12;
+        link1.position.set(holeX - jumpR * 1.35 - 1.2, holeY + 5.2, ringZ);
+
+        link2.rotation.y = Math.PI / 2;
+        link2.position.set(holeX - jumpR * 1.35 - 1.0, holeY + 9.6, ringZ);
+
+        splitGroup.position.set(holeX - jumpR * 1.35 + 1.6, holeY + 22.8, ringZ);
       }
 
-      g.add(jumpRing);
-      g.add(mainRing);
+      g.add(jumpRing, link1, link2, splitGroup);
       return g;
     }
 
@@ -1463,18 +1692,18 @@
     }
 
     // =========================================================================
-    // 1. CONTOUR-BACKED & PLAQUE KEYCHAINS (Exact Vector Letters + Smooth EDT Cloud)
+    // 1. SIGNATURE CLEAN CONTOUR, PUFFY CLOUD, SCRIPT, BUBBLE & PLAQUE BUILDER
     // =========================================================================
     function buildContourOrPlaqueKeychain(font, p) {
       const group = new THREE.Group();
-      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.42, metalness: 0.04 });
-      const textMat = new THREE.MeshStandardMaterial({ color: p.textColor, roughness: 0.34, metalness: 0.04 });
+      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.44, metalness: 0.04 });
+      const textMat = new THREE.MeshStandardMaterial({ color: p.textColor, roughness: 0.34, metalness: 0.05 });
 
       const layout = layoutVectorText(font, p.name, p.letterHeight, p.letterSpacing);
       if (!layout) return { group, ringGroup: new THREE.Group(), dims: { x: 0, y: 0, z: 0 } };
 
       const holeR = p.holeDia / 2;
-      const earWall = 2.6;
+      const earWall = p.style === 'signature' ? 2.8 : 2.6;
       const earOutR = holeR + earWall;
       let holeXmm = 0, holeYmm = 0;
 
@@ -1514,14 +1743,15 @@
         group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ear, { depth: p.baseThick, bevelEnabled: false, curveSegments: 36 }), baseMat));
 
       } else {
-        // Exact Euclidean Distance Transform (EDT) Smooth Cloud Contour Backing!
-        const PX = 12; // 12 px/mm on continuous EDT field = ultra-smooth sub-pixel contour
-        const closePadMM = 2.0; // Morphological closing bridges narrow gaps between letters smoothly!
-        const marginMM = p.outlineWidth + closePadMM + earOutR + 4.5;
+        // Exact Euclidean Distance Transform (EDT) Smooth Contour Backing
+        const PX = 14; // High precision sub-pixel contour
+        const isSignature = p.style === 'signature';
+        const closePadMM = isSignature ? 3.2 : 2.1; // Smooth continuous silhouette like Tinytusk.in!
+        const marginMM = p.outlineWidth + closePadMM + earOutR + 6.5;
         const originXmm = layout.minX - marginMM;
         const originYmm = layout.maxY + marginMM;
-        const W = Math.min(1600, Math.ceil((layout.width + marginMM * 2) * PX));
-        const H = Math.min(720, Math.ceil((layout.height + marginMM * 2) * PX));
+        const W = Math.min(1800, Math.ceil((layout.width + marginMM * 2) * PX));
+        const H = Math.min(760, Math.ceil((layout.height + marginMM * 2) * PX));
 
         const c = document.createElement('canvas');
         c.width = W; c.height = H;
@@ -1532,107 +1762,218 @@
         }
 
         const data = ctx.getImageData(0, 0, W, H).data;
-        const mask = new Uint8Array(W * H);
-        for (let i = 0; i < W * H; i++) mask[i] = data[i * 4 + 3] >= 128 ? 1 : 0;
+        const letterMask = new Uint8Array(W * H);
+        for (let i = 0; i < W * H; i++) letterMask[i] = data[i * 4 + 3] >= 128 ? 1 : 0;
 
-        // 1. Exact distance outside letters -> Dilate by (outlineWidth + closePadMM)
-        const distOut = computeEDT(mask, W, H, 1);
-        const dilateR = (p.outlineWidth + closePadMM) * PX;
-        const dilatedMask = new Uint8Array(W * H);
-        for (let i = 0; i < W * H; i++) dilatedMask[i] = distOut[i] <= dilateR ? 1 : 0;
+        // Scan exact solid letter boundary at hole height so integrated hole tucks cleanly (e.g. right under 'T' crossbar!)
+        const holeBandYmm = isSignature ? (layout.capHeight * 0.34) : layout.cy;
+        const holeBandYpx = Math.round((originYmm - holeBandYmm) * PX);
+        const bandHalfPx = Math.round((holeR + 1.4) * PX);
+        const y0 = Math.max(0, holeBandYpx - bandHalfPx);
+        const y1 = Math.min(H - 1, holeBandYpx + bandHalfPx);
 
-        // 2. Erode back by closePadMM -> Silky-smooth filleted cloud outline!
-        const distFromOutside = computeEDT(dilatedMask, W, H, 0);
-        const erodeR = closePadMM * PX;
+        let leftLetterEdgePx = Math.round((layout.minX - originXmm) * PX);
+        let rightLetterEdgePx = Math.round((layout.maxX - originXmm) * PX);
 
-        // Find exact solid contact point for fused Keyring Ear
-        const midYpx = Math.round((originYmm - layout.cy) * PX);
-        const midXpx = Math.round((layout.cx - originXmm) * PX);
+        outerLeft:
+        for (let x = 0; x < W; x++) {
+          for (let y = y0; y <= y1; y++) {
+            if (letterMask[y * W + x] === 1) { leftLetterEdgePx = x; break outerLeft; }
+          }
+        }
+        outerRight:
+        for (let x = W - 1; x >= 0; x--) {
+          for (let y = y0; y <= y1; y++) {
+            if (letterMask[y * W + x] === 1) { rightLetterEdgePx = x; break outerRight; }
+          }
+        }
+
         const holeRpx = holeR * PX;
-        const earOutRpx = earOutR * PX;
         let earXpx, earYpx;
 
-        if (p.loopPos === 'top') {
-          earXpx = midXpx;
-          let topY = midYpx;
+        if (isSignature) {
+          // SEAMLESS INTEGRATED TAB HOLE (Matches Tinytusk.in photo exactly!):
+          // Place hole seed directly inside pre-EDT mask so the outer contour flows organically around it!
+          const gapFromLetterMM = 1.65;
+          if (p.loopPos === 'top') {
+            earXpx = Math.round((layout.cx - originXmm) * PX);
+            let topLetterPx = Math.round((originYmm - layout.maxY) * PX);
+            const bx0 = Math.max(0, earXpx - Math.round((holeR + 2) * PX));
+            const bx1 = Math.min(W - 1, earXpx + Math.round((holeR + 2) * PX));
+            outerTop:
+            for (let y = 0; y < H; y++) {
+              for (let x = bx0; x <= bx1; x++) {
+                if (letterMask[y * W + x] === 1) { topLetterPx = y; break outerTop; }
+              }
+            }
+            earYpx = topLetterPx - Math.round((holeR + gapFromLetterMM) * PX);
+          } else if (p.loopPos === 'right') {
+            earYpx = holeBandYpx;
+            earXpx = rightLetterEdgePx + Math.round((holeR + gapFromLetterMM) * PX);
+          } else {
+            earYpx = holeBandYpx;
+            earXpx = leftLetterEdgePx - Math.round((holeR + gapFromLetterMM) * PX);
+          }
+
+          // Fuse circular hole-tab seed + connecting bridge into mask BEFORE EDT closing!
+          const tabSeedRpx = (holeR + 0.15) * PX;
+          ctx.beginPath();
+          ctx.arc(earXpx, earYpx, tabSeedRpx, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Subtle horizontal bridge to the first/last letter stem so morphological closing creates a smooth pill tab
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineCap = 'round';
+          ctx.lineWidth = Math.max(4, holeR * 1.45 * PX);
+          ctx.beginPath();
+          ctx.moveTo(earXpx, earYpx);
+          if (p.loopPos === 'top') ctx.lineTo(earXpx, earYpx + (holeR + gapFromLetterMM + 2) * PX);
+          else if (p.loopPos === 'right') ctx.lineTo(rightLetterEdgePx - 1.5 * PX, earYpx);
+          else ctx.lineTo(leftLetterEdgePx + 1.5 * PX, earYpx);
+          ctx.stroke();
+
+          const fusedData = ctx.getImageData(0, 0, W, H).data;
+          const fusedMask = new Uint8Array(W * H);
+          for (let i = 0; i < W * H; i++) fusedMask[i] = fusedData[i * 4 + 3] >= 128 ? 1 : 0;
+
+          const distOut = computeEDT(fusedMask, W, H, 1);
+          const dilateR = (p.outlineWidth + closePadMM) * PX;
+          const dilatedMask = new Uint8Array(W * H);
+          for (let i = 0; i < W * H; i++) dilatedMask[i] = distOut[i] <= dilateR ? 1 : 0;
+
+          const distFromOutside = computeEDT(dilatedMask, W, H, 0);
+          const erodeR = closePadMM * PX;
+
+          // Final SDF = Smooth Seamless Backing minus exact crisp Keyring Hole
+          const sdf = new Float32Array(W * H);
           for (let y = 0; y < H; y++) {
-            if (distFromOutside[y * W + earXpx] >= erodeR) { topY = y; break; }
+            const dy = y - earYpx;
+            const row = y * W;
+            for (let x = 0; x < W; x++) {
+              const dx = x - earXpx;
+              const dHole = Math.sqrt(dx * dx + dy * dy);
+              const baseVal = distFromOutside[row + x] - erodeR;
+              sdf[row + x] = Math.min(baseVal, dHole - holeRpx);
+            }
           }
-          earYpx = topY - holeRpx * 0.62;
-        } else if (p.loopPos === 'right') {
-          earYpx = midYpx;
-          let rightX = midXpx;
-          for (let x = W - 1; x >= 0; x--) {
-            if (distFromOutside[earYpx * W + x] >= erodeR) { rightX = x; break; }
+
+          holeXmm = originXmm + earXpx / PX;
+          holeYmm = originYmm - earYpx / PX;
+
+          const backShapes = traceScalarFieldToShapes(sdf, W, H, originXmm, originYmm, PX, 7.5);
+          const hasRingHole = backShapes.some((sh) => sh.holes.some((hl) => {
+            const pts = hl.getPoints(12);
+            const avgX = pts.reduce((a, b) => a + b.x, 0) / pts.length;
+            const avgY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
+            return Math.hypot(avgX - holeXmm, avgY - holeYmm) < holeR;
+          }));
+          if (!hasRingHole && backShapes.length > 0) {
+            const kh = new THREE.Path();
+            kh.absarc(holeXmm, holeYmm, holeR, 0, Math.PI * 2, true);
+            backShapes[0].holes.push(kh);
           }
-          earXpx = rightX + holeRpx * 0.65;
-        } else {
-          earYpx = midYpx;
-          let leftX = midXpx;
-          for (let x = 0; x < W; x++) {
-            if (distFromOutside[earYpx * W + x] >= erodeR) { leftX = x; break; }
-          }
-          earXpx = leftX - holeRpx * 0.65;
-        }
 
-        // Combine smooth cloud SDF + circular Keyring Ear SDF (smooth union!) minus exact hole
-        const sdf = new Float32Array(W * H);
-        for (let y = 0; y < H; y++) {
-          const dy = y - earYpx;
-          const row = y * W;
-          for (let x = 0; x < W; x++) {
-            const dx = x - earXpx;
-            const dEar = Math.sqrt(dx * dx + dy * dy);
-            const cloudVal = distFromOutside[row + x] - erodeR; // > 0 inside cloud
-            const earVal = earOutRpx - dEar;                    // > 0 inside ear
-            const holeVal = dEar - holeRpx;                     // < 0 inside hole
-            sdf[row + x] = Math.min(Math.max(cloudVal, earVal), holeVal);
-          }
-        }
-
-        holeXmm = originXmm + earXpx / PX;
-        holeYmm = originYmm - earYpx / PX;
-
-        // Trace cloud backing; fill any trapped micro-holes (< 14 mm²) except the keyring hole!
-        const backShapes = traceScalarFieldToShapes(sdf, W, H, originXmm, originYmm, PX, 11);
-
-        // Make sure the keyring hole is always cleanly punched even if small
-        const hasRingHole = backShapes.some((sh) => sh.holes.some((hl) => {
-          const pts = hl.getPoints(12);
-          const avgX = pts.reduce((a, b) => a + b.x, 0) / pts.length;
-          const avgY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
-          return Math.hypot(avgX - holeXmm, avgY - holeYmm) < holeR;
-        }));
-        if (!hasRingHole && backShapes.length > 0) {
-          const kh = new THREE.Path();
-          kh.absarc(holeXmm, holeYmm, holeR, 0, Math.PI * 2, true);
-          backShapes[0].holes.push(kh);
-        }
-
-        const isPuffy = p.style === 'puffy';
-        backShapes.forEach((shape) => {
-          const geo = new THREE.ExtrudeGeometry(shape, {
-            depth: p.baseThick - (isPuffy ? 0.35 : 0),
-            bevelEnabled: isPuffy,
-            bevelThickness: isPuffy ? 0.35 : 0,
-            bevelSize: isPuffy ? 0.25 : 0,
-            bevelSegments: isPuffy ? 3 : 1,
-            curveSegments: 24
+          backShapes.forEach((shape) => {
+            const geo = new THREE.ExtrudeGeometry(shape, {
+              depth: p.baseThick,
+              bevelEnabled: false,
+              curveSegments: 28
+            });
+            group.add(new THREE.Mesh(geo, baseMat));
           });
-          if (isPuffy) flattenBottomZ(geo);
-          group.add(new THREE.Mesh(geo, baseMat));
-        });
+
+        } else {
+          // Puffy Cloud / Script Contour / Bubble Pop styles
+          const distOut = computeEDT(letterMask, W, H, 1);
+          const dilateR = (p.outlineWidth + closePadMM) * PX;
+          const dilatedMask = new Uint8Array(W * H);
+          for (let i = 0; i < W * H; i++) dilatedMask[i] = distOut[i] <= dilateR ? 1 : 0;
+
+          const distFromOutside = computeEDT(dilatedMask, W, H, 0);
+          const erodeR = closePadMM * PX;
+
+          const midYpx = Math.round((originYmm - layout.cy) * PX);
+          const midXpx = Math.round((layout.cx - originXmm) * PX);
+          const earOutRpx = earOutR * PX;
+
+          if (p.loopPos === 'top') {
+            earXpx = midXpx;
+            let topY = midYpx;
+            for (let y = 0; y < H; y++) {
+              if (distFromOutside[y * W + earXpx] >= erodeR) { topY = y; break; }
+            }
+            earYpx = topY - holeRpx * 0.62;
+          } else if (p.loopPos === 'right') {
+            earYpx = midYpx;
+            let rightX = midXpx;
+            for (let x = W - 1; x >= 0; x--) {
+              if (distFromOutside[earYpx * W + x] >= erodeR) { rightX = x; break; }
+            }
+            earXpx = rightX + holeRpx * 0.65;
+          } else {
+            earYpx = midYpx;
+            let leftX = midXpx;
+            for (let x = 0; x < W; x++) {
+              if (distFromOutside[earYpx * W + x] >= erodeR) { leftX = x; break; }
+            }
+            earXpx = leftX - holeRpx * 0.65;
+          }
+
+          const sdf = new Float32Array(W * H);
+          for (let y = 0; y < H; y++) {
+            const dy = y - earYpx;
+            const row = y * W;
+            for (let x = 0; x < W; x++) {
+              const dx = x - earXpx;
+              const dEar = Math.sqrt(dx * dx + dy * dy);
+              const cloudVal = distFromOutside[row + x] - erodeR;
+              const earVal = earOutRpx - dEar;
+              const holeVal = dEar - holeRpx;
+              sdf[row + x] = Math.min(Math.max(cloudVal, earVal), holeVal);
+            }
+          }
+
+          holeXmm = originXmm + earXpx / PX;
+          holeYmm = originYmm - earYpx / PX;
+
+          const backShapes = traceScalarFieldToShapes(sdf, W, H, originXmm, originYmm, PX, 11);
+          const hasRingHole = backShapes.some((sh) => sh.holes.some((hl) => {
+            const pts = hl.getPoints(12);
+            const avgX = pts.reduce((a, b) => a + b.x, 0) / pts.length;
+            const avgY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
+            return Math.hypot(avgX - holeXmm, avgY - holeYmm) < holeR;
+          }));
+          if (!hasRingHole && backShapes.length > 0) {
+            const kh = new THREE.Path();
+            kh.absarc(holeXmm, holeYmm, holeR, 0, Math.PI * 2, true);
+            backShapes[0].holes.push(kh);
+          }
+
+          const isPuffy = p.style === 'puffy';
+          backShapes.forEach((shape) => {
+            const geo = new THREE.ExtrudeGeometry(shape, {
+              depth: p.baseThick - (isPuffy ? 0.35 : 0),
+              bevelEnabled: isPuffy,
+              bevelThickness: isPuffy ? 0.35 : 0,
+              bevelSize: isPuffy ? 0.25 : 0,
+              bevelSegments: isPuffy ? 3 : 1,
+              curveSegments: 24
+            });
+            if (isPuffy) flattenBottomZ(geo);
+            group.add(new THREE.Mesh(geo, baseMat));
+          });
+        }
       }
 
-      // Extrude RAZOR-SHARP Vector Letters (Glyph-by-Glyph -> zero overlapping hole glitches!)
-      const overlap = 0.22;
+      // Extrude RAZOR-SHARP Vector Letters (Glyph-by-Glyph)
+      const overlap = 0.2;
       const isPuffy = p.style === 'puffy';
       const isBubble = p.style === 'bubble';
       const isScriptFont = (p.font === 'Pacifico' || p.font === 'Lobster');
 
-      // Safe subtle rounded top for Puffy/Bubble (never spikes!), crisp clean flat top for Script/Plaque!
+      // Clean flat top for Signature / Script / Plaque; subtle rounded top for Puffy / Bubble
       const useRoundTop = (isPuffy || isBubble) && !isScriptFont;
-      const bevThick = isPuffy ? Math.min(0.48, p.textHeight * 0.28) : 0.26;
+      const bevThick = isPuffy ? Math.min(0.48, p.textHeight * 0.28) : 0.24;
       const bevSize = isPuffy ? 0.16 : 0.10;
       const coreDepth = Math.max(0.4, p.textHeight + overlap - (useRoundTop ? bevThick : 0));
 
@@ -1644,7 +1985,7 @@
             bevelThickness: useRoundTop ? bevThick : 0,
             bevelSize: useRoundTop ? bevSize : 0,
             bevelSegments: useRoundTop ? 4 : 1,
-            curveSegments: 22
+            curveSegments: 24
           });
           const m = new THREE.Mesh(geo, textMat);
           m.position.z = p.baseThick - overlap;
@@ -1665,7 +2006,7 @@
     }
 
     // =========================================================================
-    // 2. CUTOUT SCRIPT + VECTOR END CHARM (Razor-sharp letters + neat baseline bar)
+    // 2. CUTOUT SCRIPT + VECTOR END CHARM
     // =========================================================================
     function buildCutoutCharmKeychain(font, p) {
       const group = new THREE.Group();
@@ -1677,14 +2018,12 @@
 
       const depth = p.baseThick;
 
-      // 1. Crisp vector letters (clean flat top, 100% neat!)
       for (const g of layout.glyphs) {
         for (const shape of g.shapes) {
           const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 24 });
           group.add(new THREE.Mesh(geo, nameMat));
         }
 
-        // Auto-bridge floating dots on 'i' / 'j' cleanly downward to main stem
         if (g.char === 'i' || g.char === 'j') {
           const midX = (g.minX + g.maxX) / 2;
           const stemH = Math.max(2, g.maxY - g.minY) * 0.72;
@@ -1694,7 +2033,6 @@
         }
       }
 
-      // 2. Neat, slim rounded baseline bar bonding every letter cleanly into 1 solid piece
       const barH = 2.0;
       const barY = layout.minY + 1.4;
       const barW = layout.width + 1.0;
@@ -1703,7 +2041,6 @@
       barMesh.position.set(layout.cx, barY, 0);
       group.add(barMesh);
 
-      // 3. Left Keyring Loop fused cleanly into first letter & baseline bar
       const holeR = p.holeDia / 2;
       const earOutR = holeR + 2.2;
       const holeXmm = layout.minX - holeR * 0.82;
@@ -1715,12 +2052,10 @@
       ear.holes.push(eh);
       group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ear, { depth, bevelEnabled: false, curveSegments: 36 }), nameMat));
 
-      // Small reinforcing bridge between ear and baseline bar
       const earBridge = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, depth), nameMat);
       earBridge.position.set(layout.minX, barY + 0.6, depth / 2);
       group.add(earBridge);
 
-      // 4. Right-Side Crisp Vector End Charm (distinct accent color!)
       const charmR = Math.max(5.8, p.letterHeight * 0.34);
       const charmX = layout.maxX + charmR * 0.96 + 1.2;
       const charmY = barY + 1.2;
@@ -1732,7 +2067,6 @@
       charmMesh.position.set(charmX, charmY, 0);
       group.add(charmMesh);
 
-      // Clean rounded link connecting baseline bar to the charm
       const linkMesh = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.0, depth * 0.88), charmMat);
       linkMesh.position.set(layout.maxX + 1.2, barY + 0.6, (depth * 0.88) / 2);
       group.add(linkMesh);
@@ -1749,10 +2083,7 @@
     }
 
     // =========================================================================
-    // 3. TRUE LOCKING PRINT-IN-PLACE FLEXI HINGED KEYCHAIN (Pin-in-Ring Barrel)
-    // Exact geometry matching pink AMELIA reference photo:
-    //   • Left letter:  Bottom Clevis + Top Clevis + Solid Vertical Pin (Z=0..H)
-    //   • Right letter: Closed 360° Ring Eye wrapping Pin (middle Z, 0.42mm gap)
+    // 3. LOCKING PRINT-IN-PLACE FLEXI HINGED KEYCHAIN (Pin-in-Ring Barrel)
     // =========================================================================
     function buildLockingFlexiKeychain(font, p, bendDeg = 0) {
       const group = new THREE.Group();
@@ -1761,24 +2092,22 @@
       const chars = p.name.toUpperCase().replace(/\s+/g, '').split('');
       if (chars.length === 0) chars.push('A');
 
-      // Sturdy 3-layer hinge height (default 8.2mm, minimum 7.2mm)
       const H = Math.max(7.2, p.baseThick);
-      const zGap = 0.40; // 2 layers vertical clearance at 0.2mm layer height
-      const armH = Math.max(2.0, (H - 2 * zGap) * 0.30); // ~2.22 mm top & bottom clevis caps
-      const eyeZ0 = armH + zGap;                         // ~2.62 mm
-      const eyeZ1 = H - armH - zGap;                     // ~5.58 mm (2.96 mm strong ring!)
+      const zGap = 0.40;
+      const armH = Math.max(2.0, (H - 2 * zGap) * 0.30);
+      const eyeZ0 = armH + zGap;
+      const eyeZ1 = H - armH - zGap;
       const eyeH = eyeZ1 - eyeZ0;
 
-      const rPin = 1.45;     // 2.9 mm solid vertical pin
-      const rGap = 0.42;     // 0.42 mm radial print-in-place clearance
-      const rEyeIn = rPin + rGap;       // 1.87 mm
-      const rEyeOut = rEyeIn + 1.55;    // 3.42 mm closed locking ring
-      const rClevis = 2.25;             // Sleek pill-shaped top/bottom clevis cap
+      const rPin = 1.45;
+      const rGap = 0.42;
+      const rEyeIn = rPin + rGap;
+      const rEyeOut = rEyeIn + 1.55;
+      const rClevis = 2.25;
 
       const fontSize = computeFontScale(font, p.letterHeight);
-      const hingeY = -p.letterHeight * 0.05; // Slightly below center -> hits solid stems/bars of A, M, E, L, I...
+      const hingeY = -p.letterHeight * 0.05;
 
-      // Helper: scan exact solid X edges of a single glyph inside a Y-band using crisp vector fill
       const SCAN_PX = 10;
       function analyzeGlyph(ch) {
         const otPath = font.getPath(ch, 0, 0, fontSize);
@@ -1793,7 +2122,6 @@
         const shiftX = -rawMinX;
         const shiftY = -(rawMinY + rawMaxY) / 2;
 
-        // Render exact vector glyph on tiny scratch canvas to measure solid contact edges in hinge bands
         const padMM = 2;
         const cW = Math.max(16, Math.ceil((width + padMM * 2) * SCAN_PX));
         const cH = Math.max(16, Math.ceil((height + padMM * 2) * SCAN_PX));
@@ -1807,7 +2135,6 @@
         const d = ctx.getImageData(0, 0, cW, cH).data;
 
         function scanBand(yCenterCentered, halfBandMM, fromLeft) {
-          // Convert centered Y back to raw Y-up coordinate
           const yRawCenter = yCenterCentered - shiftY;
           const yPxTop = Math.max(0, Math.floor((origY - (yRawCenter + halfBandMM)) * SCAN_PX));
           const yPxBot = Math.min(cH - 1, Math.ceil((origY - (yRawCenter - halfBandMM)) * SCAN_PX));
@@ -1845,7 +2172,6 @@
       const items = chars.map(analyzeGlyph).filter(Boolean);
       if (items.length === 0) return { group, ringGroup: new THREE.Group(), dims: { x: 0, y: 0, z: 0 } };
 
-      // Helper: Rounded Stadium / Clevis Cap Shape from xStart -> pinX with radius rCap
       function createClevisArmShape(xStart, xPin, yCenter, rCap) {
         const s = new THREE.Shape();
         const xL = Math.min(xStart, xPin - 0.5);
@@ -1857,7 +2183,6 @@
         return s;
       }
 
-      // Helper: Closed 360° Locking Ring Eye + Solid Tang extending into Right Letter!
       function createLockingEyeShape(pinLocalX, xEnd, yCenter, rOut, rIn) {
         const halfTang = rOut * 0.68;
         const theta = Math.asin(halfTang / rOut);
@@ -1866,13 +2191,11 @@
 
         const s = new THREE.Shape();
         s.moveTo(startX, yCenter + halfTang);
-        // Sweeps CCW around top, left, and bottom of pin (360° closed ring!)
         s.absarc(pinLocalX, yCenter, rOut, theta, Math.PI * 2 - theta, false);
         s.lineTo(targetX, yCenter - halfTang);
         s.lineTo(targetX, yCenter + halfTang);
         s.closePath();
 
-        // Circular hole around the vertical pin (exact 0.42mm radial print-in-place clearance!)
         const hole = new THREE.Path();
         hole.absarc(pinLocalX, yCenter, rIn, 0, Math.PI * 2, true);
         s.holes.push(hole);
@@ -1881,13 +2204,12 @@
 
       const holeR = p.holeDia / 2;
       const earOutR = holeR + 2.4;
-      const earH = Math.min(H * 0.48, 3.8); // Slim flat keyring ear at bottom-left like AMELIA photo!
+      const earH = Math.min(H * 0.48, 3.8);
       let holeXmm = 0, holeYmm = 0;
 
       const bendRad = THREE.MathUtils.degToRad(bendDeg) / Math.max(1, items.length - 1);
       let parentNode = group;
 
-      // Precompute exact pin positions & letter offsets so every gap is collision-free
       const joints = [];
       for (let i = 0; i < items.length - 1; i++) {
         const leftIt = items[i];
@@ -1904,7 +2226,6 @@
         const it = items[i];
         const letterNode = new THREE.Group();
 
-        // 1. Extrude crisp vector letter (subtle 0.14mm top chamfer, 100% flat bottom on Z=0!)
         for (const shape of it.shapes) {
           const geo = new THREE.ExtrudeGeometry(shape, {
             depth: H - 0.18,
@@ -1920,7 +2241,6 @@
           letterNode.add(m);
         }
 
-        // 2. Keyring Ear on First Letter (Bottom-left flat on bed, matching AMELIA photo!)
         if (i === 0) {
           holeYmm = -it.height * 0.22;
           holeXmm = it.earAttachLeft - holeR - 1.5;
@@ -1935,7 +2255,6 @@
             mat
           ));
 
-          // Solid fusion neck from keyring ear into first letter's left leg
           const neckStart = holeXmm + holeR + 0.6;
           const neckEnd = Math.min(it.width - 0.6, it.earAttachLeft + 2.2);
           if (neckEnd > neckStart) {
@@ -1945,20 +2264,16 @@
           }
         }
 
-        // 3. RIGHT SIDE of Letter i: Bottom Clevis + Top Clevis + Solid Captive Vertical Pin
         if (i < items.length - 1) {
           const { pinX } = joints[i];
           const armStart = Math.max(0.5, it.attachRight - 2.2);
           const clevisShape = createClevisArmShape(armStart, pinX, hingeY, rClevis);
 
-          // Bottom clevis arm (Z = 0 .. armH)
-          const botArm = new THREE.Mesh(
+          letterNode.add(new THREE.Mesh(
             new THREE.ExtrudeGeometry(clevisShape, { depth: armH, bevelEnabled: false, curveSegments: 28 }),
             mat
-          );
-          letterNode.add(botArm);
+          ));
 
-          // Top clevis arm (Z = H - armH .. H)
           const topArm = new THREE.Mesh(
             new THREE.ExtrudeGeometry(clevisShape, { depth: armH, bevelEnabled: false, curveSegments: 28 }),
             mat
@@ -1966,7 +2281,6 @@
           topArm.position.z = H - armH;
           letterNode.add(topArm);
 
-          // Solid Vertical Captive Pin joining Bottom & Top Clevis Arms (Z = 0 .. H)
           const pinGeo = new THREE.CylinderGeometry(rPin, rPin, H, 32);
           pinGeo.rotateX(Math.PI / 2);
           const pinMesh = new THREE.Mesh(pinGeo, mat);
@@ -1974,10 +2288,9 @@
           letterNode.add(pinMesh);
         }
 
-        // 4. LEFT SIDE of Letter i (i > 0): Closed 360° Locking Ring Eye in Middle Z!
         if (i > 0) {
           const { pinX, nextOffsetX } = joints[i - 1];
-          const pinLocalX = pinX - nextOffsetX; // Exact pin center in this letter's coordinates!
+          const pinLocalX = pinX - nextOffsetX;
           const tangEnd = Math.min(it.width - 0.5, it.attachLeft + 2.2);
 
           const eyeShape = createLockingEyeShape(pinLocalX, tangEnd, hingeY, rEyeOut, rEyeIn);
@@ -1989,7 +2302,6 @@
           letterNode.add(eyeMesh);
         }
 
-        // 5. Chain Letter into Articulated Pivot Hierarchy (Pivots cleanly around the vertical pin!)
         if (i === 0) {
           parentNode.add(letterNode);
           parentNode = letterNode;
@@ -2020,7 +2332,7 @@
     function getParams() {
       return {
         style: selectedStyle,
-        name: document.getElementById('nameInput').value.trim() || 'Emily',
+        name: document.getElementById('nameInput').value.trim() || 'Tinytusk.in',
         font: document.getElementById('fontSelect').value,
         charm: selectedCharm,
         flexAngle: parseFloat(document.getElementById('flexAngle').value),
@@ -2066,7 +2378,7 @@
         : (isCutout ? 'Name Color' : 'Backing Color');
 
       document.getElementById('flexVal').textContent = document.getElementById('flexAngle').value + '°';
-      document.getElementById('lhVal').textContent = document.getElementById('letterHeight').value;
+      document.getElementById('lhVal').textContent = parseFloat(document.getElementById('letterHeight').value).toFixed(1);
       document.getElementById('spVal').textContent = parseFloat(document.getElementById('letterSpacing').value).toFixed(1);
       document.getElementById('outVal').textContent = parseFloat(document.getElementById('outlineWidth').value).toFixed(1);
       document.getElementById('btVal').textContent = parseFloat(document.getElementById('baseThick').value).toFixed(1);
@@ -2113,7 +2425,7 @@
       scene.add(ringPreviewGroup);
 
       document.getElementById('dimsBadge').textContent =
-        `${STYLE_LABELS[p.style]} • ${res.dims.x.toFixed(0)} × ${res.dims.y.toFixed(0)} × ${res.dims.z.toFixed(1)} mm`;
+        `${STYLE_LABELS[p.style]} • ${res.dims.x.toFixed(1)} × ${res.dims.y.toFixed(1)} × ${res.dims.z.toFixed(1)} mm`;
 
       if (p.style === 'flexi') {
         document.getElementById('adminSpec').innerHTML =
@@ -2125,7 +2437,7 @@
           `Crisp vector flat Z-Up STL with slim baseline bar &amp; end charm.`;
       } else {
         document.getElementById('adminSpec').innerHTML =
-          `<strong>Two-Tone Print:</strong> ${res.dims.x.toFixed(1)} × ${res.dims.y.toFixed(1)} × ${res.dims.z.toFixed(1)} mm (Flat Z-Up)<br>` +
+          `<strong>Two-Tone Print (${STYLE_LABELS[p.style]}):</strong> ${res.dims.x.toFixed(1)} × ${res.dims.y.toFixed(1)} × ${res.dims.z.toFixed(1)} mm (Flat Z-Up)<br>` +
           `Add filament color change at <strong>Z = ${p.baseThick.toFixed(1)} mm</strong>`;
       }
     }
@@ -2151,6 +2463,7 @@
           document.getElementById('outlineWidth').value = d.out;
           document.getElementById('baseThick').value = d.bt;
           if (d.th > 0) document.getElementById('textHeight').value = d.th;
+          if (d.hd) document.getElementById('holeDia').value = d.hd;
         }
         regenerate();
       });
@@ -2246,7 +2559,7 @@
         `• Name: "${p.name}"`,
         `• Font: ${p.font}`,
         p.style === 'cutout' ? `• End Charm: ${p.charm.toUpperCase()}` : '',
-        (p.style !== 'flexi' && p.style !== 'cutout') ? `• Keyring Loop: ${p.loopPos.toUpperCase()}` : '',
+        (p.style !== 'flexi' && p.style !== 'cutout') ? `• Keyring Hole: ${p.loopPos.toUpperCase()}` : '',
         colorLine,
         `• Size: ~${lastDims.x.toFixed(0)} × ${lastDims.y.toFixed(0)} mm`,
         `• Quantity: ${qty}`,
@@ -2288,5 +2601,25 @@
     }
     animate();
   </script>
+
+  <button type="button" class="atelier-theme-fab" id="atelierThemeFab" aria-label="Toggle Light or Dark Mode">☾ Dark</button>
+  <script>
+    (function() {
+      var btn = document.getElementById('atelierThemeFab');
+      if (!btn) return;
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀ Light' : '☾ Dark';
+      }
+      btn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('tinytusk_theme', next); } catch (_) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+
 </body>
 </html>
