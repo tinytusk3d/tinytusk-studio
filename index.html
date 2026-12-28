@@ -1,33 +1,24 @@
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiny Tusk | The Bespoke 3D-Printed Keepsake Atelier</title>
-  <meta name="description" content="Tiny Tusk crafts personalized 3D printed keepsakes in India — Photo Frame Desk Organizers, Classic White 3D Photo Lithophanes, Cloud Name Organizers, Fridge Magnets, Keychains &amp; Shadow Lamps." />
+  <title>Tiny Tusk | Custom 3D Printed Gifts, Photo Organizers, Lithophanes, Magnets &amp; Keychains</title>
+  <meta name="description" content="Tiny Tusk crafts personalized 3D printed gifts in India — Photo Frame Desk Organizers, Classic White 3D Photo Lithophanes, Cloud Name Organizers, Fridge Magnets, Keychains &amp; Shadow Lamps." />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" id="siteFaviconPng" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
   <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
-    // Instant theme boot (prevents light/dark flash on load)
-    (function() {
-      try {
-        var saved = localStorage.getItem('tinytusk_theme');
-        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (_) {}
-    })();
-
     window.LOGO_CANDIDATES = [
       'logo.jpg', 'logo.png', 'logo.jpeg', 'Logo.jpg', 'Logo.png', 'logo.JPG', 'logo.PNG'
     ];
     window.FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-      '<circle cx="60" cy="60" r="56" fill="#faf8f4" stroke="#384532" stroke-width="4"/>' +
-      '<circle cx="60" cy="60" r="48" fill="none" stroke="#9a5534" stroke-width="1.4" stroke-dasharray="3 4"/>' +
-      '<text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="600" fill="#384532">TT</text>' +
+      '<circle cx="60" cy="60" r="57" fill="#faf6ee" stroke="#3f4d37" stroke-width="5"/>' +
+      '<circle cx="60" cy="60" r="48" fill="none" stroke="#9a4e28" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="bold" fill="#3f4d37">TT</text>' +
       '</svg>'
     );
     window.handleLogoFallback = function(imgEl) {
@@ -42,55 +33,25 @@
     };
   </script>
   <style>
-    /* =========================================================================
-       CONCEPT 1 — LUXURY CRAFT ATELIER (Default Light)
-       + OBSIDIAN & CHAMPAGNE GOLD (Dark Mode)
-       ========================================================================= */
-    :root,
-    html[data-theme="light"] {
-      --bg: #faf8f4;
-      --bg-header: rgba(250, 248, 244, 0.94);
-      --bg-stone: #f1ece4;
-      --bg-card-img: #ece5da;
+    :root {
+      --bg: #faf6ee;
+      --bg-header: #f7f1e5;
+      --bg-soft: #efe6d6;
       --surface: #ffffff;
-      --text: #1c1f1a;
-      --muted: #5c6157;
-      --accent: #384532;
-      --accent-hover: #283324;
-      --accent-ink: #ffffff;
-      --eyebrow: #9a5534;
-      --pill-bg: #f4e7df;
-      --pill-ink: #844121;
-      --wa: #2b5c44;
-      --wa-hover: #1f4633;
-      --love: #b03a3a;
-      --border: #e5dfd5;
-      --border-strong: #cfc6b8;
-      --input-bg: #fcfbf8;
-      --shadow-modal: 0 32px 72px -16px rgba(24, 28, 21, 0.34);
-    }
-
-    html[data-theme="dark"] {
-      --bg: #111210;
-      --bg-header: rgba(17, 18, 16, 0.94);
-      --bg-stone: #181a17;
-      --bg-card-img: #1e201c;
-      --surface: #1b1d19;
-      --text: #f3eee5;
-      --muted: #a6a196;
-      --accent: #d8bc7e;
-      --accent-hover: #c4a664;
-      --accent-ink: #141612;
-      --eyebrow: #d8bc7e;
-      --pill-bg: rgba(216, 188, 126, 0.14);
-      --pill-ink: #e9d19c;
-      --wa: #3a7c5a;
-      --wa-hover: #2f664a;
-      --love: #e06c6c;
-      --border: #292b26;
-      --border-strong: #3b3e37;
-      --input-bg: #141612;
-      --shadow-modal: 0 32px 80px -12px rgba(0, 0, 0, 0.72);
+      --text: #242a20;
+      --muted: #525b4d;
+      --olive: #3f4d37;
+      --olive-mid: #4e5f44;
+      --olive-dark: #2f3a29;
+      --terra: #9a4e28;
+      --terra-dark: #7d3e1e;
+      --champagne: #f3e2bc;
+      --champagne-ink: #473110;
+      --wa: #2d6a4f;
+      --wa-dark: #21513c;
+      --love: #b53d3d;
+      --border: #e3d8c4;
+      --shadow: 0 16px 36px -16px rgba(36, 42, 32, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,65 +61,60 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-    }
-
+    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
     button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
 
+    /* WCAG Accessible Keyboard Focus Rings */
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid var(--eyebrow);
+      outline: 2.5px solid var(--terra);
       outline-offset: 2px;
     }
 
-    /* ================= ULTRA-CLEAN ATELIER HEADER ================= */
+    /* ================= HEADER ================= */
     header {
-      background: var(--bg-header);
-      backdrop-filter: blur(12px);
+      background: rgba(247, 241, 229, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 120;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .nav-inner {
-      max-width: 1320px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 14px 32px;
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .mobile-menu-btn {
       display: none;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: transparent;
+      border: 1px solid #d7cbb6;
+      background: var(--surface);
       color: var(--text);
       align-items: center;
       justify-content: center;
@@ -166,531 +122,531 @@
     }
 
     .mobile-menu-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.9;
+      stroke-width: 2.2;
       stroke-linecap: round;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 11px;
       text-decoration: none;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.38rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.48rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
+      color: var(--olive);
+      letter-spacing: -0.3px;
       flex-shrink: 0;
     }
 
+    .brand span { color: var(--terra); }
+
     .brand-logo {
-      width: 40px;
-      height: 40px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       object-fit: contain;
-      background: #ffffff;
+      background: #fff;
       padding: 2px;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid rgba(63, 77, 55, 0.25);
+      box-shadow: 0 2px 8px rgba(36, 42, 32, 0.08);
     }
 
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 26px;
     }
 
     .desktop-nav a {
       text-decoration: none;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
       transition: color 0.18s;
       white-space: nowrap;
     }
 
-    .desktop-nav a:hover { color: var(--text); }
+    .desktop-nav a:hover { color: var(--terra); }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
-    .theme-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
-    }
-
-    .theme-toggle-btn:hover {
-      background: var(--bg-stone);
-      border-color: var(--text);
-    }
-
     .icon-action-btn {
-      height: 36px;
-      padding: 0 8px;
-      border: none;
-      background: transparent;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #d7cbb6;
+      background: #ffffff;
       color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 500;
+      justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: opacity 0.18s;
+      transition: border-color 0.18s, color 0.18s, transform 0.15s;
     }
 
-    .icon-action-btn:hover { opacity: 0.7; }
+    .icon-action-btn:hover {
+      border-color: var(--terra);
+      color: var(--terra);
+      transform: translateY(-1px);
+    }
 
     .icon-action-btn svg {
       width: 18px;
       height: 18px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.75;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .icon-count-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
+    .icon-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      border: 2px solid var(--bg-header);
     }
 
-    /* Expandable Search Bar */
+    .love-bg { background: var(--love); }
+    .bag-bg { background: var(--olive); }
+
+    /* Expandable Search Overlay */
     .big-search-overlay {
-      background: var(--bg);
+      background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 18px 32px 20px;
+      box-shadow: 0 14px 32px -12px rgba(36, 42, 32, 0.18);
+      padding: 14px 22px 16px;
     }
 
     .big-search-inner {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .big-search-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      border-bottom: 1.5px solid var(--border-strong);
-      padding: 8px 4px;
+      gap: 10px;
+      background: var(--bg);
+      border: 1.5px solid #d4c6ae;
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
     }
 
-    .big-search-row:focus-within { border-color: var(--text); }
+    .big-search-row:focus-within { border-color: var(--olive); }
 
     .big-search-row input {
       flex: 1;
       border: none;
       background: transparent;
-      font-size: 1rem;
+      font-size: 0.94rem;
       color: var(--text);
     }
 
     .big-search-row input:focus-visible { outline: none; }
 
-    .big-search-clear,
-    .big-search-close {
+    .big-search-clear {
       border: none;
       background: transparent;
       color: var(--muted);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      padding: 6px 10px;
+      padding: 4px 8px;
     }
 
     .big-search-close {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-radius: 6px;
-      padding: 7px 16px;
+      border: none;
+      background: var(--olive);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .search-quick-tags {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .quick-tag-btn {
-      background: var(--bg-stone);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 12px;
+      color: var(--olive-dark);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .quick-tag-btn:hover { border-color: var(--text); }
+    .quick-tag-btn:hover { background: var(--terra); color: #fff; border-color: var(--terra); }
 
-    /* ================= FULL-BLEED SPLIT EDITORIAL HERO (CONCEPT 1) ================= */
-    .hero-section {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .hero-inner {
-      max-width: 1380px;
+    /* ================= MAIN ================= */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      min-height: 510px;
-      align-items: stretch;
+      padding: 26px 22px 72px;
     }
 
-    .hero-copy-col {
-      padding: 58px 54px 54px 36px;
+    /* ================= EDITORIAL BEST SELLERS HERO ================= */
+    .hero-section { margin-bottom: 48px; }
+
+    .hero-shell {
+      position: relative;
+      border-radius: 26px;
+      background: linear-gradient(132deg, #273022 0%, #3d4b35 55%, #5b3b29 100%);
+      box-shadow: 0 22px 48px -22px rgba(27, 34, 24, 0.5);
+      overflow: hidden;
+    }
+
+    .hero-track {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
+      width: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .eyebrow {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .hero-slide {
+      min-width: 100%;
+      padding: 36px 56px 50px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-copy { color: #faf6ee; }
+
+    .best-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--champagne);
+      color: var(--champagne-ink);
+      font-size: 0.78rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--eyebrow);
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    .hero-copy-col h1 {
-      font-size: clamp(2.25rem, 4.1vw, 3.45rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      max-width: 520px;
+    .hero-copy h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
+      line-height: 1.14;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
     }
 
-    .hero-desc {
-      font-size: 0.98rem;
-      color: var(--muted);
-      line-height: 1.65;
-      max-width: 470px;
+    .hero-copy p {
+      font-size: 0.96rem;
+      color: rgba(250, 246, 238, 0.9);
+      line-height: 1.55;
+      max-width: 500px;
+      margin-bottom: 24px;
     }
 
     .hero-cta-row {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
-      margin-top: 6px;
     }
 
-    .btn-atelier {
+    .hero-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
       padding: 13px 26px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      border-radius: 999px;
+      background: var(--terra);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.94rem;
+      font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
+      box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.5);
       transition: background 0.18s, transform 0.15s;
     }
 
-    .btn-atelier:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
+    .hero-btn:hover { background: var(--terra-dark); transform: translateY(-1px); }
 
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.18s, border-color 0.18s;
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-stone);
-      border-color: var(--text);
-    }
-
-    .hero-price-note {
+    .hero-price-meta {
       display: flex;
       flex-direction: column;
       line-height: 1.3;
     }
 
-    .hero-price-note strong {
-      font-size: 0.94rem;
-      color: var(--text);
-      font-weight: 700;
+    .hero-price-meta strong {
+      font-size: 1.05rem;
+      color: #f9e6b3;
+      font-weight: 800;
     }
 
-    .hero-price-note small {
+    .hero-price-meta small {
       font-size: 0.78rem;
-      color: var(--muted);
+      color: rgba(250, 246, 238, 0.86);
     }
 
-    .hero-credentials {
-      margin-top: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    .hero-slide-visual {
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.02em;
     }
 
-    .hero-visual-col {
-      position: relative;
-      background: var(--bg-card-img);
+    .hero-visual-frame {
+      width: 280px;
+      height: 280px;
+      border-radius: 22px;
+      background: #f4ece0;
+      border: 1px solid rgba(250, 246, 238, 0.24);
       overflow: hidden;
-      min-height: 400px;
+      box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-track {
-      display: flex;
-      height: 100%;
-      width: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-media-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .hero-media-slide img {
+    .hero-visual-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hero-media-caption {
+    .hero-controls {
       position: absolute;
-      left: 22px;
-      bottom: 20px;
-      background: rgba(17, 18, 16, 0.72);
-      color: #f4efe6;
-      backdrop-filter: blur(8px);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-
-    .hero-nav-controls {
-      position: absolute;
-      right: 20px;
-      bottom: 20px;
+      bottom: 14px;
+      left: 56px;
+      right: 56px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      pointer-events: none;
       z-index: 4;
     }
 
-    .hero-counter {
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #f4efe6;
-      background: rgba(17, 18, 16, 0.68);
-      backdrop-filter: blur(6px);
-      padding: 6px 11px;
-      border-radius: 6px;
+    .hero-dots {
+      display: flex;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(250, 246, 238, 0.38);
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .hero-dot.active {
+      width: 26px;
+      background: var(--champagne);
+    }
+
+    .hero-arrows {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
     }
 
     .hero-arrow {
       width: 34px;
       height: 34px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(17, 18, 16, 0.68);
-      color: #ffffff;
-      font-size: 1.1rem;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 238, 0.28);
+      background: rgba(24, 30, 21, 0.45);
+      color: #faf6ee;
+      font-size: 1.15rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(4px);
       transition: background 0.18s;
     }
 
-    .hero-arrow:hover { background: rgba(17, 18, 16, 0.9); }
+    .hero-arrow:hover { background: rgba(250, 246, 238, 0.22); }
 
-    /* ================= MAIN CONTAINER ================= */
-    .page-container {
-      max-width: 1320px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 64px 32px 84px;
-      flex: 1;
+    /* ================= PRODUCTS SECTION ================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
     }
 
-    /* ================= THE ATELIER COLLECTION (4-COL BORDERLESS GRID) ================= */
-    .collection-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .collection-top h2 {
-      font-size: clamp(1.8rem, 3vw, 2.35rem);
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin-top: 6px;
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      color: var(--olive-dark);
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
     }
 
-    .cat-tabs {
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .cat-pills {
       display: flex;
-      gap: 20px;
+      justify-content: center;
+      gap: 8px;
       flex-wrap: wrap;
-      align-items: center;
+      margin-bottom: 28px;
     }
 
     .cat-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 6px 2px;
+      background: var(--surface);
+      border: 1px solid #d4c6ae;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--muted);
+      font-weight: 600;
       cursor: pointer;
-      transition: color 0.16s, border-color 0.16s;
+      transition: all 0.18s;
     }
 
-    .cat-btn:hover { color: var(--text); }
+    .cat-btn:hover { border-color: var(--terra); color: var(--terra); }
     .cat-btn.active {
-      color: var(--text);
-      font-weight: 700;
-      border-bottom-color: var(--eyebrow);
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
     }
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px 24px;
-      margin-bottom: 80px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 52px;
     }
 
     .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       position: relative;
+      box-shadow: 0 8px 24px -16px rgba(36, 42, 32, 0.12);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
-    .prod-media-wrap {
+    .prod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(154, 78, 40, 0.42);
+    }
+
+    .prod-slider-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 6px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
       overflow: hidden;
-      background: var(--bg-card-img);
+      background: var(--bg-soft);
       margin-bottom: 14px;
       cursor: pointer;
       touch-action: pan-y;
-      border: 1px solid var(--border);
     }
 
-    .prod-media-wrap img {
+    .prod-slider-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s ease;
     }
 
-    .prod-card:hover .prod-media-wrap img { transform: scale(1.04); }
+    .prod-card:hover .prod-slider-wrap img { transform: scale(1.03); }
+
+    .card-bestseller-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      background: var(--champagne);
+      color: var(--champagne-ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(36, 42, 32, 0.15);
+    }
 
     .card-love-btn {
       position: absolute;
       top: 10px;
       right: 10px;
       z-index: 4;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(28, 31, 26, 0.12);
-      background: rgba(255, 255, 255, 0.88);
-      color: #484d44;
+      border: 1px solid rgba(36, 42, 32, 0.12);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(4px);
-      transition: transform 0.16s, color 0.16s;
+      transition: all 0.18s;
     }
 
-    .card-love-btn:hover { transform: scale(1.06); }
-    .card-love-btn.saved { color: var(--love); background: #ffffff; }
-    .card-love-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .card-love-btn.saved { color: var(--love); background: #fff5f5; border-color: #f3c6c6; }
+    .card-love-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; }
     .card-love-btn.saved svg { fill: currentColor; }
 
     .img-nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(17, 18, 16, 0.65);
-      color: #ffffff;
-      font-size: 0.95rem;
+      background: rgba(36, 42, 32, 0.68);
+      color: #fff;
+      font-size: 1rem;
       cursor: pointer;
       z-index: 4;
       display: inline-flex;
@@ -700,7 +656,7 @@
       transition: opacity 0.18s;
     }
 
-    .prod-media-wrap:hover .img-nav-btn,
+    .prod-slider-wrap:hover .img-nav-btn,
     .img-nav-btn:focus-visible { opacity: 1; }
     .img-nav-prev { left: 8px; }
     .img-nav-next { right: 8px; }
@@ -711,205 +667,221 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 4px;
+      gap: 5px;
       z-index: 4;
     }
 
     .img-dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.6);
     }
-
-    .img-dot.active { background: #ffffff; width: 14px; border-radius: 999px; }
-
-    .prod-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
+    .img-dot.active { background: #fff; width: 14px; border-radius: 999px; }
 
     .prod-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.04rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.3;
-      cursor: pointer;
-    }
-
-    .prod-price {
-      font-size: 0.92rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
+      line-height: 1.26;
+      margin-bottom: 6px;
     }
 
-    .prod-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      min-height: 22px;
-    }
-
-    .prod-sub {
-      font-size: 0.8rem;
+    .prod-desc {
+      font-size: 0.85rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.48;
+      margin-bottom: 14px;
+      flex: 1;
     }
 
-    .most-loved-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: var(--pill-bg);
-      color: var(--pill-ink);
-      padding: 2px 8px;
-      border-radius: 4px;
-      white-space: nowrap;
+    .prod-price-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 14px;
     }
 
-    .prod-action-link {
-      margin-top: auto;
-      padding: 9px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text);
-      font-size: 0.82rem;
+    .prod-price-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+    }
+
+    .prod-price-note {
+      font-size: 0.78rem;
+      color: var(--terra);
       font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.18s, transform 0.14s;
     }
 
-    .prod-action-link:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+    .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
+
+    .btn-terra {
+      background: var(--terra);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.14s;
     }
+    .btn-terra:hover { background: var(--terra-dark); transform: translateY(-1px); }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--olive-dark);
+      border: 1.5px solid #cbbca3;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .btn-outline:hover { border-color: var(--olive); background: var(--bg-soft); }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 40px 20px;
       color: var(--muted);
-      border: 1px dashed var(--border-strong);
-      border-radius: 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
     }
 
-    /* ================= COMMISSION / CUSTOM REQUIREMENT BAND ================= */
-    .commission-band {
-      background: var(--bg-stone);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 42px 44px;
-      margin-bottom: 80px;
+    /* ================= CUSTOM REQUIREMENT BANNER ================= */
+    .custom-banner {
+      background: linear-gradient(135deg, #374430 0%, #263021 100%);
+      color: #faf6ee;
+      border-radius: 22px;
+      padding: 30px 32px;
+      margin-bottom: 58px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
       flex-wrap: wrap;
+      box-shadow: 0 16px 34px -16px rgba(36, 42, 32, 0.4);
     }
 
-    .commission-copy { max-width: 660px; }
-    .commission-copy h2 {
-      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
-      color: var(--text);
-      margin: 8px 0 10px;
-      line-height: 1.2;
+    .custom-banner-copy { max-width: 630px; }
+    .custom-banner-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--champagne);
+      margin-bottom: 6px;
     }
-    .commission-copy p { font-size: 0.94rem; color: var(--muted); }
+    .custom-banner h2 { font-size: clamp(1.42rem, 2.5vw, 1.85rem); color: #fff; margin-bottom: 6px; }
+    .custom-banner p { font-size: 0.92rem; color: #e2e9dd; }
 
-    /* ================= OUR CRAFT (3-STEP EDITORIAL TIMELINE) ================= */
-    .craft-section { margin-bottom: 80px; }
-
-    .craft-head {
-      margin-bottom: 32px;
-    }
-    .craft-head h2 {
-      font-size: clamp(1.7rem, 2.8vw, 2.2rem);
-      color: var(--text);
-      margin-top: 6px;
-    }
+    /* ================= HOW IT WORKS & STORY ================= */
+    .info-section { margin-bottom: 58px; }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 20px;
     }
 
-    .step-item {
-      border-top: 1px solid var(--border-strong);
-      padding-top: 20px;
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-align: center;
     }
 
-    .step-index {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--eyebrow);
-      margin-bottom: 8px;
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
     }
 
-    .step-item h3 {
-      font-size: 1.15rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
+    .step-card h3 { font-size: 1.08rem; color: var(--olive-dark); margin-bottom: 6px; }
+    .step-card p { font-size: 0.87rem; color: var(--muted); }
 
-    .step-item p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* ================= ATELIER STORY ================= */
-    .story-grid {
+    .story-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px;
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 34px;
+      gap: 26px;
       align-items: center;
-      padding: 38px 0;
-      border-top: 1px solid var(--border);
     }
 
     .story-logo {
-      width: 108px;
-      height: 108px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: contain;
-      background: #ffffff;
-      padding: 5px;
-      border: 1px solid var(--border-strong);
+      background: #fff;
+      padding: 4px;
+      border: 2px solid var(--border);
     }
 
-    .story-grid h2 {
-      font-size: 1.65rem;
-      color: var(--text);
-      margin: 6px 0 10px;
-    }
+    .story-box h2 { font-size: 1.55rem; color: var(--olive-dark); margin-bottom: 8px; }
+    .story-box p { font-size: 0.92rem; color: var(--muted); }
 
-    .story-grid p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      max-width: 780px;
-    }
-
-    /* ================= MODALS & DRAWERS (LIGHT + DARK COHESIVE) ================= */
+    /* ================= MODALS & DRAWERS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 14, 11, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(20, 25, 18, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -919,62 +891,61 @@
 
     .modal-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 22px;
       width: 100%;
-      max-width: 840px;
+      max-width: 820px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 26px;
-      box-shadow: var(--shadow-modal);
+      padding: 22px;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.45);
       animation: popIn 0.18s ease-out;
     }
 
     .modal-box.narrow { max-width: 520px; }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    .modal-head h3 { font-size: 1.42rem; color: var(--text); line-height: 1.2; }
-    .modal-head small { display: block; color: var(--muted); font-size: 0.84rem; margin-top: 3px; }
+    .modal-head h3 { font-size: 1.32rem; color: var(--olive-dark); line-height: 1.22; }
+    .modal-head small { display: block; color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
 
     .close-x {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: transparent;
+      border: none;
+      background: var(--bg-soft);
       color: var(--text);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
+      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .close-x:hover { background: var(--bg-stone); }
-
+    /* Warm, Cohesive In-Page Preview & Configurator */
     .preview-modal-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.1fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
 
     .live-stage-card {
-      background: var(--bg-stone);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 18px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -986,22 +957,22 @@
     }
 
     .live-stage-card.dark-stage {
-      background: #141612;
-      border-color: #2b2e28;
+      background: #1d221b;
+      border-color: #313a2d;
     }
 
-    .live-stage-card.dark-stage .stage-caption { color: #d8d4ca; }
+    .live-stage-card.dark-stage .stage-caption { color: #e2e8de; }
     .live-stage-card.dark-stage .photo-test-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f4efe6;
-      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #faf6ee;
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     #livePreviewCanvas {
       width: 100%;
       max-width: 330px;
       aspect-ratio: 1 / 1;
-      border-radius: 8px;
+      border-radius: 12px;
       display: block;
     }
 
@@ -1018,7 +989,7 @@
       color: var(--muted);
       text-align: center;
       line-height: 1.4;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .photo-test-row {
@@ -1031,35 +1002,34 @@
 
     .photo-test-btn {
       background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      color: var(--olive-dark);
+      border: 1px solid #cbbca3;
+      border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .photo-test-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .photo-test-btn:hover { background: var(--terra); border-color: var(--terra); color: #fff; }
 
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .modal-field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      gap: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text);
     }
 
     .field-hint {
-      font-size: 0.76rem;
-      font-weight: 400;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -1067,9 +1037,9 @@
     .modal-field input[type="number"],
     .modal-field select,
     .modal-field textarea {
-      background: var(--input-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      background: #fdfbf7;
+      border: 1px solid #d4c6ae;
+      border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.88rem;
       color: var(--text);
@@ -1084,9 +1054,9 @@
 
     .size-pill-btn {
       padding: 9px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--input-bg);
+      border-radius: 10px;
+      border: 1.5px solid #d7cbb6;
+      background: #fdfbf7;
       color: var(--text);
       text-align: left;
       cursor: pointer;
@@ -1095,17 +1065,17 @@
       align-items: center;
       gap: 6px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       transition: all 0.14s;
     }
 
-    .size-pill-btn small { color: var(--eyebrow); font-weight: 700; }
+    .size-pill-btn small { color: var(--terra); font-weight: 800; }
     .size-pill-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
     }
-    .size-pill-btn.active small { color: var(--accent-ink); opacity: 0.88; }
+    .size-pill-btn.active small { color: var(--champagne); }
 
     .swatch-strip {
       display: flex;
@@ -1118,20 +1088,19 @@
       align-items: center;
       gap: 6px;
       padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--input-bg);
+      border-radius: 999px;
+      border: 1.5px solid #d7cbb6;
+      background: #fdfbf7;
       font-size: 0.78rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text);
       cursor: pointer;
     }
 
     .color-chip-btn.active {
-      border-color: var(--eyebrow);
-      background: var(--pill-bg);
-      color: var(--pill-ink);
-      font-weight: 600;
+      border-color: var(--terra);
+      background: #f8e8dc;
+      color: var(--terra-dark);
     }
 
     .chip-dots { display: inline-flex; }
@@ -1153,16 +1122,16 @@
     .custom-color-pair input[type="color"] {
       width: 100%;
       height: 36px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid #d4c6ae;
+      background: #fff;
       cursor: pointer;
       padding: 2px;
     }
 
     .modal-footer-bar {
       margin-top: 4px;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -1174,34 +1143,34 @@
     .live-price-box strong {
       display: block;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.35rem;
-      color: var(--text);
+      font-size: 1.3rem;
+      color: var(--olive-dark);
     }
 
     .live-price-box small {
       display: block;
       font-size: 0.78rem;
-      color: var(--eyebrow);
+      color: var(--terra);
       font-weight: 600;
     }
 
     .qty-controls {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      gap: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
       padding: 4px 8px;
     }
 
     .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       border: none;
-      background: var(--bg-stone);
+      background: #fff;
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -1211,30 +1180,12 @@
       gap: 8px;
     }
 
-    .btn-wa {
-      background: var(--wa);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 18px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: background 0.18s;
-    }
-    .btn-wa:hover { background: var(--wa-hover); }
-
-    /* Side Drawers */
+    /* Slide-Out Side Drawers */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 14, 11, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(20, 25, 18, 0.58);
+      backdrop-filter: blur(3px);
       z-index: 320;
       display: flex;
       justify-content: flex-end;
@@ -1244,79 +1195,85 @@
 
     .drawer-panel {
       width: 100%;
-      max-width: 410px;
+      max-width: 400px;
       height: 100%;
       background: var(--surface);
-      border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.25);
     }
 
     .drawer-backdrop.left .drawer-panel {
       max-width: 310px;
-      border-left: none;
-      border-right: 1px solid var(--border);
+      box-shadow: 16px 0 42px rgba(0, 0, 0, 0.25);
     }
 
     .drawer-head {
-      padding: 20px 22px;
+      padding: 18px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg);
+      background: var(--bg-header);
     }
 
-    .drawer-head h3 { font-size: 1.25rem; color: var(--text); }
+    .drawer-head h3 { font-size: 1.2rem; color: var(--olive-dark); }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 22px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .mobile-nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .mobile-nav-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 13px 14px;
-      border-radius: 6px;
+      border-radius: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.94rem;
-      background: var(--bg-stone);
+      font-weight: 700;
+      font-size: 0.96rem;
+      background: #fdfbf7;
       border: 1px solid var(--border);
       cursor: pointer;
     }
 
+    .mobile-nav-link:hover { border-color: var(--terra); color: var(--terra); }
+
     .drawer-item {
       display: grid;
-      grid-template-columns: 70px 1fr;
+      grid-template-columns: 68px 1fr;
       gap: 12px;
-      padding: 12px;
+      padding: 11px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
+      border-radius: 14px;
+      background: #fdfbf7;
     }
 
     .drawer-item img {
-      width: 70px;
-      height: 70px;
-      border-radius: 6px;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
       object-fit: cover;
-      background: var(--bg-card-img);
+      background: var(--bg-soft);
     }
 
     .drawer-item h4 { font-size: 0.92rem; color: var(--text); margin-bottom: 3px; }
-    .drawer-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+    .drawer-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-bottom: 6px; }
 
     .drawer-foot {
-      padding: 18px 22px;
+      padding: 16px 20px;
       border-top: 1px solid var(--border);
       background: var(--bg);
       display: flex;
@@ -1329,16 +1286,16 @@
       justify-content: space-between;
       align-items: baseline;
     }
-    .bag-total-row strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.32rem; color: var(--text); }
+    .bag-total-row strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; color: var(--olive-dark); }
 
     /* ================= INVISIBLE ADMIN STUDIO (PIN 6039) ================= */
     .admin-studio {
-      background: #1a1e18;
+      background: #21281d;
       color: #f4f7f2;
-      border: 1.5px dashed #8fa382;
-      border-radius: 12px;
+      border: 2px dashed #93a884;
+      border-radius: 20px;
       padding: 22px;
-      margin-bottom: 42px;
+      margin-bottom: 34px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1352,12 +1309,12 @@
       gap: 10px;
     }
 
-    .admin-head h3 { color: #e2ecd9; font-size: 1.2rem; }
+    .admin-head h3 { color: #d8e6cf; font-size: 1.2rem; }
 
     .admin-sub-card {
-      background: #232820;
-      border: 1px solid #3c4637;
-      border-radius: 10px;
+      background: #2b3426;
+      border: 1px solid #44523d;
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -1366,10 +1323,10 @@
 
     .admin-sub-card h4 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #d8bc7e;
+      letter-spacing: 0.7px;
+      color: #f0b18c;
     }
 
     .admin-grid {
@@ -1382,27 +1339,27 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.78rem;
-      color: #d6dfd1;
+      font-size: 0.8rem;
+      color: #d6e0d1;
     }
 
     .admin-field input, .admin-field select, .admin-field textarea {
-      background: #151813;
-      border: 1px solid #444e3e;
+      background: #1d2419;
+      border: 1px solid #485641;
       color: #fff;
       padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 0.84rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
     }
 
     .admin-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn-adm {
       padding: 8px 13px;
-      border-radius: 6px;
+      border-radius: 9px;
       border: none;
-      font-weight: 600;
-      font-size: 0.8rem;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
       color: #fff;
       text-decoration: none;
@@ -1410,17 +1367,17 @@
       align-items: center;
       gap: 5px;
     }
-    .adm-terra { background: #9a5534; }
-    .adm-green { background: #2b5c44; }
-    .adm-olive { background: #47573f; }
+    .adm-terra { background: var(--terra); }
+    .adm-green { background: var(--wa); }
+    .adm-olive { background: var(--olive-mid); }
     .adm-muted { background: #475569; }
-    .adm-red { background: #b03a3a; }
+    .adm-red { background: #b53d3d; }
 
     .admin-card-bar {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       gap: 4px;
       justify-content: center;
@@ -1429,105 +1386,89 @@
     }
 
     .adm-mini {
-      background: rgba(20, 24, 18, 0.92);
+      background: rgba(24, 30, 21, 0.92);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 5px;
-      padding: 4px 7px;
-      font-size: 0.72rem;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .adm-mini.star-on { background: #b48628; }
-    .adm-mini.del { background: #b03a3a; }
+    .adm-mini.star-on { background: #a16207; color: #fff; }
+    .adm-mini.del { background: #b53d3d; }
 
     /* ================= FOOTER ================= */
     footer {
-      background: var(--bg-stone);
+      background: var(--bg-header);
       border-top: 1px solid var(--border);
-      padding: 40px 32px;
+      padding: 32px 22px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     .footer-brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.3rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 12px;
+      color: var(--olive);
+      margin-bottom: 10px;
     }
+
+    .footer-brand span { color: var(--terra); }
 
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .footer-links a {
-      color: var(--text);
+      color: var(--olive-dark);
       text-decoration: none;
-      font-weight: 500;
-      font-size: 0.85rem;
+      font-weight: 600;
     }
-    .footer-links a:hover { color: var(--eyebrow); }
+    .footer-links a:hover { color: var(--terra); text-decoration: underline; }
 
     #copyrightTrigger {
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
       display: inline-block;
-      padding: 4px 10px;
+      padding: 5px 10px;
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--text);
-      color: var(--bg);
+      background: #22291f;
+      color: #faf6ee;
       padding: 10px 20px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       z-index: 500;
     }
 
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 1120px) {
-      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
-      .hero-copy-col { padding: 44px 32px; }
+    /* ================= RESPONSIVE & MOBILE STICKY PREVIEW ================= */
+    @media (max-width: 960px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-slide { grid-template-columns: 1fr; padding: 28px 28px 64px; text-align: center; gap: 22px; }
+      .hero-copy p { margin: 0 auto 18px; }
+      .hero-cta-row { justify-content: center; }
+      .hero-visual-frame { width: 220px; height: 220px; }
+      .hero-controls { left: 28px; right: 28px; }
     }
 
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; min-height: auto; }
-      .hero-visual-col { order: -1; min-height: 300px; max-height: 360px; }
-      .hero-copy-col { padding: 36px 24px; }
-      .nav-inner { padding: 12px 20px; }
-      .page-container { padding: 44px 20px 68px; }
-    }
-
-    @media (max-width: 840px) {
-      .desktop-nav { display: none; }
-      .mobile-menu-btn { display: inline-flex; }
-      .icon-label-hide { display: none; }
-      .steps-grid { grid-template-columns: 1fr; gap: 24px; }
-      .story-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-      .commission-band { padding: 28px 22px; }
-      .img-nav-btn { opacity: 0.9; }
-    }
-
-    /* Compact Sticky Preview Bar on Mobile inside Configurator Modal */
     @media (max-width: 820px) {
       .preview-modal-grid { grid-template-columns: 1fr; gap: 14px; }
       .modal-box { padding: 16px; }
@@ -1538,23 +1479,33 @@
         align-items: center;
         padding: 10px 12px;
         gap: 12px;
-        box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.25);
+        border-radius: 14px;
+        box-shadow: 0 10px 24px -10px rgba(36, 42, 32, 0.25);
       }
       #livePreviewCanvas {
-        width: 102px;
-        height: 102px;
+        width: 106px;
+        height: 106px;
         flex-shrink: 0;
       }
       .stage-info-wrap { align-items: flex-start; }
-      .stage-caption { text-align: left; font-size: 0.76rem; }
+      .stage-caption { text-align: left; font-size: 0.78rem; }
       .photo-test-row { justify-content: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .desktop-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .brand-logo { width: 46px; height: 46px; }
+      .brand { font-size: 1.32rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .story-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .custom-banner { text-align: center; justify-content: center; padding: 24px 20px; }
+      .img-nav-btn { opacity: 0.9; }
     }
 
     @media (max-width: 540px) {
       .catalog-grid { grid-template-columns: 1fr; }
       .size-option-grid { grid-template-columns: 1fr; }
-      .brand { font-size: 1.15rem; letter-spacing: 0.1em; }
-      .brand-logo { width: 36px; height: 36px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1578,47 +1529,40 @@
         </button>
         <a href="#top" class="brand">
           <img src="logo.jpg" alt="Tiny Tusk" class="brand-logo site-logo" onerror="handleLogoFallback(this)" />
-          Tiny Tusk
+          Tiny <span>Tusk</span>
         </a>
       </div>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#collection">Collection</a>
-        <a href="#commission">Custom Order</a>
-        <a href="#our-craft">Our Craft</a>
-        <a href="#atelier-story">The Atelier</a>
-        <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20keepsakes." target="_blank">WhatsApp</a>
+        <a href="#bestsellers">Best Sellers</a>
+        <a href="#products">Products</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20gifts." target="_blank">WhatsApp</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
-          <span id="themeIcon">☾</span>
-          <span id="themeText" class="icon-label-hide">Dark</span>
-        </button>
-
-        <button type="button" class="icon-action-btn" id="openSearchBtn" title="Search collection" aria-label="Search">
+        <button type="button" class="icon-action-btn" id="openSearchBtn" title="Search products" aria-label="Search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
 
-        <button type="button" class="icon-action-btn" id="openShortlistBtn" title="Saved shortlist" aria-label="Shortlist">
+        <button type="button" class="icon-action-btn" id="openShortlistBtn" title="Shortlist" aria-label="Shortlist">
           <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span id="shortlistBadge" class="icon-count-pill hidden">0</span>
+          <span id="shortlistBadge" class="icon-badge love-bg hidden">0</span>
         </button>
 
-        <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping bag" aria-label="Shopping Bag">
+        <button type="button" class="icon-action-btn" id="openBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="icon-label-hide">Bag</span>
-          <span id="bagBadge" class="icon-count-pill">(0)</span>
+          <span id="bagBadge" class="icon-badge bag-bg hidden">0</span>
         </button>
       </div>
     </div>
 
-    <!-- EXPANDABLE SEARCH BAR -->
+    <!-- EXPANDABLE SEARCH OVERLAY -->
     <div id="bigSearchOverlay" class="big-search-overlay hidden">
       <div class="big-search-inner">
         <div class="big-search-row">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="bigSearchInput" placeholder="Search photo organizer, lithophane cube, cloud organizer, fridge magnet, keychain..." />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f4d37" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="bigSearchInput" placeholder="Search photo organizer, lithophane, shadow lamp, magnet, keychain..." />
           <button type="button" id="clearSearchBtn" class="big-search-clear hidden">Clear</button>
           <button type="button" id="closeSearchBtn" class="big-search-close">Search</button>
         </div>
@@ -1635,43 +1579,7 @@
     </div>
   </header>
 
-  <!-- ================= FULL-BLEED SPLIT EDITORIAL HERO (CONCEPT 1) ================= -->
-  <section id="top" class="hero-section">
-    <div class="hero-inner" id="heroShell">
-      <div class="hero-copy-col">
-        <span class="eyebrow" id="heroEyebrow">The Bespoke Atelier &middot; Custom 3D-Printed Keepsakes</span>
-        <h1 id="heroTitle">Personalized 3D Keepsakes, Crafted to Order</h1>
-        <p class="hero-desc" id="heroDesc">Artisan custom gifts designed through additive precision and timeless material warmth. Configure standard sizes, names, and colors live before ordering.</p>
-
-        <div class="hero-cta-row">
-          <button type="button" class="btn-atelier" id="heroPrimaryBtn">Preview &amp; Order &rarr;</button>
-          <div class="hero-price-note" id="heroPriceMeta">
-            <strong>Starts from ₹549</strong>
-            <small>Final price varies based on size</small>
-          </div>
-        </div>
-
-        <div class="hero-credentials">
-          <span>Made to Order</span>
-          <span>&middot;</span>
-          <span>Stocked PLA Shades</span>
-          <span>&middot;</span>
-          <span>3D Printed Precision</span>
-        </div>
-      </div>
-
-      <div class="hero-visual-col">
-        <div class="hero-track" id="heroTrack"></div>
-        <div class="hero-nav-controls">
-          <span class="hero-counter" id="heroCounter">01 / 03</span>
-          <button type="button" class="hero-arrow" onclick="shiftHero(-1)" aria-label="Previous featured piece">&#8249;</button>
-          <button type="button" class="hero-arrow" onclick="shiftHero(1)" aria-label="Next featured piece">&#8250;</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="page-container">
+  <main id="top">
 
     <input type="file" id="cardPhotoAdder" accept="image/*" multiple class="hidden" />
     <input type="file" id="importJsonFile" accept=".json,application/json" class="hidden" />
@@ -1679,9 +1587,9 @@
     <!-- ================= INVISIBLE ADMIN STUDIO (?admin=6039 or 5 taps) ================= -->
     <section id="adminStudio" class="admin-studio hidden">
       <div class="admin-head">
-        <h3>Tiny Tusk Admin Manager (Photos Saved in catalog-data.json)</h3>
+        <h3>🛠️ Tiny Tusk Admin Manager (Photos Saved in catalog-data.json)</h3>
         <div class="admin-btn-row">
-          <button type="button" class="btn-adm adm-green" onclick="publishCatalogJson()">💾 Publish Photos (catalog-data.json)</button>
+          <button type="button" class="btn-adm adm-green" onclick="publishCatalogJson()">💾 Publish Photos (Download catalog-data.json)</button>
           <button type="button" class="btn-adm adm-olive" onclick="recoverOldBrowserPhotos()">🔄 Recover Old Photos</button>
           <button type="button" class="btn-adm adm-muted" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
           <button type="button" class="btn-adm adm-red" onclick="lockAdmin()">Lock</button>
@@ -1689,7 +1597,7 @@
       </div>
 
       <div class="admin-sub-card">
-        <h4>Private 3D STL Makers (Admin-Only Shortcuts)</h4>
+        <h4>🔒 Private 3D STL Makers (Admin-Only Shortcuts)</h4>
         <div class="admin-btn-row" id="adminMakersBar"></div>
       </div>
 
@@ -1700,13 +1608,13 @@
             Embed Tiny Tusk Logo (Saved inside catalog-data.json)
             <input type="file" id="brandLogoFile" accept="image/*" />
           </label>
-          <button type="button" class="btn-adm adm-terra" onclick="downloadFaviconPng()">⬇ Download 192×192 favicon.png</button>
+          <button type="button" class="btn-adm adm-terra" onclick="downloadFaviconPng()">⬇️ Download 192×192 favicon.png</button>
           <button type="button" class="btn-adm adm-muted" onclick="clearEmbeddedLogo()">Use GitHub logo.jpg</button>
         </div>
       </div>
 
       <div class="admin-sub-card">
-        <h4>+ Add New Product to Collection</h4>
+        <h4>+ Add New Product to Catalog</h4>
         <div class="admin-grid">
           <label class="admin-field">
             Product Photos (Multiple allowed)
@@ -1745,91 +1653,104 @@
             <input type="number" id="newProdPrice" placeholder="e.g. 499" />
           </label>
           <label class="admin-field">
-            Featured in Hero / Most Loved?
+            Best Seller?
             <select id="newProdBest">
               <option value="no">No (Standard)</option>
-              <option value="yes">Yes (Hero + Most Loved)</option>
+              <option value="yes">Yes (Hero + Best Seller Badge)</option>
             </select>
           </label>
           <label class="admin-field" style="grid-column: 1 / -1;">
             Short Description
-            <input type="text" id="newProdDesc" placeholder="Short product highlights..." />
+            <input type="text" id="newProdDesc" placeholder="Short product highlights shown on card..." />
           </label>
         </div>
         <div class="admin-btn-row">
           <button type="button" class="btn-adm adm-terra" onclick="addNewProduct()">+ Add Product</button>
-          <button type="button" class="btn-adm adm-olive" onclick="downloadCleanHtml()">⬇ Download index.html</button>
+          <button type="button" class="btn-adm adm-olive" onclick="downloadCleanHtml()">⬇️ Download index.html</button>
           <button type="button" class="btn-adm adm-muted" onclick="resetDefaults()">Reset Defaults</button>
         </div>
       </div>
     </section>
 
-    <!-- ================= THE ATELIER COLLECTION ================= -->
-    <section id="collection">
-      <div class="collection-top">
-        <div>
-          <span class="eyebrow">The Atelier Collection</span>
-          <h2 id="productsHeading">Bespoke Custom Pieces</h2>
+    <!-- ================= BEST SELLERS HERO SLIDESHOW ================= -->
+    <section id="bestsellers" class="hero-section">
+      <div class="hero-shell" id="heroShell">
+        <div class="hero-track" id="heroTrack"></div>
+        <div class="hero-controls">
+          <div class="hero-dots" id="heroDots"></div>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow" onclick="shiftHero(-1)" aria-label="Previous slide">&#8249;</button>
+            <button type="button" class="hero-arrow" onclick="shiftHero(1)" aria-label="Next slide">&#8250;</button>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="cat-tabs" id="catPills" role="tablist" aria-label="Product categories">
-          <button type="button" class="cat-btn active" data-cat="all">All Objects</button>
-          <button type="button" class="cat-btn" data-cat="organizers">Organizers</button>
-          <button type="button" class="cat-btn" data-cat="lithophanes">Lithophanes</button>
-          <button type="button" class="cat-btn" data-cat="magnets">Magnets</button>
-          <button type="button" class="cat-btn" data-cat="keychains">Keychains</button>
-          <button type="button" class="cat-btn" data-cat="lamps">Shadow Lamps</button>
-          <button type="button" class="cat-btn" data-cat="kids">Kids Kits</button>
-        </div>
+    <!-- ================= OUR PRODUCTS ================= -->
+    <section id="products">
+      <div class="section-header">
+        <h2 id="productsHeading">Our Products</h2>
+        <p>Personalize every gift right here with live previews, then order directly on WhatsApp.</p>
+      </div>
+
+      <div class="cat-pills" id="catPills" role="tablist" aria-label="Product categories">
+        <button type="button" class="cat-btn active" data-cat="all">All</button>
+        <button type="button" class="cat-btn" data-cat="organizers">Desk Organizers</button>
+        <button type="button" class="cat-btn" data-cat="lithophanes">Lithophanes</button>
+        <button type="button" class="cat-btn" data-cat="magnets">Magnets</button>
+        <button type="button" class="cat-btn" data-cat="keychains">Keychains</button>
+        <button type="button" class="cat-btn" data-cat="lamps">Shadow Lamps</button>
+        <button type="button" class="cat-btn" data-cat="kids">Kids &amp; Cutouts</button>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
-    </section>
 
-    <!-- ================= BESPOKE COMMISSION BAND ================= -->
-    <section id="commission" class="commission-band">
-      <div class="commission-copy">
-        <span class="eyebrow">Custom Commission</span>
-        <h2>Have a Unique Idea? Describe Your Requirement</h2>
-        <p>From corporate logo plaques and bulk birthday return gifts to bespoke replacement parts—describe your vision here and share reference sketches directly on WhatsApp.</p>
+      <!-- IN-PAGE CUSTOM REQUIREMENT BANNER -->
+      <div class="custom-banner">
+        <div class="custom-banner-copy">
+          <span class="custom-banner-tag">Custom 3D Print Request</span>
+          <h2>Have a Unique Idea? Describe Your Requirement</h2>
+          <p>Need a custom 3D gift, logo plaque, return-gift set, or replacement part? Tell us what you need and share reference photos on WhatsApp.</p>
+        </div>
+        <button type="button" class="btn-terra" onclick="openRequirementModal()">Describe Requirement &rarr;</button>
       </div>
-      <button type="button" class="btn-atelier" onclick="openRequirementModal()">Describe Requirement &rarr;</button>
     </section>
 
-    <!-- ================= OUR CRAFT (HOW IT WORKS) ================= -->
-    <section id="our-craft" class="craft-section">
-      <div class="craft-head">
-        <span class="eyebrow">The Process</span>
-        <h2>How Each Keepsake Is Made</h2>
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how-it-works" class="info-section">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Everything happens smoothly in one place — no app downloads or sign-ups needed.</p>
       </div>
       <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-index">01</div>
-          <h3>Configure &amp; Preview Live</h3>
-          <p>Select standard photo sizes, PLA filament combinations, and custom lettering—even preview your own photo inside the frame right on this page.</p>
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pick &amp; Preview Live</h3>
+          <p>Tap <strong>Preview &amp; Order</strong> on any product to choose standard sizes, colors, names, and even test your own photo in the live mockup.</p>
         </div>
-        <div class="step-item">
-          <div class="step-index">02</div>
-          <h3>Confirm Directly on WhatsApp</h3>
-          <p>Add your configured pieces to your Shopping Bag and send the complete specification straight to our studio on WhatsApp with zero sign-up friction.</p>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Add to Bag &amp; Send</h3>
+          <p>Add one or more customized pieces to your Shopping Bag and tap checkout to send all details straight to our WhatsApp.</p>
         </div>
-        <div class="step-item">
-          <div class="step-index">03</div>
-          <h3>Precision 3D Printed &amp; Packed</h3>
-          <p>We confirm final pricing based on your selected size, 3D print every layer cleanly to order, inspect tolerances, and ship safely across India.</p>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>3D Printed &amp; Delivered</h3>
+          <p>We confirm final pricing based on your size and design, 3D print your keepsake in our stocked PLA shades, and ship it safely.</p>
         </div>
       </div>
     </section>
 
-    <!-- ================= THE ATELIER STORY ================= -->
-    <section id="atelier-story" class="story-grid">
-      <img src="logo.jpg" alt="Tiny Tusk Atelier Emblem" class="story-logo site-logo" onerror="handleLogoFallback(this)" />
-      <div>
-        <span class="eyebrow">Our Craft</span>
-        <h2>Thoughtful Objects, Printed One Piece at a Time</h2>
-        <p>
-          Tiny Tusk is an independent 3D-printing studio turning personal photographs, names, and moments into lasting physical objects—from standard-size Photo Frame Desk Organizers and pure-white 3D Photo Lithophanes (Rectangle, Round &amp; 5-Sided Cube Lamps) to Cloud Name Organizers, 14 mm Fridge Magnets, Clean Contour Name Keychains, and Wall Shadow Projectors.
-        </p>
+    <!-- ================= OUR STORY ================= -->
+    <section id="our-story" class="info-section">
+      <div class="story-box">
+        <img src="logo.jpg" alt="Tiny Tusk Logo" class="story-logo site-logo" onerror="handleLogoFallback(this)" />
+        <div>
+          <h2>Crafted with Care by Tiny Tusk</h2>
+          <p>
+            At Tiny Tusk, we turn everyday memories into tactile 3D-printed keepsakes — from standard-size Photo Frame Desk Organizers and Classic White 3D Photo Lithophanes (Rectangle, Round &amp; 5-Sided Cube Lamps) to Scalloped Cloud Name Organizers, 14 mm Fridge Magnets, Clean Contour Name Keychains, and Wall Shadow Projectors. Every piece is printed to order with crisp detail and packed with care.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1838,17 +1759,17 @@
   <!-- ================= FOOTER ================= -->
   <footer id="contact">
     <div class="footer-brand">
-      <img src="logo.jpg" alt="Tiny Tusk" class="brand-logo site-logo" style="width:34px;height:34px;" onerror="handleLogoFallback(this)" />
-      Tiny Tusk
+      <img src="logo.jpg" alt="Tiny Tusk" class="brand-logo site-logo" style="width:40px;height:40px;" onerror="handleLogoFallback(this)" />
+      Tiny <span>Tusk</span>
     </div>
     <div class="footer-links">
-      <a href="#collection">Collection</a>
-      <a href="#commission">Custom Order</a>
-      <a href="#our-craft">Our Craft</a>
+      <a href="#bestsellers">Best Sellers</a>
+      <a href="#products">Our Products</a>
+      <a href="#how-it-works">How It Works</a>
       <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
       <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20a%20custom%203D%20print." target="_blank">WhatsApp +91 90211 70724</a>
     </div>
-    <p id="copyrightTrigger">&copy; 2026 Tiny Tusk. Bespoke 3D Printing &amp; Personalized Keepsakes.</p>
+    <p id="copyrightTrigger">&copy; 2026 Tiny Tusk. Custom 3D Printing &amp; Personalized Gifting.</p>
   </footer>
 
   <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
@@ -1860,12 +1781,12 @@
       </div>
       <div class="drawer-body">
         <nav class="mobile-nav-list" aria-label="Mobile navigation">
-          <a href="#collection" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Collection <span>&rarr;</span></a>
-          <a href="#commission" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Custom Order <span>&rarr;</span></a>
-          <a href="#our-craft" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Our Craft <span>&rarr;</span></a>
-          <a href="#atelier-story" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">The Atelier <span>&rarr;</span></a>
-          <button type="button" class="mobile-nav-link" onclick="toggleTheme()">Switch Light / Dark Mode <span id="mobileThemeBadge">☾</span></button>
-          <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20gifts." target="_blank" class="mobile-nav-link">WhatsApp Studio <span>&rarr;</span></a>
+          <a href="#bestsellers" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Best Sellers <span>&rarr;</span></a>
+          <a href="#products" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Our Products <span>&rarr;</span></a>
+          <a href="#how-it-works" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">How It Works <span>&rarr;</span></a>
+          <a href="#our-story" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer')">Our Story <span>&rarr;</span></a>
+          <button type="button" class="mobile-nav-link" onclick="closeOverlay('mobileNavDrawer'); openRequirementModal()">Describe Requirement <span>&rarr;</span></button>
+          <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20gifts." target="_blank" class="mobile-nav-link" style="color:var(--wa-dark);">WhatsApp Us <span>&rarr;</span></a>
         </nav>
       </div>
     </div>
@@ -1877,7 +1798,7 @@
       <div class="modal-head">
         <div>
           <h3 id="pmTitle">Customize &amp; Preview</h3>
-          <small id="pmSubtitle">Adjust size, lettering &amp; PLA shades for a live studio preview</small>
+          <small id="pmSubtitle">Adjust size, name &amp; PLA colors to see your live preview</small>
         </div>
         <button type="button" class="close-x" onclick="closeOverlay('previewModal')" aria-label="Close">&times;</button>
       </div>
@@ -1886,10 +1807,10 @@
         <div class="live-stage-card" id="liveStageCard">
           <canvas id="livePreviewCanvas" width="560" height="560"></canvas>
           <div class="stage-info-wrap">
-            <div class="stage-caption" id="pmStageCaption">Live studio preview — printed in crisp PLA layers.</div>
+            <div class="stage-caption" id="pmStageCaption">Live visual preview — printed in crisp PLA layers.</div>
             <div class="photo-test-row" id="pmPhotoRow">
               <input type="file" id="pmTestPhotoInput" accept="image/*" class="hidden" />
-              <button type="button" class="photo-test-btn" onclick="document.getElementById('pmTestPhotoInput').click()">📷 Test Your Photo</button>
+              <button type="button" class="photo-test-btn" onclick="document.getElementById('pmTestPhotoInput').click()">📷 Test Photo</button>
               <button type="button" class="photo-test-btn hidden" id="pmClearPhotoBtn" onclick="clearTestPhoto()">✕ Clear</button>
             </div>
           </div>
@@ -1907,7 +1828,7 @@
           </label>
 
           <div class="modal-field" id="pmSizeWrap">
-            <span id="pmSizeLabel">Select Standard Size *</span>
+            <span id="pmSizeLabel">Select Size *</span>
             <div class="size-option-grid" id="pmSizeGrid"></div>
             <input type="text" id="pmCustomSize" class="hidden" placeholder="Enter custom dimensions (e.g. 5x5 in or 140×140 mm)" style="margin-top:5px;" />
           </div>
@@ -1952,14 +1873,14 @@
 
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="changePmQty(-1)" aria-label="Decrease quantity">&minus;</button>
-              <span id="pmQtyVal" style="font-weight:700;min-width:22px;text-align:center;">1</span>
+              <span id="pmQtyVal" style="font-weight:800;min-width:22px;text-align:center;">1</span>
               <button type="button" class="qty-btn" onclick="changePmQty(1)" aria-label="Increase quantity">+</button>
             </div>
           </div>
 
           <div class="modal-cta-stack">
-            <button type="submit" class="btn-atelier" style="width:100%;">Add to Shopping Bag</button>
-            <button type="button" class="btn-ghost" style="width:100%;" onclick="orderConfiguredNowOnWhatsApp()">Order Directly on WhatsApp &rarr;</button>
+            <button type="submit" class="btn-primary" style="width:100%;">Add to Shopping Bag</button>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="orderConfiguredNowOnWhatsApp()">Order Directly on WhatsApp &rarr;</button>
           </div>
         </form>
       </div>
@@ -2009,7 +1930,7 @@
           </label>
           <label class="modal-field">
             <span>Preferred Colors</span>
-            <input type="text" id="reqColors" placeholder="e.g. White &amp; Terracotta" />
+            <input type="text" id="reqColors" placeholder="e.g. White &amp; Orange" />
           </label>
         </div>
 
@@ -2040,7 +1961,7 @@
       <div class="modal-head">
         <div>
           <h3>Edit Product &amp; Sizes</h3>
-          <small>Changes update immediately; publish catalog-data.json to save permanently</small>
+          <small>Changes update immediately; publish catalog-data.json to save to GitHub</small>
         </div>
         <button type="button" class="close-x" onclick="closeOverlay('adminEditModal')" aria-label="Close">&times;</button>
       </div>
@@ -2067,8 +1988,8 @@
           <textarea id="editSizes" rows="5" placeholder="4x4 in Square : 549&#10;4x6 in Portrait : 649"></textarea>
         </label>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn-ghost" onclick="clearProductExtraPhotos()">Reset Card Photos</button>
-          <button type="submit" class="btn-atelier">Save Changes</button>
+          <button type="button" class="btn-outline" onclick="clearProductExtraPhotos()">Reset Card Photos</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
         </div>
       </form>
     </div>
@@ -2078,7 +1999,7 @@
   <div id="shortlistDrawer" class="drawer-backdrop hidden" onclick="closeOverlay('shortlistDrawer')">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div class="drawer-head">
-        <h3>Saved Shortlist</h3>
+        <h3>Your Shortlist</h3>
         <button type="button" class="close-x" onclick="closeOverlay('shortlistDrawer')" aria-label="Close shortlist">&times;</button>
       </div>
       <div class="drawer-body" id="shortlistBody"></div>
@@ -2095,12 +2016,12 @@
       <div class="drawer-body" id="bagBody"></div>
       <div class="drawer-foot" id="bagFooter">
         <div class="bag-total-row">
-          <span style="font-weight:600;color:var(--muted);">Estimated Total</span>
+          <span style="font-weight:700;color:var(--muted);">Estimated Total</span>
           <strong id="bagTotalPrice">₹0</strong>
         </div>
-        <small style="color:var(--eyebrow);font-weight:600;margin-top:-6px;">Final price varies based on size &amp; custom design.</small>
-        <input type="text" id="bagCustName" placeholder="Your Name (optional)" style="padding:9px 11px;border-radius:6px;border:1px solid var(--border-strong);background:var(--input-bg);color:var(--text);font-size:0.86rem;" />
-        <input type="text" id="bagCustCity" placeholder="City &amp; Pincode (optional)" style="padding:9px 11px;border-radius:6px;border:1px solid var(--border-strong);background:var(--input-bg);color:var(--text);font-size:0.86rem;" />
+        <small style="color:var(--terra);font-weight:600;margin-top:-6px;">Final price varies based on size &amp; custom design.</small>
+        <input type="text" id="bagCustName" placeholder="Your Name (optional)" style="padding:9px 11px;border-radius:10px;border:1px solid #d4c6ae;background:#fff;font-size:0.86rem;" />
+        <input type="text" id="bagCustCity" placeholder="City &amp; Pincode (optional)" style="padding:9px 11px;border-radius:10px;border:1px solid #d4c6ae;background:#fff;font-size:0.86rem;" />
         <button type="button" class="btn-wa" onclick="checkoutBagOnWhatsApp()">Send Order on WhatsApp &rarr;</button>
       </div>
     </div>
@@ -2115,30 +2036,6 @@
     const CATALOG_LOCAL_KEY = 'tinytusk_catalog_spa_v1';
     const BAG_LOCAL_KEY = 'tinytusk_bag_spa_v1';
     const LOVE_LOCAL_KEY = 'tinytusk_love_spa_v1';
-    const THEME_KEY = 'tinytusk_theme';
-
-    // ================= LIGHT / DARK ATELIER THEME TOGGLE =================
-    function syncThemeUI() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
-      document.getElementById('themeText').textContent = isDark ? 'Light' : 'Dark';
-      const mb = document.getElementById('mobileThemeBadge');
-      if (mb) mb.textContent = isDark ? '☀' : '☾';
-      if (pmProduct && !document.getElementById('previewModal').classList.contains('hidden')) {
-        drawLivePreview();
-      }
-    }
-
-    window.toggleTheme = function() {
-      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-      syncThemeUI();
-    };
-
-    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-    syncThemeUI();
 
     const COLOR_COMBOS = [
       { name: 'White + Orange + Sky Blue', body: '#f8fafc', accent: '#f97316', trim: '#38bdf8' },
@@ -2149,21 +2046,21 @@
       { name: 'Red + White', body: '#dc2626', accent: '#ffffff', trim: '#fecaca' },
       { name: 'White + Charcoal', body: '#f7f5f0', accent: '#272a28', trim: '#9ca3af' },
       { name: 'Green + White', body: '#22c55e', accent: '#ffffff', trim: '#bbf7d0' },
-      { name: 'Custom Colors', body: '#faf6ee', accent: '#9a5534', trim: '#384532', isCustom: true }
+      { name: 'Custom Colors', body: '#faf6ee', accent: '#9a4e28', trim: '#3f4d37', isCustom: true }
     ];
 
     function makeProductSvg(bg, accent, emoji, subtitle) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
         <defs>
-          <radialGradient id="g" cx="50%" cy="40%" r="65%">
+          <radialGradient id="g" cx="50%" cy="42%" r="58%">
             <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.96"/>
             <stop offset="100%" stop-color="${bg}" stop-opacity="1"/>
           </radialGradient>
         </defs>
-        <rect width="640" height="480" fill="url(#g)"/>
-        <circle cx="320" cy="206" r="96" fill="#ffffff" opacity="0.62"/>
-        <text x="320" y="234" text-anchor="middle" font-size="82">${emoji}</text>
-        <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="500" fill="${accent}">${subtitle}</text>
+        <rect width="520" height="520" fill="url(#g)"/>
+        <circle cx="260" cy="222" r="106" fill="#ffffff" opacity="0.72"/>
+        <text x="260" y="250" text-anchor="middle" font-size="90">${emoji}</text>
+        <text x="260" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="${accent}">${subtitle}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -2176,8 +2073,7 @@
         previewType: 'organizer',
         price: 549,
         bestSeller: true,
-        shortMeta: 'Standard sizes 3×4 to 6×8 in · Custom lettering',
-        desc: '3D printed desk caddy in standard photo sizes (4×4, 4×6, 5×7 & 6×8 in + Custom) with raised printed name & live preview.',
+        desc: '3D printed desk caddy in standard photo sizes (4x4, 4x6, 5x7 & 6x8 in + Custom) with custom printed name & live preview.',
         sizes: [
           { label: '3x4 in Portrait', price: 499 },
           { label: '4x4 in Square', price: 549 },
@@ -2187,7 +2083,7 @@
           { label: '6x8 in Portrait', price: 899 },
           { label: 'Custom Size', price: 0 }
         ],
-        images: [makeProductSvg('#e9e1d5', '#384532', '🖼️', 'Photo Frame Desk Organizer')]
+        images: [makeProductSvg('#efe5d6', '#3f4d37', '🖼️', 'Photo Desk Organizer')]
       },
       {
         id: 'classic-lithophane',
@@ -2196,7 +2092,6 @@
         previewType: 'lithophane',
         price: 599,
         bestSeller: true,
-        shortMeta: 'Rectangle, Round, Night Light & 5-Sided Cube',
         desc: 'Glowing pure white backlit photo frames in Rectangle/Square, Round Circle, Plug-In Night Light, and 5-Sided Cube Lamp.',
         sizes: [
           { label: '3x4 in Standard', price: 599 },
@@ -2207,7 +2102,7 @@
           { label: '6x8 in Grand', price: 1099 },
           { label: 'Custom Size', price: 0 }
         ],
-        images: [makeProductSvg('#efe3ce', '#5e401d', '💡', '3D Photo Lithophane')]
+        images: [makeProductSvg('#f3e4cc', '#61411d', '💡', '3D Photo Lithophane')]
       },
       {
         id: 'cloud-organizer',
@@ -2216,15 +2111,14 @@
         previewType: 'cloud',
         price: 499,
         bestSeller: true,
-        shortMeta: 'Scalloped cloud silhouette · Two-tone PLA',
-        desc: 'Scalloped cloud-silhouette pen & desk organizer hugging your custom 3D raised name in two-tone PLA shades.',
+        desc: 'Scalloped cloud-silhouette pen & desk organizer hugging your custom 3D raised name in two-tone PLA colors.',
         sizes: [
           { label: 'Compact (3 Compartments)', price: 499 },
           { label: 'Standard (4 Compartments)', price: 599 },
           { label: 'Large (5 Compartments)', price: 699 },
           { label: 'Custom L × W × H', price: 0 }
         ],
-        images: [makeProductSvg('#e4ebe2', '#2f4531', '☁️', 'Cloud Name Organizer')]
+        images: [makeProductSvg('#e9efe6', '#324836', '☁️', 'Cloud Name Organizer')]
       },
       {
         id: 'fridge-magnets',
@@ -2233,7 +2127,6 @@
         previewType: 'magnet',
         price: 199,
         bestSeller: false,
-        shortMeta: 'Slide-in Polaroid, Arch & Relief · 14 mm magnet',
         desc: 'Removable slide-in Polaroid, Wavy & Arch photo frames, themed 3D quotes, or sculpted photo-relief magnets with 14 mm magnet backing.',
         sizes: [
           { label: 'Standard (~7.5 × 9 cm)', price: 199 },
@@ -2241,7 +2134,7 @@
           { label: 'Family Set of 4', price: 649 },
           { label: 'Return Gift Pack (10+)', price: 0 }
         ],
-        images: [makeProductSvg('#e8e4db', '#463b30', '🧲', '3D Fridge Magnets')]
+        images: [makeProductSvg('#ebe8df', '#4a3d31', '🧲', '3D Fridge Magnets')]
       },
       {
         id: 'name-keychains',
@@ -2250,7 +2143,6 @@
         previewType: 'keychain',
         price: 149,
         bestSeller: false,
-        shortMeta: 'Clean Contour, Puffy, Script & Flexi hinged',
         desc: 'Signature Clean Contour tags, Puffy Cloud, Cursive Script, Locking Flexi hinged & Cutout Charm two-tone keychains.',
         sizes: [
           { label: '1 Single Keychain', price: 149 },
@@ -2258,7 +2150,7 @@
           { label: 'Pack of 5 Names', price: 599 },
           { label: 'Bulk / Return Gifts (10+)', price: 0 }
         ],
-        images: [makeProductSvg('#f0e2dc', '#7d3e1e', '🔑', '3D Name Keychain')]
+        images: [makeProductSvg('#f5e6e0', '#7d3e1e', '🔑', '3D Name Keychain')]
       },
       {
         id: 'shadow-lamps',
@@ -2267,7 +2159,6 @@
         previewType: 'shadow',
         price: 799,
         bestSeller: false,
-        shortMeta: 'Wall shadow lamp & closed stencil cube',
         desc: 'Wall Shadow Lamp or Closed Stencil Cube Projector casting Hanuman Ji, Lord Shiva, Ganesha, or Starry Sky shadows across your room.',
         sizes: [
           { label: '10 cm Closed Stencil Cube', price: 799 },
@@ -2275,7 +2166,7 @@
           { label: '15 cm Wall Shadow Lamp', price: 1099 },
           { label: 'Custom Silhouette Size', price: 0 }
         ],
-        images: [makeProductSvg('#eed9b6', '#663216', '🪔', '3D Shadow Lamp')]
+        images: [makeProductSvg('#f3ddb8', '#6b3416', '🪔', '3D Shadow Lamp')]
       },
       {
         id: 'paint-cutouts',
@@ -2284,7 +2175,6 @@
         previewType: 'cutout',
         price: 179,
         bestSeller: false,
-        shortMeta: 'Paintable white base · Raised black border',
         desc: 'Paintable white 3D cutouts with raised black borders for kids — Animals, Fruits, Vehicles, Flowers or your own drawing/photo.',
         sizes: [
           { label: 'Single Cutout (~10 cm)', price: 179 },
@@ -2292,7 +2182,7 @@
           { label: 'Birthday Party Pack (10 pcs)', price: 1299 },
           { label: 'Custom Picture Cutout', price: 0 }
         ],
-        images: [makeProductSvg('#f2e8cf', '#704414', '🎨', 'Paint Cutout Kit')]
+        images: [makeProductSvg('#f5ebd2', '#7a4b16', '🎨', 'Paint Cutout Kit')]
       }
     ];
 
@@ -2326,7 +2216,6 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    // ================= OVERLAY HISTORY MANAGER (Hardware Back Button Safe) =================
     const ALL_OVERLAY_IDS = ['previewModal', 'reqModal', 'adminEditModal', 'shortlistDrawer', 'bagDrawer', 'mobileNavDrawer'];
 
     function openOverlay(id) {
@@ -2366,7 +2255,6 @@
       if (activeOverlayId) closeOverlay(activeOverlayId, true);
     });
 
-    // ================= SMART-CACHED CATALOG LOADER =================
     async function initStoreData() {
       try {
         bag = JSON.parse(localStorage.getItem(BAG_LOCAL_KEY) || '[]');
@@ -2457,7 +2345,6 @@
       return Number(prod.price) || 0;
     }
 
-    // ================= EDITORIAL SPLIT HERO SLIDESHOW =================
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function startHeroTimer() {
@@ -2474,39 +2361,44 @@
     heroShellEl.addEventListener('focusin', () => { heroPaused = true; });
     heroShellEl.addEventListener('focusout', () => { heroPaused = false; });
 
-    function updateHeroCopy() {
-      const p = heroSlides[heroIndex];
-      if (!p) return;
-      const minP = getLowestPrice(p);
-      document.getElementById('heroEyebrow').textContent = 'The Bespoke Atelier · Most Loved Custom Piece';
-      document.getElementById('heroTitle').textContent = p.title;
-      document.getElementById('heroDesc').textContent = p.desc;
-      document.getElementById('heroPriceMeta').innerHTML = minP > 0
-        ? `<strong>Starts from ₹${minP}</strong><small>Final price varies based on size</small>`
-        : `<strong>Custom Quote</strong><small>Final price varies based on size</small>`;
-      document.getElementById('heroPrimaryBtn').onclick = () => openPreviewById(p.id);
-      document.getElementById('heroCounter').textContent =
-        String(heroIndex + 1).padStart(2, '0') + ' / ' + String(heroSlides.length).padStart(2, '0');
-    }
-
     function renderHero() {
       const track = document.getElementById('heroTrack');
+      const dots = document.getElementById('heroDots');
       heroSlides = products.filter((p) => p.bestSeller);
       if (heroSlides.length === 0) heroSlides = products.slice(0, 3);
       if (heroIndex >= heroSlides.length) heroIndex = 0;
 
       track.innerHTML = heroSlides.map((p) => {
-        const imgSrc = (p.images && p.images[0]) ? p.images[0] : makeProductSvg('#e9e1d5', '#384532', '🎁', p.title);
+        const minP = getLowestPrice(p);
+        const imgSrc = (p.images && p.images[0]) ? p.images[0] : makeProductSvg('#efe5d6', '#3f4d37', '🎁', p.title);
+        const priceHtml = minP > 0
+          ? `<strong>Starts from ₹${minP}</strong><small>Final price varies based on size</small>`
+          : `<strong>Custom Quote</strong><small>Final price varies based on size</small>`;
         return `
-          <div class="hero-media-slide" onclick="openPreviewById('${p.id}')">
-            <img src="${imgSrc}" alt="${p.title}" />
-            <span class="hero-media-caption">${p.title}</span>
+          <div class="hero-slide">
+            <div class="hero-copy">
+              <span class="best-pill">★ Best Seller</span>
+              <h1>${p.title}</h1>
+              <p>${p.desc}</p>
+              <div class="hero-cta-row">
+                <button type="button" class="hero-btn" onclick="openPreviewById('${p.id}')">Preview &amp; Order &rarr;</button>
+                <div class="hero-price-meta">${priceHtml}</div>
+              </div>
+            </div>
+            <div class="hero-slide-visual">
+              <div class="hero-visual-frame">
+                <img src="${imgSrc}" alt="${p.title}" />
+              </div>
+            </div>
           </div>
         `;
       }).join('');
 
+      dots.innerHTML = heroSlides.map((_, i) =>
+        `<button type="button" class="hero-dot ${i === heroIndex ? 'active' : ''}" onclick="goHero(${i})" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+
       track.style.transform = `translateX(-${heroIndex * 100}%)`;
-      updateHeroCopy();
       startHeroTimer();
     }
 
@@ -2514,10 +2406,15 @@
       if (!heroSlides.length) return;
       heroIndex = (heroIndex + dir + heroSlides.length) % heroSlides.length;
       document.getElementById('heroTrack').style.transform = `translateX(-${heroIndex * 100}%)`;
-      updateHeroCopy();
+      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === heroIndex));
     };
 
-    // ================= GALLERY COLLECTION RENDERER =================
+    window.goHero = function(idx) {
+      heroIndex = idx;
+      document.getElementById('heroTrack').style.transform = `translateX(-${heroIndex * 100}%)`;
+      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === heroIndex));
+    };
+
     function renderCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
@@ -2531,7 +2428,7 @@
         }
 
         shown++;
-        const imgs = (p.images && p.images.length) ? p.images : [makeProductSvg('#e9e1d5', '#384532', '🎁', p.title)];
+        const imgs = (p.images && p.images.length) ? p.images : [makeProductSvg('#efe5d6', '#3f4d37', '🎁', p.title)];
         const curI = (cardImgIdx[p.id] || 0) % imgs.length;
         const isSaved = shortlist.includes(p.id);
         const hasMulti = imgs.length > 1;
@@ -2541,7 +2438,7 @@
           <div class="admin-card-bar" onclick="event.stopPropagation()">
             <button type="button" class="adm-mini" onclick="addPhotosToCard(${idx})" title="Upload Photos">📷+</button>
             <button type="button" class="adm-mini" onclick="openAdminEdit(${idx})" title="Edit Sizes & Info">✏️</button>
-            <button type="button" class="adm-mini ${p.bestSeller ? 'star-on' : ''}" onclick="toggleBestSeller(${idx})" title="Toggle Hero / Most Loved">★</button>
+            <button type="button" class="adm-mini ${p.bestSeller ? 'star-on' : ''}" onclick="toggleBestSeller(${idx})" title="Toggle Best Seller">★</button>
             ${idx > 0 ? `<button type="button" class="adm-mini" onclick="moveProduct(${idx}, -1)">&larr;</button>` : ''}
             ${idx < products.length - 1 ? `<button type="button" class="adm-mini" onclick="moveProduct(${idx}, 1)">&rarr;</button>` : ''}
             <button type="button" class="adm-mini del" onclick="deleteProduct(${idx})">✕</button>
@@ -2551,7 +2448,8 @@
         const card = document.createElement('article');
         card.className = 'prod-card';
         card.innerHTML = `
-          <div class="prod-media-wrap" onclick="openPreviewById('${p.id}')">
+          <div class="prod-slider-wrap" data-pid="${p.id}" data-total="${imgs.length}" onclick="openPreviewById('${p.id}')">
+            ${p.bestSeller ? '<span class="card-bestseller-tag">★ Best Seller</span>' : ''}
             <button type="button" class="card-love-btn ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation(); toggleShortlist('${p.id}')" aria-label="Save ${p.title} to shortlist">
               <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
@@ -2564,24 +2462,19 @@
             ${adminBar}
           </div>
 
-          <div class="prod-head-row">
-            <h3 class="prod-title" onclick="openPreviewById('${p.id}')">${p.title}</h3>
-            <span class="prod-price">${lowP > 0 ? `From ₹${lowP}` : 'Quote'}</span>
+          <h3 class="prod-title">${p.title}</h3>
+          <p class="prod-desc">${p.desc}</p>
+
+          <div class="prod-price-row">
+            <span class="prod-price-main">${lowP > 0 ? `Starts from ₹${lowP}` : 'Custom Quote'}</span>
+            <span class="prod-price-note">Final price varies based on size</span>
           </div>
 
-          <div class="prod-meta-row">
-            <span class="prod-sub">${p.shortMeta || 'Final price varies based on size'}</span>
-            ${p.bestSeller ? '<span class="most-loved-tag">Most Loved</span>' : ''}
-          </div>
-
-          <button type="button" class="prod-action-link" onclick="openPreviewById('${p.id}')">
-            <span>Preview &amp; Customize</span>
-            <span>&rarr;</span>
-          </button>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="openPreviewById('${p.id}')">Preview &amp; Order &rarr;</button>
         `;
 
         if (hasMulti) {
-          const wrap = card.querySelector('.prod-media-wrap');
+          const wrap = card.querySelector('.prod-slider-wrap');
           let sx = 0;
           wrap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
           wrap.addEventListener('touchend', (e) => {
@@ -2594,7 +2487,7 @@
       });
 
       if (shown === 0) {
-        grid.innerHTML = '<div class="empty-state">No pieces match your search. Select <strong>All Objects</strong> to browse the full collection.</div>';
+        grid.innerHTML = '<div class="empty-state">No products match your search. Tap <strong>All</strong> to view the full collection.</div>';
       }
     }
 
@@ -2603,7 +2496,6 @@
       renderCatalog();
     };
 
-    // ================= IN-PAGE LIVE PREVIEW & CONFIGURATOR =================
     const VARIANT_CONFIGS = {
       lithophane: {
         label: 'Lithophane Shape *',
@@ -2793,7 +2685,7 @@
           name: `Custom (${document.getElementById('pmColorA').value} / ${document.getElementById('pmColorB').value})`,
           body: document.getElementById('pmColorA').value,
           accent: document.getElementById('pmColorB').value,
-          trim: '#384532'
+          trim: '#3f4d37'
         };
       }
       return c;
@@ -2835,21 +2727,20 @@
       const sizes = pmProduct.sizes || [{ label: 'Standard', price: pmProduct.price || 0 }];
       const sizeLbl = (sizes[pmSelectedSizeIdx] || sizes[0]).label;
       const pType = pmProduct.previewType;
-      const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
-      const isDarkScene = (pType === 'lithophane' || pType === 'shadow' || isDarkMode);
+      const isDarkScene = (pType === 'lithophane' || pType === 'shadow');
 
       const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.5, W * 0.72);
       if (isDarkScene) {
-        bg.addColorStop(0, '#272a24');
-        bg.addColorStop(1, '#121410');
+        bg.addColorStop(0, '#2e362a');
+        bg.addColorStop(1, '#141812');
       } else {
-        bg.addColorStop(0, '#fcfaf6');
-        bg.addColorStop(1, '#e8e0d2');
+        bg.addColorStop(0, '#fdfaf4');
+        bg.addColorStop(1, '#e8decb');
       }
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = isDarkScene ? 'rgba(255,255,255,0.05)' : 'rgba(56, 69, 50, 0.07)';
+      ctx.fillStyle = isDarkScene ? 'rgba(255,255,255,0.06)' : 'rgba(63, 77, 55, 0.08)';
       ctx.fillRect(0, H - 94, W, 94);
 
       if (pType === 'organizer') {
@@ -2869,7 +2760,7 @@
 
         if (!isStandalone) {
           ctx.fillStyle = col.body;
-          ctx.strokeStyle = 'rgba(28,31,26,0.18)';
+          ctx.strokeStyle = 'rgba(36,42,32,0.18)';
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.roundRect(cx, baseY - 152, caddyW, 152, 16);
@@ -2899,16 +2790,16 @@
         if (pmTestImg) {
           drawCoverImg(ctx, pmTestImg, px, py, pw, ph, false);
         } else {
-          ctx.fillStyle = '#faf8f4';
+          ctx.fillStyle = '#faf6ee';
           ctx.beginPath();
           ctx.roundRect(px, py, pw, ph, 8);
           ctx.fill();
-          ctx.fillStyle = '#384532';
-          ctx.font = '600 18px "Fraunces", serif';
+          ctx.fillStyle = '#3f4d37';
+          ctx.font = '700 18px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText('Your Photo', px + pw / 2, py + ph / 2 - 4);
           ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-          ctx.fillStyle = '#9a5534';
+          ctx.fillStyle = '#9a4e28';
           ctx.fillText(sizeLbl, px + pw / 2, py + ph / 2 + 18);
         }
 
@@ -2926,13 +2817,13 @@
         if (nameTxt) {
           const nx = isStandalone ? fx + fw / 2 : cx + caddyW / 2;
           const ny = isStandalone ? baseY + 36 : baseY - 30;
-          ctx.fillStyle = isStandalone ? (isDarkScene ? '#f3eee5' : '#1c1f1a') : '#ffffff';
-          ctx.font = '700 26px "Fraunces", serif';
+          ctx.fillStyle = isStandalone ? '#242a20' : '#ffffff';
+          ctx.font = '800 26px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText(nameTxt, nx, ny);
         }
 
-        document.getElementById('pmStageCaption').textContent = `${sizeLbl} · ${col.name}`;
+        document.getElementById('pmStageCaption').textContent = `${sizeLbl} • ${col.name}`;
 
       } else if (pType === 'lithophane') {
         const glow = ctx.createRadialGradient(W / 2, H / 2 - 20, 20, W / 2, H / 2 - 20, 235);
@@ -2955,7 +2846,7 @@
           } else {
             ctx.fillStyle = '#fff3d4';
             ctx.beginPath(); ctx.arc(W / 2, 245, 118, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#785a2d'; ctx.font = '600 20px "Fraunces", serif'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#785a2d'; ctx.font = '700 20px "Fraunces", serif'; ctx.textAlign = 'center';
             ctx.fillText('Warm White Lithophane', W / 2, 248);
           }
         } else if (isCube) {
@@ -2986,7 +2877,7 @@
           } else {
             ctx.fillStyle = '#fff3d4';
             ctx.beginPath(); ctx.roundRect(fx + 16, fy + 16, fw - 32, fh - 32, 8); ctx.fill();
-            ctx.fillStyle = '#785a2d'; ctx.font = '600 20px "Fraunces", serif'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#785a2d'; ctx.font = '700 20px "Fraunces", serif'; ctx.textAlign = 'center';
             ctx.fillText('Warm Backlit Photo', W / 2, fy + fh / 2);
             ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
             ctx.fillText(sizeLbl, W / 2, fy + fh / 2 + 24);
@@ -2998,16 +2889,16 @@
         const bText = noteTxt || nameTxt;
         if (bText) {
           ctx.fillStyle = col.accent;
-          ctx.font = '600 20px "Fraunces", serif';
+          ctx.font = '700 20px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText(bText, W / 2, 434);
         }
-        document.getElementById('pmStageCaption').textContent = `${variant} · ${sizeLbl}`;
+        document.getElementById('pmStageCaption').textContent = `${variant} • ${sizeLbl}`;
 
       } else if (pType === 'cloud') {
         const bx = 95, by = 185, bw = 370, bh = 210;
         ctx.fillStyle = col.body;
-        ctx.strokeStyle = 'rgba(28,31,26,0.16)';
+        ctx.strokeStyle = 'rgba(36,42,32,0.16)';
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 26); ctx.fill(); ctx.stroke();
         for (let i = 0; i < 6; i++) {
@@ -3015,13 +2906,13 @@
           ctx.arc(bx + 42 + i * 57, by + 6, 36, Math.PI, 0);
           ctx.fill();
         }
-        ctx.fillStyle = 'rgba(28,31,26,0.1)';
+        ctx.fillStyle = 'rgba(36,42,32,0.1)';
         ctx.beginPath(); ctx.roundRect(bx + 22, by + 22, bw - 44, 34, 12); ctx.fill();
         ctx.fillStyle = col.accent;
-        ctx.font = '700 54px "Fraunces", serif';
+        ctx.font = '800 54px "Fraunces", serif';
         ctx.textAlign = 'center';
         ctx.fillText(nameTxt || 'Jiyaansh', W / 2, by + 135);
-        document.getElementById('pmStageCaption').textContent = `${variant} · ${sizeLbl}`;
+        document.getElementById('pmStageCaption').textContent = `${variant} • ${sizeLbl}`;
 
       } else if (pType === 'magnet') {
         const fw = 248, fh = 296, fx = (W - fw) / 2, fy = 112;
@@ -3040,30 +2931,30 @@
 
         const wx = fx + 22, wy = fy + 26, ww = fw - 44, wh = 192;
         if (variant.includes('Themed')) {
-          ctx.fillStyle = 'rgba(28,31,26,0.06)';
+          ctx.fillStyle = 'rgba(36,42,32,0.06)';
           ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 12); ctx.fill();
           ctx.fillStyle = col.accent;
-          ctx.font = '700 32px "Fraunces", serif';
+          ctx.font = '800 32px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText(noteTxt || 'Good Vibes', W / 2, wy + 92);
-          ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('3D Relief Cover', W / 2, wy + 130);
+          ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('3D Relief Cover', W / 2, wy + 132);
         } else if (pmTestImg) {
           drawCoverImg(ctx, pmTestImg, wx, wy, ww, wh, variant.includes('Relief'));
         } else {
-          ctx.fillStyle = '#faf8f4';
+          ctx.fillStyle = '#faf6ee';
           ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 10); ctx.fill();
-          ctx.fillStyle = '#384532'; ctx.font = '600 18px "Fraunces", serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#3f4d37'; ctx.font = '700 18px "Fraunces", serif'; ctx.textAlign = 'center';
           ctx.fillText(variant.includes('Relief') ? '3D Photo Relief' : 'Slide-In Photo Slot', W / 2, wy + 96);
         }
 
         if (nameTxt) {
           ctx.fillStyle = col.accent;
-          ctx.font = '600 24px "Fraunces", serif';
+          ctx.font = '700 24px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText(nameTxt, W / 2, fy + fh - 26);
         }
-        document.getElementById('pmStageCaption').textContent = `${extra} · 14 mm Magnet Back`;
+        document.getElementById('pmStageCaption').textContent = `${extra} • 14 mm Recessed Magnet`;
 
       } else if (pType === 'keychain') {
         const txt = nameTxt || 'Tinytusk.in';
@@ -3073,16 +2964,16 @@
         ctx.beginPath(); ctx.moveTo(112, 224); ctx.lineTo(112, 276); ctx.stroke();
 
         ctx.fillStyle = col.body;
-        ctx.strokeStyle = 'rgba(28,31,26,0.18)';
+        ctx.strokeStyle = 'rgba(36,42,32,0.18)';
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.roundRect(86, 250, 396, 86, 43); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = isDarkScene ? '#141612' : '#e8e0d2';
+        ctx.fillStyle = '#e8decb';
         ctx.beginPath(); ctx.arc(118, 293, 13, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = col.accent;
         ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(txt, 300, 308);
-        document.getElementById('pmStageCaption').textContent = `${variant} · ${col.name}`;
+        document.getElementById('pmStageCaption').textContent = `${variant} • ${col.name}`;
 
       } else if (pType === 'shadow') {
         const ledCol = extra.includes('Blue') ? '#72b7ff' : (extra.includes('Saffron') ? '#ff6433' : '#ffae42');
@@ -3103,11 +2994,11 @@
         ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(W / 2 - 58, 368, 116, 98, 10); ctx.fill(); ctx.stroke();
         if (noteTxt || nameTxt) {
-          ctx.fillStyle = '#f3eee5';
-          ctx.font = '600 16px "Fraunces", serif';
+          ctx.fillStyle = '#faf6ee';
+          ctx.font = '700 16px "Fraunces", serif';
           ctx.fillText(noteTxt || nameTxt, W / 2, 424);
         }
-        document.getElementById('pmStageCaption').textContent = `${variant} · ${extra}`;
+        document.getElementById('pmStageCaption').textContent = `${variant} • ${extra}`;
 
       } else {
         const imgSrc = (pmProduct.images && pmProduct.images[0]) ? pmProduct.images[0] : '';
@@ -3119,12 +3010,12 @@
           im.src = imgSrc;
         }
         if (nameTxt) {
-          ctx.fillStyle = isDarkScene ? '#d8bc7e' : '#384532';
-          ctx.font = '600 22px "Fraunces", serif';
+          ctx.fillStyle = '#3f4d37';
+          ctx.font = '700 22px "Fraunces", serif';
           ctx.textAlign = 'center';
           ctx.fillText(nameTxt, W / 2, 495);
         }
-        document.getElementById('pmStageCaption').textContent = `${pmProduct.title} · ${sizeLbl}`;
+        document.getElementById('pmStageCaption').textContent = `${pmProduct.title} • ${sizeLbl}`;
       }
     }
 
@@ -3195,7 +3086,6 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank');
     };
 
-    // ================= SHORTLIST & SHOPPING BAG =================
     window.toggleShortlist = function(pid) {
       const idx = shortlist.indexOf(pid);
       if (idx >= 0) { shortlist.splice(idx, 1); showToast('Removed from Shortlist'); }
@@ -3211,13 +3101,14 @@
       const totalBag = bag.reduce((s, x) => s + (x.qty || 1), 0);
       sb.textContent = String(shortlist.length);
       sb.classList.toggle('hidden', shortlist.length === 0);
-      bb.textContent = `(${totalBag})`;
+      bb.textContent = String(totalBag);
+      bb.classList.toggle('hidden', totalBag === 0);
     }
 
     function renderShortlist() {
       const body = document.getElementById('shortlistBody');
       if (shortlist.length === 0) {
-        body.innerHTML = '<div class="empty-state">No saved pieces yet. Tap the heart icon on any piece to shortlist it.</div>';
+        body.innerHTML = '<div class="empty-state">No saved items yet. Tap the heart on any product to shortlist it.</div>';
         return;
       }
       body.innerHTML = shortlist.map((pid) => {
@@ -3230,10 +3121,10 @@
             <img src="${img}" alt="${p.title}" />
             <div>
               <h4>${p.title}</h4>
-              <p>${lowP > 0 ? 'Starts from ₹' + lowP : 'Custom Quote'} · Final price varies based on size</p>
+              <p>${lowP > 0 ? 'Starts from ₹' + lowP : 'Custom Quote'} • Final price varies based on size</p>
               <div style="display:flex;gap:6px;">
-                <button type="button" class="btn-atelier" style="padding:6px 12px;font-size:0.78rem;" onclick="openPreviewById('${p.id}')">Preview</button>
-                <button type="button" class="btn-ghost" style="padding:6px 10px;font-size:0.78rem;" onclick="toggleShortlist('${p.id}')">Remove</button>
+                <button type="button" class="btn-primary" style="padding:7px 12px;font-size:0.78rem;" onclick="openPreviewById('${p.id}')">Preview &amp; Order</button>
+                <button type="button" class="btn-outline" style="padding:6px 11px;font-size:0.78rem;" onclick="toggleShortlist('${p.id}')">Remove</button>
               </div>
             </div>
           </div>
@@ -3245,7 +3136,7 @@
       const body = document.getElementById('bagBody');
       const foot = document.getElementById('bagFooter');
       if (bag.length === 0) {
-        body.innerHTML = '<div class="empty-state">Your Shopping Bag is empty. Tap <strong>Preview &amp; Customize</strong> on any piece to configure and add it.</div>';
+        body.innerHTML = '<div class="empty-state">Your Shopping Bag is empty. Tap <strong>Preview &amp; Order</strong> on any product to configure and add it.</div>';
         foot.classList.add('hidden');
         return;
       }
@@ -3261,7 +3152,7 @@
           it.name ? `Name: "${it.name}"` : '',
           it.note ? `Note: "${it.note}"` : '',
           it.color
-        ].filter(Boolean).join(' · ');
+        ].filter(Boolean).join(' • ');
 
         return `
           <div class="drawer-item">
@@ -3270,10 +3161,10 @@
               <h4>${it.title}</h4>
               <p>${specs}</p>
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="color:var(--text);font-size:0.9rem;">${it.unitPrice > 0 ? '₹' + (it.unitPrice * it.qty) : 'Custom Quote'}</strong>
+                <strong style="color:var(--olive-dark);font-size:0.9rem;">${it.unitPrice > 0 ? '₹' + (it.unitPrice * it.qty) : 'Custom Quote'}</strong>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <button type="button" class="qty-btn" onclick="updateBagQty(${i}, -1)" aria-label="Decrease quantity">&minus;</button>
-                  <span style="font-weight:700;font-size:0.84rem;">${it.qty}</span>
+                  <span style="font-weight:800;font-size:0.84rem;">${it.qty}</span>
                   <button type="button" class="qty-btn" onclick="updateBagQty(${i}, 1)" aria-label="Increase quantity">+</button>
                 </div>
               </div>
@@ -3331,7 +3222,6 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    // ================= IN-PAGE DESCRIBE REQUIREMENT MODAL =================
     window.openRequirementModal = function(prefillProduct) {
       if (prefillProduct) {
         document.getElementById('reqDesc').value = `I would like a custom quote for: ${prefillProduct}\nDetails: `;
@@ -3347,7 +3237,7 @@
       files.slice(0, 5).forEach((f) => {
         const img = document.createElement('img');
         img.src = URL.createObjectURL(f);
-        img.style.cssText = 'width:56px;height:56px;border-radius:6px;object-fit:cover;border:1px solid var(--border-strong);';
+        img.style.cssText = 'width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid #d4c6ae;';
         strip.appendChild(img);
       });
     });
@@ -3377,7 +3267,6 @@
       closeOverlay('reqModal');
     };
 
-    // ================= HEADER BUTTONS & SEARCH =================
     document.getElementById('openMobileNavBtn').addEventListener('click', () => openOverlay('mobileNavDrawer'));
     document.getElementById('openShortlistBtn').addEventListener('click', () => openOverlay('shortlistDrawer'));
     document.getElementById('openBagBtn').addEventListener('click', () => openOverlay('bagDrawer'));
@@ -3390,7 +3279,7 @@
     });
     document.getElementById('closeSearchBtn').addEventListener('click', () => {
       searchOverlay.classList.add('hidden');
-      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
     });
     document.getElementById('clearSearchBtn').addEventListener('click', () => {
       searchInput.value = '';
@@ -3410,7 +3299,7 @@
         document.getElementById('clearSearchBtn').classList.remove('hidden');
         renderCatalog();
         searchOverlay.classList.add('hidden');
-        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
       });
     });
 
@@ -3423,7 +3312,6 @@
       });
     });
 
-    // ================= INVISIBLE ADMIN LOGIC (PIN 6039) =================
     function compressFile(file, maxSide, quality, cb) {
       const img = new Image();
       img.onload = () => {
@@ -3512,7 +3400,7 @@
       const existingReal = (prod.images || []).filter((src) => !src.startsWith('data:image/svg+xml'));
       let done = 0;
       files.forEach((f) => {
-        compressFile(f, 800, 0.84, (dataUrl) => {
+        compressFile(f, 700, 0.82, (dataUrl) => {
           existingReal.push(dataUrl);
           done++;
           if (done === files.length) {
@@ -3521,7 +3409,7 @@
             saveCatalogLocal();
             renderHero();
             renderCatalog();
-            showToast('Photos added — click Publish Photos to save catalog-data.json');
+            showToast('Photos added! Click Publish Photos (catalog-data.json) to save on GitHub.');
           }
         });
       });
@@ -3590,7 +3478,7 @@
       const idx = parseInt(document.getElementById('editIdx').value, 10);
       const p = products[idx];
       if (!p) return;
-      p.images = [makeProductSvg('#e9e1d5', '#384532', '🎁', p.title)];
+      p.images = [makeProductSvg('#efe5d6', '#3f4d37', '🎁', p.title)];
       saveCatalogLocal();
       renderHero();
       renderCatalog();
@@ -3604,7 +3492,7 @@
       const pType = document.getElementById('newProdPreview').value;
       const price = parseInt(document.getElementById('newProdPrice').value, 10) || 0;
       const best = document.getElementById('newProdBest').value === 'yes';
-      const desc = document.getElementById('newProdDesc').value.trim() || 'Personalized 3D printed keepsake crafted by Tiny Tusk.';
+      const desc = document.getElementById('newProdDesc').value.trim() || 'Personalized 3D printed gift crafted by Tiny Tusk.';
       const files = Array.from(document.getElementById('newProdPhotos').files || []);
 
       const finishAdd = (imgs) => {
@@ -3615,10 +3503,9 @@
           previewType: pType,
           price,
           bestSeller: best,
-          shortMeta: 'Final price varies based on size',
           desc,
           sizes: [{ label: 'Standard', price }, { label: 'Custom Size', price: 0 }],
-          images: imgs.length ? imgs : [makeProductSvg('#e9e1d5', '#384532', '🎁', title)]
+          images: imgs.length ? imgs : [makeProductSvg('#efe5d6', '#3f4d37', '🎁', title)]
         });
         saveCatalogLocal();
         renderHero();
@@ -3634,7 +3521,7 @@
       const imgs = [];
       let done = 0;
       files.forEach((f) => {
-        compressFile(f, 800, 0.84, (u) => {
+        compressFile(f, 700, 0.82, (u) => {
           imgs.push(u); done++;
           if (done === files.length) finishAdd(imgs);
         });
@@ -3664,7 +3551,7 @@
       const c = document.createElement('canvas');
       c.width = 192; c.height = 192;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#faf8f4';
+      ctx.fillStyle = '#faf6ee';
       ctx.beginPath(); ctx.arc(96, 96, 96, 0, Math.PI * 2); ctx.fill();
       ctx.save(); ctx.beginPath(); ctx.arc(96, 96, 92, 0, Math.PI * 2); ctx.clip();
       try { ctx.drawImage(img, 4, 4, 184, 184); } catch (_) {}
@@ -3730,7 +3617,7 @@
     };
 
     window.resetDefaults = function() {
-      if (!confirm('Reset collection back to the 7 default Tiny Tusk pieces?')) return;
+      if (!confirm('Reset catalog back to the 7 default Tiny Tusk products?')) return;
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       saveCatalogLocal();
       renderHero();
