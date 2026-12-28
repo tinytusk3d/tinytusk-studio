@@ -6,7 +6,7 @@
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Cherry+Swash:wght@400;700&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
     :root {
@@ -602,13 +602,161 @@
       flex-shrink: 0;
     }
 
+    .footer-switches {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
     .explode-bar {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Floating Overall Size Readout Card */
+    .overall-size-card {
+      position: absolute;
+      top: 56px;
+      left: 14px;
+      z-index: 12;
+      width: 242px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #d5dce4;
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .osc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e7ebf0;
+    }
+
+    .osc-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive-dark);
+    }
+
+    .unit-pills {
+      display: inline-flex;
+      background: #f0f2f5;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 1px;
+    }
+
+    .unit-pill-btn {
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .unit-pill-btn.active {
+      background: var(--olive);
+      color: #ffffff;
+    }
+
+    .osc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .osc-cell {
+      background: #f7f9fb;
+      border: 1px solid #e5e9ef;
+      border-radius: 7px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .osc-cell small {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .osc-cell strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .osc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .osc-row span:last-child {
+      color: var(--text);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .osc-fit {
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .osc-fit.ok {
+      background: #e7f3e5;
+      color: #255122;
+      border: 1px solid #b9dfb3;
+    }
+
+    .osc-fit.warn {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    @media (max-width: 860px) {
+      .overall-size-card {
+        top: 50px;
+        width: 214px;
+        padding: 9px 10px;
+      }
+      .footer-switches {
+        gap: 10px;
+      }
     }
 
     /* ================= RIGHT PANEL (TEMPLATES + TEXT STYLE + EXPORT) ================= */
@@ -1094,6 +1242,8 @@ Noah</textarea>
             <label class="field">
               <span>Font</span>
               <select id="fontSelect">
+                <option value="Cherry Swash">Cherry Swash (Tiny Tusk Logo)</option>
+                <option value="Fraunces">Fraunces (Tiny Tusk Brand)</option>
                 <option value="Pacifico" selected>Pacifico (Script)</option>
                 <option value="Anton">Anton (Tall Block)</option>
                 <option value="Lilita One">Lilita One (Bubble)</option>
@@ -1319,6 +1469,26 @@ Noah</textarea>
         <div class="vp-top-left">
           <button type="button" class="vp-mode-btn active" data-vmode="3d">3D Preview</button>
           <button type="button" class="vp-mode-btn" data-vmode="plate">Print Plate</button>
+          <button type="button" class="vp-mode-btn" data-vmode="size">📏 Size View</button>
+        </div>
+
+        <div class="overall-size-card hidden" id="overallSizeCard" aria-live="polite">
+          <div class="osc-head">
+            <span class="osc-title">Overall Size</span>
+            <div class="unit-pills" id="sizeUnitPills">
+              <button type="button" class="unit-pill-btn active" data-unit="mm">mm</button>
+              <button type="button" class="unit-pill-btn" data-unit="cm">cm</button>
+              <button type="button" class="unit-pill-btn" data-unit="in">in</button>
+            </div>
+          </div>
+          <div class="osc-grid">
+            <div class="osc-cell"><small>Width</small><strong id="oscW">150.0</strong></div>
+            <div class="osc-cell"><small>Height</small><strong id="oscH">53.0</strong></div>
+            <div class="osc-cell"><small>Thick</small><strong id="oscT">4.0</strong></div>
+          </div>
+          <div class="osc-row" id="oscSingleRow"><span>Single Piece (max)</span><span id="oscSingle">—</span></div>
+          <div class="osc-row"><span>Layers (Base + Top)</span><span id="oscLayers">—</span></div>
+          <div class="osc-fit ok" id="oscFitBadge">Fits 256 × 256 mm plate</div>
         </div>
 
         <div class="vp-top-right" id="renderTimeBadge">Rendered in 0.2 s</div>
@@ -1334,13 +1504,22 @@ Noah</textarea>
       </div>
 
       <div class="vp-status-footer">
-        <label class="explode-bar">
-          <span>Explode colors</span>
-          <span class="switch">
-            <input type="checkbox" id="explodeColors" />
-            <span class="switch-track"></span>
-          </span>
-        </label>
+        <div class="footer-switches">
+          <label class="explode-bar">
+            <span>Explode colors</span>
+            <span class="switch">
+              <input type="checkbox" id="explodeColors" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+          <label class="explode-bar">
+            <span>Show size</span>
+            <span class="switch">
+              <input type="checkbox" id="showSizes" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
         <span id="amsStatusText">All keychains on one plate · one color per object (AMS ready)</span>
       </div>
     </main>
@@ -1457,6 +1636,18 @@ Noah</textarea>
     ];
 
     const FONT_SOURCES = {
+      'Cherry Swash': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/cherry-swash/files/cherry-swash-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/cherry-swash/files/cherry-swash-latin-700-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/cherry-swash/files/cherry-swash-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/cherry-swash/files/cherry-swash-latin-400-normal.woff'
+      ],
+      'Fraunces': [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fraunces/files/fraunces-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fraunces/files/fraunces-latin-700-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/fraunces/files/fraunces-latin-400-normal.woff',
+        'https://unpkg.com/@fontsource/fraunces/files/fraunces-latin-400-normal.woff'
+      ],
       'Pacifico':   ['https://cdn.jsdelivr.net/npm/@fontsource/pacifico/files/pacifico-latin-400-normal.woff', 'https://unpkg.com/@fontsource/pacifico/files/pacifico-latin-400-normal.woff'],
       'Anton':      ['https://cdn.jsdelivr.net/npm/@fontsource/anton/files/anton-latin-400-normal.woff', 'https://unpkg.com/@fontsource/anton/files/anton-latin-400-normal.woff'],
       'Nunito':     ['https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-800-normal.woff', 'https://unpkg.com/@fontsource/nunito/files/nunito-latin-800-normal.woff'],
@@ -1480,6 +1671,7 @@ Noah</textarea>
           if (f) { parsedFonts[name] = f; return f; }
         } catch (_) {}
       }
+      showToast(`Could not load "${name}" font — check internet connection.`);
       return null;
     }
 
@@ -1495,7 +1687,9 @@ Noah</textarea>
     let plateRootGroup = null;
     let colorGroups = { base: null, text: null, icon: null, trim: null };
     let buildPlateHelper = null;
-    let lastStats = { count: 4, w: 150, h: 53, z: 4.0, colors: 3 };
+    let dimOverlayGroup = null;
+    let sizeUnit = 'mm';
+    let lastStats = { count: 4, w: 150, h: 53, z: 4.0, colors: 3, singleW: 60, singleH: 20, baseZ: 2.8, topZ: 1.2, plateSize: 256 };
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1853,6 +2047,18 @@ Noah</textarea>
       return cur;
     }
 
+    function clampFieldBorder(field, W, H, val = -10, pad = 2) {
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        if (y < pad || y >= H - pad) {
+          for (let x = 0; x < W; x++) field[row + x] = val;
+        } else {
+          for (let x = 0; x < pad; x++) { field[row + x] = val; field[row + W - 1 - x] = val; }
+        }
+      }
+      return field;
+    }
+
     function traceScalarFieldToShapes(field, W, H, originXmm, originYmm, PX, minHoleArea = 0.25, smoothPasses = 1) {
       const iso = 0, nextEdge = new Map(), edgePt = new Map();
       const interp = (a, b) => { const d = b - a; return Math.abs(d) < 1e-6 ? 0.5 : Math.max(0.02, Math.min(0.98, (iso - a) / d)); };
@@ -1896,7 +2102,7 @@ Noah</textarea>
           if (pt) raw.push({ x: originXmm + pt.x / PX, y: originYmm - pt.y / PX });
           cur = nextEdge.get(cur); guard++;
         }
-        if (raw.length >= 6) {
+        if (cur === sk && raw.length >= 6) {
           let pts = simplifyRDP(raw, 0.14);
           if (smoothPasses > 0) pts = chaikinSmooth(pts, smoothPasses);
           if (pts.length >= 4) { const area = polygonArea(pts); if (Math.abs(area) >= 0.2) loops.push({ pts, area, absArea: Math.abs(area) }); }
@@ -2304,7 +2510,7 @@ Noah</textarea>
       if (p.tpl === 'jersey') {
         const jName = (p.jerseyName || nameStr || 'YOUR NAME').toUpperCase();
         const jNum = (p.jerseyNum || '11').slice(0, 3);
-        const PX = 10, CW = 960, CH = 1000;
+        const PX = 10, CW = 1080, CH = 1080;
         const jW = 46, jH = 58, sleeveOut = 19;
 
         function buildJerseyShape(inflate) {
@@ -2324,7 +2530,7 @@ Noah</textarea>
           return s;
         }
 
-        const ox = -50, oy = 52;
+        const ox = -54, oy = 54;
         const jCan = document.createElement('canvas'); jCan.width = CW; jCan.height = CH;
         const jCtx = jCan.getContext('2d'); jCtx.fillStyle = '#fff';
         drawShapesOnCanvas(jCtx, [buildJerseyShape(0)], ox, oy, PX, 0, 0);
@@ -2335,6 +2541,7 @@ Noah</textarea>
         const distOut = computeEDT(jMask, CW, CH, 1), distIn = computeEDT(jMask, CW, CH, 0);
         const shirtSDF = new Float32Array(CW * CH);
         for (let i = 0; i < CW * CH; i++) shirtSDF[i] = jMask[i] ? distIn[i] : -distOut[i];
+        clampFieldBorder(shirtSDF, CW, CH, -10, 2);
         const shirtShapes = traceScalarFieldToShapes(shirtSDF, CW, CH, ox, oy, PX, 2.0, 1);
 
         const rimPad = p.jerseyRim ? 3.4 : 0;
@@ -2350,6 +2557,7 @@ Noah</textarea>
             rimSDF[row + x] = v;
           }
         }
+        clampFieldBorder(rimSDF, CW, CH, -10, 2);
         const rimShapes = traceScalarFieldToShapes(rimSDF, CW, CH, ox, oy, PX, 2.0, 1);
 
         const whiteZ = p.jerseyRim ? 2.0 : 0;
@@ -2473,6 +2681,7 @@ Noah</textarea>
             sdf[row + x] = v;
           }
         }
+        clampFieldBorder(sdf, CW, CH, -10, 2);
         const baseShapes = traceScalarFieldToShapes(sdf, CW, CH, ox, oy, PX, 2.0, 1);
         extrudeShapesList(baseParts, addMagnetCutoutToShapes(baseShapes, magHoleR, 0, -1), 0, 0, 0, effBaseThick, mats.base, 22);
 
@@ -2569,6 +2778,7 @@ Noah</textarea>
 
         const cField = new Float32Array(CW * CH);
         for (let i = 0; i < CW * CH; i++) cField[i] = combinedMask[i] ? 0.5 : -0.5;
+        clampFieldBorder(cField, CW, CH, -0.5, 2);
         const baubleShapes = traceScalarFieldToShapes(cField, CW, CH, ox, oy, PX, 1.0, 1);
         extrudeShapesList(baseParts, baubleShapes, 0, 0, 0, thick, mats.base, 18);
         if (!p.baubleOneColor && nLay) {
@@ -2646,8 +2856,8 @@ Noah</textarea>
       // 9. BACKPACK (53 × 56 × 4 mm Rounded Body + Side Pockets + Clean Top Handle Loop + Zipper Seam!)
       if (p.tpl === 'backpack') {
         const bpW = 42, bpH = 44;
-        const PX = 11, CW = 740, CH = 820;
-        const ox = -CW / (2 * PX), oy = CH / (2 * PX) - 2.5;
+        const PX = 11, CW = 760, CH = 860;
+        const ox = -CW / (2 * PX), oy = CH / (2 * PX) - 1.5;
         const mx = (x) => (x - ox) * PX, my = (y) => (oy - y) * PX;
 
         const bCan = document.createElement('canvas'); bCan.width = CW; bCan.height = CH;
@@ -2779,13 +2989,18 @@ Noah</textarea>
       const fgW = fgMaxX - fgMinX, fgH = fgMaxY - fgMinY;
       const fgCX = (fgMinX + fgMaxX) / 2, fgCY = (fgMinY + fgMaxY) / 2;
 
-      const PX = 11, extraPad = Math.max(p.outlineWidth + 4.5, earOutR + 4.0) + 12;
+      const extraPad = Math.max(p.outlineWidth + 4.5, earOutR + 4.5) + 14;
       let canvasWmm = fgW + extraPad * 2, canvasHmm = fgH + extraPad * 2;
-      if (p.tpl === 'couple') { canvasWmm = Math.max(canvasWmm, 62); canvasHmm = Math.max(canvasHmm, 56); }
-      if (p.tpl === 'music')  { canvasWmm = Math.max(canvasWmm, fgW + 24); canvasHmm = Math.max(canvasHmm, 46); }
+      if (p.tpl === 'couple') { canvasWmm = Math.max(canvasWmm, 64); canvasHmm = Math.max(canvasHmm, 58); }
+      if (p.tpl === 'music')  { canvasWmm = Math.max(canvasWmm, fgW + 28); canvasHmm = Math.max(canvasHmm, 48); }
 
-      const originXmm = fgCX - canvasWmm / 2, originYmm = fgCY + canvasHmm / 2;
-      const W = Math.min(1200, Math.ceil(canvasWmm * PX)), H = Math.min(720, Math.ceil(canvasHmm * PX));
+      // Dynamically scale PX so wide/heavy fonts (Bungee, Titan One, Fredoka, Nunito, etc.) NEVER clip at the canvas edge!
+      const MAX_W = 1600, MAX_H = 900;
+      const fitScale = Math.min(1, MAX_W / (canvasWmm * 10), MAX_H / (canvasHmm * 10));
+      const PX = Math.max(3.5, Math.min(10, 10 * fitScale));
+      const W = Math.ceil(canvasWmm * PX) + 6;
+      const H = Math.ceil(canvasHmm * PX) + 6;
+      const originXmm = fgCX - (W / (2 * PX)), originYmm = fgCY + (H / (2 * PX));
       const mapX = (x) => (x - originXmm) * PX, mapY = (y) => (originYmm - y) * PX;
 
       const fgCanvas = document.createElement('canvas'); fgCanvas.width = W; fgCanvas.height = H;
@@ -2818,17 +3033,25 @@ Noah</textarea>
         for (let i = 0; i < W * H; i++) dilMask[i] = distOut[i] <= dilateR ? 1 : 0;
         const distIn = computeEDT(dilMask, W, H, 0);
         const erodeR = closePad * PX;
-        const midYpx = Math.round(mapY(fgCY)), midXpx = Math.round(mapX(fgCX));
+        const midYpx = Math.max(3, Math.min(H - 4, Math.round(mapY(fgCY))));
+        const midXpx = Math.max(3, Math.min(W - 4, Math.round(mapX(fgCX))));
+        const earSafePad = Math.ceil(earOutR * PX) + 3;
         let earXpx = midXpx, earYpx = midYpx;
         if (p.loopPos === 'right') {
-          let rx = midXpx; for (let x = W - 1; x >= 0; x--) { if (distIn[midYpx * W + x] >= erodeR) { rx = x; break; } }
-          earXpx = rx + holeR * 0.62 * PX;
+          let rx = -1;
+          for (let x = W - 3; x >= 2; x--) { if (distIn[midYpx * W + x] >= erodeR) { rx = x; break; } }
+          if (rx === -1) rx = Math.round(mapX(fgMaxX) + p.outlineWidth * PX);
+          earXpx = Math.min(W - 1 - earSafePad, rx + holeR * 0.62 * PX);
         } else if (p.loopPos === 'top') {
-          let ty = midYpx; for (let y = 0; y < H; y++) { if (distIn[y * W + midXpx] >= erodeR) { ty = y; break; } }
-          earYpx = ty - holeR * 0.62 * PX;
+          let ty = -1;
+          for (let y = 2; y < H - 3; y++) { if (distIn[y * W + midXpx] >= erodeR) { ty = y; break; } }
+          if (ty === -1) ty = Math.round(mapY(fgMaxY) - p.outlineWidth * PX);
+          earYpx = Math.max(earSafePad, ty - holeR * 0.62 * PX);
         } else {
-          let lx = midXpx; for (let x = 0; x < W; x++) { if (distIn[midYpx * W + x] >= erodeR) { lx = x; break; } }
-          earXpx = lx - holeR * 0.62 * PX;
+          let lx = -1;
+          for (let x = 2; x < W - 3; x++) { if (distIn[midYpx * W + x] >= erodeR) { lx = x; break; } }
+          if (lx === -1) lx = Math.round(mapX(fgMinX) - p.outlineWidth * PX);
+          earXpx = Math.max(earSafePad, lx - holeR * 0.62 * PX);
         }
         holeXmm = originXmm + earXpx / PX; holeYmm = originYmm - earYpx / PX;
         const earOutRpx = earOutR * PX;
@@ -2877,6 +3100,7 @@ Noah</textarea>
           baseWithHoleSDF[row + x] = p.ringEnabled ? Math.min(baseSDF[row + x], Math.hypot(dx, dy) - holeRpx) : baseSDF[row + x];
         }
       }
+      clampFieldBorder(baseWithHoleSDF, W, H, -10, 2);
       const fullBaseShapes = traceScalarFieldToShapes(baseWithHoleSDF, W, H, originXmm, originYmm, PX, 4.0, 1);
       const carveDepth = Math.min(p.textHeight, Math.max(0.4, effBaseThick - 1.2));
 
@@ -2890,6 +3114,7 @@ Noah</textarea>
         extrudeShapesList(baseParts, addMagnetCutoutToShapes(fullBaseShapes, magHoleR, fgCX, fgCY), 0, 0, 0, floorH + 0.05, mats.base, 24);
         const carvedField = new Float32Array(W * H);
         for (let i = 0; i < W * H; i++) carvedField[i] = (baseWithHoleSDF[i] >= 0 && fgMask[i] === 0) ? 0.5 : -0.5;
+        clampFieldBorder(carvedField, W, H, -0.5, 2);
         extrudeShapesList(baseParts, traceScalarFieldToShapes(carvedField, W, H, originXmm, originYmm, PX, 0.15, 0), 0, 0, floorH, carveDepth, mats.base, 12);
         if (p.textStyle === 'inlay') {
           extrudeShapesList(textParts, textShapesAll, 0, 0, floorH, carveDepth, mats.text, 22);
@@ -3090,17 +3315,166 @@ Noah</textarea>
         + (colorGroups.trim.children.length > 0 ? 1 : 0);
 
       const maxZ = Math.max(...builtItems.map((b) => b.z), p.baseThick);
-      lastStats = { count: n, w: Math.round(fullSz.x), h: Math.round(fullSz.z), z: Number(maxZ.toFixed(1)), colors: usedColors };
+      const maxSingleW = Math.max(...builtItems.map((b) => b.w), 0);
+      const maxSingleH = Math.max(...builtItems.map((b) => b.h), 0);
+      lastStats = {
+        count: n,
+        w: Number(fullSz.x.toFixed(1)),
+        h: Number(fullSz.z.toFixed(1)),
+        z: Number(maxZ.toFixed(1)),
+        colors: usedColors,
+        singleW: Number(maxSingleW.toFixed(1)),
+        singleH: Number(maxSingleH.toFixed(1)),
+        baseZ: Number(p.baseThick.toFixed(1)),
+        topZ: Number((p.textStyle === 'raised' ? Math.max(0, maxZ - p.baseThick) : 0).toFixed(1)),
+        plateSize: p.plateSize,
+        boxMin: fullBox.min.clone(),
+        boxMax: fullBox.max.clone()
+      };
+
+      updateDimensionOverlay();
 
       const elapsed = Math.max(0.1, (performance.now() - t0) / 1000).toFixed(1);
       document.getElementById('renderTimeBadge').textContent = `Rendered in ${elapsed} s`;
       document.getElementById('statsBadge').textContent =
-        `${n} keychain${n === 1 ? '' : 's'} · ${lastStats.w} × ${lastStats.h} × ${lastStats.z} mm · ${usedColors} color${usedColors === 1 ? '' : 's'} · 1 plate`;
+        `${n} keychain${n === 1 ? '' : 's'} · ${Math.round(lastStats.w)} × ${Math.round(lastStats.h)} × ${lastStats.z} mm · ${usedColors} color${usedColors === 1 ? '' : 's'} · 1 plate`;
 
       const fitsPlate = lastStats.w <= p.plateSize && lastStats.h <= p.plateSize;
       document.getElementById('amsStatusText').textContent = fitsPlate
         ? `All keychains on one ${p.plateSize}×${p.plateSize} mm plate · one color per object (AMS ready)`
-        : `⚠ Batch (${lastStats.w}×${lastStats.h} mm) exceeds ${p.plateSize} mm plate — reduce columns or size`;
+        : `⚠ Batch (${Math.round(lastStats.w)}×${Math.round(lastStats.h)} mm) exceeds ${p.plateSize} mm plate — reduce columns or size`;
+    }
+
+    function fmtDim(mm, includeUnit = true) {
+      if (sizeUnit === 'cm') return `${(mm / 10).toFixed(2)}${includeUnit ? ' cm' : ''}`;
+      if (sizeUnit === 'in') return `${(mm / 25.4).toFixed(2)}${includeUnit ? ' in' : ''}`;
+      return `${mm.toFixed(1)}${includeUnit ? ' mm' : ''}`;
+    }
+
+    function makeDimSprite(text, bgColor = '#2f3a29', fgColor = '#faf6ee') {
+      const can = document.createElement('canvas');
+      const ctx = can.getContext('2d');
+      const font = '700 42px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font;
+      const metrics = ctx.measureText(text);
+      const padX = 28, padY = 16;
+      const w = Math.ceil(metrics.width + padX * 2);
+      const h = 42 + padY * 2;
+      can.width = w; can.height = h;
+      ctx.font = font;
+      ctx.fillStyle = bgColor;
+      const r = h / 2;
+      ctx.beginPath();
+      ctx.moveTo(r, 0); ctx.lineTo(w - r, 0); ctx.quadraticCurveTo(w, 0, w, r);
+      ctx.lineTo(w, h - r); ctx.quadraticCurveTo(w, h, w - r, h);
+      ctx.lineTo(r, h); ctx.quadraticCurveTo(0, h, 0, h - r);
+      ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = fgColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, w / 2, h / 2 + 2);
+      const tex = new THREE.CanvasTexture(can);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+      const sp = new THREE.Sprite(mat);
+      const worldH = Math.max(5.5, Math.min(11, Math.max(lastStats.w, lastStats.h) * 0.085));
+      sp.scale.set(worldH * (w / h), worldH, 1);
+      sp.renderOrder = 999;
+      return sp;
+    }
+
+    function updateDimensionOverlay() {
+      if (dimOverlayGroup) {
+        scene.remove(dimOverlayGroup);
+        dimOverlayGroup.traverse((c) => {
+          if (c.geometry) c.geometry.dispose();
+          if (c.material) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); }
+        });
+        dimOverlayGroup = null;
+      }
+
+      const showOn = (viewMode === 'size') || document.getElementById('showSizes').checked;
+      const card = document.getElementById('overallSizeCard');
+      card.classList.toggle('hidden', !showOn);
+
+      if (!showOn || !lastStats.boxMin) return;
+
+      document.getElementById('oscW').textContent = fmtDim(lastStats.w);
+      document.getElementById('oscH').textContent = fmtDim(lastStats.h);
+      document.getElementById('oscT').textContent = fmtDim(lastStats.z);
+      document.getElementById('oscSingleRow').classList.toggle('hidden', lastStats.count <= 1);
+      document.getElementById('oscSingle').textContent = `${fmtDim(lastStats.singleW, false)} × ${fmtDim(lastStats.singleH)}`;
+      document.getElementById('oscLayers').textContent = lastStats.topZ > 0
+        ? `${fmtDim(lastStats.baseZ, false)} + ${fmtDim(lastStats.topZ)}`
+        : `${fmtDim(lastStats.z)} solid`;
+      const fits = lastStats.w <= lastStats.plateSize && lastStats.h <= lastStats.plateSize;
+      const fitEl = document.getElementById('oscFitBadge');
+      fitEl.className = 'osc-fit ' + (fits ? 'ok' : 'warn');
+      fitEl.textContent = fits
+        ? `✓ Fits ${lastStats.plateSize} × ${lastStats.plateSize} mm plate`
+        : `⚠ Exceeds ${lastStats.plateSize} mm plate`;
+
+      // Separate scene sibling (NEVER added to plateRootGroup so 3MF/STL exports stay clean!)
+      dimOverlayGroup = new THREE.Group();
+      const mn = lastStats.boxMin, mx = lastStats.boxMax;
+      const yLine = 0.25;
+      const gap = Math.max(5.5, Math.min(12, Math.max(lastStats.w, lastStats.h) * 0.08));
+      const tick = Math.max(2.4, gap * 0.38);
+
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x3f4d37, depthTest: false });
+      const dashMat = new THREE.LineDashedMaterial({ color: 0x9a4e28, dashSize: 3, gapSize: 2, depthTest: false });
+      const zMat = new THREE.LineBasicMaterial({ color: 0x9a4e28, depthTest: false });
+
+      const addSeg = (p1, p2, mat = lineMat) => {
+        const g = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+        const l = new THREE.Line(g, mat);
+        l.renderOrder = 990;
+        dimOverlayGroup.add(l);
+      };
+
+      // Dashed footprint box around full model/batch
+      const bbPts = [
+        new THREE.Vector3(mn.x, yLine, mn.z),
+        new THREE.Vector3(mx.x, yLine, mn.z),
+        new THREE.Vector3(mx.x, yLine, mx.z),
+        new THREE.Vector3(mn.x, yLine, mx.z),
+        new THREE.Vector3(mn.x, yLine, mn.z)
+      ];
+      const bbLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(bbPts), dashMat);
+      bbLine.computeLineDistances();
+      bbLine.renderOrder = 985;
+      dimOverlayGroup.add(bbLine);
+
+      // Overall Width (X) line along front (+Z)
+      const zFront = mx.z + gap;
+      addSeg(new THREE.Vector3(mn.x, yLine, mx.z + 1.2), new THREE.Vector3(mn.x, yLine, zFront + tick));
+      addSeg(new THREE.Vector3(mx.x, yLine, mx.z + 1.2), new THREE.Vector3(mx.x, yLine, zFront + tick));
+      addSeg(new THREE.Vector3(mn.x, yLine, zFront), new THREE.Vector3(mx.x, yLine, zFront));
+      const spW = makeDimSprite(`W ${fmtDim(lastStats.w)}`, '#2f3a29', '#faf6ee');
+      spW.position.set((mn.x + mx.x) / 2, yLine + 2.5, zFront + gap * 0.45);
+      dimOverlayGroup.add(spW);
+
+      // Overall Height / Depth (Z) line along right (+X)
+      const xRight = mx.x + gap;
+      addSeg(new THREE.Vector3(mx.x + 1.2, yLine, mn.z), new THREE.Vector3(xRight + tick, yLine, mn.z));
+      addSeg(new THREE.Vector3(mx.x + 1.2, yLine, mx.z), new THREE.Vector3(xRight + tick, yLine, mx.z));
+      addSeg(new THREE.Vector3(xRight, yLine, mn.z), new THREE.Vector3(xRight, yLine, mx.z));
+      const spH = makeDimSprite(`H ${fmtDim(lastStats.h)}`, '#2f3a29', '#faf6ee');
+      spH.position.set(xRight + gap * 0.72, yLine + 2.5, (mn.z + mx.z) / 2);
+      dimOverlayGroup.add(spH);
+
+      // Total Thickness (Y world / Z slicer) vertical indicator at front-left corner
+      const xThick = mn.x - gap * 0.55;
+      const zThick = mx.z;
+      addSeg(new THREE.Vector3(mn.x - 1.0, 0, zThick), new THREE.Vector3(xThick - tick * 0.8, 0, zThick), zMat);
+      addSeg(new THREE.Vector3(mn.x - 1.0, lastStats.z, zThick), new THREE.Vector3(xThick - tick * 0.8, lastStats.z, zThick), zMat);
+      addSeg(new THREE.Vector3(xThick, 0, zThick), new THREE.Vector3(xThick, lastStats.z, zThick), zMat);
+      const spT = makeDimSprite(`T ${fmtDim(lastStats.z)}`, '#9a4e28', '#ffffff');
+      spT.position.set(xThick - gap * 0.8, Math.max(4.5, lastStats.z + 3.2), zThick);
+      dimOverlayGroup.add(spT);
+
+      scene.add(dimOverlayGroup);
     }
 
     function scheduleRegenerate() {
@@ -3488,7 +3862,22 @@ Noah</textarea>
       });
     });
 
-    // 3D Preview vs Print Plate Camera Modes
+    function fitCameraToCurrent(isSizeAngle = false) {
+      if (!plateRootGroup) return;
+      const box = new THREE.Box3().setFromObject(plateRootGroup);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const maxSpan = Math.max(sz.x, sz.z, 40);
+      const dist = Math.max(96, maxSpan * (isSizeAngle ? 1.52 : 1.28));
+      if (isSizeAngle) {
+        camera.position.set(-dist * 0.18, dist * 0.96, dist * 0.72);
+      } else {
+        camera.position.set(0, dist * 0.85, dist * 0.78);
+      }
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    // 3D Preview | Print Plate | Size View Camera Modes
     document.querySelectorAll('.vp-mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         viewMode = btn.dataset.vmode;
@@ -3498,11 +3887,33 @@ Noah</textarea>
           const ps = parseInt(document.getElementById('plateSize').value, 10) || 256;
           camera.position.set(0, ps * 1.45, 0.1);
           controls.target.set(0, 0, 0);
+          controls.update();
+        } else if (viewMode === 'size') {
+          document.getElementById('showSizes').checked = true;
+          fitCameraToCurrent(true);
         } else {
           camera.position.set(16, 138, 128);
           controls.target.set(0, 2, 0);
+          controls.update();
         }
-        controls.update();
+        updateDimensionOverlay();
+      });
+    });
+
+    // Show Size toggle & Unit Switcher (mm / cm / in)
+    document.getElementById('showSizes').addEventListener('change', () => {
+      if (!document.getElementById('showSizes').checked && viewMode === 'size') {
+        viewMode = '3d';
+        document.querySelectorAll('.vp-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.vmode === '3d'));
+      }
+      updateDimensionOverlay();
+    });
+
+    document.querySelectorAll('#sizeUnitPills .unit-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sizeUnit = btn.dataset.unit;
+        document.querySelectorAll('#sizeUnitPills .unit-pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.unit === sizeUnit));
+        updateDimensionOverlay();
       });
     });
 
@@ -3510,15 +3921,7 @@ Noah</textarea>
     document.getElementById('zoomInBtn').addEventListener('click', () => { camera.position.multiplyScalar(0.84); controls.update(); });
     document.getElementById('zoomOutBtn').addEventListener('click', () => { camera.position.multiplyScalar(1.18); controls.update(); });
     document.getElementById('zoomResetBtn').addEventListener('click', () => { camera.position.set(16, 138, 128); controls.target.set(0, 2, 0); controls.update(); });
-    document.getElementById('fitCamBtn').addEventListener('click', () => {
-      if (!plateRootGroup) return;
-      const box = new THREE.Box3().setFromObject(plateRootGroup);
-      const sz = new THREE.Vector3(); box.getSize(sz);
-      const dist = Math.max(90, Math.max(sz.x, sz.z) * 1.28);
-      camera.position.set(0, dist * 0.85, dist * 0.78);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    });
+    document.getElementById('fitCamBtn').addEventListener('click', () => fitCameraToCurrent(viewMode === 'size' || document.getElementById('showSizes').checked));
 
     // Explode Colors Switch (instant without full mesh rebuild!)
     document.getElementById('explodeColors').addEventListener('change', applyExplodeVisual);
@@ -3548,6 +3951,9 @@ Noah</textarea>
       document.getElementById('holeWall').value = 3.0;
       document.getElementById('backStyle').value = 'flat';
       document.getElementById('explodeColors').checked = false;
+      document.getElementById('showSizes').checked = false;
+      viewMode = '3d';
+      document.querySelectorAll('.vp-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.vmode === '3d'));
       regenerate();
     });
 
