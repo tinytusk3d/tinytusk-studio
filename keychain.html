@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1104,19 +1105,63 @@ Noah</textarea>
               </label>
             </div>
 
-            <!-- Football Jersey Controls -->
+            <!-- Football Jersey Controls (Matched to Tiny Tusk Red/Blue/Green Kit Photo) -->
             <div id="tplOptsJersey" class="sub-group hidden">
-              <div class="sub-group-title">Player &amp; Stripes</div>
-              <div class="mini-grid-2">
-                <label class="field">
-                  <span>Player Name</span>
-                  <input type="text" id="jerseyName" class="compact-input" maxlength="14" value="YOUR NAME" placeholder="YOUR NAME" />
-                </label>
-                <label class="field">
-                  <span>Number</span>
-                  <input type="text" id="jerseyNum" class="compact-input" maxlength="3" value="11" placeholder="11" />
-                </label>
+              <div class="sub-group-title">Football Jersey Kit</div>
+
+              <div class="mini-grid-2" id="jerseyModeBtns">
+                <button type="button" class="color-slot-btn active" data-jmode="trio" id="jModeTrioBtn">Team Trio (3)</button>
+                <button type="button" class="color-slot-btn" data-jmode="single" id="jModeSingleBtn">Single Jersey</button>
               </div>
+
+              <!-- Team Trio Rows (Default: AARAV 10 Red, KABIR 7 Blue, ROHAN 18 Green) -->
+              <div id="jerseyTrioWrap" style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:grid;grid-template-columns:1.5fr 0.65fr 28px 28px;gap:5px;align-items:center;">
+                  <input type="text" id="jtName1" class="compact-input" maxlength="12" value="AARAV" placeholder="Name 1" />
+                  <input type="text" id="jtNum1" class="compact-input" maxlength="3" value="10" placeholder="#" />
+                  <input type="color" id="jtBase1" value="#d32f2f" title="Jersey 1 Color" style="height:30px;padding:1px;" />
+                  <input type="color" id="jtText1" value="#f8fafc" title="Trim/Text 1 Color" style="height:30px;padding:1px;" />
+                </div>
+                <div style="display:grid;grid-template-columns:1.5fr 0.65fr 28px 28px;gap:5px;align-items:center;">
+                  <input type="text" id="jtName2" class="compact-input" maxlength="12" value="KABIR" placeholder="Name 2" />
+                  <input type="text" id="jtNum2" class="compact-input" maxlength="3" value="7" placeholder="#" />
+                  <input type="color" id="jtBase2" value="#1e5cb3" title="Jersey 2 Color" style="height:30px;padding:1px;" />
+                  <input type="color" id="jtText2" value="#facc15" title="Trim/Text 2 Color" style="height:30px;padding:1px;" />
+                </div>
+                <div style="display:grid;grid-template-columns:1.5fr 0.65fr 28px 28px;gap:5px;align-items:center;">
+                  <input type="text" id="jtName3" class="compact-input" maxlength="12" value="ROHAN" placeholder="Name 3" />
+                  <input type="text" id="jtNum3" class="compact-input" maxlength="3" value="18" placeholder="#" />
+                  <input type="color" id="jtBase3" value="#279b4d" title="Jersey 3 Color" style="height:30px;padding:1px;" />
+                  <input type="color" id="jtText3" value="#f8fafc" title="Trim/Text 3 Color" style="height:30px;padding:1px;" />
+                </div>
+                <span class="field-note">Edit any player name, number, kit color, or trim/text color. All 3 export together with per-color objects.</span>
+              </div>
+
+              <!-- Single Jersey Controls -->
+              <div id="jerseySingleWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+                <div class="mini-grid-2">
+                  <label class="field">
+                    <span>Player Name</span>
+                    <input type="text" id="jerseyName" class="compact-input" maxlength="14" value="AARAV" placeholder="AARAV" />
+                  </label>
+                  <label class="field">
+                    <span>Number</span>
+                    <input type="text" id="jerseyNum" class="compact-input" maxlength="3" value="10" placeholder="10" />
+                  </label>
+                </div>
+                <div class="combo-chips" id="jerseyKitPresets">
+                  <button type="button" class="combo-chip" data-jb="#d32f2f" data-jt="#f8fafc" data-jn="AARAV" data-ju="10">
+                    <span class="slot-chip" style="background:#d32f2f"></span>Red / White
+                  </button>
+                  <button type="button" class="combo-chip" data-jb="#1e5cb3" data-jt="#facc15" data-jn="KABIR" data-ju="7">
+                    <span class="slot-chip" style="background:#1e5cb3"></span>Blue / Yellow
+                  </button>
+                  <button type="button" class="combo-chip" data-jb="#279b4d" data-jt="#f8fafc" data-jn="ROHAN" data-ju="18">
+                    <span class="slot-chip" style="background:#279b4d"></span>Green / White
+                  </button>
+                </div>
+              </div>
+
               <label class="field">
                 <span>Stripes Pattern</span>
                 <select id="jerseyStripes" class="compact-input">
@@ -1126,13 +1171,31 @@ Noah</textarea>
                   <option value="sash">Diagonal Sash</option>
                 </select>
               </label>
+
               <label class="toggle-row">
-                <span>Outer Rim Flange Backing</span>
+                <span>Sculpted Seams &amp; Hem</span>
                 <span class="switch">
-                  <input type="checkbox" id="jerseyRim" checked />
+                  <input type="checkbox" id="jerseySeams" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
+
+              <label class="toggle-row">
+                <span>Outer Rim Flange Backing</span>
+                <span class="switch">
+                  <input type="checkbox" id="jerseyRim" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <span>Keyring &amp; Chain Preview</span>
+                <span class="switch">
+                  <input type="checkbox" id="jerseyChainPreview" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+              <span class="field-note">Chain preview is visual only and excluded from .3MF / .STL exports.</span>
             </div>
 
             <!-- Pet Tag Controls -->
@@ -1688,6 +1751,9 @@ Noah</textarea>
     let colorGroups = { base: null, text: null, icon: null, trim: null };
     let buildPlateHelper = null;
     let dimOverlayGroup = null;
+    let previewHardwareGroup = null;
+    let dynamicExportGroups = [];
+    let jerseyMode = 'trio';
     let sizeUnit = 'mm';
     let lastStats = { count: 4, w: 150, h: 53, z: 4.0, colors: 3, singleW: 60, singleH: 20, baseZ: 2.8, topZ: 1.2, plateSize: 256 };
 
@@ -1753,6 +1819,18 @@ Noah</textarea>
       if (urlParams.has('jn')) document.getElementById('jerseyName').value = urlParams.get('jn');
       if (urlParams.has('ju')) document.getElementById('jerseyNum').value = urlParams.get('ju');
       if (urlParams.has('js')) document.getElementById('jerseyStripes').value = urlParams.get('js');
+      if (urlParams.has('jm')) jerseyMode = urlParams.get('jm') === 'single' ? 'single' : 'trio';
+      if (urlParams.has('jt')) {
+        const rows = urlParams.get('jt').split('|');
+        for (let r = 0; r < 3; r++) {
+          if (!rows[r]) continue;
+          const [nm, nu, bc, tc] = rows[r].split(',');
+          if (nm) document.getElementById('jtName' + (r + 1)).value = nm;
+          if (nu) document.getElementById('jtNum' + (r + 1)).value = nu;
+          if (bc) document.getElementById('jtBase' + (r + 1)).value = '#' + bc.replace('#', '');
+          if (tc) document.getElementById('jtText' + (r + 1)).value = '#' + tc.replace('#', '');
+        }
+      }
       if (urlParams.has('ps')) document.getElementById('petShape').value = urlParams.get('ps');
       if (urlParams.has('pn')) document.getElementById('petName').value = urlParams.get('pn');
       if (urlParams.has('dl')) {
@@ -1788,7 +1866,13 @@ Noah</textarea>
       q.set('re', p.ringEnabled ? '1' : '0');
       q.set('lp', p.loopPos);
       if (p.tpl === 'initial' || p.tpl === 'initialv2') q.set('il', p.initLetter);
-      if (p.tpl === 'jersey') { q.set('jn', p.jerseyName); q.set('ju', p.jerseyNum); q.set('js', p.jerseyStripes); }
+      if (p.tpl === 'jersey') {
+        q.set('jm', p.jerseyMode);
+        q.set('jn', p.jerseyName); q.set('ju', p.jerseyNum); q.set('js', p.jerseyStripes);
+        if (p.jerseyMode === 'trio') {
+          q.set('jt', p.jerseyTrio.map((t) => `${t.name},${t.num},${t.baseColor.replace('#','')},${t.textColor.replace('#','')}`).join('|'));
+        }
+      }
       if (p.tpl === 'pet') { q.set('ps', p.petShape); q.set('pn', p.petName); }
       if (p.tpl === 'dogtag') q.set('dl', p.dtLines.join('|'));
       if (p.tpl === 'bauble') q.set('bn', p.baubleName);
@@ -2506,120 +2590,275 @@ Noah</textarea>
         return centerAndReturn(all, badgeR * 2, badgeR * 2 + earOutR, baseZ + p.textHeight * 1.35);
       }
 
-      // 3. FOOTBALL JERSEY (White Outer Rim Flange + Blue Shirt + Stripes + Flush Collar/Cuffs + Name & Number!)
+      // 3. FOOTBALL JERSEY (Photo-Matched Tiny Tusk Kit: Soft Bevel + Curved Hem + Recessed Seams + Flush Collar/Cuffs + Rounded Bold Font!)
       if (p.tpl === 'jersey') {
-        const jName = (p.jerseyName || nameStr || 'YOUR NAME').toUpperCase();
-        const jNum = (p.jerseyNum || '11').slice(0, 3);
-        const PX = 10, CW = 1080, CH = 1080;
-        const jW = 46, jH = 58, sleeveOut = 19;
+        const jName = (p.jerseyName || nameStr || 'AARAV').toUpperCase();
+        const jNum = (p.jerseyNum || '10').slice(0, 3);
+        const jMatBase = mats.base;
+        const jMatText = mats.text;
+        const jMatTrim = mats.trim;
+        const jMatIcon = mats.icon;
 
-        function buildJerseyShape(inflate) {
+        // Exact photo-matched athletic jersey dimensions (~54.8 mm sleeve-to-sleeve, ~49 mm tall with loop)
+        const hemHW = 16.5;
+        const waistHW = 15.6;
+        const chestHW = 16.6;
+        const botY = -20.0;
+        const botCtrlY = -22.2;
+        const armpitY = 6.8;
+        const slBotX = 22.4, slBotY = 3.0;
+        const slTopX = 27.4, slTopY = 12.6;
+        const shCtrlX = 18.2, shCtrlY = 18.8;
+        const neckHW = 9.4, neckTopY = 21.8, neckDipCtrlY = 14.8;
+
+        function createCleanJerseyShape() {
           const s = new THREE.Shape();
-          const hw = jW / 2 + inflate, topY = jH / 2 + inflate, botY = -jH / 2 - inflate;
-          const armpitY = jH * 0.14 - inflate * 0.25, shoulderY = jH * 0.36 + inflate * 0.5;
-          const slX = hw + sleeveOut * 0.72 + inflate * 0.65;
-          const slBotY = jH * 0.04 - inflate * 0.45, slTopY = jH * 0.26 + inflate * 0.65;
-          const neckHW = 10.5 - inflate * 0.15;
-
-          s.moveTo(-hw, botY); s.lineTo(hw, botY); s.lineTo(hw, armpitY);
-          s.lineTo(slX, slBotY); s.lineTo(slX + 3.2, slTopY);
-          s.lineTo(hw * 0.78, shoulderY + 4.8); s.lineTo(neckHW, topY);
-          s.quadraticCurveTo(0, topY - 6.8, -neckHW, topY);
-          s.lineTo(-hw * 0.78, shoulderY + 4.8); s.lineTo(-slX - 3.2, slTopY);
-          s.lineTo(-slX, slBotY); s.lineTo(-hw, armpitY); s.closePath();
+          s.moveTo(0, (botY + botCtrlY) / 2);
+          s.quadraticCurveTo(hemHW * 0.55, botCtrlY + 0.55, hemHW, botY);
+          s.quadraticCurveTo(waistHW, -6.5, chestHW, armpitY);
+          s.lineTo(slBotX, slBotY);
+          s.lineTo(slTopX, slTopY);
+          s.quadraticCurveTo(shCtrlX, shCtrlY, neckHW, neckTopY);
+          s.quadraticCurveTo(0, neckDipCtrlY, -neckHW, neckTopY);
+          s.quadraticCurveTo(-shCtrlX, shCtrlY, -slTopX, slTopY);
+          s.lineTo(-slBotX, slBotY);
+          s.lineTo(-chestHW, armpitY);
+          s.quadraticCurveTo(-waistHW, -6.5, -hemHW, botY);
+          s.quadraticCurveTo(-hemHW * 0.55, botCtrlY + 0.55, 0, (botY + botCtrlY) / 2);
+          s.closePath();
           return s;
         }
 
-        const ox = -54, oy = 54;
-        const jCan = document.createElement('canvas'); jCan.width = CW; jCan.height = CH;
-        const jCtx = jCan.getContext('2d'); jCtx.fillStyle = '#fff';
-        drawShapesOnCanvas(jCtx, [buildJerseyShape(0)], ox, oy, PX, 0, 0);
-        const jData = jCtx.getImageData(0, 0, CW, CH).data;
-        const jMask = new Uint8Array(CW * CH);
-        for (let i = 0; i < CW * CH; i++) jMask[i] = jData[i * 4 + 3] >= 128 ? 1 : 0;
+        const bodyThick = Math.max(2.4, effBaseThick);
+        const sculptExtra = p.jerseySeams ? 0.45 : 0;
+        const bodyBevel = p.jerseyRim ? 0.15 : 0.42;
+        const mainJerseyShape = createCleanJerseyShape();
 
-        const distOut = computeEDT(jMask, CW, CH, 1), distIn = computeEDT(jMask, CW, CH, 0);
-        const shirtSDF = new Float32Array(CW * CH);
-        for (let i = 0; i < CW * CH; i++) shirtSDF[i] = jMask[i] ? distIn[i] : -distOut[i];
-        clampFieldBorder(shirtSDF, CW, CH, -10, 2);
-        const shirtShapes = traceScalarFieldToShapes(shirtSDF, CW, CH, ox, oy, PX, 2.0, 1);
-
-        const rimPad = p.jerseyRim ? 3.4 : 0;
-        const rimSDF = new Float32Array(CW * CH);
-        const loopCXpx = (0 - ox) * PX, loopCYpx = (oy - (jH / 2 + 1.8)) * PX;
-        const loopOutPx = (holeR + 3.2) * PX, holeRpx = holeR * PX;
-        for (let y = 0; y < CH; y++) {
-          const dy = y - loopCYpx, row = y * CW;
-          for (let x = 0; x < CW; x++) {
-            const dx = x - loopCXpx;
-            let v = shirtSDF[row + x] + rimPad * PX;
-            if (p.ringEnabled) v = Math.min(Math.max(v, loopOutPx - Math.hypot(dx, dy)), Math.hypot(dx, dy) - holeRpx);
-            rimSDF[row + x] = v;
-          }
-        }
-        clampFieldBorder(rimSDF, CW, CH, -10, 2);
-        const rimShapes = traceScalarFieldToShapes(rimSDF, CW, CH, ox, oy, PX, 2.0, 1);
-
-        const whiteZ = p.jerseyRim ? 2.0 : 0;
-        const blueZ = effBaseThick;
+        // Optional White Outer Rim Flange (OFF by default to match photo!)
+        let baseStartZ = 0;
         if (p.jerseyRim) {
-          extrudeShapesList(trimParts, addMagnetCutoutToShapes(rimShapes, magHoleR, 0, -2), 0, 0, 0, whiteZ + 0.05, mats.trim, 20);
+          const PX = 10, CW = 820, CH = 820, ox = -41, oy = 41;
+          const jCan = document.createElement('canvas'); jCan.width = CW; jCan.height = CH;
+          const jCtx = jCan.getContext('2d'); jCtx.fillStyle = '#fff';
+          drawShapesOnCanvas(jCtx, [mainJerseyShape], ox, oy, PX, 0, 0);
+          const jData = jCtx.getImageData(0, 0, CW, CH).data;
+          const jMask = new Uint8Array(CW * CH);
+          for (let i = 0; i < CW * CH; i++) jMask[i] = jData[i * 4 + 3] >= 128 ? 1 : 0;
+          const dOut = computeEDT(jMask, CW, CH, 1), dIn = computeEDT(jMask, CW, CH, 0);
+          const rimSDF = new Float32Array(CW * CH);
+          const rPad = 2.8 * PX;
+          for (let i = 0; i < CW * CH; i++) rimSDF[i] = (jMask[i] ? dIn[i] : -dOut[i]) + rPad;
+          clampFieldBorder(rimSDF, CW, CH, -10, 2);
+          const rimShapes = traceScalarFieldToShapes(rimSDF, CW, CH, ox, oy, PX, 2.0, 1);
+          const flangeZ = 1.6;
+          extrudeShapesList(trimParts, addMagnetCutoutToShapes(rimShapes, magHoleR, 0, -2), 0, 0, 0, flangeZ + 0.05, jMatTrim, 20);
+          baseStartZ = flangeZ;
         }
-        const blueStart = p.jerseyRim ? whiteZ : 0;
-        extrudeShapesList(baseParts, addMagnetCutoutToShapes(p.jerseyRim ? shirtShapes : rimShapes, p.jerseyRim ? 0 : magHoleR, 0, -2), 0, 0, blueStart, blueZ, mats.base, 20);
-        let topZ = blueStart + blueZ;
 
+        // Main shirt slab with softly beveled molded outer edge
+        const slabGeo = new THREE.ExtrudeGeometry(
+          p.jerseyRim ? mainJerseyShape : addMagnetCutoutToShapes([mainJerseyShape], magHoleR, 0, -2)[0],
+          { depth: bodyThick - (bodyBevel > 0.2 ? 0.35 : 0), bevelEnabled: true, bevelThickness: bodyBevel, bevelSize: bodyBevel * 0.85, bevelSegments: 3, curveSegments: 28 }
+        );
+        const slabMesh = new THREE.Mesh(slabGeo, jMatBase);
+        slabMesh.position.z = baseStartZ;
+        baseParts.add(slabMesh);
+
+        const slabTopZ = baseStartZ + bodyThick - (bodyBevel > 0.2 ? 0.35 : 0) + bodyBevel;
+
+        // Matching-color integrated top-center keyring loop ear fused cleanly into back neckline
+        const jHoleR = Math.min(2.35, Math.max(1.85, holeR * 0.92));
+        const jEarR = jHoleR + 2.45;
+        const jLoopCY = 23.0;
+        if (p.ringEnabled) {
+          const earShape = new THREE.Shape();
+          earShape.absarc(0, jLoopCY, jEarR, 0, Math.PI * 2, false);
+          earShape.holes.push(new THREE.Path().absarc(0, jLoopCY, jHoleR, 0, Math.PI * 2, true));
+          const earGeo = new THREE.ExtrudeGeometry(earShape, {
+            depth: Math.max(2.0, bodyThick - 0.5),
+            bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.22, bevelSegments: 2, curveSegments: 32
+          });
+          const earMesh = new THREE.Mesh(earGeo, jMatBase);
+          earMesh.position.z = baseStartZ;
+          baseParts.add(earMesh);
+        }
+
+        // Flush sleeve opening & cuff ray parameters
+        const shDX = slTopX - neckHW, shDY = slTopY - neckTopY, shLen = Math.hypot(shDX, shDY);
+        const unDX = slBotX - chestHW, unDY = slBotY - armpitY, unLen = Math.hypot(unDX, unDY);
+        const cuffW = 3.2;
+
+        // Sculpted Real 3D Garment Panels (creates physical recessed seam grooves at armholes & bottom hem!)
+        let detailTopZ = slabTopZ;
+        if (p.jerseySeams) {
+          const seamH = sculptExtra;
+          const torsoGap = 0.45;
+
+          // 1. Center chest/torso panel
+          const hemGrooveTop = botY + 3.65;
+          const hemGrooveTopMid = (botY + botCtrlY) / 2 + 3.65;
+          const chestPanel = new THREE.Shape();
+          chestPanel.moveTo(0, hemGrooveTopMid);
+          chestPanel.quadraticCurveTo(hemHW * 0.52, botCtrlY + 4.15, hemHW - 0.9, hemGrooveTop);
+          chestPanel.quadraticCurveTo(waistHW - 0.9, -6.5, chestHW - 1.15 - torsoGap, armpitY + 0.15);
+          chestPanel.quadraticCurveTo(14.5, 13.8, 12.6, 19.6);
+          chestPanel.quadraticCurveTo(neckHW - 0.4, 21.0, neckHW - 0.8, 21.0);
+          chestPanel.quadraticCurveTo(0, neckDipCtrlY - 0.5, -(neckHW - 0.8), 21.0);
+          chestPanel.quadraticCurveTo(-(neckHW - 0.4), 21.0, -12.6, 19.6);
+          chestPanel.quadraticCurveTo(-14.5, 13.8, -(chestHW - 1.15 - torsoGap), armpitY + 0.15);
+          chestPanel.quadraticCurveTo(-(waistHW - 0.9), -6.5, -(hemHW - 0.9), hemGrooveTop);
+          chestPanel.quadraticCurveTo(-hemHW * 0.52, botCtrlY + 4.15, 0, hemGrooveTopMid);
+          chestPanel.closePath();
+          const cpMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(chestPanel, { depth: seamH, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 2, curveSegments: 24 }),
+            jMatBase
+          );
+          cpMesh.position.z = slabTopZ - 0.08;
+          baseParts.add(cpMesh);
+
+          // 2. Curved raised bottom hem band
+          const hemBand = new THREE.Shape();
+          const hemTopCornerY = botY + 2.85;
+          const hemTopMidY = (botY + botCtrlY) / 2 + 2.85;
+          hemBand.moveTo(0, (botY + botCtrlY) / 2 + 0.25);
+          hemBand.quadraticCurveTo(hemHW * 0.52, botCtrlY + 0.75, hemHW - 0.65, botY + 0.25);
+          hemBand.lineTo(hemHW - 0.8, hemTopCornerY);
+          hemBand.quadraticCurveTo(hemHW * 0.52, botCtrlY + 3.35, 0, hemTopMidY);
+          hemBand.quadraticCurveTo(-hemHW * 0.52, botCtrlY + 3.35, -(hemHW - 0.8), hemTopCornerY);
+          hemBand.lineTo(-(hemHW - 0.65), botY + 0.25);
+          hemBand.quadraticCurveTo(-hemHW * 0.52, botCtrlY + 0.75, 0, (botY + botCtrlY) / 2 + 0.25);
+          hemBand.closePath();
+          const hbMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(hemBand, { depth: seamH, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 2, curveSegments: 20 }),
+            jMatBase
+          );
+          hbMesh.position.z = slabTopZ - 0.08;
+          baseParts.add(hbMesh);
+
+          // 3. Left & Right sculpted sleeve panels separated from torso by armhole seam grooves
+          [-1, 1].forEach((side) => {
+            const citX = side * (slTopX - shDX / shLen * cuffW);
+            const citY = slTopY - shDY / shLen * cuffW;
+            const cibX = side * (slBotX - unDX / unLen * cuffW);
+            const cibY = slBotY - unDY / unLen * cuffW;
+            const sp = new THREE.Shape();
+            if (side > 0) {
+              sp.moveTo(chestHW - 0.15, armpitY - 0.1);
+              sp.lineTo(cibX, cibY + 0.1);
+              sp.lineTo(citX, citY - 0.15);
+              sp.quadraticCurveTo(shCtrlX - 0.4, shCtrlY - 0.45, 13.7, 19.3);
+              sp.quadraticCurveTo(15.5, 13.5, chestHW - 0.15, armpitY - 0.1);
+            } else {
+              sp.moveTo(-(chestHW - 0.15), armpitY - 0.1);
+              sp.quadraticCurveTo(-15.5, 13.5, -13.7, 19.3);
+              sp.quadraticCurveTo(-(shCtrlX - 0.4), shCtrlY - 0.45, citX, citY - 0.15);
+              sp.lineTo(cibX, cibY + 0.1);
+              sp.lineTo(-(chestHW - 0.15), armpitY - 0.1);
+            }
+            sp.closePath();
+            const slm = new THREE.Mesh(
+              new THREE.ExtrudeGeometry(sp, { depth: seamH, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 2, curveSegments: 18 }),
+              jMatBase
+            );
+            slm.position.z = slabTopZ - 0.08;
+            baseParts.add(slm);
+          });
+
+          detailTopZ = slabTopZ + seamH + 0.02;
+        }
+
+        // Optional stripes clipped cleanly inside jersey silhouette
         if (p.jerseyStripes && p.jerseyStripes !== 'none') {
+          const PX = 10, CW = 720, CH = 640, ox = -36, oy = 32;
+          const jCan = document.createElement('canvas'); jCan.width = CW; jCan.height = CH;
+          const jCtx = jCan.getContext('2d'); jCtx.fillStyle = '#fff';
+          drawShapesOnCanvas(jCtx, [mainJerseyShape], ox, oy, PX, 0, 0);
+          const jData = jCtx.getImageData(0, 0, CW, CH).data;
           const stCan = document.createElement('canvas'); stCan.width = CW; stCan.height = CH;
           const sCtx = stCan.getContext('2d'); sCtx.fillStyle = '#fff';
           if (p.jerseyStripes === 'vertical') {
-            [-14, -4.5, 4.5, 14].forEach((sx) => sCtx.fillRect((sx - ox) * PX, 0, 4.2 * PX, CH));
+            [-11.2, -3.7, 3.7, 11.2].forEach((sx) => sCtx.fillRect((sx - ox) * PX, 0, 3.2 * PX, CH));
           } else if (p.jerseyStripes === 'hoops') {
-            [-18, -5, 8, 20].forEach((sy) => sCtx.fillRect(0, (oy - sy) * PX, CW, 4.8 * PX));
+            [-14, -4.5, 5, 14].forEach((sy) => sCtx.fillRect(0, (oy - sy) * PX, CW, 3.6 * PX));
           } else if (p.jerseyStripes === 'sash') {
             sCtx.save(); sCtx.translate((0 - ox) * PX, (oy - 0) * PX); sCtx.rotate(-0.62);
-            sCtx.fillRect(-5 * PX, -55 * PX, 10 * PX, 110 * PX); sCtx.restore();
+            sCtx.fillRect(-3.8 * PX, -42 * PX, 7.6 * PX, 84 * PX); sCtx.restore();
           }
           const stData = sCtx.getImageData(0, 0, CW, CH).data;
           const stField = new Float32Array(CW * CH);
-          for (let i = 0; i < CW * CH; i++) stField[i] = (jMask[i] && stData[i * 4 + 3] >= 128) ? 0.5 : -0.5;
-          extrudeShapesList(iconParts, traceScalarFieldToShapes(stField, CW, CH, ox, oy, PX, 0.8, 0), 0, 0, topZ - 0.05, 0.55, mats.icon, 12);
-          topZ += 0.5;
+          for (let i = 0; i < CW * CH; i++) stField[i] = (jData[i * 4 + 3] >= 128 && stData[i * 4 + 3] >= 128) ? 0.5 : -0.5;
+          clampFieldBorder(stField, CW, CH, -0.5, 2);
+          extrudeShapesList(iconParts, traceScalarFieldToShapes(stField, CW, CH, ox, oy, PX, 0.8, 0), 0, 0, detailTopZ - 0.05, 0.42, jMatIcon, 12);
+          detailTopZ += 0.38;
         }
 
-        // Raised Collar Trim + Exact Vector-Aligned Sleeve Cuff Bands (in Text/Gold color!)
+        // Raised Thick Rounded Crew-Neck Collar Band (exact flush corners at y = 21.35 along shoulder slope!)
+        const collarH = Math.min(1.1, Math.max(0.7, p.textHeight * 0.85));
         const collar = new THREE.Shape();
-        collar.moveTo(-11.4, jH / 2 - 0.1);
-        collar.quadraticCurveTo(0, jH / 2 - 9.4, 11.4, jH / 2 - 0.1);
-        collar.lineTo(9.8, jH / 2 - 0.2);
-        collar.quadraticCurveTo(0, jH / 2 - 6.6, -9.8, jH / 2 - 0.2);
+        collar.moveTo(-10.6, 21.35);
+        collar.quadraticCurveTo(0, 10.8, 10.6, 21.35);
+        collar.lineTo(9.1, neckTopY);
+        collar.quadraticCurveTo(0, neckDipCtrlY - 0.1, -9.1, neckTopY);
         collar.closePath();
-        extrudeShapesList(textParts, [collar], 0, 0, topZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 20);
+        const colMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(collar, { depth: collarH, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.16, bevelSegments: 2, curveSegments: 28 }),
+          jMatText
+        );
+        colMesh.position.z = detailTopZ - 0.08;
+        textParts.add(colMesh);
 
-        const slEdgeX = jW / 2 + sleeveOut * 0.72;
-        const slBotY_v = jH * 0.04, slTopY_v = jH * 0.26;
-        const eDX = 3.2, eDY = slTopY_v - slBotY_v, eLen = Math.hypot(eDX, eDY);
-        const nX = -eDY / eLen, nY = eDX / eLen;
-        const cuffDepth = 4.2;
+        // Exact Flush Vector-Aligned Sleeve Cuff Bands on BOTH sleeves
         [-1, 1].forEach((side) => {
-          const p0x = side * slEdgeX, p0y = slBotY_v;
-          const p1x = side * (slEdgeX + eDX), p1y = slTopY_v;
-          const p2x = side * (slEdgeX + eDX + nX * cuffDepth), p2y = slTopY_v + nY * cuffDepth;
-          const p3x = side * (slEdgeX + nX * cuffDepth), p3y = slBotY_v + nY * cuffDepth;
+          const p0x = side * slBotX, p0y = slBotY;
+          const p1x = side * slTopX, p1y = slTopY;
+          const p2x = side * (slTopX - shDX / shLen * cuffW), p2y = slTopY - shDY / shLen * cuffW;
+          const p3x = side * (slBotX - unDX / unLen * cuffW), p3y = slBotY - unDY / unLen * cuffW;
           const cuff = new THREE.Shape();
           if (side > 0) { cuff.moveTo(p0x, p0y); cuff.lineTo(p1x, p1y); cuff.lineTo(p2x, p2y); cuff.lineTo(p3x, p3y); }
           else { cuff.moveTo(p3x, p3y); cuff.lineTo(p2x, p2y); cuff.lineTo(p1x, p1y); cuff.lineTo(p0x, p0y); }
           cuff.closePath();
-          extrudeShapesList(textParts, [cuff], 0, 0, topZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 12);
+          const cm = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(cuff, { depth: collarH, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.12, bevelSegments: 2, curveSegments: 10 }),
+            jMatText
+          );
+          cm.position.z = detailTopZ - 0.08;
+          textParts.add(cm);
         });
 
-        const jFont = parsedFonts['Anton'] || parsedFonts['Lilita One'] || font;
-        const nameLay = fitTextToBox(jFont, jName, 36, 7.6, 0.4);
-        if (nameLay) extrudeShapesList(textParts, nameLay.glyphs.flatMap((g) => g.shapes), -nameLay.cx, 12.2 - nameLay.cy, topZ - 0.05, p.textHeight + 0.05, mats.text, 18);
-        const numLay = fitTextToBox(jFont, jNum, 28, 22, 0.8);
-        if (numLay) extrudeShapesList(textParts, numLay.glyphs.flatMap((g) => g.shapes), -numLay.cx, -6.8 - numLay.cy, topZ - 0.05, p.textHeight + 0.05, mats.text, 18);
+        // Bold Rounded Player Name & Big Number (Nunito/Fredoka default, crisp chamfered raised letters!)
+        const jFont = parsedFonts[p.font] || parsedFonts['Nunito'] || parsedFonts['Fredoka'] || font;
+        const txtDepth = Math.max(0.65, p.textHeight);
+        const txtBevel = p.textStyle === 'engraved' ? 0 : 0.18;
+        const txtZ = (p.textStyle === 'inlay') ? (detailTopZ - txtDepth + 0.1) : (detailTopZ - 0.08);
+        const txtMat = (p.textStyle === 'engraved') ? jMatBase : jMatText;
 
-        return centerAndReturn(all, 68, 73, topZ + p.textHeight);
+        const nameLay = fitTextToBox(jFont, jName, 24.5, 5.8, 0.32);
+        if (nameLay) {
+          nameLay.glyphs.flatMap((g) => g.shapes).forEach((sh) => {
+            const m = new THREE.Mesh(
+              new THREE.ExtrudeGeometry(sh, { depth: txtDepth, bevelEnabled: txtBevel > 0, bevelThickness: txtBevel, bevelSize: txtBevel * 0.72, bevelSegments: 2, curveSegments: 20 }),
+              txtMat
+            );
+            m.position.set(-nameLay.cx, 8.6 - nameLay.cy, txtZ);
+            textParts.add(m);
+          });
+        }
+
+        const numLay = fitTextToBox(jFont, jNum, 23.0, 15.2, 0.5);
+        if (numLay) {
+          numLay.glyphs.flatMap((g) => g.shapes).forEach((sh) => {
+            const m = new THREE.Mesh(
+              new THREE.ExtrudeGeometry(sh, { depth: txtDepth, bevelEnabled: txtBevel > 0, bevelThickness: txtBevel, bevelSize: txtBevel * 0.72, bevelSegments: 2, curveSegments: 22 }),
+              txtMat
+            );
+            m.position.set(-numLay.cx, -5.6 - numLay.cy, txtZ);
+            textParts.add(m);
+          });
+        }
+
+        const out = centerAndReturn(all, slTopX * 2, (jLoopCY + jEarR) - botCtrlY + 1, detailTopZ + txtDepth + txtBevel);
+        out.ringAnchor = { x: 0, y: jLoopCY - ((jLoopCY + jEarR) + (botY + botCtrlY) / 2) / 2, z: baseStartZ + bodyThick / 2 };
+        return out;
       }
 
       // 4. PET TAG (Bone / Round Disc / Heart / Hexagon + Top Center Hole + Bubble Name!)
@@ -3135,10 +3374,18 @@ Noah</textarea>
         extra: document.getElementById('extraInput').value.trim(),
         initLetter: document.getElementById('initLetterInput').value.trim(),
         initBadgeStyle: document.getElementById('initBadgeStyle').value,
+        jerseyMode: jerseyMode,
         jerseyName: document.getElementById('jerseyName').value.trim(),
         jerseyNum: document.getElementById('jerseyNum').value.trim(),
         jerseyStripes: document.getElementById('jerseyStripes').value,
+        jerseySeams: document.getElementById('jerseySeams').checked,
         jerseyRim: document.getElementById('jerseyRim').checked,
+        jerseyChainPreview: document.getElementById('jerseyChainPreview').checked,
+        jerseyTrio: [
+          { name: document.getElementById('jtName1').value.trim() || 'AARAV', num: document.getElementById('jtNum1').value.trim() || '10', baseColor: document.getElementById('jtBase1').value, textColor: document.getElementById('jtText1').value },
+          { name: document.getElementById('jtName2').value.trim() || 'KABIR', num: document.getElementById('jtNum2').value.trim() || '7',  baseColor: document.getElementById('jtBase2').value, textColor: document.getElementById('jtText2').value },
+          { name: document.getElementById('jtName3').value.trim() || 'ROHAN', num: document.getElementById('jtNum3').value.trim() || '18', baseColor: document.getElementById('jtBase3').value, textColor: document.getElementById('jtText3').value }
+        ],
         petShape: document.getElementById('petShape').value,
         petName: document.getElementById('petName').value.trim(),
         dtLines: [
@@ -3202,6 +3449,10 @@ Noah</textarea>
       document.getElementById('tplOptsInitial').classList.toggle('hidden', !(selectedTemplate === 'initial' || selectedTemplate === 'initialv2'));
       document.getElementById('initBadgeStyleWrap').classList.toggle('hidden', selectedTemplate !== 'initial');
       document.getElementById('tplOptsJersey').classList.toggle('hidden', selectedTemplate !== 'jersey');
+      document.getElementById('jerseyTrioWrap').classList.toggle('hidden', jerseyMode !== 'trio');
+      document.getElementById('jerseySingleWrap').classList.toggle('hidden', jerseyMode !== 'single');
+      document.getElementById('jModeTrioBtn').classList.toggle('active', jerseyMode === 'trio');
+      document.getElementById('jModeSingleBtn').classList.toggle('active', jerseyMode === 'single');
       document.getElementById('tplOptsPet').classList.toggle('hidden', selectedTemplate !== 'pet');
       document.getElementById('tplOptsDogtag').classList.toggle('hidden', selectedTemplate !== 'dogtag');
       document.getElementById('tplOptsBauble').classList.toggle('hidden', selectedTemplate !== 'bauble');
@@ -3239,7 +3490,8 @@ Noah</textarea>
 
       const fontNeeded = new Set([p.font]);
       if (p.tpl === 'initialv2' || p.tpl === 'initial') { fontNeeded.add('Bungee'); fontNeeded.add('Pacifico'); }
-      if (p.tpl === 'jersey' || p.tpl === 'plate' || p.tpl === 'dogtag') fontNeeded.add('Anton');
+      if (p.tpl === 'jersey') { fontNeeded.add('Nunito'); fontNeeded.add('Fredoka'); }
+      if (p.tpl === 'plate' || p.tpl === 'dogtag') fontNeeded.add('Anton');
       if (p.tpl === 'pet' || p.tpl === 'backpack') fontNeeded.add('Lilita One');
       if (p.tpl === 'bauble') fontNeeded.add('Pacifico');
       if (p.tpl === 'businesscard') fontNeeded.add('Nunito');
@@ -3263,10 +3515,36 @@ Noah</textarea>
         trim: new THREE.MeshStandardMaterial({ color: p.trimColor, roughness: 0.40, metalness: 0.05 })
       };
 
+      if (previewHardwareGroup) {
+        scene.remove(previewHardwareGroup);
+        previewHardwareGroup.traverse((c) => { if (c.geometry) c.geometry.dispose(); if (c.material) c.material.dispose(); });
+        previewHardwareGroup = null;
+      }
+
+      const isTrioJersey = (p.tpl === 'jersey' && p.jerseyMode === 'trio');
       const builtItems = [];
-      for (const nm of p.names) {
-        const res = buildSingleKeychain(nm, font, p, mats);
-        if (res) builtItems.push(res);
+      dynamicExportGroups = [];
+
+      if (isTrioJersey) {
+        for (const tp of p.jerseyTrio) {
+          const itemMats = {
+            base: new THREE.MeshStandardMaterial({ color: tp.baseColor, roughness: 0.42, metalness: 0.04 }),
+            text: new THREE.MeshStandardMaterial({ color: tp.textColor, roughness: 0.34, metalness: 0.04 }),
+            icon: new THREE.MeshStandardMaterial({ color: tp.textColor, roughness: 0.36, metalness: 0.04 }),
+            trim: new THREE.MeshStandardMaterial({ color: '#f8fafc',    roughness: 0.38, metalness: 0.04 })
+          };
+          const subP = { ...p, jerseyName: tp.name, jerseyNum: tp.num, baseColor: tp.baseColor, textColor: tp.textColor };
+          const res = buildSingleKeychain(tp.name, font, subP, itemMats);
+          if (res) {
+            res._colors = { base: tp.baseColor, text: tp.textColor, icon: tp.textColor, trim: '#f8fafc' };
+            builtItems.push(res);
+          }
+        }
+      } else {
+        for (const nm of p.names) {
+          const res = buildSingleKeychain(nm, font, p, mats);
+          if (res) builtItems.push(res);
+        }
       }
 
       plateRootGroup = new THREE.Group();
@@ -3277,14 +3555,22 @@ Noah</textarea>
       colorGroups.trim.name = 'Keychain_Trim';
 
       const n = builtItems.length;
-      const cols = p.layoutCols === 'auto'
-        ? (n <= 1 ? 1 : (n <= 4 ? 2 : (n <= 9 ? 3 : 4)))
-        : Math.min(n, parseInt(p.layoutCols, 10) || 2);
+      const cols = isTrioJersey
+        ? 3
+        : (p.layoutCols === 'auto'
+            ? (n <= 1 ? 1 : (n <= 4 ? 2 : (n <= 9 ? 3 : 4)))
+            : Math.min(n, parseInt(p.layoutCols, 10) || 2));
       const rows = Math.ceil(n / cols);
       const cellW = Math.max(...builtItems.map((b) => b.w), 20) + p.layoutGap;
       const cellH = Math.max(...builtItems.map((b) => b.h), 15) + p.layoutGap;
       const totalGridW = cols * cellW - p.layoutGap;
       const totalGridH = rows * cellH - p.layoutGap;
+
+      const colorBucketSet = new Set();
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.88, roughness: 0.22 });
+      if (p.tpl === 'jersey' && p.jerseyChainPreview && p.ringEnabled && viewMode !== 'plate') {
+        previewHardwareGroup = new THREE.Group();
+      }
 
       builtItems.forEach((item, idx) => {
         const r = Math.floor(idx / cols), c = idx % cols;
@@ -3298,21 +3584,62 @@ Noah</textarea>
         if (item.textParts.children.length) colorGroups.text.add(item.textParts);
         if (item.iconParts.children.length) colorGroups.icon.add(item.iconParts);
         if (item.trimParts.children.length) colorGroups.trim.add(item.trimParts);
+
+        if (isTrioJersey && item._colors) {
+          const tagGroup = (grp, hex) => {
+            if (!grp.children.length) return;
+            const up = hex.toUpperCase();
+            colorBucketSet.add(up);
+            grp.traverse((m) => { if (m.isMesh) m.userData.exportHex = up; });
+          };
+          tagGroup(item.baseParts, item._colors.base);
+          tagGroup(item.textParts, item._colors.text);
+          tagGroup(item.iconParts, item._colors.icon);
+          tagGroup(item.trimParts, item._colors.trim);
+        }
+
+        // Visual-only realistic silver split keyring + chain links (NEVER exported in .3MF/.STL!)
+        if (previewHardwareGroup && item.ringAnchor) {
+          const ax = ox + item.ringAnchor.x;
+          const ay = oy + item.ringAnchor.y;
+          const az = item.ringAnchor.z;
+          const chain = new THREE.Group();
+          const jr = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.55, 10, 24), silverMat);
+          jr.position.set(ax, ay + 2.2, az);
+          jr.rotation.y = Math.PI / 2;
+          chain.add(jr);
+          for (let li = 0; li < 3; li++) {
+            const lk = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.42, 8, 18), silverMat);
+            lk.position.set(ax + (li + 1) * 0.7, ay + 5.2 + li * 2.5, az - li * 0.25);
+            lk.rotation.set(li % 2 === 0 ? Math.PI / 2 : 0.2, 0.3, 0);
+            chain.add(lk);
+          }
+          const sr = new THREE.Mesh(new THREE.TorusGeometry(11.5, 1.05, 12, 42), silverMat);
+          sr.position.set(ax + 3.2, ay + 22.8, Math.max(1.2, az - 1.1));
+          const sr2 = sr.clone(); sr2.position.z += 0.9;
+          chain.add(sr, sr2);
+          chain.rotation.x = -Math.PI / 2;
+          previewHardwareGroup.add(chain);
+        }
       });
+
+      if (isTrioJersey) dynamicExportGroups = Array.from(colorBucketSet);
 
       plateRootGroup.add(colorGroups.base, colorGroups.trim, colorGroups.text, colorGroups.icon);
       plateRootGroup.rotation.x = -Math.PI / 2;
       scene.add(plateRootGroup);
+      if (previewHardwareGroup) scene.add(previewHardwareGroup);
       applyExplodeVisual();
 
       const fullBox = new THREE.Box3().setFromObject(plateRootGroup);
       const fullSz = new THREE.Vector3();
       fullBox.getSize(fullSz);
 
-      const usedColors = 1
-        + (colorGroups.text.children.length > 0 ? 1 : 0)
-        + (colorGroups.icon.children.length > 0 ? 1 : 0)
-        + (colorGroups.trim.children.length > 0 ? 1 : 0);
+      const usedColors = isTrioJersey
+        ? Math.max(2, dynamicExportGroups.length)
+        : (1 + (colorGroups.text.children.length > 0 ? 1 : 0)
+             + (colorGroups.icon.children.length > 0 ? 1 : 0)
+             + (colorGroups.trim.children.length > 0 ? 1 : 0));
 
       const maxZ = Math.max(...builtItems.map((b) => b.z), p.baseThick);
       const maxSingleW = Math.max(...builtItems.map((b) => b.w), 0);
@@ -3624,36 +3951,77 @@ Noah</textarea>
       const objsXML = [];
       const compRefs = [];
 
-      const baseXml = collectGroupMeshXML(colorGroups.base, 2, 'Keychain_Base', 0);
-      if (baseXml) { objsXML.push(baseXml); compRefs.push('        <component objectid="2"/>'); }
-      const textXml = collectGroupMeshXML(colorGroups.text, 3, 'Keychain_Text', 1);
-      if (textXml) { objsXML.push(textXml); compRefs.push('        <component objectid="3"/>'); }
-      const iconXml = collectGroupMeshXML(colorGroups.icon, 4, 'Keychain_Icon', 2);
-      if (iconXml) { objsXML.push(iconXml); compRefs.push('        <component objectid="4"/>'); }
-      const trimXml = collectGroupMeshXML(colorGroups.trim, 5, 'Keychain_Trim', 3);
-      if (trimXml) { objsXML.push(trimXml); compRefs.push('        <component objectid="5"/>'); }
+      let matEntriesXML = '';
+      if (p.tpl === 'jersey' && p.jerseyMode === 'trio' && dynamicExportGroups.length > 0) {
+        const hexBuckets = new Map();
+        plateRootGroup.traverse((m) => {
+          if (!m.isMesh || !m.geometry) return;
+          const hx = (m.userData.exportHex || p.baseColor).toUpperCase();
+          if (!hexBuckets.has(hx)) hexBuckets.set(hx, []);
+          hexBuckets.get(hx).push(m);
+        });
+        let objId = 2, matIdx = 0;
+        const matLines = [];
+        const vTmp = new THREE.Vector3();
+        hexBuckets.forEach((meshes, hex) => {
+          const verts = [], tris = [];
+          for (const c of meshes) {
+            const pos = c.geometry.attributes.position;
+            if (!pos) continue;
+            const baseV = verts.length;
+            const mw = c.matrixWorld;
+            for (let i = 0; i < pos.count; i++) {
+              vTmp.fromBufferAttribute(pos, i).applyMatrix4(mw);
+              verts.push(`<vertex x="${vTmp.x.toFixed(3)}" y="${vTmp.y.toFixed(3)}" z="${Math.max(0, vTmp.z).toFixed(3)}"/>`);
+            }
+            const idx = c.geometry.index;
+            if (idx) {
+              for (let i = 0; i < idx.count; i += 3) tris.push(`<triangle v1="${baseV + idx.getX(i)}" v2="${baseV + idx.getX(i + 1)}" v3="${baseV + idx.getX(i + 2)}"/>`);
+            } else {
+              for (let i = 0; i < pos.count; i += 3) tris.push(`<triangle v1="${baseV + i}" v2="${baseV + i + 1}" v3="${baseV + i + 2}"/>`);
+            }
+          }
+          if (tris.length > 0) {
+            const label = 'Jersey_' + hex.replace('#', '');
+            matLines.push(`      <base name="${label}" displaycolor="${hex}FF"/>`);
+            objsXML.push(
+              `    <object id="${objId}" name="${label}" type="model" pid="1" pindex="${matIdx}">\n` +
+              `      <mesh>\n        <vertices>\n${verts.join('\n')}\n        </vertices>\n` +
+              `        <triangles>\n${tris.join('\n')}\n        </triangles>\n      </mesh>\n    </object>`
+            );
+            compRefs.push(`        <component objectid="${objId}"/>`);
+            objId++; matIdx++;
+          }
+        });
+        matEntriesXML = matLines.join('\n');
+      } else {
+        const baseXml = collectGroupMeshXML(colorGroups.base, 2, 'Keychain_Base', 0);
+        if (baseXml) { objsXML.push(baseXml); compRefs.push('        <component objectid="2"/>'); }
+        const textXml = collectGroupMeshXML(colorGroups.text, 3, 'Keychain_Text', 1);
+        if (textXml) { objsXML.push(textXml); compRefs.push('        <component objectid="3"/>'); }
+        const iconXml = collectGroupMeshXML(colorGroups.icon, 4, 'Keychain_Icon', 2);
+        if (iconXml) { objsXML.push(iconXml); compRefs.push('        <component objectid="4"/>'); }
+        const trimXml = collectGroupMeshXML(colorGroups.trim, 5, 'Keychain_Trim', 3);
+        if (trimXml) { objsXML.push(trimXml); compRefs.push('        <component objectid="5"/>'); }
+        matEntriesXML =
+          `      <base name="Base_PLA" displaycolor="${p.baseColor.toUpperCase()}FF"/>\n` +
+          `      <base name="Text_PLA" displaycolor="${p.textColor.toUpperCase()}FF"/>\n` +
+          `      <base name="Icon_PLA" displaycolor="${p.iconColor.toUpperCase()}FF"/>\n` +
+          `      <base name="Trim_PLA" displaycolor="${p.trimColor.toUpperCase()}FF"/>`;
+      }
 
-      // Restore 3D preview orientation
       plateRootGroup.rotation.x = origRotX;
       colorGroups.text.position.z = origTZ;
       colorGroups.icon.position.z = origIZ;
       colorGroups.trim.position.z = origRZ;
       plateRootGroup.updateMatrixWorld(true);
 
-      const bHex = p.baseColor.toUpperCase() + 'FF';
-      const tHex = p.textColor.toUpperCase() + 'FF';
-      const iHex = p.iconColor.toUpperCase() + 'FF';
-      const rHex = p.trimColor.toUpperCase() + 'FF';
-
       const modelXML =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n` +
         `  <resources>\n` +
         `    <basematerials id="1">\n` +
-        `      <base name="Base_PLA" displaycolor="${bHex}"/>\n` +
-        `      <base name="Text_PLA" displaycolor="${tHex}"/>\n` +
-        `      <base name="Icon_PLA" displaycolor="${iHex}"/>\n` +
-        `      <base name="Trim_PLA" displaycolor="${rHex}"/>\n` +
+        matEntriesXML + '\n' +
         `    </basematerials>\n` +
         objsXML.join('\n') + '\n' +
         `    <object id="10" name="TinyTusk_Keychains" type="model">\n` +
@@ -3684,7 +4052,7 @@ Noah</textarea>
         { name: '3D/3dmodel.model', data: modelXML }
       ]);
 
-      const slug = p.names[0].toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'keychains';
+      const slug = (p.tpl === 'jersey' && p.jerseyMode === 'trio' ? 'team-trio' : (p.tpl === 'jersey' ? p.jerseyName : p.names[0])).toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'keychains';
       const blob = new Blob([zipBytes], { type: 'model/3mf' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -3713,7 +4081,7 @@ Noah</textarea>
       colorGroups.trim.position.z = origRZ;
       plateRootGroup.updateMatrixWorld(true);
 
-      const slug = p.names[0].toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'keychains';
+      const slug = (p.tpl === 'jersey' && p.jerseyMode === 'trio' ? 'team-trio' : (p.tpl === 'jersey' ? p.jerseyName : p.names[0])).toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'keychains';
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([stlData], { type: 'application/octet-stream' }));
       a.download = `tinytusk-${p.tpl}-${p.names.length}pcs-${slug}.stl`;
@@ -3752,13 +4120,17 @@ Noah</textarea>
         document.getElementById('trimColor').value = '#facc15';
         document.getElementById('ringEnabled').checked = true;
       } else if (tpl === 'jersey') {
-        document.getElementById('fontSelect').value = 'Anton';
-        document.getElementById('baseColor').value = '#1d348f';
-        document.getElementById('textColor').value = '#facc15';
+        jerseyMode = 'trio';
+        document.getElementById('fontSelect').value = 'Nunito';
+        document.getElementById('baseColor').value = '#d32f2f';
+        document.getElementById('textColor').value = '#f8fafc';
         document.getElementById('trimColor').value = '#f8fafc';
         document.getElementById('iconColor').value = '#f8fafc';
-        document.getElementById('baseThick').value = 2.0;
-        document.getElementById('textHeight').value = 1.0;
+        document.getElementById('baseThick').value = 2.6;
+        document.getElementById('textHeight').value = 1.2;
+        document.getElementById('jerseyRim').checked = false;
+        document.getElementById('jerseySeams').checked = true;
+        document.getElementById('jerseyChainPreview').checked = true;
         document.getElementById('ringEnabled').checked = true;
       } else if (tpl === 'pet') {
         document.getElementById('fontSelect').value = 'Lilita One';
@@ -3862,6 +4234,25 @@ Noah</textarea>
       });
     });
 
+    // Football Jersey Mode Switch (Team Trio vs Single) + Quick Kit Color Presets
+    document.querySelectorAll('#jerseyModeBtns [data-jmode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        jerseyMode = btn.dataset.jmode;
+        regenerate();
+      });
+    });
+
+    document.querySelectorAll('#jerseyKitPresets [data-jb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('baseColor').value = btn.dataset.jb;
+        document.getElementById('textColor').value = btn.dataset.jt;
+        document.getElementById('jerseyName').value = btn.dataset.jn;
+        document.getElementById('jerseyNum').value = btn.dataset.ju;
+        updateColorChips();
+        regenerate();
+      });
+    });
+
     function fitCameraToCurrent(isSizeAngle = false) {
       if (!plateRootGroup) return;
       const box = new THREE.Box3().setFromObject(plateRootGroup);
@@ -3883,6 +4274,7 @@ Noah</textarea>
         viewMode = btn.dataset.vmode;
         document.querySelectorAll('.vp-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.vmode === viewMode));
         if (buildPlateHelper) buildPlateHelper.visible = (viewMode === 'plate');
+        if (previewHardwareGroup) previewHardwareGroup.visible = (viewMode !== 'plate');
         if (viewMode === 'plate') {
           const ps = parseInt(document.getElementById('plateSize').value, 10) || 256;
           camera.position.set(0, ps * 1.45, 0.1);
@@ -3962,7 +4354,7 @@ Noah</textarea>
     function openOrderModal() {
       const p = getParams();
       const displayTxt = ({
-        jersey: `${p.jerseyName} #${p.jerseyNum}`,
+        jersey: p.jerseyMode === 'trio' ? p.jerseyTrio.map((t) => `${t.name} #${t.num}`).join(' · ') : `${p.jerseyName} #${p.jerseyNum}`,
         pet: `${p.petName} (${p.petShape})`,
         dogtag: p.dtLines.filter(Boolean).join(' / '),
         bauble: p.baubleName,
@@ -3991,7 +4383,7 @@ Noah</textarea>
         '',
         `*KEYCHAIN ORDER (${p.tpl.toUpperCase()} × ${copies})*`,
         `• Details: ${({
-          jersey: `${p.jerseyName} #${p.jerseyNum} (Stripes: ${p.jerseyStripes})`,
+          jersey: p.jerseyMode === 'trio' ? p.jerseyTrio.map((t) => `${t.name} #${t.num} (${t.baseColor}/${t.textColor})`).join(' | ') : `${p.jerseyName} #${p.jerseyNum} (${p.baseColor}/${p.textColor}, Stripes: ${p.jerseyStripes})`,
           pet: `${p.petName} — ${p.petShape} tag`,
           dogtag: p.dtLines.filter(Boolean).join(' | '),
           bauble: `${p.baubleName} (Ø${p.baubleDia} mm)`,
@@ -4022,7 +4414,7 @@ Noah</textarea>
       'namesInput', 'extraInput', 'fontSelect', 'letterHeight', 'letterSpacing', 'textHeight',
       'baseThick', 'outlineWidth', 'smoothOutline', 'enableIcon', 'iconSide', 'iconSize',
       'baseColor', 'textColor', 'iconColor', 'backStyle', 'ringEnabled', 'loopPos',
-      'holeDia', 'holeWall', 'layoutCols', 'layoutGap', 'plateSize', 'trimColor', 'initLetterInput', 'initBadgeStyle', 'jerseyName', 'jerseyNum', 'jerseyStripes', 'jerseyRim', 'petShape', 'petName', 'dtLine1', 'dtLine2', 'dtLine3', 'dtLine4', 'dtLine5', 'dtRim', 'baubleName', 'baubleDia', 'baubleOneColor', 'plateText', 'plateRim', 'bcName', 'bcTitle', 'bcLine1', 'bcLine2', 'bcLine3', 'bcEmblem', 'bcStripe', 'bpLine1', 'bpLine2'
+      'holeDia', 'holeWall', 'layoutCols', 'layoutGap', 'plateSize', 'trimColor', 'initLetterInput', 'initBadgeStyle', 'jerseyName', 'jerseyNum', 'jerseyStripes', 'jerseySeams', 'jerseyRim', 'jerseyChainPreview', 'jtName1', 'jtNum1', 'jtBase1', 'jtText1', 'jtName2', 'jtNum2', 'jtBase2', 'jtText2', 'jtName3', 'jtNum3', 'jtBase3', 'jtText3', 'petShape', 'petName', 'dtLine1', 'dtLine2', 'dtLine3', 'dtLine4', 'dtLine5', 'dtRim', 'baubleName', 'baubleDia', 'baubleOneColor', 'plateText', 'plateRim', 'bcName', 'bcTitle', 'bcLine1', 'bcLine2', 'bcLine3', 'bcEmblem', 'bcStripe', 'bpLine1', 'bpLine2'
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
