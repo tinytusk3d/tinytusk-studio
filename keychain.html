@@ -6,7 +6,7 @@
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
     :root {
@@ -393,8 +393,33 @@
 
     .color-slot-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .sub-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .sub-group-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive-dark);
+    }
+    .mini-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .compact-input {
+      padding: 6px 9px !important;
+      font-size: 0.8rem !important;
     }
 
     .color-slot-btn {
@@ -912,18 +937,170 @@ Noah</textarea>
 
             <label class="field hidden" id="extraFieldWrap">
               <span id="extraFieldLabel">Extra Text / Number</span>
-              <input type="text" id="extraInput" maxlength="12" value="10" placeholder="e.g. 10, MH12, Partner Name" />
+              <input type="text" id="extraInput" maxlength="12" value="11" placeholder="e.g. 11" />
             </label>
+
+            <!-- Initial + Name / v2 Controls -->
+            <div id="tplOptsInitial" class="sub-group hidden">
+              <div class="sub-group-title">Initial + Name Settings</div>
+              <label class="field">
+                <span>Big Initial Letter (blank = 1st letter)</span>
+                <input type="text" id="initLetterInput" class="compact-input" maxlength="1" placeholder="Auto (e.g. N)" />
+              </label>
+              <label class="field" id="initBadgeStyleWrap">
+                <span>Badge Style</span>
+                <select id="initBadgeStyle" class="compact-input">
+                  <option value="circle" selected>Circle Ring Badge</option>
+                  <option value="outline">Hollow Ring + Bridge</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Football Jersey Controls -->
+            <div id="tplOptsJersey" class="sub-group hidden">
+              <div class="sub-group-title">Player &amp; Stripes</div>
+              <div class="mini-grid-2">
+                <label class="field">
+                  <span>Player Name</span>
+                  <input type="text" id="jerseyName" class="compact-input" maxlength="14" value="YOUR NAME" placeholder="YOUR NAME" />
+                </label>
+                <label class="field">
+                  <span>Number</span>
+                  <input type="text" id="jerseyNum" class="compact-input" maxlength="3" value="11" placeholder="11" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Stripes Pattern</span>
+                <select id="jerseyStripes" class="compact-input">
+                  <option value="none" selected>None (Solid Shirt)</option>
+                  <option value="vertical">Vertical Stripes</option>
+                  <option value="hoops">Horizontal Hoops</option>
+                  <option value="sash">Diagonal Sash</option>
+                </select>
+              </label>
+              <label class="toggle-row">
+                <span>Outer Rim Flange Backing</span>
+                <span class="switch">
+                  <input type="checkbox" id="jerseyRim" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Pet Tag Controls -->
+            <div id="tplOptsPet" class="sub-group hidden">
+              <div class="sub-group-title">Pet Tag Shape</div>
+              <label class="field">
+                <span>Shape</span>
+                <select id="petShape" class="compact-input">
+                  <option value="bone" selected>Bone</option>
+                  <option value="circle">Round Disc</option>
+                  <option value="heart">Heart</option>
+                  <option value="house">Hexagon Tag</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Pet Name</span>
+                <input type="text" id="petName" class="compact-input" maxlength="14" value="MAX" placeholder="MAX" />
+              </label>
+            </div>
+
+            <!-- Dog Tag 5-Line Controls -->
+            <div id="tplOptsDogtag" class="sub-group hidden">
+              <div class="sub-group-title">Dog Tag Lines (Up to 5 — Empty Skipped)</div>
+              <input type="text" id="dtLine1" class="compact-input" maxlength="20" value="ALEX MILLER" placeholder="Line 1" />
+              <input type="text" id="dtLine2" class="compact-input" maxlength="20" value="EST. 2010" placeholder="Line 2" />
+              <input type="text" id="dtLine3" class="compact-input" maxlength="20" value="STAY STRONG" placeholder="Line 3" />
+              <input type="text" id="dtLine4" class="compact-input" maxlength="20" value="" placeholder="Line 4 (optional)" />
+              <input type="text" id="dtLine5" class="compact-input" maxlength="20" value="" placeholder="Line 5 (optional)" />
+              <label class="toggle-row">
+                <span>Raised Inner Border Rim</span>
+                <span class="switch">
+                  <input type="checkbox" id="dtRim" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Christmas Bauble Controls -->
+            <div id="tplOptsBauble" class="sub-group hidden">
+              <div class="sub-group-title">Christmas Bauble Ornament</div>
+              <label class="field">
+                <span>Ornament Name</span>
+                <input type="text" id="baubleName" class="compact-input" maxlength="14" value="Sai" placeholder="Sai" />
+              </label>
+              <div class="val-head"><span style="font-size:0.78rem;font-weight:600;">Ring Diameter</span><span class="val-badge" id="bdVal">80 mm</span></div>
+              <input type="range" id="baubleDia" min="55" max="110" step="1" value="80" />
+              <label class="toggle-row">
+                <span>1-Color Solid Print</span>
+                <span class="switch">
+                  <input type="checkbox" id="baubleOneColor" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+              <span class="field-note">See-through ornament where the name spans the ring and auto-bridges floating dots (like “i”).</span>
+            </div>
+
+            <!-- Licence Plate Controls -->
+            <div id="tplOptsPlate" class="sub-group hidden">
+              <div class="sub-group-title">Plate Text &amp; Rim</div>
+              <label class="field">
+                <span>Plate Number</span>
+                <input type="text" id="plateText" class="compact-input" maxlength="16" value="MH 12 QN8697" placeholder="MH 12 QN8697" />
+              </label>
+              <label class="toggle-row">
+                <span>Raised Rim</span>
+                <span class="switch">
+                  <input type="checkbox" id="plateRim" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Business Card Controls -->
+            <div id="tplOptsCard" class="sub-group hidden">
+              <div class="sub-group-title">Business Card Details (86 × 54 mm)</div>
+              <label class="field"><span>Name</span><input type="text" id="bcName" class="compact-input" maxlength="24" value="Jane Smith" /></label>
+              <label class="field"><span>Title</span><input type="text" id="bcTitle" class="compact-input" maxlength="26" value="Graphic Designer" /></label>
+              <label class="field"><span>Line 1 (Phone)</span><input type="text" id="bcLine1" class="compact-input" maxlength="24" value="+387 61 123 456" /></label>
+              <label class="field"><span>Line 2 (Email)</span><input type="text" id="bcLine2" class="compact-input" maxlength="28" value="hello@janesmith.com" /></label>
+              <label class="field"><span>Line 3 (Website)</span><input type="text" id="bcLine3" class="compact-input" maxlength="28" value="janesmith.com" /></label>
+              <label class="field">
+                <span>Left Emblem</span>
+                <select id="bcEmblem" class="compact-input">
+                  <option value="mountain" selected>Mountain &amp; Sun</option>
+                  <option value="elephant">Tiny Tusk Elephant</option>
+                  <option value="star">Star</option>
+                  <option value="crown">Crown</option>
+                  <option value="none">None (Text Only)</option>
+                </select>
+              </label>
+              <label class="toggle-row">
+                <span>Bottom Accent Stripe</span>
+                <span class="switch">
+                  <input type="checkbox" id="bcStripe" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Backpack Controls -->
+            <div id="tplOptsBackpack" class="sub-group hidden">
+              <div class="sub-group-title">Backpack Name Tag</div>
+              <label class="field"><span>Line 1</span><input type="text" id="bpLine1" class="compact-input" maxlength="12" value="EMMA" placeholder="EMMA" /></label>
+              <label class="field"><span>Line 2 (Optional)</span><input type="text" id="bpLine2" class="compact-input" maxlength="14" value="" placeholder="Optional subtitle" /></label>
+            </div>
 
             <label class="field">
               <span>Font</span>
               <select id="fontSelect">
                 <option value="Pacifico" selected>Pacifico (Script)</option>
-                <option value="Nunito">Nunito (Clean Sans)</option>
+                <option value="Anton">Anton (Tall Block)</option>
+                <option value="Lilita One">Lilita One (Bubble)</option>
+                <option value="Nunito">Nunito (Sans Bold)</option>
                 <option value="Chewy">Chewy (Puffy Rounded)</option>
                 <option value="Fredoka">Fredoka (Boutique)</option>
-                <option value="Titan One">Titan One (Bubble)</option>
-                <option value="Lilita One">Lilita One (Bold Block)</option>
+                <option value="Titan One">Titan One (Heavy Bubble)</option>
                 <option value="Lobster">Lobster (Bold Script)</option>
                 <option value="Bungee">Bungee (Heavy Caps)</option>
               </select>
@@ -1020,6 +1197,9 @@ Noah</textarea>
               <button type="button" class="color-slot-btn" data-slot="icon">
                 <span class="slot-chip" id="chipIcon" style="background:#f472b6"></span>Icon
               </button>
+              <button type="button" class="color-slot-btn" data-slot="trim">
+                <span class="slot-chip" id="chipTrim" style="background:#f8fafc"></span>Rim
+              </button>
             </div>
 
             <div class="field">
@@ -1029,10 +1209,11 @@ Noah</textarea>
 
             <div class="field">
               <span>Custom Hex Pickers</span>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-                <label class="field" style="font-size:0.7rem;">Base<input type="color" id="baseColor" value="#2e3192" /></label>
-                <label class="field" style="font-size:0.7rem;">Text<input type="color" id="textColor" value="#facc15" /></label>
-                <label class="field" style="font-size:0.7rem;">Icon<input type="color" id="iconColor" value="#f472b6" /></label>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+                <label class="field" style="font-size:0.68rem;">Base<input type="color" id="baseColor" value="#2e3192" /></label>
+                <label class="field" style="font-size:0.68rem;">Text<input type="color" id="textColor" value="#facc15" /></label>
+                <label class="field" style="font-size:0.68rem;">Icon<input type="color" id="iconColor" value="#f472b6" /></label>
+                <label class="field" style="font-size:0.68rem;">Rim/Trim<input type="color" id="trimColor" value="#f8fafc" /></label>
               </div>
             </div>
 
@@ -1171,14 +1352,17 @@ Noah</textarea>
           <div class="pane-kicker" style="margin-bottom:8px;">Keychain Template</div>
           <div class="tpl-grid" id="tplGrid">
             <button type="button" class="tpl-card active" data-tpl="names"><span class="tpl-ico">🏷️</span><span class="tpl-name">Names</span></button>
-            <button type="button" class="tpl-card" data-tpl="initial"><span class="tpl-ico">🅰️</span><span class="tpl-name">Initial + name</span></button>
+            <button type="button" class="tpl-card" data-tpl="initial"><span class="tpl-ico">🅝</span><span class="tpl-name">Initial + name</span></button>
+            <button type="button" class="tpl-card" data-tpl="initialv2"><span class="tpl-ico">🅰️</span><span class="tpl-name">Initial + name v2</span></button>
             <button type="button" class="tpl-card" data-tpl="jersey"><span class="tpl-ico">👕</span><span class="tpl-name">Football jersey</span></button>
             <button type="button" class="tpl-card" data-tpl="pet"><span class="tpl-ico">🦴</span><span class="tpl-name">Pet tag</span></button>
             <button type="button" class="tpl-card" data-tpl="dogtag"><span class="tpl-ico">🪪</span><span class="tpl-name">Dog tag</span></button>
-            <button type="button" class="tpl-card" data-tpl="couple"><span class="tpl-ico">💖</span><span class="tpl-name">Couple heart</span></button>
+            <button type="button" class="tpl-card" data-tpl="bauble"><span class="tpl-ico">🎄</span><span class="tpl-name">Christmas bauble</span></button>
             <button type="button" class="tpl-card" data-tpl="articulated"><span class="tpl-ico">🔗</span><span class="tpl-name">Articulated</span></button>
+            <button type="button" class="tpl-card" data-tpl="couple"><span class="tpl-ico">💖</span><span class="tpl-name">Couple heart</span></button>
             <button type="button" class="tpl-card" data-tpl="plate"><span class="tpl-ico">🚗</span><span class="tpl-name">Licence plate</span></button>
             <button type="button" class="tpl-card" data-tpl="music"><span class="tpl-ico">🎵</span><span class="tpl-name">Music player</span></button>
+            <button type="button" class="tpl-card" data-tpl="businesscard"><span class="tpl-ico">💼</span><span class="tpl-name">Business card</span></button>
             <button type="button" class="tpl-card" data-tpl="backpack"><span class="tpl-ico">🎒</span><span class="tpl-name">Backpack</span></button>
           </div>
         </div>
@@ -1274,6 +1458,7 @@ Noah</textarea>
 
     const FONT_SOURCES = {
       'Pacifico':   ['https://cdn.jsdelivr.net/npm/@fontsource/pacifico/files/pacifico-latin-400-normal.woff', 'https://unpkg.com/@fontsource/pacifico/files/pacifico-latin-400-normal.woff'],
+      'Anton':      ['https://cdn.jsdelivr.net/npm/@fontsource/anton/files/anton-latin-400-normal.woff', 'https://unpkg.com/@fontsource/anton/files/anton-latin-400-normal.woff'],
       'Nunito':     ['https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-800-normal.woff', 'https://unpkg.com/@fontsource/nunito/files/nunito-latin-800-normal.woff'],
       'Chewy':      ['https://cdn.jsdelivr.net/npm/@fontsource/chewy/files/chewy-latin-400-normal.woff', 'https://unpkg.com/@fontsource/chewy/files/chewy-latin-400-normal.woff'],
       'Fredoka':    ['https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff', 'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff'],
@@ -1308,7 +1493,7 @@ Noah</textarea>
     let rebuildTimer = null;
 
     let plateRootGroup = null;
-    let colorGroups = { base: null, text: null, icon: null };
+    let colorGroups = { base: null, text: null, icon: null, trim: null };
     let buildPlateHelper = null;
     let lastStats = { count: 4, w: 150, h: 53, z: 4.0, colors: 3 };
 
@@ -1367,9 +1552,29 @@ Noah</textarea>
       if (urlParams.has('bc')) document.getElementById('baseColor').value = '#' + urlParams.get('bc').replace('#', '');
       if (urlParams.has('tc')) document.getElementById('textColor').value = '#' + urlParams.get('tc').replace('#', '');
       if (urlParams.has('ic')) document.getElementById('iconColor').value = '#' + urlParams.get('ic').replace('#', '');
+      if (urlParams.has('rc')) document.getElementById('trimColor').value = '#' + urlParams.get('rc').replace('#', '');
       if (urlParams.has('re')) document.getElementById('ringEnabled').checked = urlParams.get('re') === '1';
       if (urlParams.has('lp')) document.getElementById('loopPos').value = urlParams.get('lp');
-      if (urlParams.has('nm')) document.getElementById('loadedBanner').classList.remove('hidden');
+      if (urlParams.has('il')) document.getElementById('initLetterInput').value = urlParams.get('il');
+      if (urlParams.has('jn')) document.getElementById('jerseyName').value = urlParams.get('jn');
+      if (urlParams.has('ju')) document.getElementById('jerseyNum').value = urlParams.get('ju');
+      if (urlParams.has('js')) document.getElementById('jerseyStripes').value = urlParams.get('js');
+      if (urlParams.has('ps')) document.getElementById('petShape').value = urlParams.get('ps');
+      if (urlParams.has('pn')) document.getElementById('petName').value = urlParams.get('pn');
+      if (urlParams.has('dl')) {
+        const parts = urlParams.get('dl').split('|');
+        for (let k = 0; k < 5; k++) document.getElementById('dtLine' + (k + 1)).value = parts[k] || '';
+      }
+      if (urlParams.has('bn')) document.getElementById('baubleName').value = urlParams.get('bn');
+      if (urlParams.has('pt')) document.getElementById('plateText').value = urlParams.get('pt');
+      if (urlParams.has('bcn')) document.getElementById('bcName').value = urlParams.get('bcn');
+      if (urlParams.has('bct')) document.getElementById('bcTitle').value = urlParams.get('bct');
+      if (urlParams.has('bcp')) document.getElementById('bcLine1').value = urlParams.get('bcp');
+      if (urlParams.has('bce')) document.getElementById('bcLine2').value = urlParams.get('bce');
+      if (urlParams.has('bcw')) document.getElementById('bcLine3').value = urlParams.get('bcw');
+      if (urlParams.has('bp1')) document.getElementById('bpLine1').value = urlParams.get('bp1');
+      if (urlParams.has('bp2')) document.getElementById('bpLine2').value = urlParams.get('bp2');
+      if (urlParams.has('nm') || urlParams.has('tpl')) document.getElementById('loadedBanner').classList.remove('hidden');
     }
 
     function buildConfigURL() {
@@ -1385,8 +1590,17 @@ Noah</textarea>
       q.set('bc', p.baseColor.replace('#', ''));
       q.set('tc', p.textColor.replace('#', ''));
       q.set('ic', p.iconColor.replace('#', ''));
+      q.set('rc', p.trimColor.replace('#', ''));
       q.set('re', p.ringEnabled ? '1' : '0');
       q.set('lp', p.loopPos);
+      if (p.tpl === 'initial' || p.tpl === 'initialv2') q.set('il', p.initLetter);
+      if (p.tpl === 'jersey') { q.set('jn', p.jerseyName); q.set('ju', p.jerseyNum); q.set('js', p.jerseyStripes); }
+      if (p.tpl === 'pet') { q.set('ps', p.petShape); q.set('pn', p.petName); }
+      if (p.tpl === 'dogtag') q.set('dl', p.dtLines.join('|'));
+      if (p.tpl === 'bauble') q.set('bn', p.baubleName);
+      if (p.tpl === 'plate') q.set('pt', p.plateText);
+      if (p.tpl === 'businesscard') { q.set('bcn', p.bcName); q.set('bct', p.bcTitle); q.set('bcp', p.bcLine1); q.set('bce', p.bcLine2); q.set('bcw', p.bcLine3); }
+      if (p.tpl === 'backpack') { q.set('bp1', p.bpLine1); q.set('bp2', p.bpLine2); }
       return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
     }
     applyURLConfig();
@@ -1400,7 +1614,7 @@ Noah</textarea>
     plaGrid.querySelectorAll('.pla-dot').forEach((btn) => {
       btn.addEventListener('click', () => {
         const hex = btn.dataset.hex;
-        const map = { base: 'baseColor', text: 'textColor', icon: 'iconColor' };
+        const map = { base: 'baseColor', text: 'textColor', icon: 'iconColor', trim: 'trimColor' };
         document.getElementById(map[activeColorSlot]).value = hex;
         updateColorChips();
         scheduleRegenerate();
@@ -1411,6 +1625,7 @@ Noah</textarea>
       document.getElementById('chipBase').style.background = document.getElementById('baseColor').value;
       document.getElementById('chipText').style.background = document.getElementById('textColor').value;
       document.getElementById('chipIcon').style.background = document.getElementById('iconColor').value;
+      document.getElementById('chipTrim').style.background = document.getElementById('trimColor').value;
     }
 
     // ================= THREE.JS CLEAN CAD STUDIO VIEWPORT =================
@@ -1803,6 +2018,134 @@ Noah</textarea>
       return shapes;
     }
 
+    function createRoundedRectHole(w, h, r, cx = 0, cy = 0) {
+      const p = new THREE.Path(), rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1), x = cx - w / 2, y = cy - h / 2;
+      p.moveTo(x + rad, y); p.quadraticCurveTo(x, y, x, y + rad);
+      p.lineTo(x, y + h - rad); p.quadraticCurveTo(x, y + h, x + rad, y + h);
+      p.lineTo(x + w - rad, y + h); p.quadraticCurveTo(x + w, y + h, x + w, y + h - rad);
+      p.lineTo(x + w, y + rad); p.quadraticCurveTo(x + w, y, x + w - rad, y);
+      p.closePath(); return p;
+    }
+
+    function buildMountainEmblemShapes(sizeMM) {
+      const w = sizeMM, h = sizeMM * 0.72;
+      const shapes = [];
+      const mtn = new THREE.Shape();
+      mtn.moveTo(-w * 0.5, -h * 0.48);
+      mtn.lineTo(-w * 0.12, h * 0.24);
+      mtn.lineTo(w * 0.08, -h * 0.06);
+      mtn.lineTo(w * 0.28, h * 0.42);
+      mtn.lineTo(w * 0.5, -h * 0.48);
+      mtn.closePath();
+      shapes.push(mtn);
+      const sun = new THREE.Shape();
+      sun.absarc(w * 0.12, h * 0.56, w * 0.11, 0, Math.PI * 2, false);
+      shapes.push(sun);
+      return shapes;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    // BFS Connected-Component Island Bridger: guarantees zero floating dots on Christmas Bauble!
+    function bridgeDisconnectedIslandsToRing(mask, W, H, ringSeedMask, bridgeRadiusPx) {
+      const visited = new Uint8Array(W * H);
+      const queue = new Int32Array(W * H);
+      let head = 0, tail = 0;
+
+      for (let i = 0; i < W * H; i++) {
+        if (ringSeedMask[i] && mask[i]) { visited[i] = 1; queue[tail++] = i; }
+      }
+      while (head < tail) {
+        const idx = queue[head++];
+        const x = idx % W, y = (idx - x) / W;
+        if (x > 0 && !visited[idx - 1] && mask[idx - 1]) { visited[idx - 1] = 1; queue[tail++] = idx - 1; }
+        if (x < W - 1 && !visited[idx + 1] && mask[idx + 1]) { visited[idx + 1] = 1; queue[tail++] = idx + 1; }
+        if (y > 0 && !visited[idx - W] && mask[idx - W]) { visited[idx - W] = 1; queue[tail++] = idx - W; }
+        if (y < H - 1 && !visited[idx + W] && mask[idx + W]) { visited[idx + W] = 1; queue[tail++] = idx + W; }
+      }
+
+      for (let iter = 0; iter < 12; iter++) {
+        let seedIdx = -1;
+        for (let i = 0; i < W * H; i++) {
+          if (mask[i] && !visited[i]) { seedIdx = i; break; }
+        }
+        if (seedIdx === -1) break;
+
+        const comp = [];
+        let qh = 0, qt = 0;
+        const compSeen = new Uint8Array(W * H);
+        compSeen[seedIdx] = 1; queue[qt++] = seedIdx;
+        while (qh < qt) {
+          const ci = queue[qh++];
+          comp.push(ci);
+          const x = ci % W, y = (ci - x) / W;
+          if (x > 0 && mask[ci - 1] && !visited[ci - 1] && !compSeen[ci - 1]) { compSeen[ci - 1] = 1; queue[qt++] = ci - 1; }
+          if (x < W - 1 && mask[ci + 1] && !visited[ci + 1] && !compSeen[ci + 1]) { compSeen[ci + 1] = 1; queue[qt++] = ci + 1; }
+          if (y > 0 && mask[ci - W] && !visited[ci - W] && !compSeen[ci - W]) { compSeen[ci - W] = 1; queue[qt++] = ci - W; }
+          if (y < H - 1 && mask[ci + W] && !visited[ci + W] && !compSeen[ci + W]) { compSeen[ci + W] = 1; queue[qt++] = ci + W; }
+        }
+
+        let bestDist = Infinity, ax = 0, ay = 0, bx = 0, by = 0;
+        const stepC = Math.max(1, Math.floor(comp.length / 80));
+        let cMinX = W, cMaxX = 0, cMinY = H, cMaxY = 0;
+        for (let k = 0; k < comp.length; k += stepC) {
+          const cx = comp[k] % W, cy = (comp[k] - cx) / W;
+          if (cx < cMinX) cMinX = cx; if (cx > cMaxX) cMaxX = cx;
+          if (cy < cMinY) cMinY = cy; if (cy > cMaxY) cMaxY = cy;
+        }
+        const srch = Math.max(60, Math.round(W * 0.25));
+        const x0 = Math.max(0, cMinX - srch), x1 = Math.min(W - 1, cMaxX + srch);
+        const y0 = Math.max(0, cMinY - srch), y1 = Math.min(H - 1, cMaxY + srch);
+        const stepV = 3;
+        for (let vy = y0; vy <= y1; vy += stepV) {
+          const row = vy * W;
+          for (let vx = x0; vx <= x1; vx += stepV) {
+            if (!visited[row + vx]) continue;
+            if (vx > 0 && vx < W - 1 && vy > 0 && vy < H - 1 && visited[row + vx - 1] && visited[row + vx + 1] && visited[row - W + vx] && visited[row + W + vx]) continue;
+            for (let k = 0; k < comp.length; k += stepC) {
+              const cx = comp[k] % W, cy = (comp[k] - cx) / W;
+              const d2 = (vx - cx) * (vx - cx) + (vy - cy) * (vy - cy);
+              if (d2 < bestDist) { bestDist = d2; ax = cx; ay = cy; bx = vx; by = vy; }
+            }
+          }
+        }
+
+        if (bestDist < Infinity) {
+          const steps = Math.max(1, Math.ceil(Math.sqrt(bestDist)));
+          const r2 = bridgeRadiusPx * bridgeRadiusPx;
+          const ri = Math.ceil(bridgeRadiusPx);
+          for (let s = 0; s <= steps; s++) {
+            const px = Math.round(ax + (bx - ax) * (s / steps));
+            const py = Math.round(ay + (by - ay) * (s / steps));
+            for (let dy = -ri; dy <= ri; dy++) {
+              const ny = py + dy; if (ny < 0 || ny >= H) continue;
+              for (let dx = -ri; dx <= ri; dx++) {
+                if (dx * dx + dy * dy > r2) continue;
+                const nx = px + dx; if (nx < 0 || nx >= W) continue;
+                mask[ny * W + nx] = 1;
+                visited[ny * W + nx] = 1;
+              }
+            }
+          }
+        }
+        for (let k = 0; k < comp.length; k++) visited[comp[k]] = 1;
+      }
+      return mask;
+    }
+
     function createRoundedRect(w, h, r, cx = 0, cy = 0) {
       const s = new THREE.Shape(), rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1), x = cx - w / 2, y = cy - h / 2;
       s.moveTo(x + rad, y); s.lineTo(x + w - rad, y); s.quadraticCurveTo(x + w, y, x + w, y + rad);
@@ -1812,50 +2155,574 @@ Noah</textarea>
     }
 
     // ================= SINGLE KEYCHAIN GENERATOR (ALL 10 TEMPLATES × 3 TEXT STYLES) =================
+    function centerAndReturn(partsObj, wFallback, hFallback, totalZ) {
+      const { baseParts, textParts, iconParts, trimParts } = partsObj;
+      const measureGroup = new THREE.Group();
+      if (baseParts.children.length) measureGroup.add(baseParts.clone());
+      if (trimParts.children.length) measureGroup.add(trimParts.clone());
+      if (textParts.children.length) measureGroup.add(textParts.clone());
+      const bx = new THREE.Box3().setFromObject(measureGroup);
+      const ctr = new THREE.Vector3(), sz = new THREE.Vector3();
+      if (!bx.isEmpty()) {
+        bx.getCenter(ctr); bx.getSize(sz);
+        [baseParts, textParts, iconParts, trimParts].forEach((gr) => {
+          gr.children.forEach((ch) => { ch.position.x -= ctr.x; ch.position.y -= ctr.y; });
+        });
+      } else {
+        sz.set(wFallback || 40, hFallback || 20, totalZ || 4);
+      }
+      return { baseParts, textParts, iconParts, trimParts, w: sz.x, h: sz.y, z: totalZ };
+    }
+
+    function fitTextToBox(font, str, maxW, maxH, spacingMM) {
+      if (!str || !str.trim()) return null;
+      let trialH = maxH;
+      let lay = layoutVectorText(font, str, trialH, spacingMM);
+      if (!lay) return null;
+      if (lay.width > maxW && lay.width > 0.1) {
+        trialH *= (maxW / lay.width);
+        lay = layoutVectorText(font, str, trialH, spacingMM * (maxW / lay.width));
+      }
+      if (lay && lay.height > maxH && lay.height > 0.1) {
+        trialH *= (maxH / lay.height);
+        lay = layoutVectorText(font, str, trialH, spacingMM * (maxH / lay.height));
+      }
+      return lay;
+    }
+
+    function extrudeShapesList(group, shapes, dx, dy, z0, depth, mat, curveSegs = 22) {
+      shapes.forEach((sh) => {
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: curveSegs }), mat);
+        m.position.set(dx, dy, z0);
+        group.add(m);
+      });
+    }
+
+    function addMagnetCutoutToShapes(shapes, magHoleR, cx, cy) {
+      if (magHoleR <= 0) return shapes;
+      return shapes.map((sh) => {
+        const clone = sh.clone();
+        clone.holes = sh.holes.slice();
+        clone.holes.push(new THREE.Path().absarc(cx, cy, magHoleR, 0, Math.PI * 2, true));
+        return clone;
+      });
+    }
+
     function buildSingleKeychain(nameStr, font, p, mats) {
       const baseParts = new THREE.Group();
       const textParts = new THREE.Group();
       const iconParts = new THREE.Group();
-
-      const textLayout = layoutVectorText(font, nameStr, p.letterHeight, p.letterSpacing);
-      if (!textLayout) return null;
+      const trimParts = new THREE.Group();
+      const all = { baseParts, textParts, iconParts, trimParts };
 
       const holeR = p.holeDia / 2;
       const earOutR = holeR + p.holeWall;
-      const useIcon = p.enableIcon && !['jersey', 'couple', 'plate', 'music', 'articulated'].includes(p.tpl);
-      const icoGap = 2.6;
+      const magHoleR = p.backStyle === 'magnet14x2' ? 7.15 : (p.backStyle === 'magnet10x2' ? 5.15 : 0);
+      const effBaseThick = magHoleR > 0 ? Math.max(3.2, p.baseThick) : p.baseThick;
 
-      // Gather all Text shapes (translated cleanly) and Icon shapes
-      let textShapesAll = [];
-      for (const g of textLayout.glyphs) textShapesAll.push(...g.shapes);
+      // 1. INITIAL + NAME v2 (Giant bold letter base + integrated top loop + raised cursive script name!)
+      if (p.tpl === 'initialv2') {
+        const bigChar = (p.initLetter || nameStr[0] || 'N').toUpperCase();
+        const bigFont = parsedFonts['Bungee'] || parsedFonts['Titan One'] || parsedFonts['Lilita One'] || parsedFonts['Anton'] || font;
+        const bigH = Math.max(34, p.letterHeight * 2.55);
+        const bigLay = layoutVectorText(bigFont, bigChar, bigH, 0);
+        if (!bigLay) return null;
 
-      let iconShapesAll = [];
-      let icoOffsetX = 0, icoOffsetY = textLayout.cy;
-      if (useIcon) {
-        iconShapesAll = buildVectorIconShapes(p.icon, p.iconSize);
-        if (p.iconSide === 'right') icoOffsetX = textLayout.maxX + icoGap + p.iconSize / 2;
-        else icoOffsetX = textLayout.minX - icoGap - p.iconSize / 2;
+        const baseZ = Math.max(3.8, effBaseThick);
+        const dxB = -bigLay.cx, dyB = -bigLay.cy;
+        extrudeShapesList(baseParts, bigLay.glyphs.flatMap((g) => g.shapes), dxB, dyB, 0, baseZ, mats.base, 22);
+
+        if (p.ringEnabled) {
+          const earR = Math.max(earOutR, holeR + 2.6);
+          const loopCY = bigLay.maxY + dyB + holeR * 0.42;
+          const earS = new THREE.Shape();
+          earS.absarc(0, loopCY, earR, 0, Math.PI * 2, false);
+          earS.holes.push(new THREE.Path().absarc(0, loopCY, holeR, 0, Math.PI * 2, true));
+          baseParts.add(new THREE.Mesh(new THREE.ExtrudeGeometry(earS, { depth: baseZ, bevelEnabled: false, curveSegments: 28 }), mats.base));
+        }
+
+        const scriptFont = parsedFonts['Pacifico'] || font;
+        const targetW = Math.max(bigLay.width * 1.06, 36);
+        const nameLay = fitTextToBox(scriptFont, nameStr, targetW, bigH * 0.42, p.letterSpacing * 0.4);
+        if (nameLay) {
+          const dxN = -nameLay.cx, dyN = -nameLay.cy;
+          const nameShapes = nameLay.glyphs.flatMap((g) => g.shapes);
+          if (p.textStyle === 'engraved') {
+            extrudeShapesList(textParts, nameShapes, dxN, dyN, baseZ - 0.1, 0.45, mats.base, 20);
+          } else {
+            const tz = p.textStyle === 'inlay' ? baseZ - Math.min(1.0, p.textHeight) : baseZ - 0.08;
+            const th = p.textStyle === 'inlay' ? Math.min(1.0, p.textHeight) + 0.08 : p.textHeight + 0.08;
+            extrudeShapesList(textParts, nameShapes, dxN, dyN, tz, th, mats.text, 22);
+          }
+        }
+        return centerAndReturn(all, bigLay.width, bigLay.height + earOutR, baseZ + (p.textStyle === 'raised' ? p.textHeight : 0));
       }
 
-      // Compute combined foreground bounds (Text + Icon)
-      let fgMinX = textLayout.minX, fgMaxX = textLayout.maxX, fgMinY = textLayout.minY, fgMaxY = textLayout.maxY;
-      if (useIcon) {
-        fgMinX = Math.min(fgMinX, icoOffsetX - p.iconSize / 2);
-        fgMaxX = Math.max(fgMaxX, icoOffsetX + p.iconSize / 2);
-        fgMinY = Math.min(fgMinY, icoOffsetY - p.iconSize / 2);
-        fgMaxY = Math.max(fgMaxY, icoOffsetY + p.iconSize / 2);
+      // 2. INITIAL + NAME (Circle Ring Badge OR Hollow Ring + Cross-Bridge!)
+      if (p.tpl === 'initial') {
+        const bigChar = (p.initLetter || nameStr[0] || 'N').toUpperCase();
+        const badgeR = Math.max(21, p.letterHeight * 1.45);
+        const baseZ = Math.max(2.8, effBaseThick);
+        const disc = new THREE.Shape();
+        disc.absarc(0, 0, badgeR, 0, Math.PI * 2, false);
+        const isOutline = p.initBadgeStyle === 'outline';
+        if (isOutline) {
+          disc.holes.push(new THREE.Path().absarc(0, 0, badgeR - 3.6, 0, Math.PI * 2, true));
+        }
+        if (p.ringEnabled) {
+          const loopY = badgeR + holeR * 0.45;
+          const earS = new THREE.Shape();
+          earS.absarc(0, loopY, earOutR, 0, Math.PI * 2, false);
+          earS.holes.push(new THREE.Path().absarc(0, loopY, holeR, 0, Math.PI * 2, true));
+          baseParts.add(new THREE.Mesh(new THREE.ExtrudeGeometry(earS, { depth: baseZ, bevelEnabled: false, curveSegments: 28 }), mats.base));
+        }
+        const bShapes = isOutline ? [disc] : addMagnetCutoutToShapes([disc], magHoleR, 0, 0);
+        extrudeShapesList(baseParts, bShapes, 0, 0, 0, baseZ, mats.base, 48);
+
+        if (isOutline) {
+          extrudeShapesList(baseParts, [createRoundedRect(badgeR * 2 - 2.4, 5.2, 1.5, 0, 0)], 0, 0, 0, baseZ, mats.base, 12);
+        } else {
+          const ring = new THREE.Shape();
+          ring.absarc(0, 0, badgeR - 0.8, 0, Math.PI * 2, false);
+          ring.holes.push(new THREE.Path().absarc(0, 0, badgeR - 2.6, 0, Math.PI * 2, true));
+          extrudeShapesList(trimParts, [ring], 0, 0, baseZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.trim, 48);
+        }
+
+        const bigFont = parsedFonts['Bungee'] || parsedFonts['Lilita One'] || font;
+        const bigLay = fitTextToBox(bigFont, bigChar, badgeR * 1.25, badgeR * 1.15, 0);
+        if (bigLay) {
+          extrudeShapesList(iconParts, bigLay.glyphs.flatMap((g) => g.shapes), -bigLay.cx, -bigLay.cy, baseZ - 0.05, p.textHeight * 0.65, mats.icon, 22);
+        }
+        const nameLay = fitTextToBox(parsedFonts['Pacifico'] || font, nameStr, badgeR * 1.72, badgeR * 0.62, 0.2);
+        if (nameLay) {
+          extrudeShapesList(textParts, nameLay.glyphs.flatMap((g) => g.shapes), -nameLay.cx, -nameLay.cy, baseZ + p.textHeight * 0.55, p.textHeight * 0.8, mats.text, 22);
+        }
+        return centerAndReturn(all, badgeR * 2, badgeR * 2 + earOutR, baseZ + p.textHeight * 1.35);
       }
-      const fgW = fgMaxX - fgMinX, fgH = fgMaxY - fgMinY;
-      const fgCX = (fgMinX + fgMaxX) / 2, fgCY = (fgMinY + fgMaxY) / 2;
 
-      // Template-specific special foreground / base setup
-      const PX = 11;
-      const isContourTemplate = (p.tpl === 'names' || p.tpl === 'initial');
+      // 3. FOOTBALL JERSEY (White Outer Rim Flange + Blue Shirt + Stripes + Flush Collar/Cuffs + Name & Number!)
+      if (p.tpl === 'jersey') {
+        const jName = (p.jerseyName || nameStr || 'YOUR NAME').toUpperCase();
+        const jNum = (p.jerseyNum || '11').slice(0, 3);
+        const PX = 10, CW = 960, CH = 1000;
+        const jW = 46, jH = 58, sleeveOut = 19;
 
-      // Special case: Articulated Locking Flexi Keychain
+        function buildJerseyShape(inflate) {
+          const s = new THREE.Shape();
+          const hw = jW / 2 + inflate, topY = jH / 2 + inflate, botY = -jH / 2 - inflate;
+          const armpitY = jH * 0.14 - inflate * 0.25, shoulderY = jH * 0.36 + inflate * 0.5;
+          const slX = hw + sleeveOut * 0.72 + inflate * 0.65;
+          const slBotY = jH * 0.04 - inflate * 0.45, slTopY = jH * 0.26 + inflate * 0.65;
+          const neckHW = 10.5 - inflate * 0.15;
+
+          s.moveTo(-hw, botY); s.lineTo(hw, botY); s.lineTo(hw, armpitY);
+          s.lineTo(slX, slBotY); s.lineTo(slX + 3.2, slTopY);
+          s.lineTo(hw * 0.78, shoulderY + 4.8); s.lineTo(neckHW, topY);
+          s.quadraticCurveTo(0, topY - 6.8, -neckHW, topY);
+          s.lineTo(-hw * 0.78, shoulderY + 4.8); s.lineTo(-slX - 3.2, slTopY);
+          s.lineTo(-slX, slBotY); s.lineTo(-hw, armpitY); s.closePath();
+          return s;
+        }
+
+        const ox = -50, oy = 52;
+        const jCan = document.createElement('canvas'); jCan.width = CW; jCan.height = CH;
+        const jCtx = jCan.getContext('2d'); jCtx.fillStyle = '#fff';
+        drawShapesOnCanvas(jCtx, [buildJerseyShape(0)], ox, oy, PX, 0, 0);
+        const jData = jCtx.getImageData(0, 0, CW, CH).data;
+        const jMask = new Uint8Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) jMask[i] = jData[i * 4 + 3] >= 128 ? 1 : 0;
+
+        const distOut = computeEDT(jMask, CW, CH, 1), distIn = computeEDT(jMask, CW, CH, 0);
+        const shirtSDF = new Float32Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) shirtSDF[i] = jMask[i] ? distIn[i] : -distOut[i];
+        const shirtShapes = traceScalarFieldToShapes(shirtSDF, CW, CH, ox, oy, PX, 2.0, 1);
+
+        const rimPad = p.jerseyRim ? 3.4 : 0;
+        const rimSDF = new Float32Array(CW * CH);
+        const loopCXpx = (0 - ox) * PX, loopCYpx = (oy - (jH / 2 + 1.8)) * PX;
+        const loopOutPx = (holeR + 3.2) * PX, holeRpx = holeR * PX;
+        for (let y = 0; y < CH; y++) {
+          const dy = y - loopCYpx, row = y * CW;
+          for (let x = 0; x < CW; x++) {
+            const dx = x - loopCXpx;
+            let v = shirtSDF[row + x] + rimPad * PX;
+            if (p.ringEnabled) v = Math.min(Math.max(v, loopOutPx - Math.hypot(dx, dy)), Math.hypot(dx, dy) - holeRpx);
+            rimSDF[row + x] = v;
+          }
+        }
+        const rimShapes = traceScalarFieldToShapes(rimSDF, CW, CH, ox, oy, PX, 2.0, 1);
+
+        const whiteZ = p.jerseyRim ? 2.0 : 0;
+        const blueZ = effBaseThick;
+        if (p.jerseyRim) {
+          extrudeShapesList(trimParts, addMagnetCutoutToShapes(rimShapes, magHoleR, 0, -2), 0, 0, 0, whiteZ + 0.05, mats.trim, 20);
+        }
+        const blueStart = p.jerseyRim ? whiteZ : 0;
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes(p.jerseyRim ? shirtShapes : rimShapes, p.jerseyRim ? 0 : magHoleR, 0, -2), 0, 0, blueStart, blueZ, mats.base, 20);
+        let topZ = blueStart + blueZ;
+
+        if (p.jerseyStripes && p.jerseyStripes !== 'none') {
+          const stCan = document.createElement('canvas'); stCan.width = CW; stCan.height = CH;
+          const sCtx = stCan.getContext('2d'); sCtx.fillStyle = '#fff';
+          if (p.jerseyStripes === 'vertical') {
+            [-14, -4.5, 4.5, 14].forEach((sx) => sCtx.fillRect((sx - ox) * PX, 0, 4.2 * PX, CH));
+          } else if (p.jerseyStripes === 'hoops') {
+            [-18, -5, 8, 20].forEach((sy) => sCtx.fillRect(0, (oy - sy) * PX, CW, 4.8 * PX));
+          } else if (p.jerseyStripes === 'sash') {
+            sCtx.save(); sCtx.translate((0 - ox) * PX, (oy - 0) * PX); sCtx.rotate(-0.62);
+            sCtx.fillRect(-5 * PX, -55 * PX, 10 * PX, 110 * PX); sCtx.restore();
+          }
+          const stData = sCtx.getImageData(0, 0, CW, CH).data;
+          const stField = new Float32Array(CW * CH);
+          for (let i = 0; i < CW * CH; i++) stField[i] = (jMask[i] && stData[i * 4 + 3] >= 128) ? 0.5 : -0.5;
+          extrudeShapesList(iconParts, traceScalarFieldToShapes(stField, CW, CH, ox, oy, PX, 0.8, 0), 0, 0, topZ - 0.05, 0.55, mats.icon, 12);
+          topZ += 0.5;
+        }
+
+        // Raised Collar Trim + Exact Vector-Aligned Sleeve Cuff Bands (in Text/Gold color!)
+        const collar = new THREE.Shape();
+        collar.moveTo(-11.4, jH / 2 - 0.1);
+        collar.quadraticCurveTo(0, jH / 2 - 9.4, 11.4, jH / 2 - 0.1);
+        collar.lineTo(9.8, jH / 2 - 0.2);
+        collar.quadraticCurveTo(0, jH / 2 - 6.6, -9.8, jH / 2 - 0.2);
+        collar.closePath();
+        extrudeShapesList(textParts, [collar], 0, 0, topZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 20);
+
+        const slEdgeX = jW / 2 + sleeveOut * 0.72;
+        const slBotY_v = jH * 0.04, slTopY_v = jH * 0.26;
+        const eDX = 3.2, eDY = slTopY_v - slBotY_v, eLen = Math.hypot(eDX, eDY);
+        const nX = -eDY / eLen, nY = eDX / eLen;
+        const cuffDepth = 4.2;
+        [-1, 1].forEach((side) => {
+          const p0x = side * slEdgeX, p0y = slBotY_v;
+          const p1x = side * (slEdgeX + eDX), p1y = slTopY_v;
+          const p2x = side * (slEdgeX + eDX + nX * cuffDepth), p2y = slTopY_v + nY * cuffDepth;
+          const p3x = side * (slEdgeX + nX * cuffDepth), p3y = slBotY_v + nY * cuffDepth;
+          const cuff = new THREE.Shape();
+          if (side > 0) { cuff.moveTo(p0x, p0y); cuff.lineTo(p1x, p1y); cuff.lineTo(p2x, p2y); cuff.lineTo(p3x, p3y); }
+          else { cuff.moveTo(p3x, p3y); cuff.lineTo(p2x, p2y); cuff.lineTo(p1x, p1y); cuff.lineTo(p0x, p0y); }
+          cuff.closePath();
+          extrudeShapesList(textParts, [cuff], 0, 0, topZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 12);
+        });
+
+        const jFont = parsedFonts['Anton'] || parsedFonts['Lilita One'] || font;
+        const nameLay = fitTextToBox(jFont, jName, 36, 7.6, 0.4);
+        if (nameLay) extrudeShapesList(textParts, nameLay.glyphs.flatMap((g) => g.shapes), -nameLay.cx, 12.2 - nameLay.cy, topZ - 0.05, p.textHeight + 0.05, mats.text, 18);
+        const numLay = fitTextToBox(jFont, jNum, 28, 22, 0.8);
+        if (numLay) extrudeShapesList(textParts, numLay.glyphs.flatMap((g) => g.shapes), -numLay.cx, -6.8 - numLay.cy, topZ - 0.05, p.textHeight + 0.05, mats.text, 18);
+
+        return centerAndReturn(all, 68, 73, topZ + p.textHeight);
+      }
+
+      // 4. PET TAG (Bone / Round Disc / Heart / Hexagon + Top Center Hole + Bubble Name!)
+      if (p.tpl === 'pet') {
+        const petTxt = (p.petName || nameStr || 'MAX').toUpperCase();
+        const shapeMode = p.petShape || 'bone';
+        const PX = 12, CW = 860, CH = 580;
+        const ox = -CW / (2 * PX), oy = CH / (2 * PX);
+        const bc = document.createElement('canvas'); bc.width = CW; bc.height = CH;
+        const bCtx = bc.getContext('2d'); bCtx.fillStyle = '#fff';
+
+        let textBoxW = 30, textBoxH = 11.5, textCenterY = 0, holeCY = 8.4;
+        if (shapeMode === 'bone') {
+          drawShapesOnCanvas(bCtx, [createRoundedRect(34, 14.5, 4.0, 0, 0)], ox, oy, PX, 0, 0);
+          const knobR = 7.4;
+          [[-17.5, 5.2], [-17.5, -5.2], [17.5, 5.2], [17.5, -5.2]].forEach(([kx, ky]) => {
+            bCtx.beginPath(); bCtx.arc((kx - ox) * PX, (oy - ky) * PX, knobR * PX, 0, Math.PI * 2); bCtx.fill();
+          });
+          textBoxW = 32; textBoxH = 11.5; holeCY = 8.4;
+        } else if (shapeMode === 'circle') {
+          bCtx.beginPath(); bCtx.arc((0 - ox) * PX, (oy - 0) * PX, 18.5 * PX, 0, Math.PI * 2); bCtx.fill();
+          textBoxW = 28; textBoxH = 12.5; textCenterY = -1.5; holeCY = 14.5;
+        } else if (shapeMode === 'heart') {
+          const hs = new THREE.Shape(); const hr = 19.5;
+          for (let i = 0; i < 64; i++) {
+            const t = (i / 64) * Math.PI * 2;
+            const x = (16 * Math.pow(Math.sin(t), 3)) / 16 * hr;
+            const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * hr;
+            if (i === 0) hs.moveTo(x, y); else hs.lineTo(x, y);
+          }
+          hs.closePath(); drawShapesOnCanvas(bCtx, [hs], ox, oy, PX, 0, 0);
+          textBoxW = 25; textBoxH = 11.0; textCenterY = 0.2; holeCY = 13.8;
+        } else {
+          const hx = new THREE.Shape();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            const x = Math.cos(a) * 23, y = Math.sin(a) * 16;
+            if (i === 0) hx.moveTo(x, y); else hx.lineTo(x, y);
+          }
+          hx.closePath(); drawShapesOnCanvas(bCtx, [hx], ox, oy, PX, 0, 0);
+          textBoxW = 31; textBoxH = 11.5; holeCY = 11.8;
+        }
+
+        if (p.ringEnabled) {
+          bCtx.beginPath(); bCtx.arc((0 - ox) * PX, (oy - holeCY) * PX, (holeR + 2.8) * PX, 0, Math.PI * 2); bCtx.fill();
+        }
+        const bData = bCtx.getImageData(0, 0, CW, CH).data;
+        const bMask = new Uint8Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) bMask[i] = bData[i * 4 + 3] >= 128 ? 1 : 0;
+        const dIn = computeEDT(bMask, CW, CH, 0), dOut = computeEDT(bMask, CW, CH, 1);
+        const sdf = new Float32Array(CW * CH);
+        const hxPx = (0 - ox) * PX, hyPx = (oy - holeCY) * PX, hrPx = holeR * PX;
+        for (let y = 0; y < CH; y++) {
+          const dy = y - hyPx, row = y * CW;
+          for (let x = 0; x < CW; x++) {
+            const dx = x - hxPx;
+            let v = bMask[row + x] ? dIn[row + x] : -dOut[row + x];
+            if (p.ringEnabled) v = Math.min(v, Math.hypot(dx, dy) - hrPx);
+            sdf[row + x] = v;
+          }
+        }
+        const baseShapes = traceScalarFieldToShapes(sdf, CW, CH, ox, oy, PX, 2.0, 1);
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes(baseShapes, magHoleR, 0, -1), 0, 0, 0, effBaseThick, mats.base, 22);
+
+        const petFont = parsedFonts['Lilita One'] || parsedFonts['Fredoka'] || font;
+        const pLay = fitTextToBox(petFont, petTxt, textBoxW, textBoxH, p.letterSpacing * 0.6);
+        if (pLay) extrudeShapesList(textParts, pLay.glyphs.flatMap((g) => g.shapes), -pLay.cx, textCenterY - pLay.cy, effBaseThick - 0.05, p.textHeight + 0.05, mats.text, 22);
+        return centerAndReturn(all, 50, 28, effBaseThick + p.textHeight);
+      }
+
+      // 5. DOG TAG (54 × 30 mm Military ID Tag + Left Punched Hole + Border Rim + Up to 5 Auto-Scaled Lines!)
+      if (p.tpl === 'dogtag') {
+        const tagW = 54, tagH = 30, tagR = 5.5;
+        const baseZ = effBaseThick;
+        const outerS = createRoundedRect(tagW, tagH, tagR, 0, 0);
+        const holeCX = -tagW / 2 + 6.2;
+        if (p.ringEnabled) outerS.holes.push(new THREE.Path().absarc(holeCX, 0, holeR, 0, Math.PI * 2, true));
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes([outerS], magHoleR, 3, 0), 0, 0, 0, baseZ, mats.base, 28);
+
+        if (p.dtRim) {
+          const rimOuter = createRoundedRect(tagW - 2.2, tagH - 2.2, Math.max(2.0, tagR - 1.1), 0, 0);
+          rimOuter.holes.push(createRoundedRectHole(tagW - 5.2, tagH - 5.2, Math.max(1.2, tagR - 2.6), 0, 0));
+          extrudeShapesList(trimParts, [rimOuter], 0, 0, baseZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.trim, 24);
+        }
+
+        const lines = p.dtLines.map((s) => s.trim()).filter(Boolean);
+        const nL = lines.length;
+        if (nL > 0) {
+          const areaX0 = p.ringEnabled ? (holeCX + holeR + 2.8) : (-tagW / 2 + 4.5);
+          const areaX1 = tagW / 2 - 4.5;
+          const areaW = areaX1 - areaX0, areaCX = (areaX0 + areaX1) / 2;
+          const areaH = tagH - 8.5, rowStep = areaH / nL;
+          const maxLineH = Math.min(rowStep * 0.72, 6.2);
+          const dFont = parsedFonts['Anton'] || parsedFonts['Nunito'] || font;
+
+          lines.forEach((ln, li) => {
+            const lay = fitTextToBox(dFont, ln, areaW, maxLineH, 0.25);
+            if (!lay) return;
+            const ly = areaH / 2 - rowStep * (li + 0.5);
+            extrudeShapesList(textParts, lay.glyphs.flatMap((g) => g.shapes), areaCX - lay.cx, ly - lay.cy, baseZ - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 16);
+          });
+        }
+        return centerAndReturn(all, tagW, tagH, baseZ + Math.min(1.0, p.textHeight));
+      }
+
+      // 6. CHRISTMAS BAUBLE (See-Through Hollow Ring + Cap & Loop + Spanning Script Name + Auto Island Bridge!)
+      if (p.tpl === 'bauble') {
+        const bText = (p.baubleName || nameStr || 'Sai').trim();
+        const outerD = p.baubleDia || 80, outerR = outerD / 2;
+        const ringW = Math.max(4.6, outerD * 0.072), innerR = outerR - ringW;
+        const thick = Math.max(3.6, effBaseThick);
+        const PX = 9, capW = outerD * 0.21, capH = 7.2;
+        const loopCY = outerR + capH + holeR * 0.25;
+        const spanW = outerD + 16, spanH = outerD + capH + earOutR * 2 + 12;
+        const CW = Math.ceil(spanW * PX), CH = Math.ceil(spanH * PX);
+        const ox = -spanW / 2, oy = spanH / 2 - 4;
+        const mapX = (x) => (x - ox) * PX, mapY = (y) => (oy - y) * PX;
+
+        const ringCan = document.createElement('canvas'); ringCan.width = CW; ringCan.height = CH;
+        const rCtx = ringCan.getContext('2d'); rCtx.fillStyle = '#fff';
+        rCtx.beginPath(); rCtx.arc(mapX(0), mapY(0), outerR * PX, 0, Math.PI * 2); rCtx.fill();
+        rCtx.globalCompositeOperation = 'destination-out';
+        rCtx.beginPath(); rCtx.arc(mapX(0), mapY(0), innerR * PX, 0, Math.PI * 2); rCtx.fill();
+        rCtx.globalCompositeOperation = 'source-over';
+        drawRoundedRectPath(rCtx, mapX(-capW / 2), mapY(outerR + capH - 0.5), capW * PX, (capH + 4.0) * PX, 2.0 * PX); rCtx.fill();
+        if (p.ringEnabled) {
+          rCtx.beginPath(); rCtx.arc(mapX(0), mapY(loopCY), (holeR + 2.8) * PX, 0, Math.PI * 2); rCtx.fill();
+          rCtx.globalCompositeOperation = 'destination-out';
+          rCtx.beginPath(); rCtx.arc(mapX(0), mapY(loopCY), holeR * PX, 0, Math.PI * 2); rCtx.fill();
+          rCtx.globalCompositeOperation = 'source-over';
+        }
+        const rData = rCtx.getImageData(0, 0, CW, CH).data;
+        const ringMask = new Uint8Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) ringMask[i] = rData[i * 4 + 3] >= 128 ? 1 : 0;
+
+        const bFont = parsedFonts['Pacifico'] || font;
+        const spanTargetW = innerR * 2 + ringW * 1.15;
+        const nLay = fitTextToBox(bFont, bText, spanTargetW, innerR * 1.48, p.letterSpacing * 0.2);
+        const textCan = document.createElement('canvas'); textCan.width = CW; textCan.height = CH;
+        const tCtx = textCan.getContext('2d'); tCtx.fillStyle = '#fff';
+        if (nLay) drawShapesOnCanvas(tCtx, nLay.glyphs.flatMap((g) => g.shapes), ox, oy, PX, -nLay.cx, -nLay.cy);
+        const tData = tCtx.getImageData(0, 0, CW, CH).data;
+        const combinedMask = new Uint8Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) combinedMask[i] = (ringMask[i] || tData[i * 4 + 3] >= 128) ? 1 : 0;
+
+        bridgeDisconnectedIslandsToRing(combinedMask, CW, CH, ringMask, Math.max(8, Math.round(1.1 * PX)));
+        if (p.ringEnabled) {
+          const lx = mapX(0), ly = mapY(loopCY), lr2 = (holeR * PX) ** 2;
+          for (let y = Math.max(0, Math.floor(ly - holeR * PX - 1)); y < Math.min(CH, Math.ceil(ly + holeR * PX + 1)); y++) {
+            for (let x = Math.max(0, Math.floor(lx - holeR * PX - 1)); x < Math.min(CW, Math.ceil(lx + holeR * PX + 1)); x++) {
+              if ((x - lx) ** 2 + (y - ly) ** 2 <= lr2) combinedMask[y * CW + x] = 0;
+            }
+          }
+        }
+
+        const cField = new Float32Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) cField[i] = combinedMask[i] ? 0.5 : -0.5;
+        const baubleShapes = traceScalarFieldToShapes(cField, CW, CH, ox, oy, PX, 1.0, 1);
+        extrudeShapesList(baseParts, baubleShapes, 0, 0, 0, thick, mats.base, 18);
+        if (!p.baubleOneColor && nLay) {
+          extrudeShapesList(textParts, nLay.glyphs.flatMap((g) => g.shapes), -nLay.cx, -nLay.cy, thick - 0.05, Math.min(1.0, p.textHeight) + 0.05, mats.text, 20);
+        }
+        return centerAndReturn(all, outerD, outerD + capH + earOutR, thick + (p.baubleOneColor ? 0 : Math.min(1.0, p.textHeight)));
+      }
+
+      // 7. LICENCE PLATE (74 × 17.5 mm + Left Loop Tab + Raised Outer Black Rim + Bold Plate!)
+      if (p.tpl === 'plate') {
+        const plTxt = (p.plateText || nameStr || 'MH 12 QN8697').toUpperCase();
+        const plW = 74, plH = 17.5, plR = 2.0;
+        const baseZ = Math.max(2.6, effBaseThick);
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes([createRoundedRect(plW, plH, plR, 0, 0)], magHoleR, 0, 0), 0, 0, 0, baseZ, mats.base, 18);
+
+        if (p.ringEnabled) {
+          const earS = new THREE.Shape();
+          const earCX = -plW / 2 - holeR * 0.42;
+          earS.absarc(earCX, 0, earOutR, 0, Math.PI * 2, false);
+          earS.holes.push(new THREE.Path().absarc(earCX, 0, holeR, 0, Math.PI * 2, true));
+          extrudeShapesList(baseParts, [earS], 0, 0, 0, baseZ, mats.base, 24);
+        }
+        if (p.plateRim) {
+          const rimOuter = createRoundedRect(plW, plH, plR, 0, 0);
+          rimOuter.holes.push(createRoundedRectHole(plW - 2.8, plH - 2.8, Math.max(0.8, plR - 1.2), 0, 0));
+          extrudeShapesList(trimParts, [rimOuter], 0, 0, baseZ - 0.05, Math.min(1.2, p.textHeight) + 0.05, mats.trim, 16);
+        }
+
+        const pFont = parsedFonts['Anton'] || parsedFonts['Nunito'] || font;
+        const lay = fitTextToBox(pFont, plTxt, plW - 7.5, plH - 6.0, 0.45);
+        if (lay) extrudeShapesList(textParts, lay.glyphs.flatMap((g) => g.shapes), -lay.cx, -lay.cy, baseZ - 0.05, Math.min(1.2, p.textHeight) + 0.05, mats.text, 18);
+        return centerAndReturn(all, plW + (p.ringEnabled ? earOutR : 0), plH, baseZ + Math.min(1.2, p.textHeight));
+      }
+
+      // 8. BUSINESS CARD (86 × 54 × 2 mm + Bottom Accent Stripe + Left Emblem + 5 Contact Lines!)
+      if (p.tpl === 'businesscard') {
+        const cardW = 86, cardH = 54, cardR = 3.5;
+        const cardBase = Math.max(1.4, Math.min(3.0, effBaseThick - 0.6));
+        const topH = Math.max(0.55, Math.min(1.0, p.textHeight * 0.5));
+        const cShape = createRoundedRect(cardW, cardH, cardR, 0, 0);
+        if (p.ringEnabled) cShape.holes.push(new THREE.Path().absarc(-cardW / 2 + 6.5, cardH / 2 - 6.5, holeR, 0, Math.PI * 2, true));
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes([cShape], magHoleR, 0, 0), 0, 0, 0, cardBase, mats.base, 24);
+
+        if (p.bcStripe) {
+          const bandH = 4.6, by = -cardH / 2 + 4.8;
+          const stripe = new THREE.Shape();
+          stripe.moveTo(-cardW / 2, by); stripe.lineTo(cardW / 2, by);
+          stripe.lineTo(cardW / 2, by + bandH); stripe.lineTo(-cardW / 2, by + bandH); stripe.closePath();
+          extrudeShapesList(trimParts, [stripe], 0, 0, cardBase - 0.04, topH + 0.04, mats.trim, 4);
+        }
+
+        const hasEmblem = p.bcEmblem !== 'none';
+        if (hasEmblem) {
+          const embShapes = p.bcEmblem === 'mountain' ? buildMountainEmblemShapes(23) : buildVectorIconShapes(p.bcEmblem, 20);
+          extrudeShapesList(iconParts, embShapes, -cardW / 2 + 18.5, 4.0, cardBase - 0.04, topH + 0.04, mats.icon, 20);
+        }
+
+        const cFont = parsedFonts['Nunito'] || parsedFonts['Fredoka'] || font;
+        const txLeft = hasEmblem ? (-cardW / 2 + 34.5) : (-cardW / 2 + 7.5);
+        const txMaxW = (cardW / 2 - 6.0) - txLeft;
+        [
+          { txt: p.bcName,  maxH: 5.8, y: 15.8 },
+          { txt: p.bcTitle, maxH: 3.1, y: 9.8 },
+          { txt: p.bcLine1, maxH: 2.8, y: 4.5 },
+          { txt: p.bcLine2, maxH: 2.8, y: -0.2 },
+          { txt: p.bcLine3, maxH: 2.8, y: -4.9 }
+        ].filter((e) => e.txt && e.txt.trim()).forEach((e) => {
+          const lay = fitTextToBox(cFont, e.txt.trim(), txMaxW, e.maxH, 0.14);
+          if (!lay) return;
+          extrudeShapesList(textParts, lay.glyphs.flatMap((g) => g.shapes), txLeft - lay.minX, e.y - lay.cy, cardBase - 0.04, topH + 0.04, mats.text, 16);
+        });
+        return centerAndReturn(all, cardW, cardH, cardBase + topH);
+      }
+
+      // 9. BACKPACK (53 × 56 × 4 mm Rounded Body + Side Pockets + Clean Top Handle Loop + Zipper Seam!)
+      if (p.tpl === 'backpack') {
+        const bpW = 42, bpH = 44;
+        const PX = 11, CW = 740, CH = 820;
+        const ox = -CW / (2 * PX), oy = CH / (2 * PX) - 2.5;
+        const mx = (x) => (x - ox) * PX, my = (y) => (oy - y) * PX;
+
+        const bCan = document.createElement('canvas'); bCan.width = CW; bCan.height = CH;
+        const bCtx = bCan.getContext('2d'); bCtx.fillStyle = '#fff';
+
+        function drawBagBody(ctx, x0, y0, w, h, topR, botR) {
+          ctx.beginPath();
+          ctx.moveTo(x0 + botR, y0 + h); ctx.lineTo(x0 + w - botR, y0 + h);
+          ctx.quadraticCurveTo(x0 + w, y0 + h, x0 + w, y0 + h - botR); ctx.lineTo(x0 + w, y0 + topR);
+          ctx.quadraticCurveTo(x0 + w, y0, x0 + w - topR, y0); ctx.lineTo(x0 + topR, y0);
+          ctx.quadraticCurveTo(x0, y0, x0, y0 + topR); ctx.lineTo(x0, y0 + h - botR);
+          ctx.quadraticCurveTo(x0, y0 + h, x0 + botR, y0 + h); ctx.closePath();
+        }
+
+        drawBagBody(bCtx, mx(-bpW / 2), my(bpH / 2), bpW * PX, bpH * PX, 15.5 * PX, 5.5 * PX);
+        bCtx.fill();
+
+        [-1, 1].forEach((side) => {
+          const sx = side < 0 ? (-bpW / 2 - 4.8) : (bpW / 2 - 2.0);
+          drawRoundedRectPath(bCtx, mx(sx), my(-1.5), 6.8 * PX, 15.0 * PX, 3.0 * PX);
+          bCtx.fill();
+        });
+
+        // Top carry-handle loop (hole sits strictly above body top at y=22.6..27.0!)
+        if (p.ringEnabled) {
+          drawRoundedRectPath(bCtx, mx(-8.2), my(bpH / 2 + 8.2), 16.4 * PX, 11.2 * PX, 4.6 * PX);
+          bCtx.fill();
+          bCtx.globalCompositeOperation = 'destination-out';
+          drawRoundedRectPath(bCtx, mx(-4.4), my(bpH / 2 + 5.0), 8.8 * PX, 4.4 * PX, 2.0 * PX);
+          bCtx.fill();
+          bCtx.globalCompositeOperation = 'source-over';
+        }
+
+        const bData = bCtx.getImageData(0, 0, CW, CH).data;
+        const bField = new Float32Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) bField[i] = bData[i * 4 + 3] >= 128 ? 0.5 : -0.5;
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes(traceScalarFieldToShapes(bField, CW, CH, ox, oy, PX, 1.5, 1), magHoleR, 0, -4), 0, 0, 0, effBaseThick, mats.base, 20);
+
+        const tCan = document.createElement('canvas'); tCan.width = CW; tCan.height = CH;
+        const tCtx = tCan.getContext('2d');
+        tCtx.strokeStyle = '#fff'; tCtx.fillStyle = '#fff';
+        tCtx.lineWidth = 1.65 * PX; tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+
+        drawBagBody(tCtx, mx(-bpW / 2 + 2.6), my(bpH / 2 - 2.6), (bpW - 5.2) * PX, (bpH - 5.2) * PX, 13.0 * PX, 4.0 * PX); tCtx.stroke();
+        drawBagBody(tCtx, mx(-13.8), my(-2.5), 27.6 * PX, 15.8 * PX, 7.6 * PX, 2.8 * PX); tCtx.stroke();
+        tCtx.beginPath(); tCtx.moveTo(mx(-13.4), my(-8.2)); tCtx.quadraticCurveTo(mx(0), my(-4.8), mx(13.4), my(-8.2)); tCtx.stroke();
+        tCtx.beginPath(); tCtx.arc(mx(0), my(-6.5), 2.5 * PX, 0, Math.PI * 2); tCtx.fill();
+        [-1, 1].forEach((side) => {
+          const sx = side * (bpW / 2 + 2.3);
+          tCtx.beginPath(); tCtx.moveTo(mx(sx), my(-3.2)); tCtx.lineTo(mx(sx), my(-14.2)); tCtx.stroke();
+        });
+
+        const tData = tCtx.getImageData(0, 0, CW, CH).data;
+        const tField = new Float32Array(CW * CH);
+        for (let i = 0; i < CW * CH; i++) tField[i] = tData[i * 4 + 3] >= 128 ? 0.5 : -0.5;
+        const trimH = Math.min(1.0, p.textHeight);
+        extrudeShapesList(trimParts, traceScalarFieldToShapes(tField, CW, CH, ox, oy, PX, 0.4, 0), 0, 0, effBaseThick - 0.05, trimH + 0.05, mats.trim, 14);
+
+        const bpFont = parsedFonts['Lilita One'] || parsedFonts['Fredoka'] || font;
+        const l1 = (p.bpLine1 || nameStr || 'EMMA').trim(), l2 = (p.bpLine2 || '').trim();
+        if (l2) {
+          const lay1 = fitTextToBox(bpFont, l1, 29, 7.6, 0.35), lay2 = fitTextToBox(bpFont, l2, 26, 4.6, 0.25);
+          if (lay1) extrudeShapesList(textParts, lay1.glyphs.flatMap((g) => g.shapes), -lay1.cx, 10.6 - lay1.cy, effBaseThick - 0.05, trimH + 0.05, mats.text, 20);
+          if (lay2) extrudeShapesList(textParts, lay2.glyphs.flatMap((g) => g.shapes), -lay2.cx, 3.6 - lay2.cy, effBaseThick - 0.05, trimH + 0.05, mats.text, 18);
+        } else {
+          const lay1 = fitTextToBox(bpFont, l1, 30, 10.5, 0.4);
+          if (lay1) extrudeShapesList(textParts, lay1.glyphs.flatMap((g) => g.shapes), -lay1.cx, 7.8 - lay1.cy, effBaseThick - 0.05, trimH + 0.05, mats.text, 22);
+        }
+        return centerAndReturn(all, 53, 56, effBaseThick + trimH);
+      }
+
+      // 10. ARTICULATED LOCKING FLEXI KEYCHAIN
       if (p.tpl === 'articulated') {
         const chars = nameStr.toUpperCase().replace(/\s+/g, '').slice(0, 10).split('');
-        const H = Math.max(5.6, p.baseThick + p.textHeight);
+        const H = Math.max(5.6, effBaseThick + p.textHeight);
         const fontSize = computeFontScale(font, p.letterHeight);
         let curX = 0;
         const rPin = 1.25, rEyeIn = 1.65, rEyeOut = 3.0;
@@ -1863,20 +2730,10 @@ Noah</textarea>
           const ot = font.getPath(chars[i], 0, 0, fontSize);
           const shs = opentypePathToShapes(ot);
           if (!shs.length) continue;
-          const bb = ot.getBoundingBox();
-          const gw = bb.x2 - bb.x1, gh = bb.y2 - bb.y1;
+          const bb = ot.getBoundingBox(), gw = bb.x2 - bb.x1;
           const sx = curX - bb.x1, sy = (bb.y2 + bb.y1) / 2;
-
-          for (const sh of shs) {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: H, bevelEnabled: false, curveSegments: 18 }), mats.base);
-            m.position.set(sx, sy, 0);
-            baseParts.add(m);
-            if (p.textStyle === 'raised') {
-              const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: p.textHeight, bevelEnabled: false, curveSegments: 18 }), mats.text);
-              cap.position.set(sx, sy, H - 0.05);
-              textParts.add(cap);
-            }
-          }
+          extrudeShapesList(baseParts, shs, sx, sy, 0, H, mats.base, 18);
+          if (p.textStyle === 'raised') extrudeShapesList(textParts, shs, sx, sy, H - 0.05, p.textHeight + 0.05, mats.text, 18);
           if (i === 0 && p.ringEnabled) {
             const hx = curX - holeR - 1.4;
             const ear = new THREE.Shape(); ear.absarc(hx, 0, earOutR, 0, Math.PI * 2, false);
@@ -1899,67 +2756,47 @@ Noah</textarea>
           }
           curX += gw + 5.6;
         }
-        const bx = new THREE.Box3().setFromObject(baseParts);
-        const ctr = new THREE.Vector3(), sz = new THREE.Vector3();
-        bx.getCenter(ctr); bx.getSize(sz);
-        [baseParts, textParts, iconParts].forEach((gr) => gr.children.forEach((c) => { c.position.x -= ctr.x; c.position.y -= ctr.y; }));
-        return { baseParts, textParts, iconParts, w: sz.x, h: sz.y, z: H + (p.textStyle === 'raised' ? p.textHeight : 0) };
+        return centerAndReturn(all, curX, p.letterHeight, H + (p.textStyle === 'raised' ? p.textHeight : 0));
       }
 
-      // Compute 2D Base Mask + Foreground Carving Mask on an exact millimeter canvas!
-      // This makes Raised, Inlay (flush!), AND Engraved 100% watertight for EVERY single template!
-      const extraPad = Math.max(p.outlineWidth + 4.5, earOutR + 4.0) + 12;
-      let canvasWmm = fgW + extraPad * 2;
-      let canvasHmm = fgH + extraPad * 2;
-      if (p.tpl === 'jersey') { canvasWmm = Math.max(canvasWmm, 54); canvasHmm = Math.max(canvasHmm, 56); }
+      // 11. NAMES (CONTOUR TAG) | COUPLE HEART | MUSIC PLAYER
+      const textLayout = layoutVectorText(font, nameStr, p.letterHeight, p.letterSpacing);
+      if (!textLayout) return null;
+      const useIcon = p.enableIcon && !['couple', 'music'].includes(p.tpl);
+      const icoGap = 2.6;
+      const textShapesAll = textLayout.glyphs.flatMap((g) => g.shapes);
+      let iconShapesAll = [], icoOffsetX = 0, icoOffsetY = textLayout.cy;
+      if (useIcon) {
+        iconShapesAll = buildVectorIconShapes(p.icon, p.iconSize);
+        icoOffsetX = (p.iconSide === 'right') ? (textLayout.maxX + icoGap + p.iconSize / 2) : (textLayout.minX - icoGap - p.iconSize / 2);
+      }
+
+      let fgMinX = textLayout.minX, fgMaxX = textLayout.maxX, fgMinY = textLayout.minY, fgMaxY = textLayout.maxY;
+      if (useIcon) {
+        fgMinX = Math.min(fgMinX, icoOffsetX - p.iconSize / 2); fgMaxX = Math.max(fgMaxX, icoOffsetX + p.iconSize / 2);
+        fgMinY = Math.min(fgMinY, icoOffsetY - p.iconSize / 2); fgMaxY = Math.max(fgMaxY, icoOffsetY + p.iconSize / 2);
+      }
+      const fgW = fgMaxX - fgMinX, fgH = fgMaxY - fgMinY;
+      const fgCX = (fgMinX + fgMaxX) / 2, fgCY = (fgMinY + fgMaxY) / 2;
+
+      const PX = 11, extraPad = Math.max(p.outlineWidth + 4.5, earOutR + 4.0) + 12;
+      let canvasWmm = fgW + extraPad * 2, canvasHmm = fgH + extraPad * 2;
       if (p.tpl === 'couple') { canvasWmm = Math.max(canvasWmm, 62); canvasHmm = Math.max(canvasHmm, 56); }
-      if (p.tpl === 'pet')    { canvasWmm = Math.max(canvasWmm, fgW + 28); canvasHmm = Math.max(canvasHmm, fgH + 22); }
       if (p.tpl === 'music')  { canvasWmm = Math.max(canvasWmm, fgW + 24); canvasHmm = Math.max(canvasHmm, 46); }
-      if (p.tpl === 'initial'){ canvasWmm = Math.max(canvasWmm, fgW + 26); canvasHmm = Math.max(canvasHmm, fgH + 26); }
 
-      const originXmm = fgCX - canvasWmm / 2;
-      const originYmm = fgCY + canvasHmm / 2;
-      const W = Math.min(1200, Math.ceil(canvasWmm * PX));
-      const H = Math.min(720, Math.ceil(canvasHmm * PX));
+      const originXmm = fgCX - canvasWmm / 2, originYmm = fgCY + canvasHmm / 2;
+      const W = Math.min(1200, Math.ceil(canvasWmm * PX)), H = Math.min(720, Math.ceil(canvasHmm * PX));
+      const mapX = (x) => (x - originXmm) * PX, mapY = (y) => (originYmm - y) * PX;
 
-      const mapX = (x) => (x - originXmm) * PX;
-      const mapY = (y) => (originYmm - y) * PX;
-
-      // 1. Render Foreground Mask (Text + Icon)
-      const fgCanvas = document.createElement('canvas');
-      fgCanvas.width = W; fgCanvas.height = H;
-      const fgCtx = fgCanvas.getContext('2d');
-      fgCtx.fillStyle = '#ffffff';
+      const fgCanvas = document.createElement('canvas'); fgCanvas.width = W; fgCanvas.height = H;
+      const fgCtx = fgCanvas.getContext('2d'); fgCtx.fillStyle = '#ffffff';
       drawShapesOnCanvas(fgCtx, textShapesAll, originXmm, originYmm, PX, 0, 0);
       if (useIcon) drawShapesOnCanvas(fgCtx, iconShapesAll, originXmm, originYmm, PX, icoOffsetX, icoOffsetY);
 
-      // Extra template decorations (e.g., Football Jersey number, Music Player buttons, Couple Heart 2nd name, Initial letter)
-      let extraTextMeshes = [];
-      let extraIconShapes = [];
-
-      if (p.tpl === 'initial') {
-        const bigChar = (nameStr[0] || 'T').toUpperCase();
-        const bigLayout = layoutVectorText(font, bigChar, p.letterHeight * 1.95, 0);
-        if (bigLayout) {
-          const dx = fgCX - bigLayout.cx, dy = fgCY - bigLayout.cy;
-          for (const g of bigLayout.glyphs) {
-            for (const sh of g.shapes) extraIconShapes.push({ sh, dx, dy });
-          }
-          drawShapesOnCanvas(fgCtx, bigLayout.glyphs.flatMap((g) => g.shapes), originXmm, originYmm, PX, dx, dy);
-        }
-      } else if (p.tpl === 'jersey') {
-        const numStr = (p.extra || '10').slice(0, 3);
-        const numLayout = layoutVectorText(font, numStr, p.letterHeight * 1.25, 0);
-        if (numLayout) {
-          const dx = fgCX - numLayout.cx, dy = (fgCY - p.letterHeight * 0.92) - numLayout.cy;
-          for (const g of numLayout.glyphs) for (const sh of g.shapes) extraTextMeshes.push({ sh, dx, dy });
-          drawShapesOnCanvas(fgCtx, numLayout.glyphs.flatMap((g) => g.shapes), originXmm, originYmm, PX, dx, dy);
-        }
-      } else if (p.tpl === 'music') {
-        // Play triangle + prev/next bars below title
+      const extraIconShapes = [];
+      if (p.tpl === 'music') {
         const py = fgCY - p.letterHeight * 0.85;
-        const playS = new THREE.Shape();
-        playS.moveTo(-2.5, 3.2); playS.lineTo(3.8, 0); playS.lineTo(-2.5, -3.2); playS.closePath();
+        const playS = new THREE.Shape(); playS.moveTo(-2.5, 3.2); playS.lineTo(3.8, 0); playS.lineTo(-2.5, -3.2); playS.closePath();
         const barS = createRoundedRect(Math.min(fgW, 38), 1.6, 0.8, 0, 5.2);
         extraIconShapes.push({ sh: playS, dx: fgCX, dy: py - 2.2 }, { sh: barS, dx: fgCX, dy: py + 1.5 });
         drawShapesOnCanvas(fgCtx, [playS], originXmm, originYmm, PX, fgCX, py - 2.2);
@@ -1970,12 +2807,10 @@ Noah</textarea>
       const fgMask = new Uint8Array(W * H);
       for (let i = 0; i < W * H; i++) fgMask[i] = fgData[i * 4 + 3] >= 128 ? 1 : 0;
 
-      // 2. Build Base Silhouette SDF Field
-      let baseSDF = new Float32Array(W * H);
-      let holeXmm = fgMinX - p.outlineWidth - holeR * 0.6;
-      let holeYmm = fgCY;
+      const baseSDF = new Float32Array(W * H);
+      let holeXmm = fgMinX - p.outlineWidth - holeR * 0.6, holeYmm = fgCY;
 
-      if (isContourTemplate) {
+      if (p.tpl === 'names') {
         const closePad = p.smoothOutline ? 2.6 : 1.0;
         const distOut = computeEDT(fgMask, W, H, 1);
         const dilateR = (p.outlineWidth + closePad) * PX;
@@ -1983,10 +2818,7 @@ Noah</textarea>
         for (let i = 0; i < W * H; i++) dilMask[i] = distOut[i] <= dilateR ? 1 : 0;
         const distIn = computeEDT(dilMask, W, H, 0);
         const erodeR = closePad * PX;
-
-        // Place keyring ear smoothly integrated on chosen side
-        const midYpx = Math.round(mapY(fgCY));
-        const midXpx = Math.round(mapX(fgCX));
+        const midYpx = Math.round(mapY(fgCY)), midXpx = Math.round(mapX(fgCX));
         let earXpx = midXpx, earYpx = midYpx;
         if (p.loopPos === 'right') {
           let rx = midXpx; for (let x = W - 1; x >= 0; x--) { if (distIn[midYpx * W + x] >= erodeR) { rx = x; break; } }
@@ -1998,77 +2830,24 @@ Noah</textarea>
           let lx = midXpx; for (let x = 0; x < W; x++) { if (distIn[midYpx * W + x] >= erodeR) { lx = x; break; } }
           earXpx = lx - holeR * 0.62 * PX;
         }
-        holeXmm = originXmm + earXpx / PX;
-        holeYmm = originYmm - earYpx / PX;
-
+        holeXmm = originXmm + earXpx / PX; holeYmm = originYmm - earYpx / PX;
         const earOutRpx = earOutR * PX;
         for (let y = 0; y < H; y++) {
           const dy = y - earYpx, row = y * W;
           for (let x = 0; x < W; x++) {
             const dx = x - earXpx;
-            const cloudVal = distIn[row + x] - erodeR;
-            if (p.ringEnabled) {
-              const earVal = earOutRpx - Math.hypot(dx, dy);
-              baseSDF[row + x] = Math.max(cloudVal, earVal);
-            } else {
-              baseSDF[row + x] = cloudVal;
-            }
+            baseSDF[row + x] = p.ringEnabled ? Math.max(distIn[row + x] - erodeR, earOutRpx - Math.hypot(dx, dy)) : (distIn[row + x] - erodeR);
           }
         }
       } else {
-        // Parametric Shaped Templates (Jersey, Pet Bone, Dog Tag, Couple Heart, Licence Plate, Music Player, Backpack)
-        const baseCan = document.createElement('canvas');
-        baseCan.width = W; baseCan.height = H;
-        const bCtx = baseCan.getContext('2d');
-        bCtx.fillStyle = '#ffffff';
-        let shapeList = [];
-        const padX = p.outlineWidth + 4.5, padY = p.outlineWidth + 3.8;
-
-        if (p.tpl === 'pet') {
-          // Cute Bone Tag
-          const bw = fgW + padX * 2, bh = Math.max(fgH + padY * 1.6, 18);
-          shapeList.push(createRoundedRect(bw, bh, bh * 0.35, fgCX, fgCY));
-          const kr = bh * 0.44;
-          [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sy]) => {
-            const k = new THREE.Shape(); k.absarc(fgCX + sx * (bw / 2 - 2), fgCY + sy * (bh * 0.38), kr, 0, Math.PI * 2, false); shapeList.push(k);
-          });
-          holeXmm = fgCX - bw / 2 - kr * 0.25; holeYmm = fgCY;
-        } else if (p.tpl === 'dogtag') {
-          const bw = fgW + padX * 2 + (p.ringEnabled ? 7 : 0), bh = Math.max(fgH + padY * 2, 24);
-          shapeList.push(createRoundedRect(bw, bh, bh * 0.42, fgCX - (p.ringEnabled ? 3 : 0), fgCY));
-          holeXmm = fgCX - bw / 2 + holeR + 2.6; holeYmm = fgCY;
-        } else if (p.tpl === 'plate') {
-          const bw = fgW + padX * 2 + 6, bh = Math.max(fgH + padY * 1.9, 22);
-          shapeList.push(createRoundedRect(bw, bh, 3.2, fgCX, fgCY));
-          holeXmm = fgCX - bw / 2 + holeR + 2.4; holeYmm = fgCY;
-        } else if (p.tpl === 'backpack') {
-          const bw = fgW + padX * 2 + 10, bh = Math.max(fgH + padY * 2.2, 26);
-          shapeList.push(createRoundedRect(bw, bh, 6.0, fgCX - 2, fgCY));
-          holeXmm = fgCX - bw / 2 + holeR + 2.8; holeYmm = fgCY;
-        } else if (p.tpl === 'music') {
+        const bCan = document.createElement('canvas'); bCan.width = W; bCan.height = H;
+        const bCtx = bCan.getContext('2d'); bCtx.fillStyle = '#fff';
+        const padX = p.outlineWidth + 4.5, shapeList = [];
+        if (p.tpl === 'music') {
           const bw = Math.max(fgW + padX * 2, 46), bh = Math.max(fgH + 22, 38);
           shapeList.push(createRoundedRect(bw, bh, 5.5, fgCX, fgCY - 5));
           holeXmm = fgCX; holeYmm = fgCY - 5 + bh / 2 - holeR - 2.2;
-        } else if (p.tpl === 'jersey') {
-          const jw = Math.max(fgW + 16, 40), jh = Math.max(fgH + 26, 44);
-          const cy = fgCY - 6;
-          const js = new THREE.Shape();
-          js.moveTo(fgCX - jw * 0.36, cy - jh / 2);
-          js.lineTo(fgCX + jw * 0.36, cy - jh / 2);
-          js.lineTo(fgCX + jw * 0.36, cy + jh * 0.08);
-          js.lineTo(fgCX + jw * 0.62, cy + jh * 0.02);
-          js.lineTo(fgCX + jw * 0.66, cy + jh * 0.30);
-          js.lineTo(fgCX + jw * 0.32, cy + jh / 2);
-          js.lineTo(fgCX + jw * 0.14, cy + jh / 2);
-          js.quadraticCurveTo(fgCX, cy + jh * 0.35, fgCX - jw * 0.14, cy + jh / 2);
-          js.lineTo(fgCX - jw * 0.32, cy + jh / 2);
-          js.lineTo(fgCX - jw * 0.66, cy + jh * 0.30);
-          js.lineTo(fgCX - jw * 0.62, cy + jh * 0.02);
-          js.lineTo(fgCX - jw * 0.36, cy + jh * 0.08);
-          js.closePath();
-          shapeList.push(js);
-          holeXmm = fgCX; holeYmm = cy + jh * 0.42 + holeR;
-        } else if (p.tpl === 'couple') {
+        } else {
           const hr = Math.max(fgW * 0.68, fgH * 1.15, 24);
           const hs = new THREE.Shape();
           for (let i = 0; i < 72; i++) {
@@ -2080,163 +2859,85 @@ Noah</textarea>
           hs.closePath(); shapeList.push(hs);
           holeXmm = fgCX; holeYmm = fgCY + hr * 0.62;
         }
-
         drawShapesOnCanvas(bCtx, shapeList, originXmm, originYmm, PX, 0, 0);
-        if (p.ringEnabled && (p.tpl === 'jersey' || p.tpl === 'couple' || p.tpl === 'pet')) {
-          bCtx.beginPath(); bCtx.arc(mapX(holeXmm), mapY(holeYmm), earOutR * PX, 0, Math.PI * 2); bCtx.fill();
-        }
+        if (p.ringEnabled && p.tpl === 'couple') { bCtx.beginPath(); bCtx.arc(mapX(holeXmm), mapY(holeYmm), earOutR * PX, 0, Math.PI * 2); bCtx.fill(); }
         const bData = bCtx.getImageData(0, 0, W, H).data;
         const bMask = new Uint8Array(W * H);
         for (let i = 0; i < W * H; i++) bMask[i] = bData[i * 4 + 3] >= 128 ? 1 : 0;
-        const dIn = computeEDT(bMask, W, H, 0);
-        const dOut = computeEDT(bMask, W, H, 1);
+        const dIn = computeEDT(bMask, W, H, 0), dOut = computeEDT(bMask, W, H, 1);
         for (let i = 0; i < W * H; i++) baseSDF[i] = bMask[i] ? dIn[i] : -dOut[i];
       }
 
-      // Punch Keyring Hole out of Base SDF
       const holeXpx = mapX(holeXmm), holeYpx = mapY(holeYmm), holeRpx = holeR * PX;
       const baseWithHoleSDF = new Float32Array(W * H);
       for (let y = 0; y < H; y++) {
         const dy = y - holeYpx, row = y * W;
         for (let x = 0; x < W; x++) {
           const dx = x - holeXpx;
-          baseWithHoleSDF[row + x] = p.ringEnabled
-            ? Math.min(baseSDF[row + x], Math.hypot(dx, dy) - holeRpx)
-            : baseSDF[row + x];
+          baseWithHoleSDF[row + x] = p.ringEnabled ? Math.min(baseSDF[row + x], Math.hypot(dx, dy) - holeRpx) : baseSDF[row + x];
         }
       }
-
       const fullBaseShapes = traceScalarFieldToShapes(baseWithHoleSDF, W, H, originXmm, originYmm, PX, 4.0, 1);
-
-      // Optional Back Magnet Pocket (Recessed from Z=0..2.25mm)
-      const magHoleR = p.backStyle === 'magnet14x2' ? 7.15 : (p.backStyle === 'magnet10x2' ? 5.15 : 0);
-      const magDepth = magHoleR > 0 ? 2.25 : 0;
-      const effBaseThick = magHoleR > 0 ? Math.max(3.2, p.baseThick) : p.baseThick;
-
-      function extrudeBaseSlab(shapes, z0, thickness, addMagnetCut) {
-        if (addMagnetCut && magHoleR > 0 && z0 < magDepth) {
-          const cutH = Math.min(thickness, magDepth - z0);
-          shapes.forEach((sh) => {
-            const clone = sh.clone();
-            clone.holes = sh.holes.slice();
-            clone.holes.push(new THREE.Path().absarc(fgCX, fgCY, magHoleR, 0, Math.PI * 2, true));
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(clone, { depth: cutH + 0.05, bevelEnabled: false, curveSegments: 24 }), mats.base);
-            m.position.z = z0;
-            baseParts.add(m);
-          });
-          const remH = thickness - cutH;
-          if (remH > 0.1) {
-            shapes.forEach((sh) => {
-              const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: remH, bevelEnabled: false, curveSegments: 24 }), mats.base);
-              m.position.z = z0 + cutH;
-              baseParts.add(m);
-            });
-          }
-        } else {
-          shapes.forEach((sh) => {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: thickness, bevelEnabled: false, curveSegments: 24 }), mats.base);
-            m.position.z = z0;
-            baseParts.add(m);
-          });
-        }
-      }
-
-      // 3. Build Base + Text + Icon according to Text Style (Raised | Inlay | Engraved)
       const carveDepth = Math.min(p.textHeight, Math.max(0.4, effBaseThick - 1.2));
 
       if (p.textStyle === 'raised') {
-        extrudeBaseSlab(fullBaseShapes, 0, effBaseThick, true);
-
-        const zTextStart = effBaseThick;
-        for (const sh of textShapesAll) {
-          const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: p.textHeight, bevelEnabled: false, curveSegments: 22 }), mats.text);
-          m.position.z = zTextStart;
-          textParts.add(m);
-        }
-        for (const item of extraTextMeshes) {
-          const m = new THREE.Mesh(new THREE.ExtrudeGeometry(item.sh, { depth: p.textHeight, bevelEnabled: false, curveSegments: 20 }), mats.text);
-          m.position.set(item.dx, item.dy, zTextStart);
-          textParts.add(m);
-        }
-        if (useIcon) {
-          for (const sh of iconShapesAll) {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: p.textHeight, bevelEnabled: false, curveSegments: 22 }), mats.icon);
-            m.position.set(icoOffsetX, icoOffsetY, zTextStart);
-            iconParts.add(m);
-          }
-        }
-        for (const item of extraIconShapes) {
-          const m = new THREE.Mesh(new THREE.ExtrudeGeometry(item.sh, { depth: p.textHeight * 0.75, bevelEnabled: false, curveSegments: 20 }), mats.icon);
-          m.position.set(item.dx, item.dy, zTextStart);
-          iconParts.add(m);
-        }
-
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes(fullBaseShapes, magHoleR, fgCX, fgCY), 0, 0, 0, effBaseThick, mats.base, 24);
+        extrudeShapesList(textParts, textShapesAll, 0, 0, effBaseThick, p.textHeight, mats.text, 22);
+        if (useIcon) extrudeShapesList(iconParts, iconShapesAll, icoOffsetX, icoOffsetY, effBaseThick, p.textHeight, mats.icon, 22);
+        extraIconShapes.forEach((it) => extrudeShapesList(iconParts, [it.sh], it.dx, it.dy, effBaseThick, p.textHeight * 0.75, mats.icon, 20));
       } else {
-        // INLAY (Flush Multi-Color) or ENGRAVED (Carved Pocket):
-        // Lower solid floor: 0 .. (effBaseThick - carveDepth)
         const floorH = Math.max(1.0, effBaseThick - carveDepth);
-        extrudeBaseSlab(fullBaseShapes, 0, floorH + 0.05, true);
-
-        // Upper carved layer: baseMask MINUS fgMask -> crisp watertight cavities!
-        const carvedMask = new Uint8Array(W * H);
-        for (let i = 0; i < W * H; i++) {
-          carvedMask[i] = (baseWithHoleSDF[i] >= 0 && fgMask[i] === 0) ? 1 : 0;
-        }
+        extrudeShapesList(baseParts, addMagnetCutoutToShapes(fullBaseShapes, magHoleR, fgCX, fgCY), 0, 0, 0, floorH + 0.05, mats.base, 24);
         const carvedField = new Float32Array(W * H);
-        for (let i = 0; i < W * H; i++) carvedField[i] = carvedMask[i] ? 0.5 : -0.5;
-        const carvedShapes = traceScalarFieldToShapes(carvedField, W, H, originXmm, originYmm, PX, 0.15, 0);
-        carvedShapes.forEach((sh) => {
-          const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: carveDepth, bevelEnabled: false, curveSegments: 12 }), mats.base);
-          m.position.z = floorH;
-          baseParts.add(m);
-        });
-
-        // For INLAY, fill the exact carved pocket flush to Z = effBaseThick in Text & Icon colors!
+        for (let i = 0; i < W * H; i++) carvedField[i] = (baseWithHoleSDF[i] >= 0 && fgMask[i] === 0) ? 0.5 : -0.5;
+        extrudeShapesList(baseParts, traceScalarFieldToShapes(carvedField, W, H, originXmm, originYmm, PX, 0.15, 0), 0, 0, floorH, carveDepth, mats.base, 12);
         if (p.textStyle === 'inlay') {
-          for (const sh of textShapesAll) {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: carveDepth, bevelEnabled: false, curveSegments: 22 }), mats.text);
-            m.position.z = floorH;
-            textParts.add(m);
-          }
-          for (const item of extraTextMeshes) {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(item.sh, { depth: carveDepth, bevelEnabled: false, curveSegments: 20 }), mats.text);
-            m.position.set(item.dx, item.dy, floorH);
-            textParts.add(m);
-          }
-          if (useIcon) {
-            for (const sh of iconShapesAll) {
-              const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: carveDepth, bevelEnabled: false, curveSegments: 22 }), mats.icon);
-              m.position.set(icoOffsetX, icoOffsetY, floorH);
-              iconParts.add(m);
-            }
-          }
-          for (const item of extraIconShapes) {
-            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(item.sh, { depth: carveDepth, bevelEnabled: false, curveSegments: 20 }), mats.icon);
-            m.position.set(item.dx, item.dy, floorH);
-            iconParts.add(m);
-          }
+          extrudeShapesList(textParts, textShapesAll, 0, 0, floorH, carveDepth, mats.text, 22);
+          if (useIcon) extrudeShapesList(iconParts, iconShapesAll, icoOffsetX, icoOffsetY, floorH, carveDepth, mats.icon, 22);
+          extraIconShapes.forEach((it) => extrudeShapesList(iconParts, [it.sh], it.dx, it.dy, floorH, carveDepth, mats.icon, 20));
         }
       }
-
-      // Center locally around (0, 0) in XY while preserving Z=0 flat on bed
-      const bx = new THREE.Box3().setFromObject(baseParts);
-      const ctr = new THREE.Vector3(), sz = new THREE.Vector3();
-      bx.getCenter(ctr); bx.getSize(sz);
-      [baseParts, textParts, iconParts].forEach((gr) => {
-        gr.children.forEach((ch) => { ch.position.x -= ctr.x; ch.position.y -= ctr.y; });
-      });
-
-      const totalZ = p.textStyle === 'raised' ? (effBaseThick + p.textHeight) : effBaseThick;
-      return { baseParts, textParts, iconParts, w: sz.x, h: sz.y, z: totalZ };
+      return centerAndReturn(all, fgW, fgH, p.textStyle === 'raised' ? (effBaseThick + p.textHeight) : effBaseThick);
     }
 
     function getParams() {
       const rawLines = document.getElementById('namesInput').value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 12);
+      const singleTemplate = ['initialv2', 'jersey', 'pet', 'dogtag', 'bauble', 'plate', 'businesscard', 'backpack'].includes(selectedTemplate);
       return {
         tpl: selectedTemplate,
         textStyle: selectedTextStyle,
-        names: rawLines.length ? rawLines : ['Mia'],
+        names: singleTemplate ? [rawLines[0] || 'Mia'] : (rawLines.length ? rawLines : ['Mia']),
         extra: document.getElementById('extraInput').value.trim(),
+        initLetter: document.getElementById('initLetterInput').value.trim(),
+        initBadgeStyle: document.getElementById('initBadgeStyle').value,
+        jerseyName: document.getElementById('jerseyName').value.trim(),
+        jerseyNum: document.getElementById('jerseyNum').value.trim(),
+        jerseyStripes: document.getElementById('jerseyStripes').value,
+        jerseyRim: document.getElementById('jerseyRim').checked,
+        petShape: document.getElementById('petShape').value,
+        petName: document.getElementById('petName').value.trim(),
+        dtLines: [
+          document.getElementById('dtLine1').value,
+          document.getElementById('dtLine2').value,
+          document.getElementById('dtLine3').value,
+          document.getElementById('dtLine4').value,
+          document.getElementById('dtLine5').value
+        ],
+        dtRim: document.getElementById('dtRim').checked,
+        baubleName: document.getElementById('baubleName').value.trim(),
+        baubleDia: parseFloat(document.getElementById('baubleDia').value),
+        baubleOneColor: document.getElementById('baubleOneColor').checked,
+        plateText: document.getElementById('plateText').value.trim(),
+        plateRim: document.getElementById('plateRim').checked,
+        bcName: document.getElementById('bcName').value.trim(),
+        bcTitle: document.getElementById('bcTitle').value.trim(),
+        bcLine1: document.getElementById('bcLine1').value.trim(),
+        bcLine2: document.getElementById('bcLine2').value.trim(),
+        bcLine3: document.getElementById('bcLine3').value.trim(),
+        bcEmblem: document.getElementById('bcEmblem').value,
+        bcStripe: document.getElementById('bcStripe').checked,
+        bpLine1: document.getElementById('bpLine1').value.trim(),
+        bpLine2: document.getElementById('bpLine2').value.trim(),
         font: document.getElementById('fontSelect').value,
         letterHeight: parseFloat(document.getElementById('letterHeight').value),
         letterSpacing: parseFloat(document.getElementById('letterSpacing').value),
@@ -2251,6 +2952,7 @@ Noah</textarea>
         baseColor: document.getElementById('baseColor').value,
         textColor: document.getElementById('textColor').value,
         iconColor: document.getElementById('iconColor').value,
+        trimColor: document.getElementById('trimColor').value,
         backStyle: document.getElementById('backStyle').value,
         ringEnabled: document.getElementById('ringEnabled').checked,
         loopPos: document.getElementById('loopPos').value,
@@ -2268,13 +2970,19 @@ Noah</textarea>
       document.querySelectorAll('.ts-card').forEach((b) => b.classList.toggle('active', b.dataset.ts === selectedTextStyle));
       document.querySelectorAll('.icon-pick-btn').forEach((b) => b.classList.toggle('active', b.dataset.ico === selectedIcon));
 
-      const extraWrap = document.getElementById('extraFieldWrap');
-      if (selectedTemplate === 'jersey') {
-        extraWrap.classList.remove('hidden');
-        document.getElementById('extraFieldLabel').textContent = 'Jersey Number';
-      } else {
-        extraWrap.classList.add('hidden');
-      }
+      const showNamesArea = ['names', 'initial', 'initialv2', 'articulated', 'couple', 'music'].includes(selectedTemplate);
+      document.getElementById('namesInput').parentElement.classList.toggle('hidden', !showNamesArea);
+      document.getElementById('extraFieldWrap').classList.add('hidden');
+
+      document.getElementById('tplOptsInitial').classList.toggle('hidden', !(selectedTemplate === 'initial' || selectedTemplate === 'initialv2'));
+      document.getElementById('initBadgeStyleWrap').classList.toggle('hidden', selectedTemplate !== 'initial');
+      document.getElementById('tplOptsJersey').classList.toggle('hidden', selectedTemplate !== 'jersey');
+      document.getElementById('tplOptsPet').classList.toggle('hidden', selectedTemplate !== 'pet');
+      document.getElementById('tplOptsDogtag').classList.toggle('hidden', selectedTemplate !== 'dogtag');
+      document.getElementById('tplOptsBauble').classList.toggle('hidden', selectedTemplate !== 'bauble');
+      document.getElementById('tplOptsPlate').classList.toggle('hidden', selectedTemplate !== 'plate');
+      document.getElementById('tplOptsCard').classList.toggle('hidden', selectedTemplate !== 'businesscard');
+      document.getElementById('tplOptsBackpack').classList.toggle('hidden', selectedTemplate !== 'backpack');
 
       document.getElementById('ringControls').classList.toggle('hidden', !document.getElementById('ringEnabled').checked);
       document.getElementById('lhVal').textContent = parseFloat(document.getElementById('letterHeight').value).toFixed(1) + ' mm';
@@ -2286,13 +2994,15 @@ Noah</textarea>
       document.getElementById('hdVal').textContent = parseFloat(document.getElementById('holeDia').value).toFixed(1) + ' mm';
       document.getElementById('hwVal').textContent = parseFloat(document.getElementById('holeWall').value).toFixed(1) + ' mm';
       document.getElementById('gapVal').textContent = document.getElementById('layoutGap').value + ' mm';
+      document.getElementById('bdVal').textContent = document.getElementById('baubleDia').value + ' mm';
       updateColorChips();
     }
 
     function applyExplodeVisual() {
-      if (!colorGroups.text || !colorGroups.icon) return;
+      if (!colorGroups.text || !colorGroups.icon || !colorGroups.trim) return;
       const on = document.getElementById('explodeColors').checked;
-      colorGroups.text.position.z = on ? 10 : 0;
+      colorGroups.trim.position.z = on ? 6 : 0;
+      colorGroups.text.position.z = on ? 13 : 0;
       colorGroups.icon.position.z = on ? 20 : 0;
     }
 
@@ -2302,7 +3012,15 @@ Noah</textarea>
       const p = getParams();
       rebuildPlateOutline(p.plateSize);
 
-      const font = await loadVectorFont(p.font);
+      const fontNeeded = new Set([p.font]);
+      if (p.tpl === 'initialv2' || p.tpl === 'initial') { fontNeeded.add('Bungee'); fontNeeded.add('Pacifico'); }
+      if (p.tpl === 'jersey' || p.tpl === 'plate' || p.tpl === 'dogtag') fontNeeded.add('Anton');
+      if (p.tpl === 'pet' || p.tpl === 'backpack') fontNeeded.add('Lilita One');
+      if (p.tpl === 'bauble') fontNeeded.add('Pacifico');
+      if (p.tpl === 'businesscard') fontNeeded.add('Nunito');
+
+      await Promise.all(Array.from(fontNeeded).map((fn) => loadVectorFont(fn)));
+      const font = parsedFonts[p.font] || Object.values(parsedFonts)[0];
       if (!font) {
         document.getElementById('statsBadge').textContent = 'Font failed to load — check internet connection';
         return;
@@ -2316,7 +3034,8 @@ Noah</textarea>
       const mats = {
         base: new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.44, metalness: 0.04 }),
         text: new THREE.MeshStandardMaterial({ color: p.textColor, roughness: 0.36, metalness: 0.05 }),
-        icon: new THREE.MeshStandardMaterial({ color: p.iconColor, roughness: 0.36, metalness: 0.05 })
+        icon: new THREE.MeshStandardMaterial({ color: p.iconColor, roughness: 0.36, metalness: 0.05 }),
+        trim: new THREE.MeshStandardMaterial({ color: p.trimColor, roughness: 0.40, metalness: 0.05 })
       };
 
       const builtItems = [];
@@ -2326,16 +3045,12 @@ Noah</textarea>
       }
 
       plateRootGroup = new THREE.Group();
-      colorGroups = {
-        base: new THREE.Group(),
-        text: new THREE.Group(),
-        icon: new THREE.Group()
-      };
+      colorGroups = { base: new THREE.Group(), text: new THREE.Group(), icon: new THREE.Group(), trim: new THREE.Group() };
       colorGroups.base.name = 'Keychain_Base';
       colorGroups.text.name = 'Keychain_Text';
       colorGroups.icon.name = 'Keychain_Icon';
+      colorGroups.trim.name = 'Keychain_Trim';
 
-      // Arrange batch neatly in a balanced grid on the plate!
       const n = builtItems.length;
       const cols = p.layoutCols === 'auto'
         ? (n <= 1 ? 1 : (n <= 4 ? 2 : (n <= 9 ? 3 : 4)))
@@ -2347,22 +3062,21 @@ Noah</textarea>
       const totalGridH = rows * cellH - p.layoutGap;
 
       builtItems.forEach((item, idx) => {
-        const r = Math.floor(idx / cols);
-        const c = idx % cols;
+        const r = Math.floor(idx / cols), c = idx % cols;
         const ox = -totalGridW / 2 + c * cellW + (cellW - p.layoutGap) / 2;
         const oy =  totalGridH / 2 - r * cellH - (cellH - p.layoutGap) / 2;
-
         item.baseParts.position.set(ox, oy, 0);
         item.textParts.position.set(ox, oy, 0);
         item.iconParts.position.set(ox, oy, 0);
-
+        item.trimParts.position.set(ox, oy, 0);
         colorGroups.base.add(item.baseParts);
         if (item.textParts.children.length) colorGroups.text.add(item.textParts);
         if (item.iconParts.children.length) colorGroups.icon.add(item.iconParts);
+        if (item.trimParts.children.length) colorGroups.trim.add(item.trimParts);
       });
 
-      plateRootGroup.add(colorGroups.base, colorGroups.text, colorGroups.icon);
-      plateRootGroup.rotation.x = -Math.PI / 2; // Three.js Y-up preview; local Z-up for 3MF/STL!
+      plateRootGroup.add(colorGroups.base, colorGroups.trim, colorGroups.text, colorGroups.icon);
+      plateRootGroup.rotation.x = -Math.PI / 2;
       scene.add(plateRootGroup);
       applyExplodeVisual();
 
@@ -2372,16 +3086,11 @@ Noah</textarea>
 
       const usedColors = 1
         + (colorGroups.text.children.length > 0 ? 1 : 0)
-        + (colorGroups.icon.children.length > 0 ? 1 : 0);
+        + (colorGroups.icon.children.length > 0 ? 1 : 0)
+        + (colorGroups.trim.children.length > 0 ? 1 : 0);
 
       const maxZ = Math.max(...builtItems.map((b) => b.z), p.baseThick);
-      lastStats = {
-        count: n,
-        w: Math.round(fullSz.x),
-        h: Math.round(fullSz.z),
-        z: Number(maxZ.toFixed(1)),
-        colors: usedColors
-      };
+      lastStats = { count: n, w: Math.round(fullSz.x), h: Math.round(fullSz.z), z: Number(maxZ.toFixed(1)), colors: usedColors };
 
       const elapsed = Math.max(0.1, (performance.now() - t0) / 1000).toFixed(1);
       document.getElementById('renderTimeBadge').textContent = `Rendered in ${elapsed} s`;
@@ -2400,7 +3109,7 @@ Noah</textarea>
       rebuildTimer = setTimeout(regenerate, 110);
     }
 
-    // ================= TRUE MULTI-COLOR .3MF EXPORTER (ZERO-DEPENDENCY ZIP + BAMBU AMS XML) =================
+        // ================= TRUE MULTI-COLOR .3MF EXPORTER (ZERO-DEPENDENCY ZIP + BAMBU AMS XML) =================
     const CRC32_TABLE = (() => {
       const t = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -2531,9 +3240,11 @@ Noah</textarea>
       const origRotX = plateRootGroup.rotation.x;
       const origTZ = colorGroups.text.position.z;
       const origIZ = colorGroups.icon.position.z;
+      const origRZ = colorGroups.trim.position.z;
       plateRootGroup.rotation.x = 0;
       colorGroups.text.position.z = 0;
       colorGroups.icon.position.z = 0;
+      colorGroups.trim.position.z = 0;
       plateRootGroup.updateMatrixWorld(true);
 
       const objsXML = [];
@@ -2545,16 +3256,20 @@ Noah</textarea>
       if (textXml) { objsXML.push(textXml); compRefs.push('        <component objectid="3"/>'); }
       const iconXml = collectGroupMeshXML(colorGroups.icon, 4, 'Keychain_Icon', 2);
       if (iconXml) { objsXML.push(iconXml); compRefs.push('        <component objectid="4"/>'); }
+      const trimXml = collectGroupMeshXML(colorGroups.trim, 5, 'Keychain_Trim', 3);
+      if (trimXml) { objsXML.push(trimXml); compRefs.push('        <component objectid="5"/>'); }
 
       // Restore 3D preview orientation
       plateRootGroup.rotation.x = origRotX;
       colorGroups.text.position.z = origTZ;
       colorGroups.icon.position.z = origIZ;
+      colorGroups.trim.position.z = origRZ;
       plateRootGroup.updateMatrixWorld(true);
 
       const bHex = p.baseColor.toUpperCase() + 'FF';
       const tHex = p.textColor.toUpperCase() + 'FF';
       const iHex = p.iconColor.toUpperCase() + 'FF';
+      const rHex = p.trimColor.toUpperCase() + 'FF';
 
       const modelXML =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -2564,6 +3279,7 @@ Noah</textarea>
         `      <base name="Base_PLA" displaycolor="${bHex}"/>\n` +
         `      <base name="Text_PLA" displaycolor="${tHex}"/>\n` +
         `      <base name="Icon_PLA" displaycolor="${iHex}"/>\n` +
+        `      <base name="Trim_PLA" displaycolor="${rHex}"/>\n` +
         `    </basematerials>\n` +
         objsXML.join('\n') + '\n' +
         `    <object id="10" name="TinyTusk_Keychains" type="model">\n` +
@@ -2609,15 +3325,18 @@ Noah</textarea>
       const origRotX = plateRootGroup.rotation.x;
       const origTZ = colorGroups.text.position.z;
       const origIZ = colorGroups.icon.position.z;
+      const origRZ = colorGroups.trim.position.z;
       plateRootGroup.rotation.x = 0;
       colorGroups.text.position.z = 0;
       colorGroups.icon.position.z = 0;
+      colorGroups.trim.position.z = 0;
       plateRootGroup.updateMatrixWorld(true);
 
       const stlData = new STLExporter().parse(plateRootGroup, { binary: true });
       plateRootGroup.rotation.x = origRotX;
       colorGroups.text.position.z = origTZ;
       colorGroups.icon.position.z = origIZ;
+      colorGroups.trim.position.z = origRZ;
       plateRootGroup.updateMatrixWorld(true);
 
       const slug = p.names[0].toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'keychains';
@@ -2641,9 +3360,100 @@ Noah</textarea>
       });
     });
 
-    // Right Keychain Template Grid
+    function applyTemplatePreset(tpl) {
+      if (tpl === 'initialv2') {
+        document.getElementById('namesInput').value = 'Noah';
+        document.getElementById('fontSelect').value = 'Pacifico';
+        document.getElementById('baseColor').value = '#d4af37';
+        document.getElementById('textColor').value = '#f8fafc';
+        document.getElementById('ringEnabled').checked = true;
+        document.getElementById('baseThick').value = 4.0;
+        document.getElementById('textHeight').value = 1.2;
+      } else if (tpl === 'initial') {
+        document.getElementById('namesInput').value = 'Noah';
+        document.getElementById('fontSelect').value = 'Pacifico';
+        document.getElementById('baseColor').value = '#2e3192';
+        document.getElementById('textColor').value = '#f8fafc';
+        document.getElementById('iconColor').value = '#facc15';
+        document.getElementById('trimColor').value = '#facc15';
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'jersey') {
+        document.getElementById('fontSelect').value = 'Anton';
+        document.getElementById('baseColor').value = '#1d348f';
+        document.getElementById('textColor').value = '#facc15';
+        document.getElementById('trimColor').value = '#f8fafc';
+        document.getElementById('iconColor').value = '#f8fafc';
+        document.getElementById('baseThick').value = 2.0;
+        document.getElementById('textHeight').value = 1.0;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'pet') {
+        document.getElementById('fontSelect').value = 'Lilita One';
+        document.getElementById('baseColor').value = '#2563eb';
+        document.getElementById('textColor').value = '#f8fafc';
+        document.getElementById('baseThick').value = 2.8;
+        document.getElementById('textHeight').value = 1.2;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'dogtag') {
+        document.getElementById('fontSelect').value = 'Anton';
+        document.getElementById('baseColor').value = '#9ca3af';
+        document.getElementById('textColor').value = '#1f2321';
+        document.getElementById('trimColor').value = '#1f2321';
+        document.getElementById('baseThick').value = 2.2;
+        document.getElementById('textHeight').value = 0.8;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'bauble') {
+        document.getElementById('fontSelect').value = 'Pacifico';
+        document.getElementById('baseColor').value = '#1e2b8f';
+        document.getElementById('textColor').value = '#facc15';
+        document.getElementById('baseThick').value = 5.0;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'plate') {
+        document.getElementById('fontSelect').value = 'Anton';
+        document.getElementById('baseColor').value = '#f1f5f9';
+        document.getElementById('textColor').value = '#1f2321';
+        document.getElementById('trimColor').value = '#1f2321';
+        document.getElementById('baseThick').value = 2.8;
+        document.getElementById('textHeight').value = 1.2;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'businesscard') {
+        document.getElementById('fontSelect').value = 'Nunito';
+        document.getElementById('baseColor').value = '#18181b';
+        document.getElementById('textColor').value = '#d4af37';
+        document.getElementById('trimColor').value = '#d4af37';
+        document.getElementById('iconColor').value = '#d4af37';
+        document.getElementById('baseThick').value = 2.0;
+        document.getElementById('textHeight').value = 0.8;
+        document.getElementById('ringEnabled').checked = false;
+      } else if (tpl === 'backpack') {
+        document.getElementById('fontSelect').value = 'Lilita One';
+        document.getElementById('baseColor').value = '#ec4899';
+        document.getElementById('textColor').value = '#e5e7eb';
+        document.getElementById('trimColor').value = '#e5e7eb';
+        document.getElementById('baseThick').value = 3.0;
+        document.getElementById('textHeight').value = 1.0;
+        document.getElementById('ringEnabled').checked = true;
+      } else if (tpl === 'names') {
+        document.getElementById('baseColor').value = '#2e3192';
+        document.getElementById('textColor').value = '#facc15';
+        document.getElementById('iconColor').value = '#f472b6';
+        document.getElementById('trimColor').value = '#f8fafc';
+        document.getElementById('baseThick').value = 2.8;
+        document.getElementById('textHeight').value = 1.2;
+        document.getElementById('ringEnabled').checked = true;
+      }
+      updateColorChips();
+    }
+
     document.querySelectorAll('.tpl-card').forEach((btn) => {
-      btn.addEventListener('click', () => { selectedTemplate = btn.dataset.tpl; regenerate(); });
+      btn.addEventListener('click', () => {
+        selectedTemplate = btn.dataset.tpl;
+        applyTemplatePreset(selectedTemplate);
+        if (['jersey', 'pet', 'dogtag', 'bauble', 'plate', 'businesscard', 'backpack', 'initialv2', 'initial'].includes(selectedTemplate)) {
+          document.querySelectorAll('.rail-btn').forEach((b) => b.classList.toggle('active', b.dataset.pane === 'text'));
+          document.querySelectorAll('.tab-pane').forEach((pn) => pn.classList.toggle('hidden', pn.id !== 'pane-text'));
+        }
+        regenerate();
+      });
     });
 
     // Right Text Style Grid (Raised / Inlay / Engraved)
@@ -2731,6 +3541,7 @@ Noah</textarea>
       document.getElementById('baseColor').value = '#2e3192';
       document.getElementById('textColor').value = '#facc15';
       document.getElementById('iconColor').value = '#f472b6';
+      document.getElementById('trimColor').value = '#f8fafc';
       document.getElementById('ringEnabled').checked = true;
       document.getElementById('loopPos').value = 'left';
       document.getElementById('holeDia').value = 4.5;
@@ -2744,8 +3555,17 @@ Noah</textarea>
     const orderModal = document.getElementById('orderModal');
     function openOrderModal() {
       const p = getParams();
+      const displayTxt = ({
+        jersey: `${p.jerseyName} #${p.jerseyNum}`,
+        pet: `${p.petName} (${p.petShape})`,
+        dogtag: p.dtLines.filter(Boolean).join(' / '),
+        bauble: p.baubleName,
+        plate: p.plateText,
+        businesscard: `${p.bcName} — ${p.bcTitle}`,
+        backpack: [p.bpLine1, p.bpLine2].filter(Boolean).join(' / ')
+      })[p.tpl] || p.names.join(', ');
       document.getElementById('orderSummaryText').textContent =
-        `${p.names.length}× ${p.tpl.toUpperCase()} (${p.textStyle}) — Names: ${p.names.join(', ')} · ${lastStats.w}×${lastStats.h} mm`;
+        `${p.names.length}× ${p.tpl.toUpperCase()} (${p.textStyle}) — ${displayTxt} · ${lastStats.w}×${lastStats.h} mm`;
       orderModal.classList.remove('hidden');
     }
     document.getElementById('openOrderModalBtn').addEventListener('click', openOrderModal);
@@ -2763,12 +3583,20 @@ Noah</textarea>
       const msg = [
         'Hi Tiny Tusk! I want to order Custom 3D Keychains:',
         '',
-        `*KEYCHAIN BATCH (${p.names.length} Name${p.names.length > 1 ? 's' : ''} × ${copies})*`,
-        `• Names: ${p.names.join(', ')}`,
+        `*KEYCHAIN ORDER (${p.tpl.toUpperCase()} × ${copies})*`,
+        `• Details: ${({
+          jersey: `${p.jerseyName} #${p.jerseyNum} (Stripes: ${p.jerseyStripes})`,
+          pet: `${p.petName} — ${p.petShape} tag`,
+          dogtag: p.dtLines.filter(Boolean).join(' | '),
+          bauble: `${p.baubleName} (Ø${p.baubleDia} mm)`,
+          plate: p.plateText,
+          businesscard: `${p.bcName} | ${p.bcTitle} | ${p.bcLine1} | ${p.bcLine2} | ${p.bcLine3}`,
+          backpack: [p.bpLine1, p.bpLine2].filter(Boolean).join(' / ')
+        })[p.tpl] || p.names.join(', ')}`,
         `• Template: ${p.tpl.toUpperCase()} | Text Style: ${p.textStyle.toUpperCase()}`,
         `• Font: ${p.font}`,
-        p.enableIcon ? `• Icon: ${p.icon.toUpperCase()} (${p.iconSide})` : '• Icon: None',
-        `• Colors: Base ${p.baseColor} | Text ${p.textColor} | Icon ${p.iconColor}`,
+        p.enableIcon && p.tpl === 'names' ? `• Icon: ${p.icon.toUpperCase()} (${p.iconSide})` : '',
+        `• Colors: Base ${p.baseColor} | Text ${p.textColor} | Icon ${p.iconColor} | Rim ${p.trimColor}`,
         p.ringEnabled ? `• Keyring Hole: ${p.loopPos.toUpperCase()} (Ø${p.holeDia} mm)` : `• No Keyring (${p.backStyle})`,
         '',
         '*DESIGN SETTINGS LINK (1-Click Reload)*',
@@ -2778,7 +3606,7 @@ Noah</textarea>
         `• Name: ${cname}`,
         `• Address: ${addr}`,
         `• Pincode: ${pin}`
-      ].join('\n');
+      ].filter(Boolean).join('\n');
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
       orderModal.classList.add('hidden');
     });
@@ -2788,7 +3616,7 @@ Noah</textarea>
       'namesInput', 'extraInput', 'fontSelect', 'letterHeight', 'letterSpacing', 'textHeight',
       'baseThick', 'outlineWidth', 'smoothOutline', 'enableIcon', 'iconSide', 'iconSize',
       'baseColor', 'textColor', 'iconColor', 'backStyle', 'ringEnabled', 'loopPos',
-      'holeDia', 'holeWall', 'layoutCols', 'layoutGap', 'plateSize'
+      'holeDia', 'holeWall', 'layoutCols', 'layoutGap', 'plateSize', 'trimColor', 'initLetterInput', 'initBadgeStyle', 'jerseyName', 'jerseyNum', 'jerseyStripes', 'jerseyRim', 'petShape', 'petName', 'dtLine1', 'dtLine2', 'dtLine3', 'dtLine4', 'dtLine5', 'dtRim', 'baubleName', 'baubleDia', 'baubleOneColor', 'plateText', 'plateRim', 'bcName', 'bcTitle', 'bcLine1', 'bcLine2', 'bcLine3', 'bcEmblem', 'bcStripe', 'bpLine1', 'bpLine2'
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
