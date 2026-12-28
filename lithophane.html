@@ -1,29 +1,30 @@
-lithophane.html
-100%
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyTusk Admin | 3D Lithophane Studio</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>3D Photo Lithophane Studio | Tiny Tusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
     :root {
-      --bg: #121511;
-      --panel: #1b2019;
-      --card: #232a20;
-      --text: #f6f4ee;
-      --muted: #a6b09f;
-      --olive: #687b58;
-      --olive-dark: #4f5e43;
-      --terra: #c67448;
-      --terra-dark: #a65c34;
-      --accent: #e5c37a;
-      --border: #313b2d;
+      --bg: #faf6ee;
+      --bg-header: #f7f1e5;
+      --bg-soft: #efe6d6;
+      --surface: #ffffff;
+      --text: #242a20;
+      --muted: #525b4d;
+      --olive: #3f4d37;
+      --olive-dark: #2f3a29;
+      --terra: #9a4e28;
+      --terra-dark: #7d3e1e;
+      --wa: #2d6a4f;
+      --wa-dark: #21513c;
+      --border: #e3d8c4;
+      --border-strong: #d4c6ae;
+      --input-bg: #fdfbf7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,74 +36,18 @@ lithophane.html
       display: flex;
       height: 100vh;
       overflow: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; }
-    .hidden { display: none !important; }
-
-    /* Admin Gate Overlay */
-    #adminGate {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: radial-gradient(circle at 50% 35%, #2a3325 0%, #121511 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 2px;
     }
 
-    .gate-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .gate-card h1 { font-size: 1.55rem; color: #f8f4ea; }
-    .gate-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-    .gate-card input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: #fff;
-      font-family: inherit;
-      font-size: 1rem;
-      text-align: center;
-      letter-spacing: 3px;
-      outline: none;
-    }
-    .gate-card input:focus { border-color: var(--terra); }
-    .gate-btn-row { display: flex; gap: 10px; }
-    .gate-link {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 14px;
-      border-radius: 12px;
-      text-decoration: none;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.86rem;
-    }
-
-    /* Sidebar */
     #sidebar {
-      width: 385px;
-      padding: 18px 20px 32px;
-      background: var(--panel);
+      width: 416px;
+      padding: 20px;
+      background: var(--bg);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -110,42 +55,77 @@ lithophane.html
       overflow-y: auto;
     }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
+    #viewport {
+      flex: 1;
+      position: relative;
+      background: #121411;
+      min-height: 310px;
+    }
+
+    .back-link {
+      color: var(--terra);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      gap: 5px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--olive-dark);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
-    .back-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 700; }
-    .back-link:hover { color: #fff; }
+    .hint { font-size: 0.82rem; color: var(--muted); line-height: 1.48; }
 
-    .admin-pill {
-      background: rgba(198, 116, 72, 0.2);
-      border: 1px solid var(--terra);
-      color: #ffd9c2;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+    .loaded-banner {
+      background: rgba(56, 69, 50, 0.12);
+      border: 1px solid var(--olive);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
     }
-
-    h2 { font-size: 1.32rem; color: #fffdf7; line-height: 1.2; }
-    .hint { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
 
     .section-title {
       font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--accent);
-      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--terra);
+      font-weight: 700;
       border-top: 1px solid var(--border);
       padding-top: 12px;
       margin-top: 4px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     label {
@@ -154,114 +134,129 @@ lithophane.html
       font-size: 0.82rem;
       font-weight: 600;
       gap: 5px;
-      color: #e6ebe2;
-    }
-
-    .val-row { display: flex; justify-content: space-between; align-items: center; }
-    .val-row span { color: var(--accent); font-weight: 700; }
-
-    input[type="file"], input[type="text"], input[type="number"], select, textarea {
-      background: var(--card);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.86rem;
       color: var(--text);
-      border: 1px solid var(--border);
-      width: 100%;
-      font-family: inherit;
-      outline: none;
     }
-    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: var(--terra); }
-    input[type="color"] { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); cursor: pointer; }
-    input[type="range"] { width: 100%; accent-color: var(--terra); cursor: pointer; }
 
-    .checkbox-row { flex-direction: row; align-items: center; gap: 9px; cursor: pointer; font-weight: 500; }
-    .checkbox-row input { width: 15px; height: 15px; accent-color: var(--terra); flex-shrink: 0; }
-
-    .sub-group { display: flex; flex-direction: column; gap: 10px; }
-
-    .crop-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
+    .checkbox-row {
+      flex-direction: row;
+      align-items: center;
       gap: 9px;
+      cursor: pointer;
     }
 
-    .crop-card-title {
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: #d7e5cd;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .size-info-pill {
-      background: rgba(104, 123, 88, 0.22);
-      border: 1px solid rgba(139, 165, 118, 0.45);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      color: #e4f0db;
+    .val-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
+    .val-row span { color: var(--terra); font-weight: 700; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    button {
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.83rem;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.18s, transform 0.12s;
-    }
-    button:active:not(:disabled) { transform: scale(0.98); }
-
-    .btn-primary { background: var(--terra); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--terra-dark); }
-    .btn-olive { background: var(--olive); color: #fff; }
-    .btn-olive:hover:not(:disabled) { background: var(--olive-dark); }
-    .btn-secondary { background: #333e2f; color: #fff; border: 1px solid #455440; }
-    .btn-secondary:hover:not(:disabled) { background: #414f3c; }
-    .btn-reset { background: #2b3328; color: var(--muted); border: 1px solid var(--border); padding: 6px; font-size: 0.76rem; }
-    .btn-lock { background: #3f2b2b; color: #fecaca; padding: 5px 10px; font-size: 0.74rem; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .export-status {
-      font-size: 0.78rem;
+    input[type="text"], input[type="number"], input[type="file"], textarea, select {
+      background: var(--input-bg);
       padding: 8px 10px;
-      border-radius: 8px;
-      background: #171c15;
-      border: 1px solid var(--border);
-      color: #d7e5cd;
-      line-height: 1.4;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      font-family: inherit;
     }
 
-    /* 3D Viewport */
-    #viewport { flex: 1; position: relative; min-height: 300px; }
+    textarea { resize: vertical; min-height: 54px; }
+    input[type="range"] { width: 100%; accent-color: var(--olive); }
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      cursor: pointer;
+      padding: 2px;
+    }
 
+    .shape-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .shape-card {
+      padding: 9px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .shape-card.full-span { grid-column: 1 / -1; }
+    .shape-card:hover { border-color: var(--terra); }
+    .shape-card.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #ffffff;
+    }
+    .shape-card strong { font-size: 0.8rem; }
+    .shape-card small { font-size: 0.75rem; opacity: 0.86; font-weight: 500; line-height: 1.25; }
+
+    .size-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .size-chip {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .size-chip.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #ffffff;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .info-chip {
+      background: rgba(154, 85, 52, 0.1);
+      border: 1px solid rgba(154, 85, 52, 0.28);
+      color: var(--text);
+      font-size: 0.76rem;
+      padding: 8px 10px;
+      border-radius: 7px;
+      line-height: 1.42;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Viewport HUD */
     .dims-badge {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(20, 24, 18, 0.9);
-      color: #f6f4ee;
-      border: 1px solid var(--border);
+      background: rgba(17, 18, 16, 0.88);
+      color: #f3eee5;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 600;
       z-index: 10;
       pointer-events: none;
+      backdrop-filter: blur(6px);
     }
 
     .preview-bar {
@@ -270,33 +265,113 @@ lithophane.html
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 6px;
-      background: rgba(20, 24, 18, 0.92);
-      border: 1px solid var(--border);
+      gap: 5px;
+      background: rgba(17, 18, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 10px;
       z-index: 10;
       white-space: nowrap;
+      backdrop-filter: blur(6px);
     }
 
     .preview-btn {
       background: transparent;
-      color: var(--muted);
+      color: #d6d2c9;
       border: none;
       padding: 7px 12px;
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s, color 0.18s;
     }
-    .preview-btn.active { background: var(--terra); color: #fff; }
+
+    .preview-btn.active {
+      background: var(--terra);
+      color: #ffffff;
+    }
+
+    .wa-btn {
+      background: var(--wa);
+      color: #ffffff;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wa-btn:hover { background: var(--wa-dark); }
+
+    /* Invisible Admin Panel (PIN 6039) */
+    .admin-box {
+      border: 1.5px dashed #8fa382;
+      background: #1a1e18;
+      color: #f1f5ef;
+      padding: 13px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; }
+    .admin-label { font-size: 0.74rem; color: #b7d1a8; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .admin-lock-btn { background: #343c30; border: none; color: #e2e8df; font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 5px; cursor: pointer; font-family: inherit; }
+    .admin-spec { font-size: 0.77rem; color: #d4dcd0; line-height: 1.45; background: #242a21; padding: 8px 10px; border-radius: 6px; }
+    .admin-box label { color: #dce4d8; font-size: 0.78rem; }
+    .admin-box select { background: #141712; color: #fff; border-color: #444e3e; }
+    .admin-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .full-span { grid-column: 1 / -1; }
+    .btn-stl {
+      background: var(--terra);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+    .btn-stl:hover:not(:disabled) { background: var(--terra-dark); }
+    .btn-stl:disabled { opacity: 0.65; cursor: wait; }
+    .btn-stl-sec { background: #31382d; color: #f3eee5; }
+    .btn-stl-sec:hover:not(:disabled) { background: #3f483a; }
 
     @media (max-width: 820px) {
       body { flex-direction: column; height: auto; min-height: 100vh; overflow-y: auto; }
-      #viewport { order: 1; height: 46vh; min-height: 290px; width: 100%; }
-      #sidebar { order: 2; width: 100%; border-right: none; border-top: 1px solid var(--border); overflow-y: visible; }
+      #viewport {
+        order: 1;
+        position: sticky;
+        top: 0;
+        height: 44vh;
+        min-height: 280px;
+        width: 100%;
+        z-index: 35;
+        border-bottom: 1px solid #2b2e28;
+      }
+      #sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        overflow-y: visible;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
-
   <script type="importmap">
     {
       "imports": {
@@ -308,1792 +383,1650 @@ lithophane.html
 </head>
 <body>
 
-  <!-- ADMIN-ONLY ACCESS GATE (PIN 6039) -->
-  <div id="adminGate">
-    <div class="gate-card">
-      <h1>🔒 TinyTusk Admin Maker</h1>
-      <p>The 3D Lithophane STL studio is private for TinyTusk admin use. Customers can preview and order from the main storefront.</p>
-      <input type="password" id="gatePinInput" placeholder="ADMIN PIN" maxlength="8" />
-      <div class="gate-btn-row">
-        <a href="index.html" class="gate-link">&larr; Back to Store</a>
-        <button type="button" id="gateUnlockBtn" class="btn-primary" style="flex:1;">Unlock Maker</button>
-      </div>
-    </div>
-  </div>
+  <div id="sidebar">
+    <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
+    <h2 id="studioTitle">3D Photo Lithophane Studio</h2>
+    <p class="hint">Upload your photograph and configure a backlit pure-white 3D lithophane in Flat Lightbox, Plug-In Night Light, 360° Lamp, Round Circle, or 5-Sided Cube format.</p>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar">
-    <div class="top-bar">
-      <a href="index.html?admin=6039" class="back-link">&larr; Back to Admin Store</a>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span class="admin-pill">Admin Only</span>
-        <button type="button" id="lockBtn" class="btn-lock">Lock</button>
-      </div>
+    <div id="loadedBanner" class="loaded-banner hidden">
+      Customer lithophane settings loaded! Ready to inspect or download print-ready STLs.
     </div>
-
-    <h2>3D Lithophane Studio</h2>
-    <p class="hint">Full white 3D lithophane generator with regularly used standard photo sizes (+ Custom), Night Light, 360° Lamp, Round, 5-Sided Cube, 3D Frame Text, Breakaway Stabilizers &amp; fast Binary STL export.</p>
 
     <!-- 1. SHAPE & STANDARD PHOTO SIZE -->
-    <div class="section-title">1. Shape &amp; Standard Frame Size</div>
+    <div class="section-title">1. Lithophane Shape &amp; Photo Size</div>
+    <div class="card-box">
+      <div class="shape-grid" id="shapeGrid">
+        <button type="button" class="shape-card active" data-shape="flat">
+          <strong>🖼️ Flat LED Lightbox</strong>
+          <small>Slotted frame, hook &amp; desk stand</small>
+        </button>
+        <button type="button" class="shape-card" data-shape="nightlight">
+          <strong>🌙 Plug-In Night Light</strong>
+          <small>Curved shield + rear plug adapter</small>
+        </button>
+        <button type="button" class="shape-card" data-shape="cylinder">
+          <strong>🏮 360° Photo Lamp</strong>
+          <small>1 or 2 photos + closed top cover</small>
+        </button>
+        <button type="button" class="shape-card" data-shape="round">
+          <strong>⭕ Round Circle Frame</strong>
+          <small>Flat-back drum + snap-on bezel</small>
+        </button>
+        <button type="button" class="shape-card full-span" data-shape="cube">
+          <strong>🧊 5-Sided Lithophane Cube Lamp</strong>
+          <small>5 glowing white faces + bottom LED post pedestal base</small>
+        </button>
+      </div>
 
-    <label>
-      Lithophane Style
-      <select id="lithoShape">
-        <option value="flat" selected>Flat Rounded Lightbox</option>
-        <option value="round">Round Circle Lightbox (3-Part)</option>
-        <option value="cube">5-Sided Lithophane Cube Lamp</option>
-        <option value="nightlight">Plug-In Night Light (Curved)</option>
-        <option value="cylinder">Full 360° Cylinder Lamp</option>
-      </select>
-    </label>
-
-    <label id="sidesRow">
-      Display Sides
-      <select id="displaySides">
-        <option value="single" selected>Single-Sided (Front Litho + Solid Back)</option>
-        <option value="double">Double-Sided Desk (Front &amp; Back Lithos)</option>
-      </select>
-    </label>
-
-    <!-- REGULARLY USED STANDARD PHOTO SIZES ONLY + CUSTOM LAST -->
-    <label>
-      Standard Frame Size
-      <select id="photoSizePreset">
-        <option value="4x4">4 × 4 in Square (102 × 102 mm)</option>
-        <option value="4x6" selected>4 × 6 in Standard / 4R (102 × 152 mm)</option>
-        <option value="5x7">5 × 7 in / 5R (127 × 178 mm)</option>
-        <option value="6x8">6 × 8 in / 6R (152 × 203 mm)</option>
-        <option value="custom">Custom Size (Manual mm)</option>
-      </select>
-    </label>
-
-    <label id="orientRow">
-      Orientation
-      <select id="photoOrientation">
-        <option value="portrait" selected>Portrait (Vertical)</option>
-        <option value="landscape">Landscape (Horizontal)</option>
-      </select>
-    </label>
-
-    <!-- CUSTOM SIZE CONTROLS (ONLY WHEN CUSTOM IS SELECTED) -->
-    <div id="customSizeBox" class="crop-card hidden">
-      <div class="crop-card-title">Custom Dimensions (mm)</div>
       <label>
-        <div class="val-row"><span id="customWLabel" style="color:#e6ebe2;">Width (mm)</span> <span id="wVal">102</span></div>
-        <input type="range" id="customWidthMM" min="50" max="220" step="1" value="102" />
-      </label>
-      <label id="customHRow">
-        <div class="val-row">Height (mm) <span id="hVal">152</span></div>
-        <input type="range" id="customHeightMM" min="50" max="240" step="1" value="152" />
-      </label>
-    </div>
-
-    <div class="size-info-pill">
-      <span>Active Photo Size:</span>
-      <strong id="activeSizeDisplay">4×6 in (102 × 152 mm)</strong>
-    </div>
-
-    <!-- NIGHT LIGHT ADAPTER CONTROLS (PRESERVED FROM ORIGINAL) -->
-    <div id="nightlightBox" class="crop-card hidden">
-      <div class="crop-card-title">Plug-In Night Light Settings</div>
-      <div class="two-col">
-        <label>
-          <div class="val-row">Curve Radius <span id="nlRadVal">80</span></div>
-          <input type="range" id="nlRadius" min="45" max="150" step="5" value="80" />
-        </label>
-        <label>
-          <div class="val-row">Border (mm) <span id="nlBorVal">5</span></div>
-          <input type="range" id="nlBorder" min="2" max="12" step="0.5" value="5" />
-        </label>
-      </div>
-      <div class="two-col">
-        <label>
-          <div class="val-row">Light Spacing <span id="nlSpcVal">30</span></div>
-          <input type="range" id="nlSpacing" min="18" max="45" step="1" value="30" />
-        </label>
-        <label>
-          <div class="val-row">Slot W (mm) <span id="nlSwVal">17</span></div>
-          <input type="range" id="nlSlotW" min="12" max="26" step="0.5" value="17" />
-        </label>
-      </div>
-      <div class="two-col">
-        <label>
-          <div class="val-row">Slot D (mm) <span id="nlSdVal">18</span></div>
-          <input type="range" id="nlSlotD" min="12" max="28" step="0.5" value="18" />
-        </label>
-        <label>
-          <div class="val-row">Adapter T <span id="nlAtVal">2.0</span></div>
-          <input type="range" id="nlAdapterT" min="1.4" max="3.6" step="0.2" value="2.0" />
-        </label>
-      </div>
-    </div>
-
-    <!-- 2. LITHOPHANE CONTENT (PHOTO OR TEXT) -->
-    <div class="section-title">2. Photo or Custom Text Content</div>
-
-    <label>
-      Lithophane Content
-      <select id="lithoContent">
-        <option value="photo" selected>Upload Photo (PNG / JPG)</option>
-        <option value="text">Custom Glowing Text Lithophane</option>
-      </select>
-    </label>
-
-    <div id="textLithoBox" class="crop-card hidden">
-      <div class="crop-card-title">Glowing Lithophane Text</div>
-      <label>
-        Text Lines (press Enter for new line)
-        <textarea id="lithoTextInput" rows="2">Happy Birthday
-TinyTusk</textarea>
-      </label>
-      <label>
-        <div class="val-row">Font Scale <span id="ltSizeVal">100%</span></div>
-        <input type="range" id="lithoTextScale" min="50" max="160" step="5" value="100" />
-      </label>
-    </div>
-
-    <div id="photoUploadWrap" class="sub-group">
-      <label>
-        Upload Photo 1 (Front / All Sides)
-        <input type="file" id="imgInput" accept="image/*" />
+        Standard Photo Size Preset
+        <div class="size-chips" id="sizeChips">
+          <button type="button" class="size-chip" data-sz="3x4">3×4 in</button>
+          <button type="button" class="size-chip" data-sz="4x4">4×4 in</button>
+          <button type="button" class="size-chip active" data-sz="4x6">4×6 in</button>
+          <button type="button" class="size-chip" data-sz="5x5">5×5 in</button>
+          <button type="button" class="size-chip" data-sz="5x7">5×7 in</button>
+          <button type="button" class="size-chip" data-sz="6x8">6×8 in</button>
+          <button type="button" class="size-chip" data-sz="custom">Custom</button>
+        </div>
       </label>
 
-      <div id="secondPhotoWrap" class="sub-group hidden">
-        <label>
-          Other Side Photo Mode
-          <select id="backPhotoMode">
-            <option value="repeat" selected>Repeat Photo 1</option>
-            <option value="second">Upload 2nd Photo</option>
-          </select>
-        </label>
-        <label id="img2Row" class="hidden">
-          Upload Photo 2 (Back / Other Side)
-          <input type="file" id="imgInput2" accept="image/*" />
-        </label>
-      </div>
-
-      <div class="crop-card">
-        <div class="crop-card-title" id="crop1Title">Photo 1 Position &amp; Crop</div>
-        <label>
-          <div class="val-row">Zoom <span id="zoomVal">100%</span></div>
-          <input type="range" id="photoZoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-        </label>
-        <label>
-          <div class="val-row">Move Left / Right <span id="offXVal">0%</span></div>
-          <input type="range" id="photoOffX" min="-50" max="50" step="1" value="0" />
-        </label>
-        <label>
-          <div class="val-row">Move Up / Down <span id="offYVal">0%</span></div>
-          <input type="range" id="photoOffY" min="-50" max="50" step="1" value="0" />
-        </label>
-        <button type="button" id="resetCropBtn" class="btn-reset">Reset Photo 1 Crop</button>
-      </div>
-
-      <div id="crop2Card" class="crop-card hidden">
-        <div class="crop-card-title">Photo 2 Position &amp; Crop</div>
-        <label>
-          <div class="val-row">Zoom <span id="zoom2Val">100%</span></div>
-          <input type="range" id="photo2Zoom" min="0.8" max="2.5" step="0.05" value="1.0" />
-        </label>
-        <label>
-          <div class="val-row">Move Left / Right <span id="offX2Val">0%</span></div>
-          <input type="range" id="photo2OffX" min="-50" max="50" step="1" value="0" />
-        </label>
-        <label>
-          <div class="val-row">Move Up / Down <span id="offY2Val">0%</span></div>
-          <input type="range" id="photo2OffY" min="-50" max="50" step="1" value="0" />
-        </label>
-        <button type="button" id="resetCrop2Btn" class="btn-reset">Reset Photo 2 Crop</button>
-      </div>
-    </div>
-
-    <!-- 3. THICKNESS & DETAIL -->
-    <div class="section-title">3. White Lithophane Thickness &amp; Detail</div>
-
-    <div class="two-col">
-      <label>
-        <div class="val-row">Min (mm) <span id="minVal">0.8</span></div>
-        <input type="range" id="minThick" min="0.5" max="1.6" step="0.1" value="0.8" />
-      </label>
-      <label>
-        <div class="val-row">Max (mm) <span id="maxVal">3.0</span></div>
-        <input type="range" id="maxThick" min="2.0" max="4.5" step="0.1" value="3.0" />
-      </label>
-    </div>
-
-    <label>
-      <div class="val-row">Preview Detail Resolution <span id="resVal">160</span></div>
-      <input type="range" id="resolution" min="60" max="5000" step="10" value="160" />
-    </label>
-
-    <label class="checkbox-row">
-      <input type="checkbox" id="invert" checked />
-      Positive Lithophane Mode (dark pixels = thick white PLA)
-    </label>
-
-    <!-- 4. FRAME, STAND, 3D FRAME TEXT & LIGHTING -->
-    <div class="section-title">4. Frame, Mounts &amp; 3D Frame Text</div>
-
-    <label class="checkbox-row">
-      <input type="checkbox" id="enableFrame" checked />
-      <span id="frameCheckLabel">Include Separate Lightbox Frame / Stand</span>
-    </label>
-
-    <div id="frameOpts" class="sub-group">
-      <div class="two-col">
-        <label id="borderRow">
-          <div class="val-row">Border (mm) <span id="fwVal">9</span></div>
-          <input type="range" id="frameWidth" min="6" max="16" step="0.5" value="9" />
-        </label>
-        <label id="depthRow">
-          <div class="val-row">Box Depth <span id="fdVal">26</span></div>
-          <input type="range" id="boxDepth" min="18" max="48" step="1" value="26" />
-        </label>
-      </div>
-
-      <label id="mountRow">
-        Stand / Wall Mount
-        <select id="mountStyle">
-          <option value="compact_base" selected>Compact Classic Pedestal Base (Slim)</option>
-          <option value="kickstand">Single Rear Tilting Kickstand</option>
-          <option value="wall_hook">Backside Wall-Hanging Hook</option>
-          <option value="base_hook">Compact Base + Backside Wall Hook</option>
-          <option value="none">Clean Frame Only</option>
+      <label id="orientRow">
+        Orientation
+        <select id="orientSelect">
+          <option value="portrait" selected>Portrait (Vertical)</option>
+          <option value="landscape">Landscape (Horizontal)</option>
         </select>
       </label>
 
-      <label id="topCoverRow" class="hidden">
-        360° Lamp Top Cover
-        <select id="topCoverStyle">
-          <option value="closed" selected>Closed Solid Top Cover</option>
-          <option value="open">Open Ring Top Cover</option>
-        </select>
+      <div class="grid-2">
+        <label>
+          <div class="val-row"><span id="wLabel" style="color:var(--text);">Width / Ø (mm)</span> <span id="wVal">102</span></div>
+          <input type="range" id="lithoW" min="60" max="210" step="1" value="102" />
+        </label>
+        <label id="hWrap">
+          <div class="val-row">Height (mm) <span id="hVal">152</span></div>
+          <input type="range" id="lithoH" min="60" max="220" step="1" value="152" />
+        </label>
+      </div>
+    </div>
+
+    <!-- 2. PHOTO UPLOAD & CROP -->
+    <div class="section-title">2. Photo Upload &amp; Crop</div>
+    <div class="card-box">
+      <label>
+        Upload Photo 1 (JPG / PNG)
+        <input type="file" id="photo1Input" accept="image/*" />
       </label>
 
-      <label id="lightHoleRow" class="hidden">
-        <div class="val-row">Bottom LED Light Hole (mm) <span id="lhVal">34</span></div>
-        <input type="range" id="lightHoleDia" min="18" max="55" step="2" value="34" />
-      </label>
-
-      <!-- RESTORED FULL 3D FRAME TEXT CONTROLS -->
-      <div class="crop-card">
-        <div class="crop-card-title">3D Frame / Base Text (Optional)</div>
+      <div class="sub-box">
         <label>
-          Text on / above Frame or Base
-          <input type="text" id="frameText" value="TINYTUSK" maxlength="24" placeholder="e.g. Forever Yours, 2026" />
+          <div class="val-row">Photo 1 Zoom <span id="z1Val">100%</span></div>
+          <input type="range" id="zoom1" min="100" max="250" step="5" value="100" />
         </label>
-        <label>
-          Text Placement
-          <select id="frameTextPos">
-            <option value="bottom" selected>On Bottom Border / Base</option>
-            <option value="top">On Top Border</option>
-            <option value="above">Above Frame (3D Topper Plaque)</option>
-            <option value="below">Below Frame (3D Bottom Plaque)</option>
-            <option value="left">On Left Border (Vertical)</option>
-            <option value="right">On Right Border (Vertical)</option>
-          </select>
-        </label>
-        <label>
-          <div class="val-row">Frame Text Size (mm) <span id="ftsVal">6.0</span></div>
-          <input type="range" id="frameTextSize" min="3.0" max="12.0" step="0.5" value="6.0" />
-        </label>
-        <div class="two-col">
+        <div class="grid-2">
           <label>
-            <div class="val-row">Left / Right <span id="ftxVal">0</span></div>
-            <input type="range" id="frameTextOffX" min="-40" max="40" step="1" value="0" />
+            <div class="val-row">Left / Right <span id="px1Val">0%</span></div>
+            <input type="range" id="panX1" min="-50" max="50" step="2" value="0" />
           </label>
           <label>
-            <div class="val-row">Up / Down <span id="ftyVal">0</span></div>
-            <input type="range" id="frameTextOffY" min="-40" max="40" step="1" value="0" />
+            <div class="val-row">Up / Down <span id="py1Val">0%</span></div>
+            <input type="range" id="panY1" min="-50" max="50" step="2" value="0" />
           </label>
         </div>
       </div>
 
-      <div class="two-col">
+      <!-- 360 Cylinder 2nd Photo Option -->
+      <div id="cylPhoto2Wrap" class="hidden sub-box">
+        <label class="checkbox-row">
+          <input type="checkbox" id="usePhoto2" />
+          Upload 2nd Photo for Other Side (360° Lamp)
+        </label>
+        <div id="photo2Controls" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <label>
+            Upload Photo 2 (Back Side)
+            <input type="file" id="photo2Input" accept="image/*" />
+          </label>
+          <label>
+            <div class="val-row">Photo 2 Zoom <span id="z2Val">100%</span></div>
+            <input type="range" id="zoom2" min="100" max="250" step="5" value="100" />
+          </label>
+          <div class="grid-2">
+            <label>
+              <div class="val-row">Left / Right <span id="px2Val">0%</span></div>
+              <input type="range" id="panX2" min="-50" max="50" step="2" value="0" />
+            </label>
+            <label>
+              <div class="val-row">Up / Down <span id="py2Val">0%</span></div>
+              <input type="range" id="panY2" min="-50" max="50" step="2" value="0" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
         <label>
-          Frame Preview Color
-          <input type="color" id="frameColor" value="#4A5442" />
+          <div class="val-row">Min Thick (mm) <span id="minTVal">0.8</span></div>
+          <input type="range" id="minThick" min="0.6" max="1.4" step="0.1" value="0.8" />
         </label>
         <label>
-          <div class="val-row">Tolerance <span id="tolVal">0.28</span></div>
-          <input type="range" id="fitClearance" min="0.15" max="0.45" step="0.01" value="0.28" />
+          <div class="val-row">Max Thick (mm) <span id="maxTVal">3.0</span></div>
+          <input type="range" id="maxThick" min="2.2" max="4.2" step="0.1" value="3.0" />
         </label>
       </div>
 
-      <label class="checkbox-row">
-        <input type="checkbox" id="addWire" checked />
-        Add Bottom USB LED Wire Cutout
-      </label>
-
-      <label class="checkbox-row">
-        <input type="checkbox" id="explodeView" />
-        Slide-Out / Exploded Fit Preview
+      <label>
+        <div class="val-row">Preview Detail Resolution (px) <span id="resVal">180</span></div>
+        <input type="range" id="resSlider" min="80" max="5000" step="20" value="180" />
       </label>
     </div>
 
-    <!-- 5. ADMIN BINARY STL EXPORTS -->
-    <div class="section-title">5. Admin Binary STL Exports</div>
+    <!-- 3. FRAME, LIGHTBOX & HARDWARE OPTIONS -->
+    <div class="section-title">3. Frame, Lightbox &amp; Hardware</div>
+    <div class="card-box">
+      <label class="checkbox-row">
+        <input type="checkbox" id="showFrame" checked />
+        <strong id="showFrameLabel">Include Separate LED Lightbox Frame</strong>
+      </label>
 
-    <label class="checkbox-row">
-      <input type="checkbox" id="standUprightStab" checked />
-      Stand Upright (Z-Up) + Breakaway Stabilizers (Best Print Detail)
-    </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="slideOut" />
+        Slide Out / Explode Assembly Preview
+      </label>
 
-    <label>
-      STL Export Resolution (White Lithophane)
-      <select id="stlExportRes">
-        <option value="0">Same as Preview (Fastest)</option>
-        <option value="400" selected>High HD (400 px — Fast &amp; Crisp)</option>
-        <option value="600">Ultra HD (600 px — Best for 0.4mm)</option>
-        <option value="1000">Super HD (1000 px — Desktop)</option>
-        <option value="2000">Extreme (2000 px — High RAM Desktop)</option>
-        <option value="3500">Insane (3500 px — Desktop Only)</option>
-        <option value="5000">Max (5000 px — Experimental)</option>
-      </select>
-    </label>
+      <div id="frameOptsWrap" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="grid-2">
+          <label>
+            Frame Color
+            <input type="color" id="frameColor" value="#242724" />
+          </label>
+          <label>
+            3D Text Color
+            <input type="color" id="textColor" value="#f5f0e6" />
+          </label>
+        </div>
 
-    <div class="export-grid">
-      <button type="button" id="exportLithoBtn" class="btn-primary">⬇ Lithophane 1 STL</button>
-      <button type="button" id="exportLitho2Btn" class="btn-primary hidden">⬇ Lithophane 2 STL</button>
-      <button type="button" id="exportBoxBtn" class="btn-olive">⬇ Frame / Box STL</button>
-      <button type="button" id="exportBezelBtn" class="btn-secondary">⬇ Front Bezel STL</button>
-      <button type="button" id="exportBaseBtn" class="btn-secondary">⬇ Base Stand STL</button>
-      <button type="button" id="exportExtraBtn" class="btn-secondary hidden">⬇ Kickstand / Lid STL</button>
+        <label id="boxDepthRow">
+          <div class="val-row">Lightbox Hollow Depth (mm) <span id="bdVal">28</span></div>
+          <input type="range" id="boxDepth" min="15" max="48" step="1" value="28" />
+        </label>
+
+        <div id="flatRoundOpts" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="addTopHook" checked />
+            Add Top Wall-Hanging Hook (Flush Flat Back)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="addDeskStand" checked />
+            Add Desk Stand Base (Non-Overlapping)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="addWireSlot" checked />
+            Add Bottom-Back USB / LED Wire Cutout (8×6 mm)
+          </label>
+        </div>
+
+        <!-- Night Light Specific Options -->
+        <div id="nightlightOpts" class="hidden sub-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="nlSeparateFrame" />
+            Separate Curved Frame (Print Litho White + Frame Colored)
+          </label>
+          <label>
+            <div class="val-row">Curvature Radius (mm) <span id="nlRadVal">80</span></div>
+            <input type="range" id="nlRadius" min="50" max="150" step="2" value="80" />
+          </label>
+          <div class="grid-2">
+            <label>
+              <div class="val-row">Border (mm) <span id="nlBorVal">5.0</span></div>
+              <input type="range" id="nlBorder" min="3" max="10" step="0.5" value="5.0" />
+            </label>
+            <label>
+              <div class="val-row">Bulb Space <span id="nlSpcVal">30</span></div>
+              <input type="range" id="nlSpacing" min="20" max="42" step="1" value="30" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>
+              <div class="val-row">Slot W (mm) <span id="nlSwVal">17</span></div>
+              <input type="range" id="nlSlotW" min="14" max="24" step="0.5" value="17" />
+            </label>
+            <label>
+              <div class="val-row">Slot D (mm) <span id="nlSdVal">18</span></div>
+              <input type="range" id="nlSlotD" min="12" max="24" step="0.5" value="18" />
+            </label>
+          </div>
+          <div class="info-chip">
+            <strong>Rear Plug-In Adapter:</strong> Oriented cleanly on the concave backside behind the curved lithophane where the wall-socket bulb sits.
+          </div>
+        </div>
+
+        <!-- 360 Cylinder Specific Options -->
+        <div id="cylinderOpts" class="hidden sub-box">
+          <label>
+            Top Cap Style
+            <select id="cylTopStyle">
+              <option value="closed" selected>Closed Solid Top Cover (Keeps Light Inside)</option>
+              <option value="open">Open Retaining Ring</option>
+            </select>
+          </label>
+          <label>
+            <div class="val-row">Bottom LED Bulb Hole Ø (mm) <span id="cylHoleVal">36</span></div>
+            <input type="range" id="cylBaseHole" min="18" max="60" step="2" value="36" />
+          </label>
+        </div>
+      </div>
     </div>
-    <div class="export-status" id="exportStatus">Ready — upload a photo (or test with sample relief) and click any STL button above.</div>
-  </aside>
 
-  <!-- 3D VIEWPORT -->
-  <main id="viewport">
-    <div class="dims-badge" id="dimsBadge">Flat Rounded Lightbox · 4×6 in (102 × 152 mm)</div>
+    <!-- 4. OPTIONAL 3D FRAME TEXT -->
+    <div class="section-title">4. Optional 3D Frame / Base Text</div>
+    <div class="card-box">
+      <label>
+        3D Raised Caption (Optional)
+        <input type="text" id="frameText" maxlength="28" placeholder="e.g. With You, Forever, Est. 2026" />
+      </label>
+
+      <div class="grid-2">
+        <label>
+          Text Placement
+          <select id="frameTextPos">
+            <option value="bottom" selected>Bottom Border</option>
+            <option value="top">Top Border</option>
+            <option value="above">Above Frame (Plaque)</option>
+            <option value="below">Below Frame (Plaque)</option>
+            <option value="left">Left Border</option>
+            <option value="right">Right Border</option>
+          </select>
+        </label>
+        <label>
+          <div class="val-row">Text Size (mm) <span id="ftsVal">8.0</span></div>
+          <input type="range" id="frameTextSize" min="4.5" max="16" step="0.5" value="8.0" />
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          <div class="val-row">Move Left / Right <span id="ftxVal">0</span></div>
+          <input type="range" id="frameTextOffX" min="-35" max="35" step="1" value="0" />
+        </label>
+        <label>
+          <div class="val-row">Move Up / Down <span id="ftyVal">0</span></div>
+          <input type="range" id="frameTextOffY" min="-25" max="25" step="1" value="0" />
+        </label>
+      </div>
+    </div>
+
+    <!-- 5. ORDER ON WHATSAPP -->
+    <div class="section-title">5. Order Custom Lithophane</div>
+    <div class="card-box">
+      <label>Your Name *<input type="text" id="custName" placeholder="Enter your full name" /></label>
+      <label>Delivery Address *<textarea id="custAddress" placeholder="House/Flat No., Street, Area, City"></textarea></label>
+      <label>Pincode *<input type="text" id="custPincode" placeholder="e.g. 411015" maxlength="10" /></label>
+      <label>Extra Notes (Optional)<input type="text" id="custNotes" placeholder="e.g. Warm white LED, gift box" /></label>
+      <button type="button" id="waOrderBtn" class="wa-btn">Order Lithophane on WhatsApp &rarr;</button>
+    </div>
+
+    <!-- INVISIBLE ADMIN STL EXPORTER (PIN 6039) -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div class="admin-header">
+        <span class="admin-label">Admin Mode (Print-Ready STLs)</span>
+        <button type="button" id="adminLockBtn" class="admin-lock-btn">Lock</button>
+      </div>
+      <div id="adminSpec" class="admin-spec">
+        Upright Z-Up lithophane with breakaway stabilizers + flat-back frame STLs.
+      </div>
+      <label>
+        STL Export Resolution Booster
+        <select id="stlExportRes">
+          <option value="0">Same as Preview Slider</option>
+          <option value="400">High (400 px — Fast)</option>
+          <option value="600" selected>Ultra HD (600 px — Recommended 0.4 mm)</option>
+          <option value="1000">Extreme (1000 px)</option>
+          <option value="2000">Super HD (2000 px — Desktop)</option>
+          <option value="5000">Max (5000 px — High RAM Desktop)</option>
+        </select>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="uprightStab" checked />
+        Stand Upright (Z-Up) + Breakaway Side Stabilizers
+      </label>
+      <div class="admin-btn-grid">
+        <button type="button" id="exportLithoBtn" class="btn-stl full-span">⬇️ Download Lithophane STL</button>
+        <button type="button" id="exportFrameBtn" class="btn-stl btn-stl-sec">Download Frame / Base STL</button>
+        <button type="button" id="exportBezelBtn" class="btn-stl btn-stl-sec">Download Bezel / Lid STL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div class="dims-badge" id="dimsBadge">Building 3D Lithophane...</div>
     <div class="preview-bar">
-      <button type="button" class="preview-btn active" data-mode="warm">💡 Warm LED</button>
-      <button type="button" class="preview-btn" data-mode="cool">❄️ Cool LED</button>
-      <button type="button" class="preview-btn" data-mode="plastic">🧊 3D Surface</button>
+      <button type="button" class="preview-btn active" data-led="warm">💡 Warm LED</button>
+      <button type="button" class="preview-btn" data-led="cool">❄️ Cool LED</button>
+      <button type="button" class="preview-btn" data-led="surface">🧊 3D Surface</button>
     </div>
-  </main>
+  </div>
+
 
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
-    // ================= ADMIN ACCESS GATE (PIN 6039) =================
     const ADMIN_PIN = '6039';
-    const ADMIN_KEYS = ['tinytusk_admin_v6', 'tinytusk_admin_unlocked'];
-    const adminGate = document.getElementById('adminGate');
+    const ADMIN_KEY = 'tinytusk_litho_admin';
+    const WHATSAPP_NUMBER = '919021170724';
 
-    function isAdminUnlocked() {
-      const q = new URLSearchParams(window.location.search);
-      if (q.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
-        try { ADMIN_KEYS.forEach(k => localStorage.setItem(k, ADMIN_PIN)); } catch (_) {}
-        return true;
-      }
-      try { return ADMIN_KEYS.some(k => localStorage.getItem(k) === ADMIN_PIN); } catch (_) { return false; }
-    }
-
-    if (isAdminUnlocked()) adminGate.classList.add('hidden');
-
-    document.getElementById('gateUnlockBtn').addEventListener('click', () => {
-      if (document.getElementById('gatePinInput').value.trim() === ADMIN_PIN) {
-        try { ADMIN_KEYS.forEach(k => localStorage.setItem(k, ADMIN_PIN)); } catch (_) {}
-        adminGate.classList.add('hidden');
-      } else {
-        alert('Incorrect Admin PIN.');
-      }
-    });
-    document.getElementById('gatePinInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('gateUnlockBtn').click();
-    });
-    document.getElementById('lockBtn').addEventListener('click', () => {
-      try { ADMIN_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
-      window.location.href = 'index.html';
-    });
-
-    // ================= REGULARLY USED STANDARD PHOTO SIZES ONLY + CUSTOM LAST =================
-    const STD_PHOTO_SIZES = {
-      '4x4': { w: 101.6, h: 101.6, sq: 101.6, label: '4×4 in' },
-      '4x6': { w: 101.6, h: 152.4, sq: 101.6, label: '4×6 in' },
-      '5x7': { w: 127.0, h: 177.8, sq: 127.0, label: '5×7 in' },
-      '6x8': { w: 152.4, h: 203.2, sq: 152.4, label: '6×8 in' }
+    const STANDARD_SIZES = {
+      '3x4': { w: 76,  h: 102 },
+      '4x4': { w: 102, h: 102 },
+      '4x6': { w: 102, h: 152 },
+      '5x5': { w: 127, h: 127 },
+      '5x7': { w: 127, h: 178 },
+      '6x8': { w: 152, h: 203 }
     };
 
-    function getActivePhotoDims() {
-      const shape  = document.getElementById('lithoShape').value;
-      const preset = document.getElementById('photoSizePreset').value;
-      const orient = document.getElementById('photoOrientation').value;
-      const isSqShape = (shape === 'round' || shape === 'cube');
+    const SHAPE_LABELS = {
+      flat: 'Flat LED Lightbox',
+      nightlight: 'Plug-In Night Light',
+      cylinder: '360° Photo Lamp',
+      round: 'Round Circle Frame',
+      cube: '5-Sided Cube Lamp'
+    };
 
-      if (preset === 'custom') {
-        const cw = parseFloat(document.getElementById('customWidthMM').value);
-        const ch = parseFloat(document.getElementById('customHeightMM').value);
-        return {
-          w: cw,
-          h: isSqShape ? cw : ch,
-          label: isSqShape ? `Custom ${cw} mm` : `Custom ${cw}×${ch} mm`
-        };
-      }
+    // State
+    let currentShape = 'flat';
+    let activeSizeKey = '4x6';
+    let ledMode = 'warm'; // 'warm' | 'cool' | 'surface'
+    let img1 = null, img2 = null;
+    let photo1Name = 'Sample Portrait', photo2Name = '';
+    let loadedFont = null;
+    let rebuildTimer = null;
 
-      const d = STD_PHOTO_SIZES[preset] || STD_PHOTO_SIZES['4x6'];
-      if (isSqShape) {
-        return { w: d.sq, h: d.sq, label: `${d.label} (${d.sq.toFixed(0)} mm)` };
-      }
-      const w = orient === 'landscape' ? Math.max(d.w, d.h) : Math.min(d.w, d.h);
-      const h = orient === 'landscape' ? Math.min(d.w, d.h) : Math.max(d.w, d.h);
-      return { w, h, label: `${d.label} (${w.toFixed(0)}×${h.toFixed(0)} mm)` };
+    let lithoGroup = null, frameGroup = null, bezelGroup = null;
+    let lithoMeshes = [];
+
+    // Admin unlock (file://, ?admin=6039, #admin=6039, localStorage, or 5 taps on heading)
+    const adminPanel = document.getElementById('adminPanel');
+    function unlockAdmin(save = true) {
+      adminPanel.classList.remove('hidden');
+      if (save) { try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {} }
+    }
+    function lockAdmin() {
+      adminPanel.classList.add('hidden');
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
     }
 
-    // ================= THREE.JS SCENE =================
+    const urlParams = new URLSearchParams(window.location.search);
+    if (window.location.protocol === 'file:' || urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) {
+      unlockAdmin(urlParams.get('admin') === ADMIN_PIN);
+    } else {
+      try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) unlockAdmin(false); } catch (_) {}
+    }
+    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
+
+    let titleTaps = 0, tapTimer = null;
+    document.getElementById('studioTitle').addEventListener('click', () => {
+      titleTaps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { titleTaps = 0; }, 3500);
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        const pin = prompt('Enter Tiny Tusk Admin PIN:');
+        if (pin === ADMIN_PIN) unlockAdmin(true);
+        else if (pin !== null) alert('Incorrect PIN.');
+      }
+    });
+
+    // Apply URL Settings Link
+    function applyURLConfig() {
+      if (urlParams.has('s') && SHAPE_LABELS[urlParams.get('s')]) currentShape = urlParams.get('s');
+      if (urlParams.has('w')) { document.getElementById('lithoW').value = urlParams.get('w'); activeSizeKey = 'custom'; }
+      if (urlParams.has('h')) { document.getElementById('lithoH').value = urlParams.get('h'); activeSizeKey = 'custom'; }
+      if (urlParams.has('ch')) { document.getElementById('lithoH').value = urlParams.get('ch'); activeSizeKey = 'custom'; }
+      if (urlParams.has('z1')) document.getElementById('zoom1').value = urlParams.get('z1');
+      if (urlParams.has('px1')) document.getElementById('panX1').value = urlParams.get('px1');
+      if (urlParams.has('py1')) document.getElementById('panY1').value = urlParams.get('py1');
+      if (urlParams.has('z2')) document.getElementById('zoom2').value = urlParams.get('z2');
+      if (urlParams.has('px2')) document.getElementById('panX2').value = urlParams.get('px2');
+      if (urlParams.has('py2')) document.getElementById('panY2').value = urlParams.get('py2');
+      if (urlParams.has('fc')) document.getElementById('frameColor').value = '#' + urlParams.get('fc').replace('#', '');
+      if (urlParams.has('tc')) document.getElementById('textColor').value = '#' + urlParams.get('tc').replace('#', '');
+      if (urlParams.has('bd')) document.getElementById('boxDepth').value = urlParams.get('bd');
+      if (urlParams.has('hk')) document.getElementById('addTopHook').checked = urlParams.get('hk') === '1';
+      if (urlParams.has('ds')) document.getElementById('addDeskStand').checked = urlParams.get('ds') === '1';
+      if (urlParams.has('ws')) document.getElementById('addWireSlot').checked = urlParams.get('ws') === '1';
+      if (urlParams.has('ct')) document.getElementById('cylTopStyle').value = urlParams.get('ct');
+      if (urlParams.has('nlf')) document.getElementById('nlSeparateFrame').checked = urlParams.get('nlf') === '1';
+      if (urlParams.has('nlr')) document.getElementById('nlRadius').value = urlParams.get('nlr');
+      if (urlParams.has('ft')) document.getElementById('frameText').value = urlParams.get('ft');
+      if (urlParams.has('ftp')) document.getElementById('frameTextPos').value = urlParams.get('ftp');
+      if (urlParams.has('fts')) document.getElementById('frameTextSize').value = urlParams.get('fts');
+      if (urlParams.has('ftx')) document.getElementById('frameTextOffX').value = urlParams.get('ftx');
+      if (urlParams.has('fty')) document.getElementById('frameTextOffY').value = urlParams.get('fty');
+
+      // Show customer settings banner only when a full design link was opened (not just ?s=flat)
+      if (urlParams.has('z1') || urlParams.has('fc') || urlParams.has('bd') || urlParams.has('ft')) {
+        document.getElementById('loadedBanner').classList.remove('hidden');
+      }
+    }
+
+    function buildConfigURL() {
+      const q = new URLSearchParams();
+      q.set('s', currentShape);
+      q.set('w', document.getElementById('lithoW').value);
+      q.set('h', document.getElementById('lithoH').value);
+      q.set('z1', document.getElementById('zoom1').value);
+      q.set('px1', document.getElementById('panX1').value);
+      q.set('py1', document.getElementById('panY1').value);
+      if (currentShape === 'cylinder' && document.getElementById('usePhoto2').checked) {
+        q.set('z2', document.getElementById('zoom2').value);
+        q.set('px2', document.getElementById('panX2').value);
+        q.set('py2', document.getElementById('panY2').value);
+      }
+      q.set('fc', document.getElementById('frameColor').value.replace('#', ''));
+      q.set('tc', document.getElementById('textColor').value.replace('#', ''));
+      q.set('bd', document.getElementById('boxDepth').value);
+      q.set('hk', document.getElementById('addTopHook').checked ? '1' : '0');
+      q.set('ds', document.getElementById('addDeskStand').checked ? '1' : '0');
+      q.set('ws', document.getElementById('addWireSlot').checked ? '1' : '0');
+      if (currentShape === 'cylinder') q.set('ct', document.getElementById('cylTopStyle').value);
+      if (currentShape === 'nightlight') {
+        q.set('nlf', document.getElementById('nlSeparateFrame').checked ? '1' : '0');
+        q.set('nlr', document.getElementById('nlRadius').value);
+      }
+      const ft = document.getElementById('frameText').value.trim();
+      if (ft) {
+        q.set('ft', ft);
+        q.set('ftp', document.getElementById('frameTextPos').value);
+        q.set('fts', document.getElementById('frameTextSize').value);
+        q.set('ftx', document.getElementById('frameTextOffX').value);
+        q.set('fty', document.getElementById('frameTextOffY').value);
+      }
+      return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    }
+
+    applyURLConfig();
+
+    // Reliable vector font loader (opentype.js -> THREE.Shape)
+    async function ensureFont() {
+      if (loadedFont) return loadedFont;
+      if (!window.opentype) return null;
+      const urls = [
+        'https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-800-normal.woff'
+      ];
+      for (const u of urls) {
+        try {
+          const r = await fetch(u);
+          if (!r.ok) continue;
+          loadedFont = window.opentype.parse(await r.arrayBuffer());
+          if (loadedFont) return loadedFont;
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    // Built-in rich portrait sample canvas so live LED preview works immediately
+    function createSampleCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 640;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(256, 230, 30, 256, 320, 380);
+      g.addColorStop(0, '#fff7e6');
+      g.addColorStop(0.55, '#c9b497');
+      g.addColorStop(1, '#3b3228');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 640);
+
+      // Soft mountain horizon & sunset halo
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(256, 210, 74, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#736556';
+      ctx.beginPath();
+      ctx.moveTo(0, 440);
+      ctx.quadraticCurveTo(140, 320, 270, 405);
+      ctx.quadraticCurveTo(395, 330, 512, 415);
+      ctx.lineTo(512, 640); ctx.lineTo(0, 640); ctx.closePath();
+      ctx.fill();
+
+      // Couple silhouette in foreground for crisp lithophane contrast
+      ctx.fillStyle = '#241e18';
+      ctx.beginPath(); ctx.arc(204, 386, 40, 0, Math.PI * 2); ctx.arc(312, 398, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(204, 540, 72, 118, 0, Math.PI, 0, false);
+      ctx.ellipse(312, 548, 66, 108, 0, Math.PI, 0, false);
+      ctx.fill();
+
+      ctx.fillStyle = '#f8f1e4';
+      ctx.beginPath();
+      ctx.moveTo(258, 340);
+      ctx.bezierCurveTo(238, 314, 206, 328, 228, 355);
+      ctx.lineTo(258, 382);
+      ctx.lineTo(288, 355);
+      ctx.bezierCurveTo(310, 328, 278, 314, 258, 340);
+      ctx.fill();
+      return c;
+    }
+    const sampleCanvas = createSampleCanvas();
+
+    function renderCroppedGrayCanvas(srcImg, outW, outH, zoomPct, panXPct, panYPct) {
+      const c = document.createElement('canvas');
+      c.width = outW; c.height = outH;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+
+      const srcW = srcImg.width, srcH = srcImg.height;
+      const srcAsp = srcW / Math.max(1, srcH);
+      const dstAsp = outW / Math.max(1, outH);
+      const zoom = Math.max(1, (zoomPct || 100) / 100);
+
+      let sw = srcW, sh = srcH;
+      if (srcAsp > dstAsp) sw = srcH * dstAsp;
+      else sh = srcW / dstAsp;
+      sw /= zoom; sh /= zoom;
+
+      const maxShiftX = Math.max((srcW - sw) / 2, srcW * 0.2);
+      const maxShiftY = Math.max((srcH - sh) / 2, srcH * 0.2);
+      const sx = Math.max(0, Math.min(srcW - sw, (srcW - sw) / 2 - ((panXPct || 0) / 50) * maxShiftX));
+      const sy = Math.max(0, Math.min(srcH - sh, (srcH - sh) / 2 - ((panYPct || 0) / 50) * maxShiftY));
+
+      ctx.drawImage(srcImg, sx, sy, sw, sh, 0, 0, outW, outH);
+      return c;
+    }
+
+    // Three.js Viewport
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0c0e0b);
+    scene.background = new THREE.Color(0x121411);
 
-    const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.5, 2500);
-    camera.position.set(28, 18, 255);
+    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / Math.max(1, container.clientHeight), 1, 2200);
+    camera.position.set(40, 26, 255);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
+    controls.target.set(0, 0, 0);
+    controls.update();
 
-    const ambLight = new THREE.AmbientLight(0xffffff, 0.5);
-    scene.add(ambLight);
-    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
-    keyLight.position.set(90, 120, 160);
+    scene.add(new THREE.HemisphereLight(0xfffaf2, 0x2c3029, 0.9));
+    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.15);
+    keyLight.position.set(110, 140, 180);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xdce6d5, 0.45);
-    fillLight.position.set(-100, -40, -110);
-    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xd9e4d3, 0.55);
+    rimLight.position.set(-120, -60, -140);
+    scene.add(rimLight);
 
-    // State
-    let loadedFont = null;
-    let loadedImage = null;
-    let loadedImage2 = null;
-    let previewMode = 'warm';
-    let rebuildTimer = null;
-
-    let rootGroup = null;
-    let partLitho1 = null;
-    let partLitho2 = null;
-    let partBox = null;
-    let partBezel = null;
-    let partBase = null;
-    let partExtra = null;
-    let lithoMeshList = [];
-
-    // Sample preview canvas
-    function createSamplePhotoCanvas() {
-      const c = document.createElement('canvas');
-      c.width = 240; c.height = 300;
-      const ctx = c.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 0, 300);
-      g.addColorStop(0, '#f4f4f4'); g.addColorStop(0.55, '#dcdcdc'); g.addColorStop(1, '#6a6a6a');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 300);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(120, 88, 36, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#4a4a4a';
-      ctx.beginPath(); ctx.moveTo(0, 220); ctx.quadraticCurveTo(65, 145, 130, 195); ctx.quadraticCurveTo(185, 135, 240, 200); ctx.lineTo(240, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#242424';
-      ctx.beginPath(); ctx.arc(92, 165, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(146, 172, 19, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(92, 242, 34, 52, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(146, 248, 30, 48, 0, 0, Math.PI * 2); ctx.fill();
-      return c;
-    }
-    const sampleCanvas = createSamplePhotoCanvas();
-
-    function createTextLithoCanvas(textStr, scalePct) {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#141414';
-      ctx.fillRect(0, 0, 512, 512);
-      const lines = (textStr || 'TinyTusk').split('\n').map(l => l.trim()).filter(Boolean);
-      if (!lines.length) lines.push('TinyTusk');
-      const maxChars = Math.max(...lines.map(l => l.length), 5);
-      const fontSize = Math.min(110, Math.round((420 / maxChars) * 1.45 * (scalePct / 100)));
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `bold ${fontSize}px Georgia, serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const lineH = fontSize * 1.28;
-      const startY = 256 - ((lines.length - 1) * lineH) / 2;
-      lines.forEach((line, idx) => ctx.fillText(line, 256, startY + idx * lineH));
-      return c;
+    // Backlit LED Material Generator (Warm LED | Cool LED | Raw 3D Surface)
+    function makeLithoMaterial(grayCanvas) {
+      if (ledMode === 'surface') {
+        return new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.52, metalness: 0.04 });
+      }
+      // Create warm/cool backlit texture matching lithophane transmittance
+      const tc = document.createElement('canvas');
+      tc.width = grayCanvas.width; tc.height = grayCanvas.height;
+      const tCtx = tc.getContext('2d');
+      tCtx.drawImage(grayCanvas, 0, 0);
+      const id = tCtx.getImageData(0, 0, tc.width, tc.height);
+      const d = id.data;
+      const isWarm = ledMode === 'warm';
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        const glow = Math.pow(lum, 0.92);
+        if (isWarm) {
+          d[i]     = Math.min(255, Math.round(36 + glow * 219));
+          d[i + 1] = Math.min(255, Math.round(28 + glow * 194));
+          d[i + 2] = Math.min(255, Math.round(18 + glow * 140));
+        } else {
+          d[i]     = Math.min(255, Math.round(30 + glow * 212));
+          d[i + 1] = Math.min(255, Math.round(36 + glow * 216));
+          d[i + 2] = Math.min(255, Math.round(44 + glow * 211));
+        }
+      }
+      tCtx.putImageData(id, 0, 0);
+      const tex = new THREE.Texture(tc);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return new THREE.MeshBasicMaterial({ map: tex });
     }
 
-    function getSourceImage(which = 1, p = null) {
-      const content = document.getElementById('lithoContent').value;
-      if (content === 'text') {
-        return createTextLithoCanvas(
-          document.getElementById('lithoTextInput').value,
-          parseFloat(document.getElementById('lithoTextScale').value)
+    function polygonArea(pts) {
+      let a = 0;
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        a += p.x * q.y - q.x * p.y;
+      }
+      return a * 0.5;
+    }
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+        if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function createRoundedRect(w, h, r, cx = 0, cy = 0) {
+      const s = new THREE.Shape();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      s.moveTo(x + rad, y); s.lineTo(x + w - rad, y); s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad); s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h); s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad); s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+    function createRoundedRectHole(w, h, r, cx = 0, cy = 0) {
+      const p = new THREE.Path();
+      const rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
+      const x = cx - w / 2, y = cy - h / 2;
+      p.moveTo(x + rad, y); p.quadraticCurveTo(x, y, x, y + rad); p.lineTo(x, y + h - rad);
+      p.quadraticCurveTo(x, y + h, x + rad, y + h); p.lineTo(x + w - rad, y + h);
+      p.quadraticCurveTo(x + w, y + h, x + w, y + h - rad); p.lineTo(x + w, y + rad);
+      p.quadraticCurveTo(x + w, y, x + w - rad, y); p.closePath();
+      return p;
+    }
+
+    function buildVectorTextGroup(font, str, targetH, maxW, depth, mat) {
+      if (!font || !str) return null;
+      const sbb = font.getPath('H', 0, 0, 100).getBoundingBox();
+      let fontSize = (targetH / Math.max(28, sbb.y2 - sbb.y1)) * 100;
+      const tbb = font.getPath(str, 0, 0, fontSize).getBoundingBox();
+      if (Math.max(1, tbb.x2 - tbb.x1) > maxW) fontSize *= (maxW / Math.max(1, tbb.x2 - tbb.x1));
+      const g = new THREE.Group();
+      const glyphs = font.stringToGlyphs(str);
+      let cursorX = 0;
+      for (let i = 0; i < glyphs.length; i++) {
+        const gl = glyphs[i];
+        if (i > 0) cursorX += (font.getKerningValue(glyphs[i - 1], gl) / font.unitsPerEm) * fontSize;
+        const contours = []; let cur = null;
+        for (const cmd of gl.getPath(cursorX, 0, fontSize).commands) {
+          if (cmd.type === 'M') { if (cur && cur.curves.length) contours.push(cur); cur = new THREE.Path(); cur.moveTo(cmd.x, -cmd.y); }
+          else if (!cur) continue;
+          else if (cmd.type === 'L') cur.lineTo(cmd.x, -cmd.y);
+          else if (cmd.type === 'Q') cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+          else if (cmd.type === 'C') cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+          else if (cmd.type === 'Z') { cur.closePath(); if (cur.curves.length) contours.push(cur); cur = null; }
+        }
+        if (cur && cur.curves.length) { cur.closePath(); contours.push(cur); }
+        const sampled = contours.map((ptPath) => {
+          const pts = ptPath.getSpacedPoints(Math.min(48, Math.max(16, ptPath.curves.length * 6)));
+          return { p: ptPath, pts, absArea: Math.abs(polygonArea(pts)) };
+        }).filter((c) => c.absArea > 0.04);
+        const shapeMap = new Map();
+        sampled.forEach((c, idx) => {
+          let d = 0, pI = -1, pA = Infinity;
+          for (let j = 0; j < sampled.length; j++) {
+            if (j === idx || sampled[j].absArea <= c.absArea) continue;
+            if (pointInPoly(c.pts[0], sampled[j].pts)) { d++; if (sampled[j].absArea < pA) { pA = sampled[j].absArea; pI = j; } }
+          }
+          c.d = d; c.pI = pI;
+          if (d % 2 === 0) { const sh = new THREE.Shape(); sh.curves = c.p.curves.slice(); sh.currentPoint.copy(c.p.currentPoint); shapeMap.set(idx, sh); }
+        });
+        sampled.forEach((c) => { if (c.d % 2 === 1 && shapeMap.has(c.pI)) shapeMap.get(c.pI).holes.push(c.p); });
+        shapeMap.forEach((sh) => g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 14 }), mat)));
+        cursorX += ((gl.advanceWidth || 0) / font.unitsPerEm) * fontSize;
+      }
+      const box = new THREE.Box3().setFromObject(g);
+      if (box.isEmpty()) return null;
+      const ctr = new THREE.Vector3(), sz = new THREE.Vector3();
+      box.getCenter(ctr); box.getSize(sz);
+      g.children.forEach((m) => { m.position.x -= ctr.x; m.position.y -= ctr.y; });
+      return { group: g, width: sz.x, height: sz.y };
+    }
+
+    function add3DFrameText(target, font, text, sizeMM, posMode, frameMat, textMat, anchors, offX = 0, offY = 0) {
+      if (!font || !text) return;
+      const built = buildVectorTextGroup(font, text, sizeMM, anchors.maxW || 95, 1.8, textMat);
+      if (!built) return;
+      const g = built.group;
+      const zFront = anchors.frontZ || 4.0;
+      if (posMode === 'top') {
+        g.position.set(offX, anchors.topTextY + offY, zFront);
+        target.add(g);
+      } else if (posMode === 'bottom') {
+        g.position.set(offX, anchors.botTextY + offY, zFront);
+        target.add(g);
+      } else if (posMode === 'left') {
+        g.rotation.z = Math.PI / 2;
+        g.position.set(anchors.leftTextX + offX, offY, zFront);
+        target.add(g);
+      } else if (posMode === 'right') {
+        g.rotation.z = -Math.PI / 2;
+        g.position.set(anchors.rightTextX + offX, offY, zFront);
+        target.add(g);
+      } else if (posMode === 'above' || posMode === 'below') {
+        const plaqueW = Math.max(built.width + 12, 34);
+        const plaqueH = built.height + 7;
+        const py = posMode === 'above' ? (anchors.aboveY + plaqueH / 2 - 1.5 + offY) : (anchors.belowY - plaqueH / 2 + 1.5 + offY);
+        const plaqueMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(createRoundedRect(plaqueW, plaqueH, 3.0), { depth: anchors.plaqueD || 5.0, bevelEnabled: false }),
+          frameMat
         );
+        plaqueMesh.position.set(offX, py, zFront - (anchors.plaqueD || 5.0));
+        target.add(plaqueMesh);
+        g.position.set(offX, py, zFront - 0.1);
+        target.add(g);
       }
-      if (which === 2 && p && p.backPhotoMode === 'second' && loadedImage2) return loadedImage2;
-      return loadedImage || sampleCanvas;
     }
 
-    function drawCroppedPhoto(ctx, img, dx, dy, dw, dh, zoom, offXPct, offYPct) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(dx, dy, dw, dh);
-      ctx.clip();
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(dx, dy, dw, dh);
-      const iw = img.naturalWidth || img.width;
-      const ih = img.naturalHeight || img.height;
-      const imgAspect = iw / ih;
-      const boxAspect = dw / dh;
-      let drawW, drawH;
-      if (imgAspect > boxAspect) { drawH = dh * zoom; drawW = drawH * imgAspect; }
-      else { drawW = dw * zoom; drawH = drawW / imgAspect; }
-      const cx = dx + dw / 2 + (offXPct / 100) * dw;
-      const cy = dy + dh / 2 + (offYPct / 100) * dh;
-      ctx.drawImage(img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
-      ctx.restore();
-    }
+    // =========================================================================
+    // WATERTIGHT LITHOPHANE MESH GENERATORS (Flat | Round | Night Light | 360° Cylinder | 5-Sided Cube)
+    // =========================================================================
+    function buildFlatLithoMesh(grayCanvas, wMM, hMM, minT, maxT, borderMM, skipMat = false) {
+      const cols = grayCanvas.width - 1, rows = grayCanvas.height - 1;
+      const data = grayCanvas.getContext('2d').getImageData(0, 0, cols + 1, rows + 1).data;
+      const W1 = cols + 1, H1 = rows + 1, topCount = W1 * H1;
+      const pos = new Float32Array(topCount * 2 * 3);
+      const uvs = skipMat ? null : new Float32Array(topCount * 2 * 2);
+      const bxPx = Math.round((borderMM / wMM) * cols);
+      const byPx = Math.round((borderMM / hMM) * rows);
 
-    function setGlowColors(warmArr, coolArr, idxF, idxB, z, minT, rangeT) {
-      const norm = Math.max(0, Math.min(1, (z - minT) / rangeT));
-      const glow = Math.pow(1 - norm, 1.32) * 0.92 + 0.06;
-      warmArr[idxF] = glow * 1.0; warmArr[idxF + 1] = glow * 0.90; warmArr[idxF + 2] = glow * 0.72;
-      warmArr[idxB] = warmArr[idxF]; warmArr[idxB + 1] = warmArr[idxF + 1]; warmArr[idxB + 2] = warmArr[idxF + 2];
-      coolArr[idxF] = glow * 0.94; coolArr[idxF + 1] = glow * 0.97; coolArr[idxF + 2] = glow * 1.0;
-      coolArr[idxB] = coolArr[idxF]; coolArr[idxB + 1] = coolArr[idxF + 1]; coolArr[idxB + 2] = coolArr[idxF + 2];
-    }
-
-    function createLithoMeshFromGeo(geometry, warmColors, coolColors, forExport) {
-      if (forExport) {
-        return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+      for (let iy = 0; iy <= rows; iy++) {
+        const v = iy / rows, y = (v - 0.5) * hMM;
+        const imgY = rows - iy;
+        const onBorderY = (iy < byPx || iy > rows - byPx);
+        for (let ix = 0; ix <= cols; ix++) {
+          const u = ix / cols, x = (u - 0.5) * wMM;
+          const vIdx = iy * W1 + ix;
+          let z = maxT;
+          if (!onBorderY && ix >= bxPx && ix <= cols - bxPx) {
+            const pIdx = (imgY * W1 + ix) * 4;
+            const lum = (0.299 * data[pIdx] + 0.587 * data[pIdx + 1] + 0.114 * data[pIdx + 2]) / 255;
+            z = maxT - lum * (maxT - minT); // Dark = thick, bright = thin!
+          }
+          const t3 = vIdx * 3, bIdx = topCount + vIdx, b3 = bIdx * 3;
+          pos[t3] = x; pos[t3 + 1] = y; pos[t3 + 2] = z;
+          pos[b3] = x; pos[b3 + 1] = y; pos[b3 + 2] = 0;
+          if (uvs) { uvs[vIdx * 2] = u; uvs[vIdx * 2 + 1] = v; uvs[bIdx * 2] = u; uvs[bIdx * 2 + 1] = v; }
+        }
       }
-      const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
-      mesh.userData.warmAttr = new THREE.BufferAttribute(warmColors, 3);
-      mesh.userData.coolAttr = new THREE.BufferAttribute(coolColors, 3);
+
+      const idxArr = new Uint32Array((cols * rows + cols + rows) * 12);
+      let p = 0;
+      for (let iy = 0; iy < rows; iy++) {
+        const r0 = iy * W1, r1 = r0 + W1;
+        for (let ix = 0; ix < cols; ix++) {
+          const a = r0 + ix, b = a + 1, c = r1 + ix + 1, d = r1 + ix;
+          idxArr[p++] = a; idxArr[p++] = b; idxArr[p++] = c; idxArr[p++] = a; idxArr[p++] = c; idxArr[p++] = d;
+          const ba = topCount + a, bb = topCount + b, bc = topCount + c, bd = topCount + d;
+          idxArr[p++] = ba; idxArr[p++] = bc; idxArr[p++] = bb; idxArr[p++] = ba; idxArr[p++] = bd; idxArr[p++] = bc;
+        }
+      }
+      for (let ix = 0; ix < cols; ix++) { const T0 = ix, T1 = ix + 1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = B1; idxArr[p++] = T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = T0; }
+      const tr = rows * W1;
+      for (let ix = 0; ix < cols; ix++) { const T0 = tr + ix, T1 = T0 + 1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = B1; idxArr[p++] = B0; idxArr[p++] = T0; idxArr[p++] = T1; }
+      for (let iy = 0; iy < rows; iy++) { const T0 = iy * W1 + cols, T1 = (iy + 1) * W1 + cols, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = B1; idxArr[p++] = T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = T0; }
+      for (let iy = 0; iy < rows; iy++) { const T0 = iy * W1, T1 = (iy + 1) * W1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = B1; idxArr[p++] = B0; idxArr[p++] = T0; idxArr[p++] = T1; }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      if (uvs) geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
+      if (!skipMat) geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, skipMat ? new THREE.MeshBasicMaterial() : makeLithoMaterial(grayCanvas));
+      mesh.userData.grayCanvas = grayCanvas;
       return mesh;
     }
 
-    // ================= FAST TYPED-ARRAY WATERTIGHT LITHOPHANE GENERATORS =================
-    // Uses pre-allocated Uint32Array indices and skips vertex color allocation when forExport=true
-    function buildFlatLithoMesh(img, widthMM, heightMM, p, resOverride = 0, forExport = false) {
-      const lip = 2.6;
-      const totalW = widthMM + 2 * lip;
-      const totalH = heightMM + 2 * lip;
-      const cols = Math.max(24, resOverride || p.maxCols);
-      const rows = Math.max(24, Math.round(cols * (totalH / totalW)));
+    function buildRoundLithoMesh(grayCanvas, diaMM, minT, maxT, skipMat = false) {
+      const N = grayCanvas.width - 1;
+      const data = grayCanvas.getContext('2d').getImageData(0, 0, N + 1, N + 1).data;
+      const R = diaMM / 2;
+      const ringCount = Math.max(24, Math.round(N / 2));
+      const angSegs = Math.max(72, Math.min(360, N * 2));
+      const W1 = angSegs + 1, H1 = ringCount + 1, topCount = W1 * H1;
+      const pos = new Float32Array(topCount * 2 * 3);
+      const uvs = skipMat ? null : new Float32Array(topCount * 2 * 2);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = cols; canvas.height = rows;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cols, rows);
-      const pxLipX = Math.round((lip / totalW) * cols);
-      const pxLipY = Math.round((lip / totalH) * rows);
-      drawCroppedPhoto(ctx, img, pxLipX, pxLipY, Math.max(2, cols - 2 * pxLipX), Math.max(2, rows - 2 * pxLipY), p.zoom, p.offX, p.offY);
-      const pixels = ctx.getImageData(0, 0, cols, rows).data;
-
-      const vCount = cols * rows;
-      const pos = new Float32Array(vCount * 2 * 3);
-      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const range = Math.max(0.05, p.maxThick - p.minThick);
-
-      for (let r = 0; r < rows; r++) {
-        const y = (0.5 - r / (rows - 1)) * totalH;
-        const inLipY = Math.abs(y) > heightMM / 2;
-        for (let c = 0; c < cols; c++) {
-          const i = r * cols + c;
-          const x = (c / (cols - 1) - 0.5) * totalW;
-          const inLip = inLipY || Math.abs(x) > widthMM / 2;
-          let z = p.maxThick;
-          if (!inLip) {
-            const pIdx = i * 4;
-            const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-            z = p.minThick + (p.invert ? (1 - lum) : lum) * range;
+      for (let ir = 0; ir <= ringCount; ir++) {
+        const rf = ir / ringCount;
+        const r = rf * R;
+        const onRim = (r > R - 2.6);
+        for (let ia = 0; ia <= angSegs; ia++) {
+          const theta = (ia / angSegs) * Math.PI * 2;
+          const x = Math.cos(theta) * r;
+          const y = Math.sin(theta) * r;
+          const u = 0.5 + x / diaMM;
+          const v = 0.5 + y / diaMM;
+          const vIdx = ir * W1 + ia;
+          let z = maxT;
+          if (!onRim) {
+            const px = Math.max(0, Math.min(N, Math.round(u * N)));
+            const py = Math.max(0, Math.min(N, Math.round((1 - v) * N)));
+            const pIdx = (py * (N + 1) + px) * 4;
+            const lum = (0.299 * data[pIdx] + 0.587 * data[pIdx + 1] + 0.114 * data[pIdx + 2]) / 255;
+            z = maxT - lum * (maxT - minT);
           }
-          const b = (i + vCount) * 3;
-          pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-          pos[b]     = x; pos[b + 1]     = y; pos[b + 2]     = 0;
-          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          const t3 = vIdx * 3, bIdx = topCount + vIdx, b3 = bIdx * 3;
+          pos[t3] = x; pos[t3 + 1] = y; pos[t3 + 2] = z;
+          pos[b3] = x; pos[b3 + 1] = y; pos[b3 + 2] = 0;
+          if (uvs) { uvs[vIdx * 2] = u; uvs[vIdx * 2 + 1] = v; uvs[bIdx * 2] = u; uvs[bIdx * 2 + 1] = v; }
         }
       }
 
-      const triCount = (rows - 1) * (cols - 1) * 4 + (cols - 1) * 4 + (rows - 1) * 4;
-      const idx = new Uint32Array(triCount * 3);
-      let k = 0;
-
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols - 1; c++) {
-          const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
-          idx[k++] = a; idx[k++] = d; idx[k++] = b;
-          idx[k++] = b; idx[k++] = d; idx[k++] = e;
-          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
-          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
+      const idxArr = new Uint32Array((ringCount * angSegs * 12) + angSegs * 6);
+      let p = 0;
+      for (let ir = 0; ir < ringCount; ir++) {
+        const r0 = ir * W1, r1 = r0 + W1;
+        for (let ia = 0; ia < angSegs; ia++) {
+          const a = r0 + ia, b = a + 1, c = r1 + ia + 1, d = r1 + ia;
+          idxArr[p++] = a; idxArr[p++] = b; idxArr[p++] = c; idxArr[p++] = a; idxArr[p++] = c; idxArr[p++] = d;
+          const ba = topCount + a, bb = topCount + b, bc = topCount + c, bd = topCount + d;
+          idxArr[p++] = ba; idxArr[p++] = bc; idxArr[p++] = bb; idxArr[p++] = ba; idxArr[p++] = bd; idxArr[p++] = bc;
         }
       }
-      for (let c = 0; c < cols - 1; c++) {
-        const tA = c, tB = c + 1;
-        idx[k++] = tA; idx[k++] = tB; idx[k++] = tB + vCount;
-        idx[k++] = tA; idx[k++] = tB + vCount; idx[k++] = tA + vCount;
-        const bA = (rows - 1) * cols + c, bB = bA + 1;
-        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
-        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
-      }
-      for (let r = 0; r < rows - 1; r++) {
-        const lA = r * cols, lD = lA + cols;
-        idx[k++] = lA; idx[k++] = lA + vCount; idx[k++] = lD;
-        idx[k++] = lA + vCount; idx[k++] = lD + vCount; idx[k++] = lD;
-        const rA = r * cols + cols - 1, rD = rA + cols;
-        idx[k++] = rA; idx[k++] = rD; idx[k++] = rA + vCount;
-        idx[k++] = rA + vCount; idx[k++] = rD; idx[k++] = rD + vCount;
+      const rimRow = ringCount * W1;
+      for (let ia = 0; ia < angSegs; ia++) {
+        const T0 = rimRow + ia, T1 = T0 + 1, B0 = topCount + T0, B1 = topCount + T1;
+        idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = B1; idxArr[p++] = B0; idxArr[p++] = T0; idxArr[p++] = T1;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(new THREE.BufferAttribute(idx, 1));
-      if (!forExport) geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool, forExport);
+      if (uvs) geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
+      if (!skipMat) geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, skipMat ? new THREE.MeshBasicMaterial() : makeLithoMaterial(grayCanvas));
+      mesh.userData.grayCanvas = grayCanvas;
+      return mesh;
     }
 
-    function buildRoundLithoMesh(img, diaMM, p, resOverride = 0, forExport = false) {
-      const lip = 2.6;
-      const totalR = diaMM / 2 + lip;
-      const winR = diaMM / 2;
-      const res = Math.max(48, resOverride || p.maxCols);
-      const rings = Math.max(22, Math.round(res * 0.45));
-      const sectors = Math.max(60, Math.round(res * 1.25));
+    function buildCurvedOrCylinderLithoMesh(grayCanvas, arcAngleRad, radiusMM, heightMM, minT, maxT, borderMM, isFullCylinder, skipMat = false) {
+      const cols = grayCanvas.width - 1, rows = grayCanvas.height - 1;
+      const data = grayCanvas.getContext('2d').getImageData(0, 0, cols + 1, rows + 1).data;
+      const W1 = cols + 1, H1 = rows + 1, topCount = W1 * H1;
+      const pos = new Float32Array(topCount * 2 * 3);
+      const uvs = skipMat ? null : new Float32Array(topCount * 2 * 2);
+      const bxPx = isFullCylinder ? 0 : Math.round((borderMM / (radiusMM * arcAngleRad)) * cols);
+      const byPx = Math.round((borderMM / heightMM) * rows);
 
-      const size = Math.min(1024, Math.max(128, res));
-      const canvas = document.createElement('canvas');
-      canvas.width = size; canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      drawCroppedPhoto(ctx, img, 0, 0, size, size, p.zoom, p.offX, p.offY);
-      const pixels = ctx.getImageData(0, 0, size, size).data;
-      const range = Math.max(0.05, p.maxThick - p.minThick);
-
-      const sampleZ = (x, y) => {
-        if (Math.hypot(x, y) > winR) return p.maxThick;
-        const px = Math.min(size - 1, Math.max(0, Math.round((x / (2 * winR) + 0.5) * (size - 1))));
-        const py = Math.min(size - 1, Math.max(0, Math.round((0.5 - y / (2 * winR)) * (size - 1))));
-        const pIdx = (py * size + px) * 4;
-        const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-        return p.minThick + (p.invert ? (1 - lum) : lum) * range;
-      };
-
-      const vPer = 1 + rings * sectors;
-      const pos = new Float32Array(vPer * 2 * 3);
-      const warm = forExport ? null : new Float32Array(vPer * 2 * 3);
-      const cool = forExport ? null : new Float32Array(vPer * 2 * 3);
-
-      const z0 = sampleZ(0, 0);
-      pos[2] = z0;
-      if (!forExport) setGlowColors(warm, cool, 0, vPer * 3, z0, p.minThick, range);
-
-      for (let r = 1; r <= rings; r++) {
-        const rad = (r / rings) * totalR;
-        for (let s = 0; s < sectors; s++) {
-          const i = 1 + (r - 1) * sectors + s;
-          const a = (s / sectors) * Math.PI * 2;
-          const x = Math.cos(a) * rad, y = Math.sin(a) * rad;
-          const z = sampleZ(x, y);
-          pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-          const b = (i + vPer) * 3;
-          pos[b] = x; pos[b + 1] = y; pos[b + 2] = 0;
-          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
-        }
-      }
-
-      const triCount = sectors * 2 + (rings - 1) * sectors * 4 + sectors * 2;
-      const idx = new Uint32Array(triCount * 3);
-      let k = 0;
-
-      for (let s = 0; s < sectors; s++) {
-        const sn = (s + 1) % sectors;
-        idx[k++] = 0; idx[k++] = 1 + s; idx[k++] = 1 + sn;
-        idx[k++] = vPer; idx[k++] = 1 + sn + vPer; idx[k++] = 1 + s + vPer;
-      }
-      for (let r = 1; r < rings; r++) {
-        for (let s = 0; s < sectors; s++) {
-          const sn = (s + 1) % sectors;
-          const a = 1 + (r - 1) * sectors + s, b = 1 + (r - 1) * sectors + sn;
-          const c = 1 + r * sectors + s, d = 1 + r * sectors + sn;
-          idx[k++] = a; idx[k++] = c; idx[k++] = b;
-          idx[k++] = b; idx[k++] = c; idx[k++] = d;
-          idx[k++] = a + vPer; idx[k++] = b + vPer; idx[k++] = c + vPer;
-          idx[k++] = b + vPer; idx[k++] = d + vPer; idx[k++] = c + vPer;
-        }
-      }
-      const out0 = 1 + (rings - 1) * sectors;
-      for (let s = 0; s < sectors; s++) {
-        const sn = (s + 1) % sectors;
-        const a = out0 + s, b = out0 + sn;
-        idx[k++] = a; idx[k++] = a + vPer; idx[k++] = b;
-        idx[k++] = b; idx[k++] = a + vPer; idx[k++] = b + vPer;
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(new THREE.BufferAttribute(idx, 1));
-      if (!forExport) geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool, forExport);
-    }
-
-    function buildCurvedNightlightMesh(img, widthMM, heightMM, p, resOverride = 0, forExport = false) {
-      const radius = Math.max(p.nlRadius, widthMM * 0.55);
-      const border = p.nlBorder;
-      const cols = Math.max(48, resOverride || p.maxCols);
-      const rows = Math.max(36, Math.round(cols * (heightMM / widthMM)));
-
-      const canvas = document.createElement('canvas');
-      canvas.width = cols; canvas.height = rows;
-      const ctx = canvas.getContext('2d');
-      drawCroppedPhoto(ctx, img, 0, 0, cols, rows, p.zoom, p.offX, p.offY);
-      const pixels = ctx.getImageData(0, 0, cols, rows).data;
-
-      const vCount = cols * rows;
-      const pos = new Float32Array(vCount * 2 * 3);
-      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const range = Math.max(0.05, p.maxThick - p.minThick);
-      const arcAngle = widthMM / radius;
-
-      for (let r = 0; r < rows; r++) {
-        const y = (0.5 - r / (rows - 1)) * heightMM;
-        const inBY = Math.abs(y) > (heightMM / 2 - border);
-        for (let c = 0; c < cols; c++) {
-          const i = r * cols + c;
-          const u = c / (cols - 1) - 0.5;
-          const inB = inBY || Math.abs(u * widthMM) > (widthMM / 2 - border);
-          let z = p.maxThick;
-          if (!inB) {
-            const pIdx = i * 4;
-            const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-            z = p.minThick + (p.invert ? (1 - lum) : lum) * range;
+      for (let iy = 0; iy <= rows; iy++) {
+        const v = iy / rows, y = (v - 0.5) * heightMM;
+        const imgY = rows - iy;
+        const onBorderY = (iy < byPx || iy > rows - byPx);
+        for (let ix = 0; ix <= cols; ix++) {
+          const u = ix / cols;
+          const theta = (u - 0.5) * arcAngleRad;
+          const vIdx = iy * W1 + ix;
+          let thick = maxT;
+          if (!onBorderY && ix >= bxPx && ix <= cols - bxPx) {
+            const pIdx = (imgY * W1 + ix) * 4;
+            const lum = (0.299 * data[pIdx] + 0.587 * data[pIdx + 1] + 0.114 * data[pIdx + 2]) / 255;
+            thick = maxT - lum * (maxT - minT);
           }
-          const th = u * arcAngle;
-          const sinT = Math.sin(th), cosT = Math.cos(th);
-          const rOut = radius + z, rIn = radius;
-          pos[i * 3] = rOut * sinT; pos[i * 3 + 1] = y; pos[i * 3 + 2] = rOut * cosT - radius;
-          const b = (i + vCount) * 3;
-          pos[b] = rIn * sinT; pos[b + 1] = y; pos[b + 2] = rIn * cosT - radius;
-          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
+          const rOut = radiusMM + thick;
+          const rIn = radiusMM;
+          const sinT = Math.sin(theta), cosT = Math.cos(theta);
+          const t3 = vIdx * 3, bIdx = topCount + vIdx, b3 = bIdx * 3;
+          pos[t3] = rOut * sinT; pos[t3 + 1] = y; pos[t3 + 2] = rOut * cosT;
+          pos[b3] = rIn * sinT;  pos[b3 + 1] = y; pos[b3 + 2] = rIn * cosT;
+          if (uvs) { uvs[vIdx * 2] = u; uvs[vIdx * 2 + 1] = v; uvs[bIdx * 2] = u; uvs[bIdx * 2 + 1] = v; }
         }
       }
 
-      const triCount = (rows - 1) * (cols - 1) * 4 + (cols - 1) * 4 + (rows - 1) * 4;
-      const idx = new Uint32Array(triCount * 3);
-      let k = 0;
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols - 1; c++) {
-          const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
-          idx[k++] = a; idx[k++] = d; idx[k++] = b;
-          idx[k++] = b; idx[k++] = d; idx[k++] = e;
-          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
-          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
+      const sideCount = isFullCylinder ? 0 : rows;
+      const idxArr = new Uint32Array((cols * rows + cols + sideCount) * 12);
+      let p = 0;
+      for (let iy = 0; iy < rows; iy++) {
+        const r0 = iy * W1, r1 = r0 + W1;
+        for (let ix = 0; ix < cols; ix++) {
+          const a = r0 + ix, b = a + 1, c = r1 + ix + 1, d = r1 + ix;
+          idxArr[p++] = a; idxArr[p++] = b; idxArr[p++] = c; idxArr[p++] = a; idxArr[p++] = c; idxArr[p++] = d;
+          const ba = topCount + a, bb = topCount + b, bc = topCount + c, bd = topCount + d;
+          idxArr[p++] = ba; idxArr[p++] = bc; idxArr[p++] = bb; idxArr[p++] = ba; idxArr[p++] = bd; idxArr[p++] = bc;
         }
       }
-      for (let c = 0; c < cols - 1; c++) {
-        const tA = c, tB = c + 1;
-        idx[k++] = tA; idx[k++] = tB; idx[k++] = tB + vCount;
-        idx[k++] = tA; idx[k++] = tB + vCount; idx[k++] = tA + vCount;
-        const bA = (rows - 1) * cols + c, bB = bA + 1;
-        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
-        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
-      }
-      for (let r = 0; r < rows - 1; r++) {
-        const lA = r * cols, lD = lA + cols;
-        idx[k++] = lA; idx[k++] = lA + vCount; idx[k++] = lD;
-        idx[k++] = lA + vCount; idx[k++] = lD + vCount; idx[k++] = lD;
-        const rA = r * cols + cols - 1, rD = rA + cols;
-        idx[k++] = rA; idx[k++] = rD; idx[k++] = rA + vCount;
-        idx[k++] = rA + vCount; idx[k++] = rD; idx[k++] = rD + vCount;
+      for (let ix = 0; ix < cols; ix++) { const T0 = ix, T1 = ix + 1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = B1; idxArr[p++] = T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = T0; }
+      const tr = rows * W1;
+      for (let ix = 0; ix < cols; ix++) { const T0 = tr + ix, T1 = T0 + 1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = B1; idxArr[p++] = B0; idxArr[p++] = T0; idxArr[p++] = T1; }
+      if (!isFullCylinder) {
+        for (let iy = 0; iy < rows; iy++) { const T0 = iy * W1 + cols, T1 = (iy + 1) * W1 + cols, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = B1; idxArr[p++] = T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = T0; }
+        for (let iy = 0; iy < rows; iy++) { const T0 = iy * W1, T1 = (iy + 1) * W1, B0 = topCount + T0, B1 = topCount + T1; idxArr[p++] = B0; idxArr[p++] = T1; idxArr[p++] = B1; idxArr[p++] = B0; idxArr[p++] = T0; idxArr[p++] = T1; }
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(new THREE.BufferAttribute(idx, 1));
-      if (!forExport) geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool, forExport);
+      if (uvs) geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
+      if (!skipMat) geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, skipMat ? new THREE.MeshBasicMaterial() : makeLithoMaterial(grayCanvas));
+      mesh.userData.grayCanvas = grayCanvas;
+      return mesh;
     }
 
-    function buildCylinderLithoMesh(img1, img2, diaMM, heightMM, p, resOverride = 0, forExport = false) {
-      const radius = diaMM / 2;
-      const circum = Math.PI * diaMM;
-      const cols = Math.max(80, resOverride || p.maxCols);
-      const rows = Math.max(30, Math.round(cols * (heightMM / circum)));
-
-      const canvas = document.createElement('canvas');
-      canvas.width = cols; canvas.height = rows;
-      const ctx = canvas.getContext('2d');
-      const halfW = Math.floor(cols / 2);
-      const use2 = p.backPhotoMode === 'second' && img2;
-      drawCroppedPhoto(ctx, img1, 0, 0, halfW, rows, p.zoom, p.offX, p.offY);
-      drawCroppedPhoto(ctx, use2 ? img2 : img1, halfW, 0, cols - halfW, rows, use2 ? p.zoom2 : p.zoom, use2 ? p.offX2 : p.offX, use2 ? p.offY2 : p.offY);
-      const pixels = ctx.getImageData(0, 0, cols, rows).data;
-
-      const vCount = cols * rows;
-      const pos = new Float32Array(vCount * 2 * 3);
-      const warm = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const cool = forExport ? null : new Float32Array(vCount * 2 * 3);
-      const range = Math.max(0.05, p.maxThick - p.minThick);
-
-      for (let r = 0; r < rows; r++) {
-        const y = (0.5 - r / (rows - 1)) * heightMM;
-        for (let c = 0; c < cols; c++) {
-          const i = r * cols + c, pIdx = i * 4;
-          const lum = (0.2126 * pixels[pIdx] + 0.7152 * pixels[pIdx + 1] + 0.0722 * pixels[pIdx + 2]) / 255;
-          const z = p.minThick + (p.invert ? (1 - lum) : lum) * range;
-          const th = (c / cols) * Math.PI * 2 - Math.PI / 2;
-          const sinT = Math.sin(th), cosT = Math.cos(th);
-          pos[i * 3] = (radius + z) * sinT; pos[i * 3 + 1] = y; pos[i * 3 + 2] = (radius + z) * cosT;
-          const b = (i + vCount) * 3;
-          pos[b] = radius * sinT; pos[b + 1] = y; pos[b + 2] = radius * cosT;
-          if (!forExport) setGlowColors(warm, cool, i * 3, b, z, p.minThick, range);
-        }
-      }
-
-      const triCount = (rows - 1) * cols * 4 + cols * 4;
-      const idx = new Uint32Array(triCount * 3);
-      let k = 0;
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols; c++) {
-          const cn = (c + 1) % cols;
-          const a = r * cols + c, b = r * cols + cn, d = a + cols, e = (r + 1) * cols + cn;
-          idx[k++] = a; idx[k++] = d; idx[k++] = b;
-          idx[k++] = b; idx[k++] = d; idx[k++] = e;
-          idx[k++] = a + vCount; idx[k++] = b + vCount; idx[k++] = d + vCount;
-          idx[k++] = b + vCount; idx[k++] = e + vCount; idx[k++] = d + vCount;
-        }
-      }
-      for (let c = 0; c < cols; c++) {
-        const cn = (c + 1) % cols;
-        idx[k++] = c; idx[k++] = cn; idx[k++] = cn + vCount;
-        idx[k++] = c; idx[k++] = cn + vCount; idx[k++] = c + vCount;
-        const bA = (rows - 1) * cols + c, bB = (rows - 1) * cols + cn;
-        idx[k++] = bA; idx[k++] = bB + vCount; idx[k++] = bB;
-        idx[k++] = bA; idx[k++] = bA + vCount; idx[k++] = bB + vCount;
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setIndex(new THREE.BufferAttribute(idx, 1));
-      if (!forExport) geo.computeVertexNormals();
-      return createLithoMeshFromGeo(geo, warm, cool, forExport);
+    // Flush Flat-Back Top Wall Hook (bevelEnabled: false)
+    function createTopHook(mat) {
+      const s = new THREE.Shape();
+      s.absarc(0, 6.5, 8.5, 0, Math.PI * 2, false);
+      const h = new THREE.Path();
+      h.absarc(0, 6.5, 3.6, 0, Math.PI * 2, true);
+      s.holes.push(h);
+      const geo = new THREE.ExtrudeGeometry(s, { depth: 3.0, bevelEnabled: false, curveSegments: 24 });
+      return new THREE.Mesh(geo, mat);
     }
 
-    // ================= BREAKAWAY SIDE STABILIZERS (FOR UPRIGHT Z-UP PRINTING) =================
-    function attachBreakawayStabilizers(lithoMesh, totalW, totalH, maxT) {
-      const grp = new THREE.Group();
-      grp.add(lithoMesh);
-      const stabMat = new THREE.MeshBasicMaterial();
-      const stabH = Math.max(24, totalH * 0.58);
-      const botDepth = 28, topDepth = 8;
-
-      // Tapered vertical triangle fin + flat 0.6mm bed adhesion pad on both left & right edges
-      const finShape = new THREE.Shape();
-      finShape.moveTo(-botDepth / 2, 0);
-      finShape.lineTo(botDepth / 2, 0);
-      finShape.lineTo(topDepth / 2, stabH);
-      finShape.lineTo(-topDepth / 2, stabH);
-      finShape.closePath();
-
-      for (const sx of [-1, 1]) {
-        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 1.2, bevelEnabled: false });
-        const fin = new THREE.Mesh(finGeo, stabMat);
-        // Orient fin perpendicular to lithophane face (along Z depth) touching edge with 0.25mm snap contact
-        fin.rotation.y = Math.PI / 2;
-        fin.position.set(sx * (totalW / 2 - 0.25) - (sx > 0 ? 0 : 1.2), -totalH / 2, maxT / 2);
-        grp.add(fin);
-
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(8, 0.6, botDepth), stabMat);
-        pad.position.set(sx * (totalW / 2 + 2.8), -totalH / 2 + 0.3, maxT / 2);
-        grp.add(pad);
-      }
-      return grp;
-    }
-
-    // ================= FRAME, BEZEL, 3D TEXT & BASE GEOMETRY HELPERS =================
-    function createRoundedRectShape(w, h, r) {
-      const rr = Math.min(r, w / 2 - 0.1, h / 2 - 0.1);
-      const sh = new THREE.Shape();
-      const x = -w / 2, y = -h / 2;
-      sh.moveTo(x + rr, y);
-      sh.lineTo(x + w - rr, y);
-      sh.quadraticCurveTo(x + w, y, x + w, y + rr);
-      sh.lineTo(x + w, y + h - rr);
-      sh.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-      sh.lineTo(x + rr, y + h);
-      sh.quadraticCurveTo(x, y + h, x, y + h - rr);
-      sh.lineTo(x, y + rr);
-      sh.quadraticCurveTo(x, y, x + rr, y);
-      return sh;
-    }
-
-    function makeRectRingMesh(ow, oh, iw, ih, depth, mat, rOut = 2.0) {
-      const sh = createRoundedRectShape(ow, oh, rOut);
-      const hl = new THREE.Path();
-      hl.moveTo(-iw / 2, -ih / 2); hl.lineTo(-iw / 2, ih / 2); hl.lineTo(iw / 2, ih / 2); hl.lineTo(iw / 2, -ih / 2); hl.closePath();
-      sh.holes.push(hl);
-      return new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false }), mat);
-    }
-
-    function makeCircleRingMesh(rOut, rIn, depth, mat) {
-      const sh = new THREE.Shape();
-      sh.absarc(0, 0, rOut, 0, Math.PI * 2, false);
-      const hl = new THREE.Path();
-      hl.absarc(0, 0, rIn, 0, Math.PI * 2, true);
-      sh.holes.push(hl);
-      return new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 64 }), mat);
-    }
-
-    function add3DFrameText(targetGroup, textStr, fontSize, posType, mat, accentMat, geomInfo, offX = 0, offY = 0) {
-      if (!loadedFont || !textStr) return;
-      const textGeo = new TextGeometry(textStr, {
-        font: loadedFont,
-        size: fontSize,
-        depth: 1.6,
-        curveSegments: 6,
-        bevelEnabled: false
-      });
-      textGeo.computeBoundingBox();
-      const bb = textGeo.boundingBox;
-      const tw = bb.max.x - bb.min.x;
-      const th = bb.max.y - bb.min.y;
-      textGeo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, 0);
-
-      const textMesh = new THREE.Mesh(textGeo, accentMat);
-      const frontZ = (geomInfo.frontZ ?? 3.8) + 0.1;
-
-      if (posType === 'above' || posType === 'below') {
-        const plaqueW = Math.max(tw + 14, 38);
-        const plaqueH = th + 8;
-        const plaqueD = 4.0;
-        const pGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(plaqueW, plaqueH, 3.5), { depth: plaqueD, bevelEnabled: false });
-        const plaqueMesh = new THREE.Mesh(pGeo, mat);
-        const baseY = posType === 'above'
-          ? (geomInfo.aboveY + plaqueH / 2 - 1.5)
-          : ((geomInfo.belowY ?? -geomInfo.aboveY) - plaqueH / 2 + 1.5);
-        plaqueMesh.position.set(offX, baseY + offY, frontZ - plaqueD);
-        targetGroup.add(plaqueMesh);
-        textMesh.position.set(offX, baseY + offY, frontZ - 0.1);
-        targetGroup.add(textMesh);
-      } else if (posType === 'top') {
-        textMesh.position.set(offX, (geomInfo.topTextY ?? 0) + offY, frontZ);
-        targetGroup.add(textMesh);
-      } else if (posType === 'bottom') {
-        textMesh.position.set(offX, (geomInfo.botTextY ?? 0) + offY, frontZ);
-        targetGroup.add(textMesh);
-      } else if (posType === 'left') {
-        textMesh.rotation.z = Math.PI / 2;
-        textMesh.position.set((geomInfo.leftTextX ?? -geomInfo.topTextY) + offX, offY, frontZ);
-        targetGroup.add(textMesh);
-      } else if (posType === 'right') {
-        textMesh.rotation.z = -Math.PI / 2;
-        textMesh.position.set((geomInfo.rightTextX ?? geomInfo.topTextY) + offX, offY, frontZ);
-        targetGroup.add(textMesh);
-      }
-    }
-
-    function buildClassicSteppedBezel(isRound, outerW, outerH, winW, winH, rabbetW, rabbetH, tol, mat) {
+    // Rear Plug-In Night Light Adapter Base (sits cleanly on CONCAVE backside!)
+    function createNightLightAdapter(p, mat) {
       const g = new THREE.Group();
-      const skirtD = 3.0, frontT = 3.8;
-      if (isRound) {
-        const tOut = rabbetW / 2 - tol, tIn = Math.max(winW / 2 + 0.5, tOut - 2.2);
-        const tongue = makeCircleRingMesh(tOut, tIn, skirtD + 0.1, mat);
-        tongue.position.z = -skirtD;
-        g.add(tongue);
-        const bw = (outerW - winW) / 2;
-        g.add(makeCircleRingMesh(outerW / 2, winW / 2, frontT * 0.48, mat));
-        g.add(makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.66, frontT * 0.74, mat));
-        g.add(makeCircleRingMesh(outerW / 2, outerW / 2 - bw * 0.34, frontT, mat));
-      } else {
-        const tOW = rabbetW - 2 * tol, tOH = rabbetH - 2 * tol;
-        const tIW = Math.max(winW + 0.8, tOW - 4.4), tIH = Math.max(winH + 0.8, tOH - 4.4);
-        const tongue = makeRectRingMesh(tOW, tOH, tIW, tIH, skirtD + 0.1, mat, 1.2);
-        tongue.position.z = -skirtD;
-        g.add(tongue);
-        const bw = (outerW - winW) / 2;
-        g.add(makeRectRingMesh(outerW, outerH, winW, winH, frontT * 0.48, mat, 2.0));
-        g.add(makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.66, outerH - 2 * bw * 0.66, frontT * 0.74, mat, 2.0));
-        g.add(makeRectRingMesh(outerW, outerH, outerW - 2 * bw * 0.34, outerH - 2 * bw * 0.34, frontT, mat, 2.0));
-      }
+      const r = p.nlRadius;
+      const halfArc = (p.w / r) / 2;
+      const chordW = Math.max(p.nlSlotW + 14, 2 * r * Math.sin(halfArc) * 0.84);
+      const depth = p.nlSpacing;
+      const baseT = 2.4;
+
+      // Wide curved-to-flat rear adapter platform extending BACKWARD (-Z from concave inner curve)
+      const s = createRoundedRect(chordW, depth, 4.0, 0, -depth / 2);
+      // Center plug-in night light clip slot
+      s.holes.push(createRoundedRectHole(p.nlSlotW, p.nlSlotD, 2.0, 0, -depth + p.nlSlotD / 2 + 4.0));
+      const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: baseT, bevelEnabled: false }), mat);
+      mesh.rotation.x = Math.PI / 2;
+      mesh.position.set(0, -p.h / 2 + baseT, r * Math.cos(halfArc) + 1.0);
+      g.add(mesh);
       return g;
     }
 
-    function buildCompactPedestalBase(outerW, boxD, isRound, isCube, p, mat, textAccentMat) {
-      const g = new THREE.Group();
-      const baseH = 12.5;
-      const baseW = isRound ? Math.max(outerW * 0.72, outerW - 14) : (outerW + 16);
-      const baseD = isCube ? (outerW + 16) : (boxD + 14);
-      const t1 = baseH * 0.66, t2 = baseH * 0.34;
+    // =========================================================================
+    // FULL ASSEMBLY BUILDER
+    // =========================================================================
+    function buildFullLithophane(p, font, overrideRes = 0, skipTex = false) {
+      const lGroup = new THREE.Group();
+      const fGroup = new THREE.Group();
+      const bGroup = new THREE.Group();
+      const builtMeshes = [];
 
-      const m1 = new THREE.Mesh(new THREE.BoxGeometry(baseW, t1, baseD), mat);
-      m1.position.y = t1 / 2;
-      g.add(m1);
+      const frameMat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.48, metalness: 0.05 });
+      const textMat = new THREE.MeshStandardMaterial({ color: p.textColor, roughness: 0.36, metalness: 0.04 });
+      const lithoFallbackMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.45 });
 
-      const m2 = new THREE.Mesh(new THREE.BoxGeometry(baseW - 7, t2, baseD - 6), mat);
-      m2.position.y = t1 + t2 / 2;
-      g.add(m2);
+      const effRes = overrideRes > 0 ? overrideRes : Math.min(360, p.res);
+      const src1 = img1 || sampleCanvas;
+      const explode = p.slideOut ? 1 : 0;
 
-      if (isCube) {
-        const postH = Math.max(36, outerW * 0.66);
-        const postR = Math.min(13, outerW * 0.13);
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, postH, 8), mat);
-        post.position.y = baseH + postH / 2 - 2;
-        g.add(post);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(postR + 1.5, postR + 1.5, 2.4, 8), mat);
-        cap.position.y = baseH + postH - 1.5;
-        g.add(cap);
-      }
+      if (p.shape === 'flat') {
+        const cols = Math.max(48, Math.round(effRes));
+        const rows = Math.max(48, Math.round(cols * (p.h / p.w)));
+        const gCan = renderCroppedGrayCanvas(src1, cols + 1, rows + 1, p.z1, p.px1, p.py1);
+        const lMesh = buildFlatLithoMesh(gCan, p.w, p.h, p.minT, p.maxT, 2.2, skipTex);
+        lMesh.position.y = explode ? p.h * 0.48 : 0;
+        lGroup.add(lMesh);
+        builtMeshes.push(lMesh);
 
-      if (p.frameText && p.frameTextPos === 'bottom' && loadedFont) {
-        add3DFrameText(g, p.frameText, Math.min(p.frameTextSize, t1 * 0.62), 'bottom', mat, textAccentMat, {
-          botTextY: t1 * 0.50,
-          frontZ: baseD / 2 - 0.15
-        }, p.frameTextOffX, p.frameTextOffY);
-      }
+        if (p.showFrame) {
+          const border = 7.5;
+          const outerW = p.w + border * 2, outerH = p.h + border * 2;
+          const slotGap = p.maxT + 0.5;
+          const backT = 3.0;
+          const frontT = 2.6;
 
-      return { group: g, baseH };
-    }
+          // Back solid wall (Z = -p.boxDepth - backT .. -p.boxDepth)
+          const backS = createRoundedRect(outerW, outerH, 6.0);
+          const backM = new THREE.Mesh(new THREE.ExtrudeGeometry(backS, { depth: backT, bevelEnabled: false }), frameMat);
+          backM.position.z = -p.boxDepth - backT;
+          fGroup.add(backM);
 
-    function buildTiltingKickstand(outerH, mat) {
-      const g = new THREE.Group();
-      const legLen = Math.max(40, outerH * 0.48);
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(22, legLen, 3.6), mat);
-      leg.position.set(0, -legLen / 2, 0);
-      g.add(leg);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(22, 4.5, 6.2), mat);
-      foot.position.set(0, -legLen + 2.2, 1.3);
-      g.add(foot);
-      return g;
-    }
+          // Hollow LED lightbox sides (with bottom-back 8x6mm wire notch if enabled)
+          const wallT = 4.2;
+          const sideRing = createRoundedRect(outerW, outerH, 6.0);
+          sideRing.holes.push(createRoundedRectHole(outerW - wallT * 2, outerH - wallT * 2, 3.0));
+          const sideM = new THREE.Mesh(new THREE.ExtrudeGeometry(sideRing, { depth: p.boxDepth, bevelEnabled: false }), frameMat);
+          sideM.position.z = -p.boxDepth;
+          fGroup.add(sideM);
 
-    // ================= MASTER 3D SCENE BUILDER =================
-    function disposeSceneObjects() {
-      if (rootGroup) {
-        scene.remove(rootGroup);
-        rootGroup.traverse(c => {
-          if (c.isMesh) {
-            if (c.geometry) c.geometry.dispose();
-            if (c.material) c.material.dispose();
+          // Open-top U-channel slot walls holding the slide-in lithophane
+          const uBarL = new THREE.Mesh(new THREE.BoxGeometry(border - 0.3, outerH - 4, slotGap), frameMat);
+          uBarL.position.set(-outerW / 2 + (border - 0.3) / 2, 0, slotGap / 2);
+          const uBarR = uBarL.clone(); uBarR.position.x = -uBarL.position.x;
+          const uBarB = new THREE.Mesh(new THREE.BoxGeometry(outerW - 4, border - 0.3, slotGap), frameMat);
+          uBarB.position.set(0, -outerH / 2 + (border - 0.3) / 2, slotGap / 2);
+          fGroup.add(uBarL, uBarR, uBarB);
+
+          // Front beveled window bezel
+          const frontS = createRoundedRect(outerW, outerH, 6.0);
+          frontS.holes.push(createRoundedRectHole(p.w - 3.6, p.h - 3.6, 2.0));
+          const frontM = new THREE.Mesh(new THREE.ExtrudeGeometry(frontS, { depth: frontT, bevelEnabled: false }), frameMat);
+          frontM.position.z = slotGap;
+          fGroup.add(frontM);
+
+          if (p.addTopHook) {
+            const hk = createTopHook(frameMat);
+            hk.position.set(0, outerH / 2 - 1.5, -p.boxDepth - backT);
+            fGroup.add(hk);
           }
-        });
-      }
-      rootGroup = new THREE.Group();
-      scene.add(rootGroup);
-      partLitho1 = null; partLitho2 = null; partBox = null;
-      partBezel = null; partBase = null; partExtra = null;
-      lithoMeshList = [];
-    }
 
-    function applyPreviewMode() {
-      document.querySelectorAll('.preview-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === previewMode);
-      });
-      scene.background = new THREE.Color(previewMode === 'plastic' ? 0x1a1e18 : 0x0c0e0b);
-      ambLight.intensity = previewMode === 'plastic' ? 0.62 : 0.42;
+          if (p.addDeskStand) {
+            const standD = p.boxDepth + slotGap + 18;
+            const standM = new THREE.Mesh(
+              new THREE.ExtrudeGeometry(createRoundedRect(outerW + 12, standD, 5.0), { depth: 6.5, bevelEnabled: false }),
+              frameMat
+            );
+            standM.rotation.x = Math.PI / 2;
+            standM.position.set(0, -outerH / 2, (-p.boxDepth + slotGap) / 2);
+            fGroup.add(standM);
+          }
 
-      lithoMeshList.forEach(mesh => {
-        if (mesh.material) mesh.material.dispose();
-        if (previewMode === 'plastic') {
-          mesh.material = new THREE.MeshStandardMaterial({ color: 0xf8f6f0, roughness: 0.55 });
+          if (p.frameText) {
+            const bY = (outerH / 2 + (p.h - 3.6) / 2) / 2;
+            const bX = (outerW / 2 + (p.w - 3.6) / 2) / 2;
+            add3DFrameText(fGroup, font, p.frameText, p.frameTextSize, p.frameTextPos, frameMat, textMat, {
+              aboveY: outerH / 2, belowY: -outerH / 2, plaqueD: 5.0,
+              topTextY: bY, botTextY: -bY, leftTextX: -bX, rightTextX: bX,
+              frontZ: slotGap + frontT - 0.1, maxW: outerW - 14
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
+        }
+
+      } else if (p.shape === 'round') {
+        const N = Math.max(56, Math.round(effRes));
+        const gCan = renderCroppedGrayCanvas(src1, N + 1, N + 1, p.z1, p.px1, p.py1);
+        const lMesh = buildRoundLithoMesh(gCan, p.w, p.minT, p.maxT, skipTex);
+        lMesh.position.z = explode ? 24 : 0;
+        lGroup.add(lMesh);
+        builtMeshes.push(lMesh);
+
+        if (p.showFrame) {
+          const rIn = p.w / 2;
+          const rOuter = rIn + 7.5;
+          const backThick = 3.0;
+          const ledgeR = rIn - 2.6;
+
+          // 100% FLAT BACK PLATE (bevelEnabled: false!)
+          const backDisc = new THREE.Shape();
+          backDisc.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+          const backMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(backDisc, { depth: backThick, bevelEnabled: false, curveSegments: 64 }),
+            frameMat
+          );
+          backMesh.position.z = -p.boxDepth - backThick;
+          fGroup.add(backMesh);
+
+          // Main Round Lightbox Drum Body with 3mm inner shelf ledge
+          const drum = new THREE.Shape();
+          drum.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+          drum.holes.push(new THREE.Path().absarc(0, 0, ledgeR, 0, Math.PI * 2, true));
+          const drumM = new THREE.Mesh(new THREE.ExtrudeGeometry(drum, { depth: p.boxDepth, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          drumM.position.z = -p.boxDepth;
+          fGroup.add(drumM);
+
+          // Front Litho Seating Pocket Wall
+          const seat = new THREE.Shape();
+          seat.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+          seat.holes.push(new THREE.Path().absarc(0, 0, rIn + 0.3, 0, Math.PI * 2, true));
+          const seatM = new THREE.Mesh(new THREE.ExtrudeGeometry(seat, { depth: p.maxT + 0.5, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          fGroup.add(seatM);
+
+          if (p.addTopHook) {
+            const hk = createTopHook(frameMat);
+            hk.position.set(0, rOuter - 2.0, -p.boxDepth - backThick);
+            fGroup.add(hk);
+          }
+
+          if (p.addDeskStand) {
+            // Non-overlapping stable curved cradle base sitting cleanly beneath the circle
+            const baseW = rOuter * 1.35;
+            const baseD = p.boxDepth + p.maxT + 14;
+            const baseM = new THREE.Mesh(
+              new THREE.ExtrudeGeometry(createRoundedRect(baseW, baseD, 5.0), { depth: 7.0, bevelEnabled: false }),
+              frameMat
+            );
+            baseM.rotation.x = Math.PI / 2;
+            baseM.position.set(0, -rOuter + 2.5, -p.boxDepth / 2);
+            fGroup.add(baseM);
+          }
+
+          // Separate Snap-On Front Bezel Ring (+0.25mm clearance) -> Bezel STL!
+          const bezelRing = new THREE.Shape();
+          bezelRing.absarc(0, 0, rOuter + 2.2, 0, Math.PI * 2, false);
+          bezelRing.holes.push(new THREE.Path().absarc(0, 0, rIn - 2.2, 0, Math.PI * 2, true));
+          const bezFront = new THREE.Mesh(new THREE.ExtrudeGeometry(bezelRing, { depth: 2.4, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          bezFront.position.z = p.maxT + 0.5;
+          bGroup.add(bezFront);
+
+          const snapSkirt = new THREE.Shape();
+          snapSkirt.absarc(0, 0, rOuter + 2.2, 0, Math.PI * 2, false);
+          snapSkirt.holes.push(new THREE.Path().absarc(0, 0, rOuter + 0.25, 0, Math.PI * 2, true));
+          const skirtM = new THREE.Mesh(new THREE.ExtrudeGeometry(snapSkirt, { depth: 5.0, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          skirtM.position.z = p.maxT - 4.4;
+          bGroup.add(skirtM);
+
+          bGroup.position.z = explode ? 52 : 0;
+
+          if (p.frameText) {
+            add3DFrameText(fGroup, font, p.frameText, p.frameTextSize, p.frameTextPos, frameMat, textMat, {
+              aboveY: rOuter, belowY: -rOuter, plaqueD: 5.0,
+              topTextY: rOuter - 4.5, botTextY: -(rOuter - 4.5), leftTextX: -(rOuter - 4.5), rightTextX: rOuter - 4.5,
+              frontZ: p.maxT + 3.0, maxW: rOuter * 1.4
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
+        }
+
+      } else if (p.shape === 'nightlight') {
+        const cols = Math.max(48, Math.round(effRes));
+        const rows = Math.max(48, Math.round(cols * (p.h / p.w)));
+        const gCan = renderCroppedGrayCanvas(src1, cols + 1, rows + 1, p.z1, p.px1, p.py1);
+        const arcAngle = Math.min(Math.PI * 0.85, p.w / Math.max(40, p.nlRadius));
+        const lMesh = buildCurvedOrCylinderLithoMesh(gCan, arcAngle, p.nlRadius, p.h, p.minT, p.maxT, p.nlBorder, false, skipTex);
+        lMesh.position.z = -p.nlRadius * 0.72 + (explode ? 22 : 0);
+        lGroup.add(lMesh);
+        builtMeshes.push(lMesh);
+
+        if (p.showFrame && p.nlSeparateFrame) {
+          // Separate Curved Frame + Rear Plug-In Adapter Base!
+          const adapter = createNightLightAdapter(p, frameMat);
+          adapter.position.z = -p.nlRadius * 0.72;
+          fGroup.add(adapter);
+
+          // Curved side rails & bottom lip
+          const railArc = arcAngle + 0.12;
+          const rF = p.nlRadius - 0.3;
+          const botRail = new THREE.Mesh(new THREE.CylinderGeometry(rF + p.maxT + 2.2, rF + p.maxT + 2.2, 5.5, 48, 1, false, -railArc / 2, railArc), frameMat);
+          botRail.position.set(0, -p.h / 2 - 2.0, -p.nlRadius * 0.72);
+          fGroup.add(botRail);
+
+          if (p.frameText) {
+            add3DFrameText(fGroup, font, p.frameText, p.frameTextSize, 'bottom', frameMat, textMat, {
+              botTextY: -p.h / 2 - 2.0, frontZ: p.nlRadius * 0.28 + p.maxT + 2.5, maxW: p.w * 0.75
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
         } else {
-          mesh.geometry.setAttribute('color', previewMode === 'warm' ? mesh.userData.warmAttr : mesh.userData.coolAttr);
-          mesh.material = new THREE.MeshBasicMaterial({ vertexColors: true });
+          // All-in-one white Night Light with rear plug-in adapter attached directly to lithophane
+          const adapter = createNightLightAdapter(p, lithoFallbackMat);
+          adapter.position.z = -p.nlRadius * 0.72 + (explode ? 22 : 0);
+          lGroup.add(adapter);
         }
-      });
+
+      } else if (p.shape === 'cylinder') {
+        const dia = p.w;
+        const R = dia / 2;
+        const circ = Math.PI * dia;
+        const cols = Math.max(96, Math.round(effRes * 1.4));
+        const rows = Math.max(48, Math.round(cols * (p.h / circ)));
+
+        // Compose 360° wrap canvas (Repeat Photo 1 OR Photo 1 + Photo 2 side-by-side)
+        const halfCols = Math.max(48, Math.round(cols / 2));
+        const c1 = renderCroppedGrayCanvas(src1, halfCols, rows + 1, p.z1, p.px1, p.py1);
+        const src2 = (p.usePhoto2 && img2) ? img2 : src1;
+        const c2 = p.usePhoto2
+          ? renderCroppedGrayCanvas(src2, halfCols, rows + 1, p.z2, p.px2, p.py2)
+          : renderCroppedGrayCanvas(src1, halfCols, rows + 1, p.z1, p.px1, p.py1);
+
+        const wrapCan = document.createElement('canvas');
+        wrapCan.width = halfCols * 2 + 1; wrapCan.height = rows + 1;
+        const wCtx = wrapCan.getContext('2d');
+        wCtx.drawImage(c1, 0, 0);
+        wCtx.drawImage(c2, halfCols, 0);
+        wCtx.drawImage(c1, 0, 0, 1, rows + 1, halfCols * 2, 0, 1, rows + 1);
+
+        const lMesh = buildCurvedOrCylinderLithoMesh(wrapCan, Math.PI * 2, R, p.h, p.minT, p.maxT, 3.0, true, skipTex);
+        lMesh.position.y = explode ? 22 : 0;
+        lGroup.add(lMesh);
+        builtMeshes.push(lMesh);
+
+        if (p.showFrame) {
+          // Desk Holder Base with center LED hole & wire slot
+          const baseR = R + p.maxT + 6.0;
+          const baseShape = new THREE.Shape();
+          baseShape.absarc(0, 0, baseR, 0, Math.PI * 2, false);
+          baseShape.holes.push(new THREE.Path().absarc(0, 0, p.cylBaseHole / 2, 0, Math.PI * 2, true));
+          const baseMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(baseShape, { depth: 12.0, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          baseMesh.rotation.x = Math.PI / 2;
+          baseMesh.position.y = -p.h / 2;
+          fGroup.add(baseMesh);
+
+          // Retaining Groove Ring on base
+          const rim = new THREE.Shape();
+          rim.absarc(0, 0, baseR - 2.0, 0, Math.PI * 2, false);
+          rim.holes.push(new THREE.Path().absarc(0, 0, R + p.maxT + 0.35, 0, Math.PI * 2, true));
+          const rimM = new THREE.Mesh(new THREE.ExtrudeGeometry(rim, { depth: 5.0, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          rimM.rotation.x = Math.PI / 2;
+          rimM.position.y = -p.h / 2 + 5.0;
+          fGroup.add(rimM);
+
+          // Separate Top Cover (Closed Solid Cover OR Open Ring) -> Bezel/Lid STL!
+          const topOuterR = R + p.maxT + 3.2;
+          const topShape = new THREE.Shape();
+          topShape.absarc(0, 0, topOuterR, 0, Math.PI * 2, false);
+          if (p.cylTopStyle === 'open') {
+            topShape.holes.push(new THREE.Path().absarc(0, 0, R - 4.0, 0, Math.PI * 2, true));
+          }
+          const topCap = new THREE.Mesh(new THREE.ExtrudeGeometry(topShape, { depth: 3.2, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          topCap.rotation.x = Math.PI / 2;
+          topCap.position.y = p.h / 2 + 3.2;
+          bGroup.add(topCap);
+
+          const topLip = new THREE.Shape();
+          topLip.absarc(0, 0, topOuterR, 0, Math.PI * 2, false);
+          topLip.holes.push(new THREE.Path().absarc(0, 0, R + p.maxT + 0.35, 0, Math.PI * 2, true));
+          const lipM = new THREE.Mesh(new THREE.ExtrudeGeometry(topLip, { depth: 5.0, bevelEnabled: false, curveSegments: 64 }), frameMat);
+          lipM.rotation.x = Math.PI / 2;
+          lipM.position.y = p.h / 2;
+          bGroup.add(lipM);
+
+          bGroup.position.y = explode ? 54 : 0;
+
+          if (p.frameText) {
+            add3DFrameText(fGroup, font, p.frameText, p.frameTextSize, 'bottom', frameMat, textMat, {
+              botTextY: -p.h / 2 - 6.0, frontZ: baseR + 0.2, maxW: baseR * 1.15
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
+        }
+
+      } else if (p.shape === 'cube') {
+        // 5-Sided Lithophane Cube Lamp (5 square glowing white plates + bottom LED post pedestal base!)
+        const S = p.w;
+        const half = S / 2;
+        const N = Math.max(48, Math.round(effRes * 0.72));
+        const gCan = renderCroppedGrayCanvas(src1, N + 1, N + 1, p.z1, p.px1, p.py1);
+        const expOut = explode ? 16 : 0;
+
+        const faceTransforms = [
+          { pos: [0, 0, half + expOut],        rot: [0, 0, 0] },
+          { pos: [0, 0, -(half + expOut)],     rot: [0, Math.PI, 0] },
+          { pos: [half + expOut, 0, 0],        rot: [0, Math.PI / 2, 0] },
+          { pos: [-(half + expOut), 0, 0],     rot: [0, -Math.PI / 2, 0] },
+          { pos: [0, half + expOut, 0],        rot: [-Math.PI / 2, 0, 0] }
+        ];
+
+        faceTransforms.forEach((ft) => {
+          const fm = buildFlatLithoMesh(gCan, S - 4.0, S - 4.0, p.minT, p.maxT, 2.2, skipTex);
+          fm.position.set(...ft.pos);
+          fm.rotation.set(...ft.rot);
+          lGroup.add(fm);
+          builtMeshes.push(fm);
+        });
+
+        if (p.showFrame) {
+          // Corner Frame Pillars + Top Rim
+          const postW = 5.2;
+          [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+            const pillar = new THREE.Mesh(new THREE.BoxGeometry(postW, S + 4, postW), frameMat);
+            pillar.position.set(sx * (half + 1.2), 0, sz * (half + 1.2));
+            fGroup.add(pillar);
+          });
+
+          // Stepped Pedestal Light Base + Hollow Octagonal Center LED Post!
+          const baseW = S + 18;
+          const pedBase = new THREE.Mesh(new THREE.BoxGeometry(baseW, 12.5, baseW), frameMat);
+          pedBase.position.set(0, -half - 6.25, 0);
+          bGroup.add(pedBase);
+
+          const ledPost = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, S * 0.72, 8), frameMat);
+          ledPost.position.set(0, -half + (S * 0.72) / 2, 0);
+          bGroup.add(ledPost);
+
+          bGroup.position.y = explode ? -28 : 0;
+
+          if (p.frameText) {
+            add3DFrameText(bGroup, font, p.frameText, p.frameTextSize, 'bottom', frameMat, textMat, {
+              botTextY: -half - 6.25, frontZ: baseW / 2 - 0.1, maxW: baseW - 14
+            }, p.frameTextOffX, p.frameTextOffY);
+          }
+        }
+      }
+
+      return { lGroup, fGroup, bGroup, builtMeshes };
     }
 
-    function readParams() {
-      const dims = getActivePhotoDims();
+    function getParams() {
       return {
-        shape: document.getElementById('lithoShape').value,
-        sides: document.getElementById('displaySides').value,
-        photoW: dims.w,
-        photoH: dims.h,
-        sizeLabel: dims.label,
+        shape: currentShape,
+        w: parseFloat(document.getElementById('lithoW').value),
+        h: parseFloat(document.getElementById('lithoH').value),
+        z1: parseFloat(document.getElementById('zoom1').value),
+        px1: parseFloat(document.getElementById('panX1').value),
+        py1: parseFloat(document.getElementById('panY1').value),
+        usePhoto2: document.getElementById('usePhoto2').checked,
+        z2: parseFloat(document.getElementById('zoom2').value),
+        px2: parseFloat(document.getElementById('panX2').value),
+        py2: parseFloat(document.getElementById('panY2').value),
+        minT: parseFloat(document.getElementById('minThick').value),
+        maxT: parseFloat(document.getElementById('maxThick').value),
+        res: parseInt(document.getElementById('resSlider').value, 10),
+        showFrame: document.getElementById('showFrame').checked,
+        slideOut: document.getElementById('slideOut').checked,
+        frameColor: document.getElementById('frameColor').value,
+        textColor: document.getElementById('textColor').value,
+        boxDepth: parseFloat(document.getElementById('boxDepth').value),
+        addTopHook: document.getElementById('addTopHook').checked,
+        addDeskStand: document.getElementById('addDeskStand').checked,
+        addWireSlot: document.getElementById('addWireSlot').checked,
+        nlSeparateFrame: document.getElementById('nlSeparateFrame').checked,
         nlRadius: parseFloat(document.getElementById('nlRadius').value),
         nlBorder: parseFloat(document.getElementById('nlBorder').value),
         nlSpacing: parseFloat(document.getElementById('nlSpacing').value),
         nlSlotW: parseFloat(document.getElementById('nlSlotW').value),
         nlSlotD: parseFloat(document.getElementById('nlSlotD').value),
-        nlAdapterT: parseFloat(document.getElementById('nlAdapterT').value),
-        backPhotoMode: document.getElementById('backPhotoMode').value,
-        zoom: parseFloat(document.getElementById('photoZoom').value),
-        offX: parseFloat(document.getElementById('photoOffX').value),
-        offY: parseFloat(document.getElementById('photoOffY').value),
-        zoom2: parseFloat(document.getElementById('photo2Zoom').value),
-        offX2: parseFloat(document.getElementById('photo2OffX').value),
-        offY2: parseFloat(document.getElementById('photo2OffY').value),
-        minThick: parseFloat(document.getElementById('minThick').value),
-        maxThick: parseFloat(document.getElementById('maxThick').value),
-        maxCols: Math.min(450, parseInt(document.getElementById('resolution').value, 10)),
-        invert: document.getElementById('invert').checked,
-        enableFrame: document.getElementById('enableFrame').checked,
-        frameWidth: parseFloat(document.getElementById('frameWidth').value),
-        boxDepth: parseFloat(document.getElementById('boxDepth').value),
-        mountStyle: document.getElementById('mountStyle').value,
-        topCoverStyle: document.getElementById('topCoverStyle').value,
-        lightHoleDia: parseFloat(document.getElementById('lightHoleDia').value),
+        cylTopStyle: document.getElementById('cylTopStyle').value,
+        cylBaseHole: parseFloat(document.getElementById('cylBaseHole').value),
         frameText: document.getElementById('frameText').value.trim(),
         frameTextPos: document.getElementById('frameTextPos').value,
         frameTextSize: parseFloat(document.getElementById('frameTextSize').value),
         frameTextOffX: parseFloat(document.getElementById('frameTextOffX').value),
-        frameTextOffY: parseFloat(document.getElementById('frameTextOffY').value),
-        frameColor: document.getElementById('frameColor').value,
-        tol: parseFloat(document.getElementById('fitClearance').value),
-        addWire: document.getElementById('addWire').checked,
-        explode: document.getElementById('explodeView').checked,
-        standUprightStab: document.getElementById('standUprightStab').checked
+        frameTextOffY: parseFloat(document.getElementById('frameTextOffY').value)
       };
     }
 
-    function updateUIState() {
-      const shape   = document.getElementById('lithoShape').value;
-      const preset  = document.getElementById('photoSizePreset').value;
-      const content = document.getElementById('lithoContent').value;
-      const isSq    = (shape === 'round' || shape === 'cube');
-      const isCyl   = (shape === 'cylinder');
-      const isNL    = (shape === 'nightlight');
-      const isDouble = (shape === 'flat' || shape === 'round') && document.getElementById('displaySides').value === 'double';
-      const enFrame = document.getElementById('enableFrame').checked;
-      const showImg2Wrap = isDouble || isCyl || shape === 'cube';
-      const showImg2 = showImg2Wrap && document.getElementById('backPhotoMode').value === 'second';
+    function updateUI() {
+      document.querySelectorAll('.shape-card').forEach((b) => b.classList.toggle('active', b.dataset.shape === currentShape));
+      document.querySelectorAll('.size-chip').forEach((b) => b.classList.toggle('active', b.dataset.sz === activeSizeKey));
 
-      document.getElementById('sidesRow').classList.toggle('hidden', !(shape === 'flat' || shape === 'round'));
-      document.getElementById('orientRow').classList.toggle('hidden', isSq || preset === '4x4' || preset === 'custom');
-      document.getElementById('customSizeBox').classList.toggle('hidden', preset !== 'custom');
-      document.getElementById('customHRow').classList.toggle('hidden', isSq);
-      document.getElementById('customWLabel').textContent = isSq ? (shape === 'round' ? 'Round Diameter (mm)' : 'Cube Face Side (mm)') : 'Width (mm)';
-      document.getElementById('nightlightBox').classList.toggle('hidden', !isNL);
+      const isFlat = currentShape === 'flat';
+      const isRound = currentShape === 'round';
+      const isNL = currentShape === 'nightlight';
+      const isCyl = currentShape === 'cylinder';
+      const isCube = currentShape === 'cube';
 
-      document.getElementById('textLithoBox').classList.toggle('hidden', content !== 'text');
-      document.getElementById('photoUploadWrap').classList.toggle('hidden', content === 'text');
-      document.getElementById('secondPhotoWrap').classList.toggle('hidden', !showImg2Wrap);
-      document.getElementById('img2Row').classList.toggle('hidden', !showImg2);
-      document.getElementById('crop2Card').classList.toggle('hidden', !showImg2);
-      document.getElementById('crop1Title').textContent = showImg2 ? 'Photo 1 Position (Front)' : 'Photo Position & Crop';
+      document.getElementById('orientRow').classList.toggle('hidden', !isFlat);
+      document.getElementById('hWrap').classList.toggle('hidden', isRound || isCube);
+      document.getElementById('wLabel').textContent = (isRound || isCyl) ? 'Diameter (mm)' : (isCube ? 'Cube Face (mm)' : 'Width (mm)');
+      document.getElementById('cylPhoto2Wrap').classList.toggle('hidden', !isCyl);
+      document.getElementById('photo2Controls').classList.toggle('hidden', !document.getElementById('usePhoto2').checked);
+      document.getElementById('frameOptsWrap').classList.toggle('hidden', !document.getElementById('showFrame').checked);
+      document.getElementById('boxDepthRow').classList.toggle('hidden', !(isFlat || isRound));
+      document.getElementById('flatRoundOpts').classList.toggle('hidden', !(isFlat || isRound));
+      document.getElementById('nightlightOpts').classList.toggle('hidden', !isNL);
+      document.getElementById('cylinderOpts').classList.toggle('hidden', !isCyl);
 
-      document.getElementById('frameOpts').classList.toggle('hidden', !enFrame);
-      document.getElementById('mountRow').classList.toggle('hidden', shape === 'cube' || isCyl || isNL);
-      document.getElementById('depthRow').classList.toggle('hidden', shape === 'cube' || isCyl || isNL);
-      document.getElementById('borderRow').classList.toggle('hidden', isCyl || isNL);
-      document.getElementById('topCoverRow').classList.toggle('hidden', !isCyl);
-      document.getElementById('lightHoleRow').classList.toggle('hidden', !isCyl);
+      document.getElementById('exportBezelBtn').classList.toggle('hidden', !(isRound || isCyl || isCube));
+      document.getElementById('exportBezelBtn').textContent = isRound
+        ? 'Download Front Bezel STL'
+        : (isCube ? 'Download LED Base STL' : 'Download Top Cover STL');
 
-      const dims = getActivePhotoDims();
-      document.getElementById('activeSizeDisplay').textContent = dims.label;
-      document.getElementById('wVal').textContent = document.getElementById('customWidthMM').value;
-      document.getElementById('hVal').textContent = document.getElementById('customHeightMM').value;
+      document.getElementById('wVal').textContent = document.getElementById('lithoW').value;
+      document.getElementById('hVal').textContent = document.getElementById('lithoH').value;
+      document.getElementById('z1Val').textContent = document.getElementById('zoom1').value + '%';
+      document.getElementById('px1Val').textContent = document.getElementById('panX1').value + '%';
+      document.getElementById('py1Val').textContent = document.getElementById('panY1').value + '%';
+      document.getElementById('z2Val').textContent = document.getElementById('zoom2').value + '%';
+      document.getElementById('px2Val').textContent = document.getElementById('panX2').value + '%';
+      document.getElementById('py2Val').textContent = document.getElementById('panY2').value + '%';
+      document.getElementById('minTVal').textContent = parseFloat(document.getElementById('minThick').value).toFixed(1);
+      document.getElementById('maxTVal').textContent = parseFloat(document.getElementById('maxThick').value).toFixed(1);
+      document.getElementById('resVal').textContent = document.getElementById('resSlider').value;
+      document.getElementById('bdVal').textContent = document.getElementById('boxDepth').value;
       document.getElementById('nlRadVal').textContent = document.getElementById('nlRadius').value;
-      document.getElementById('nlBorVal').textContent = document.getElementById('nlBorder').value;
+      document.getElementById('nlBorVal').textContent = parseFloat(document.getElementById('nlBorder').value).toFixed(1);
       document.getElementById('nlSpcVal').textContent = document.getElementById('nlSpacing').value;
       document.getElementById('nlSwVal').textContent = document.getElementById('nlSlotW').value;
       document.getElementById('nlSdVal').textContent = document.getElementById('nlSlotD').value;
-      document.getElementById('nlAtVal').textContent = document.getElementById('nlAdapterT').value;
-      document.getElementById('ltSizeVal').textContent = document.getElementById('lithoTextScale').value + '%';
-      document.getElementById('zoomVal').textContent = Math.round(parseFloat(document.getElementById('photoZoom').value) * 100) + '%';
-      document.getElementById('offXVal').textContent = document.getElementById('photoOffX').value + '%';
-      document.getElementById('offYVal').textContent = document.getElementById('photoOffY').value + '%';
-      document.getElementById('zoom2Val').textContent = Math.round(parseFloat(document.getElementById('photo2Zoom').value) * 100) + '%';
-      document.getElementById('offX2Val').textContent = document.getElementById('photo2OffX').value + '%';
-      document.getElementById('offY2Val').textContent = document.getElementById('photo2OffY').value + '%';
-      document.getElementById('minVal').textContent = document.getElementById('minThick').value;
-      document.getElementById('maxVal').textContent = document.getElementById('maxThick').value;
-      document.getElementById('resVal').textContent = document.getElementById('resolution').value;
-      document.getElementById('fwVal').textContent = document.getElementById('frameWidth').value;
-      document.getElementById('fdVal').textContent = document.getElementById('boxDepth').value;
-      document.getElementById('lhVal').textContent = document.getElementById('lightHoleDia').value;
-      document.getElementById('ftsVal').textContent = document.getElementById('frameTextSize').value;
+      document.getElementById('cylHoleVal').textContent = document.getElementById('cylBaseHole').value;
+      document.getElementById('ftsVal').textContent = parseFloat(document.getElementById('frameTextSize').value).toFixed(1);
       document.getElementById('ftxVal').textContent = document.getElementById('frameTextOffX').value;
       document.getElementById('ftyVal').textContent = document.getElementById('frameTextOffY').value;
-      document.getElementById('tolVal').textContent = document.getElementById('fitClearance').value;
     }
 
-    function regenerate() {
-      updateUIState();
-      disposeSceneObjects();
-
-      const p = readParams();
-      const img1 = getSourceImage(1, p);
-      const img2 = getSourceImage(2, p);
-      const mat = new THREE.MeshStandardMaterial({ color: p.frameColor, roughness: 0.56 });
-      const textAccentMat = new THREE.MeshStandardMaterial({ color: 0xfaf6ee, roughness: 0.45 });
-      const exp = p.explode ? 24 : 0;
-
-      if (p.shape === 'flat' || p.shape === 'round') {
-        const isRound = p.shape === 'round';
-        const isDouble = p.sides === 'double';
-        const bw = p.frameWidth;
-        const outerW = p.photoW + 2 * bw;
-        const outerH = p.photoH + 2 * bw;
-        const boxD = Math.max(p.boxDepth, isDouble ? 30 : 22);
-        const useBase = isDouble || p.mountStyle === 'compact_base' || p.mountStyle === 'base_hook';
-        const useKick = !isDouble && p.mountStyle === 'kickstand';
-        const useHook = !isDouble && (p.mountStyle === 'wall_hook' || p.mountStyle === 'base_hook');
-        const liftY = (p.enableFrame && useBase) ? 9.5 : 0;
-
-        partLitho1 = isRound
-          ? buildRoundLithoMesh(img1, p.photoW, p)
-          : buildFlatLithoMesh(img1, p.photoW, p.photoH, p);
-        partLitho1.position.set(0, liftY + outerH / 2, boxD / 2 - p.maxThick - 2.6 + exp * 0.9);
-        rootGroup.add(partLitho1);
-        lithoMeshList.push(partLitho1);
-
-        if (isDouble) {
-          partLitho2 = isRound
-            ? buildRoundLithoMesh(img2, p.photoW, p)
-            : buildFlatLithoMesh(img2, p.photoW, p.photoH, p);
-          partLitho2.rotation.y = Math.PI;
-          partLitho2.position.set(0, liftY + outerH / 2, -(boxD / 2 - p.maxThick - 2.6 + exp * 0.9));
-          rootGroup.add(partLitho2);
-          lithoMeshList.push(partLitho2);
-        }
-
-        if (p.enableFrame) {
-          partBox = new THREE.Group();
-          const wall = 2.6;
-          const cavW = p.photoW - 1.6, cavH = p.photoH - 1.6;
-          // Main hollow housing body
-          const shell = isRound
-            ? makeCircleRingMesh(outerW / 2, cavW / 2, boxD, mat)
-            : makeRectRingMesh(outerW, outerH, cavW, cavH, boxD, mat, 2.0);
-          shell.position.z = -boxD / 2;
-          partBox.add(shell);
-
-          // Inner seating shelf ledge for lithophane
-          const shelf = isRound
-            ? makeCircleRingMesh(outerW / 2 - wall, cavW / 2, 2.2, mat)
-            : makeRectRingMesh(outerW - 2 * wall, outerH - 2 * wall, cavW, cavH, 2.2, mat, 1.4);
-          shelf.position.z = boxD / 2 - p.maxThick - 5.2;
-          partBox.add(shelf);
-
-          if (!isDouble) {
-            const backWall = isRound
-              ? new THREE.Mesh(new THREE.CylinderGeometry(outerW / 2, outerW / 2, 2.4, 64), mat)
-              : new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, 2.4), mat);
-            if (isRound) backWall.rotation.x = Math.PI / 2;
-            backWall.position.z = -boxD / 2 + 1.2;
-            partBox.add(backWall);
-
-            // Backside wall hanging hook bracket (flush on upper rear, never sticking out above top)
-            if (useHook) {
-              const hookTab = makeRectRingMesh(18, 16, 8, 8, 3.0, mat, 3.0);
-              hookTab.position.set(0, outerH * 0.30, -boxD / 2 - 2.8);
-              partBox.add(hookTab);
-            }
-          }
-          partBox.position.set(0, liftY + outerH / 2, 0);
-          rootGroup.add(partBox);
-
-          partBezel = buildClassicSteppedBezel(isRound, outerW, outerH, p.photoW, p.photoH, outerW - 2 * wall, outerH - 2 * wall, p.tol, mat);
-          // Attach 3D Frame Text to front bezel if not on compact base bottom
-          if (p.frameText && !(useBase && p.frameTextPos === 'bottom')) {
-            const borderY = (outerH / 2 + p.photoH / 2) / 2;
-            const borderX = (outerW / 2 + p.photoW / 2) / 2;
-            add3DFrameText(partBezel, p.frameText, p.frameTextSize, p.frameTextPos, mat, textAccentMat, {
-              aboveY: outerH / 2,
-              belowY: -outerH / 2,
-              topTextY: borderY,
-              botTextY: -borderY,
-              leftTextX: -borderX,
-              rightTextX: borderX,
-              frontZ: 3.85
-            }, p.frameTextOffX, p.frameTextOffY);
-          }
-          partBezel.position.set(0, liftY + outerH / 2, boxD / 2 + exp * 1.75);
-          rootGroup.add(partBezel);
-
-          if (isDouble) {
-            const backBezel = buildClassicSteppedBezel(isRound, outerW, outerH, p.photoW, p.photoH, outerW - 2 * wall, outerH - 2 * wall, p.tol, mat);
-            backBezel.rotation.y = Math.PI;
-            backBezel.position.set(0, liftY + outerH / 2, -(boxD / 2 + exp * 1.75));
-            rootGroup.add(backBezel);
-          }
-
-          if (useBase) {
-            const b = buildCompactPedestalBase(outerW, boxD, isRound, false, p, mat, textAccentMat);
-            partBase = b.group;
-            partBase.position.set(0, -exp * 0.6, 0);
-            rootGroup.add(partBase);
-          } else if (useKick) {
-            partExtra = buildTiltingKickstand(outerH, mat);
-            partExtra.rotation.x = -0.34;
-            partExtra.position.set(0, outerH * 0.48, -boxD / 2 - 2 - exp * 0.7);
-            rootGroup.add(partExtra);
+    function disposeObj(obj) {
+      if (!obj) return;
+      scene.remove(obj);
+      obj.traverse((c) => {
+        if (c.isMesh) {
+          c.geometry.dispose();
+          if (c.material) {
+            if (c.material.map) c.material.map.dispose();
+            c.material.dispose();
           }
         }
+      });
+    }
 
-        rootGroup.position.y = -(outerH + liftY) * 0.48;
-        document.getElementById('dimsBadge').textContent =
-          `${isRound ? 'Round' : 'Flat'} ${isDouble ? 'Double-Sided' : 'Lightbox'} · ${p.sizeLabel} · Box ${outerW.toFixed(0)}×${outerH.toFixed(0)}×${boxD.toFixed(0)} mm`;
+    async function regenerate() {
+      updateUI();
+      const p = getParams();
+      const font = p.frameText ? await ensureFont() : null;
+      disposeObj(lithoGroup); disposeObj(frameGroup); disposeObj(bezelGroup);
 
-      } else if (p.shape === 'cube') {
-        const face = p.photoW;
-        const bw = Math.max(p.frameWidth, 10.0);
-        const S = face + 2 * bw;
-        const liftY = 9.0;
+      const res = buildFullLithophane(p, font, 0, false);
+      lithoGroup = res.lGroup; frameGroup = res.fGroup; bezelGroup = res.bGroup;
+      lithoMeshes = res.builtMeshes;
+      scene.add(lithoGroup, frameGroup, bezelGroup);
 
-        partLitho1 = buildFlatLithoMesh(img1, face, face, p);
-        lithoMeshList.push(partLitho1);
-        if (p.backPhotoMode === 'second' && loadedImage2) {
-          partLitho2 = buildFlatLithoMesh(img2, face, face, p);
-        }
-
-        const faceTransforms = [
-          { pos: [0, liftY + S / 2, S / 2], rot: [0, 0, 0], dir: [0, 0, 1], mesh: partLitho1 },
-          { pos: [0, liftY + S / 2, -S / 2], rot: [0, Math.PI, 0], dir: [0, 0, -1], mesh: partLitho2 || partLitho1 },
-          { pos: [-S / 2, liftY + S / 2, 0], rot: [0, -Math.PI / 2, 0], dir: [-1, 0, 0], mesh: partLitho1 },
-          { pos: [S / 2, liftY + S / 2, 0], rot: [0, Math.PI / 2, 0], dir: [1, 0, 0], mesh: partLitho2 || partLitho1 },
-          { pos: [0, liftY + S, 0], rot: [-Math.PI / 2, 0, 0], dir: [0, 1, 0], mesh: partLitho1 }
-        ];
-
-        partBox = new THREE.Group();
-        const beam = bw, hS = S / 2;
-        for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-          const post = new THREE.Mesh(new THREE.BoxGeometry(beam, S, beam), mat);
-          post.position.set(sx * (hS - beam / 2), liftY + hS, sz * (hS - beam / 2));
-          partBox.add(post);
-        }
-        for (const sy of [beam / 2, S - beam / 2]) {
-          for (const s of [-1, 1]) {
-            const rx = new THREE.Mesh(new THREE.BoxGeometry(S - 2 * beam, beam, beam), mat);
-            rx.position.set(0, liftY + sy, s * (hS - beam / 2));
-            partBox.add(rx);
-            const rz = new THREE.Mesh(new THREE.BoxGeometry(beam, beam, S - 2 * beam), mat);
-            rz.position.set(s * (hS - beam / 2), liftY + sy, 0);
-            partBox.add(rz);
-          }
-        }
-        rootGroup.add(partBox);
-
-        partBezel = buildClassicSteppedBezel(false, S - 0.8, S - 0.8, face, face, S - 7.6, S - 7.6, p.tol, mat);
-
-        faceTransforms.forEach((ft, idx) => {
-          const lm = idx === 0 ? partLitho1 : ft.mesh.clone();
-          if (idx > 0) {
-            lm.userData.warmAttr = ft.mesh.userData.warmAttr;
-            lm.userData.coolAttr = ft.mesh.userData.coolAttr;
-            lithoMeshList.push(lm);
-          }
-          lm.rotation.set(ft.rot[0], ft.rot[1], ft.rot[2]);
-          lm.position.set(
-            ft.pos[0] + ft.dir[0] * (exp * 0.9 - p.maxThick - 1.5),
-            ft.pos[1] + ft.dir[1] * (exp * 0.9 - p.maxThick - 1.5),
-            ft.pos[2] + ft.dir[2] * (exp * 0.9 - p.maxThick - 1.5)
-          );
-          rootGroup.add(lm);
-
-          const bz = idx === 0 ? partBezel : partBezel.clone();
-          bz.rotation.set(ft.rot[0], ft.rot[1], ft.rot[2]);
-          bz.position.set(
-            ft.pos[0] + ft.dir[0] * (exp * 1.75),
-            ft.pos[1] + ft.dir[1] * (exp * 1.75),
-            ft.pos[2] + ft.dir[2] * (exp * 1.75)
-          );
-          rootGroup.add(bz);
-        });
-
-        const b = buildCompactPedestalBase(S, S, false, true, p, mat, textAccentMat);
-        partBase = b.group;
-        partBase.position.set(0, -exp * 0.9, 0);
-        rootGroup.add(partBase);
-
-        rootGroup.position.y = -(S + liftY) * 0.48;
-        document.getElementById('dimsBadge').textContent =
-          `5-Sided Cube Lamp · ${p.sizeLabel} · Cube ${S.toFixed(0)}×${S.toFixed(0)}×${S.toFixed(0)} mm`;
-
-      } else if (p.shape === 'nightlight') {
-        partLitho1 = buildCurvedNightlightMesh(img1, p.photoW, p.photoH, p);
-        rootGroup.add(partLitho1);
-        lithoMeshList.push(partLitho1);
-
-        if (p.enableFrame) {
-          partBox = new THREE.Group();
-          const baseW = Math.max(p.photoW * 0.62, p.nlSlotW + 14);
-          const baseD = p.nlSpacing + p.nlSlotD / 2;
-          const adapter = new THREE.Mesh(new THREE.BoxGeometry(baseW, p.nlAdapterT + 1.8, baseD), mat);
-          adapter.position.set(0, -p.photoH / 2 + (p.nlAdapterT + 1.8) / 2, -baseD / 2 - 1);
-          partBox.add(adapter);
-          const socketCollar = makeRectRingMesh(p.nlSlotW + 7, p.nlSlotD + 7, p.nlSlotW + 0.4, p.nlSlotD + 0.4, 9.5, mat, 2.0);
-          socketCollar.rotation.x = Math.PI / 2;
-          socketCollar.position.set(0, -p.photoH / 2 + 11, -p.nlSpacing);
-          partBox.add(socketCollar);
-          partBox.position.z = -exp * 0.8;
-          rootGroup.add(partBox);
-        }
-        document.getElementById('dimsBadge').textContent =
-          `Plug-In Night Light · ${p.sizeLabel} (${p.photoW.toFixed(0)}×${p.photoH.toFixed(0)} mm)`;
-
-      } else if (p.shape === 'cylinder') {
-        const dia = p.photoW, h = p.photoH;
-        partLitho1 = buildCylinderLithoMesh(img1, img2, dia, h, p);
-        rootGroup.add(partLitho1);
-        lithoMeshList.push(partLitho1);
-
-        if (p.enableFrame) {
-          const rOuter = dia / 2 + p.maxThick + p.tol;
-          const rBase = rOuter + 7;
-          const rHole = Math.min(dia / 2 - 4, p.lightHoleDia / 2);
-
-          partBase = new THREE.Group();
-          const disc = makeCircleRingMesh(rBase, rHole, 8, mat);
-          disc.rotation.x = Math.PI / 2;
-          disc.position.y = -h / 2 + 1;
-          partBase.add(disc);
-          const collar = makeCircleRingMesh(rBase, rOuter, 6, mat);
-          collar.rotation.x = Math.PI / 2;
-          collar.position.y = -h / 2 + 6;
-          partBase.add(collar);
-          partBase.position.y = -exp * 0.7;
-          rootGroup.add(partBase);
-
-          partExtra = new THREE.Group();
-          const lidCollar = makeCircleRingMesh(rOuter + 4.5, rOuter, 6, mat);
-          lidCollar.rotation.x = Math.PI / 2;
-          lidCollar.position.y = 0;
-          partExtra.add(lidCollar);
-          const lidTop = p.topCoverStyle === 'closed'
-            ? new THREE.Mesh(new THREE.CylinderGeometry(rOuter + 4.5, rOuter + 4.5, 3.2, 64), mat)
-            : makeCircleRingMesh(rOuter + 4.5, Math.max(10, dia / 2 - 4), 3.2, mat);
-          if (p.topCoverStyle !== 'closed') lidTop.rotation.x = Math.PI / 2;
-          lidTop.position.y = p.topCoverStyle === 'closed' ? 1.6 : 3.2;
-          partExtra.add(lidTop);
-          partExtra.position.y = h / 2 + exp * 0.9;
-          rootGroup.add(partExtra);
-        }
-        document.getElementById('dimsBadge').textContent =
-          `360° Cylinder Lamp · Ø${dia.toFixed(0)} × ${h.toFixed(0)} mm`;
-      }
-
-      applyPreviewMode();
-
-      // Update Export Buttons immediately
-      document.getElementById('exportLithoBtn').disabled = !partLitho1;
-      document.getElementById('exportLitho2Btn').classList.toggle('hidden', !partLitho2);
-      document.getElementById('exportLitho2Btn').disabled = !partLitho2;
-      document.getElementById('exportBoxBtn').disabled = !partBox;
-      document.getElementById('exportBezelBtn').disabled = !partBezel;
-      document.getElementById('exportBaseBtn').disabled = !partBase;
-      document.getElementById('exportExtraBtn').classList.toggle('hidden', !partExtra);
-      document.getElementById('exportExtraBtn').disabled = !partExtra;
-      if (partExtra) {
-        document.getElementById('exportExtraBtn').textContent =
-          p.shape === 'cylinder' ? '⬇ Top Cover STL' : '⬇ Tilting Kickstand STL';
-      }
+      const dimStr = (p.shape === 'round')
+        ? `Ø${p.w} mm`
+        : (p.shape === 'cube' ? `${p.w} × ${p.w} × ${p.w} mm` : `${p.w} × ${p.h} mm`);
+      document.getElementById('dimsBadge').textContent = `${SHAPE_LABELS[p.shape]} · ${dimStr}`;
+      document.getElementById('adminSpec').innerHTML =
+        `<strong>${SHAPE_LABELS[p.shape]} (${dimStr}):</strong> Min ${p.minT} mm / Max ${p.maxT} mm.<br>` +
+        `Print lithophane vertically upright in <strong>Pure White PLA</strong> (100% infill, 0.12–0.16 mm layers).`;
     }
 
     function scheduleRegenerate() {
-      updateUIState();
+      updateUI();
       clearTimeout(rebuildTimer);
-      rebuildTimer = setTimeout(regenerate, 160);
+      rebuildTimer = setTimeout(regenerate, 140);
     }
 
-    // ================= BULLETPROOF SELF-CONTAINED BINARY STL SERIALIZER =================
-    // Zero STLExporter addon quirks, handles indexed + non-indexed meshes & Groups,
-    // writes directly into a single ArrayBuffer, and appends <a> to DOM for 100% browser support.
-    function serializeObjectToBinarySTL(rootObj) {
-      rootObj.updateMatrixWorld(true);
-      const meshes = [];
-      let totalTriangles = 0;
-
-      rootObj.traverse(node => {
-        if (!node.isMesh || !node.geometry) return;
-        const geo = node.geometry;
-        const pos = geo.getAttribute('position');
-        if (!pos || pos.count < 3) return;
-        const idx = geo.getIndex();
-        const tris = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
-        if (tris > 0) {
-          meshes.push({ node, pos, idx, tris });
-          totalTriangles += tris;
-        }
-      });
-
-      if (totalTriangles === 0) throw new Error('No 3D triangles found to export.');
-
-      const bufferLen = 84 + totalTriangles * 50;
-      const buffer = new ArrayBuffer(bufferLen);
-      const view = new DataView(buffer);
-
-      // 80-byte ASCII header
-      const header = 'TinyTusk Binary STL';
-      for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i));
-      view.setUint32(80, totalTriangles, true);
-
-      let offset = 84;
-      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
-      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
-
-      for (let m = 0; m < meshes.length; m++) {
-        const { node, pos, idx, tris } = meshes[m];
-        const matW = node.matrixWorld;
-
-        for (let t = 0; t < tris; t++) {
-          const i0 = idx ? idx.getX(t * 3)     : (t * 3);
-          const i1 = idx ? idx.getX(t * 3 + 1) : (t * 3 + 1);
-          const i2 = idx ? idx.getX(t * 3 + 2) : (t * 3 + 2);
-
-          vA.fromBufferAttribute(pos, i0).applyMatrix4(matW);
-          vB.fromBufferAttribute(pos, i1).applyMatrix4(matW);
-          vC.fromBufferAttribute(pos, i2).applyMatrix4(matW);
-
-          cb.subVectors(vC, vB);
-          ab.subVectors(vA, vB);
-          cb.cross(ab).normalize();
-
-          view.setFloat32(offset, cb.x, true); offset += 4;
-          view.setFloat32(offset, cb.y, true); offset += 4;
-          view.setFloat32(offset, cb.z, true); offset += 4;
-
-          view.setFloat32(offset, vA.x, true); offset += 4;
-          view.setFloat32(offset, vA.y, true); offset += 4;
-          view.setFloat32(offset, vA.z, true); offset += 4;
-
-          view.setFloat32(offset, vB.x, true); offset += 4;
-          view.setFloat32(offset, vB.y, true); offset += 4;
-          view.setFloat32(offset, vB.z, true); offset += 4;
-
-          view.setFloat32(offset, vC.x, true); offset += 4;
-          view.setFloat32(offset, vC.y, true); offset += 4;
-          view.setFloat32(offset, vC.z, true); offset += 4;
-
-          view.setUint16(offset, 0, true); offset += 2;
-        }
-      }
-
-      return { buffer, totalTriangles };
-    }
-
-    function setExportStatus(msg) {
-      document.getElementById('exportStatus').textContent = msg;
-    }
-
-    function downloadSTLObject(obj, filename, rotX = 0, rotY = 0, rotZ = 0) {
-      const wrap = new THREE.Group();
-      const clone = obj.clone(true);
-      clone.position.set(0, 0, 0);
-      clone.rotation.set(rotX, rotY, rotZ);
-      clone.scale.set(1, 1, 1);
-      wrap.add(clone);
-      wrap.updateMatrixWorld(true);
-
-      const box = new THREE.Box3().setFromObject(wrap);
-      clone.position.set(
-        -(box.min.x + box.max.x) / 2,
-        -(box.min.y + box.max.y) / 2,
-        -box.min.z
-      );
-      wrap.updateMatrixWorld(true);
-
-      const { buffer, totalTriangles } = serializeObjectToBinarySTL(wrap);
-      const blob = new Blob([new Uint8Array(buffer)], { type: 'application/octet-stream' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 4000);
-
-      const mb = (buffer.byteLength / (1024 * 1024)).toFixed(2);
-      setExportStatus(`✅ Downloaded ${filename} (${mb} MB · ${totalTriangles.toLocaleString()} triangles)`);
-    }
-
-    function runAsyncExport(btnEl, label, taskFn) {
-      const origText = btnEl.textContent;
-      btnEl.disabled = true;
-      btnEl.textContent = '⏳ Generating...';
-      setExportStatus(`⏳ Building ${label} binary STL — please wait...`);
-
-      setTimeout(() => {
-        try {
-          taskFn();
-        } catch (err) {
-          console.error('STL Export Error:', err);
-          setExportStatus(`❌ Export failed: ${err.message || err}. If using 2000–5000 px on mobile, switch STL Export Resolution to 400 or 600 px.`);
-          alert(`STL Export failed (${err.message || err}). Try lowering STL Export Resolution to 400 or 600 px.`);
-        } finally {
-          btnEl.textContent = origText;
-          btnEl.disabled = false;
-        }
-      }, 45);
-    }
-
-    function exportLithophanePart(btnEl, isSecond = false) {
-      const p = readParams();
-      const boostRes = parseInt(document.getElementById('stlExportRes').value, 10);
-      const targetRes = boostRes > 0 ? boostRes : parseInt(document.getElementById('resolution').value, 10);
-      const tag = document.getElementById('photoSizePreset').value;
-
-      runAsyncExport(btnEl, `Lithophane ${isSecond ? '2' : '1'} (${targetRes} px)`, () => {
-        const img = getSourceImage(isSecond ? 2 : 1, p);
-        let exportObj = null;
-        let rotX = 0;
-
-        if (p.shape === 'round') {
-          const mesh = buildRoundLithoMesh(img, p.photoW, p, targetRes, true);
-          if (p.standUprightStab) {
-            exportObj = attachBreakawayStabilizers(mesh, p.photoW + 5.2, p.photoW + 5.2, p.maxThick);
-            rotX = Math.PI / 2; // stands vertically upright at Z = 0
-          } else {
-            exportObj = mesh;
-          }
-        } else if (p.shape === 'nightlight') {
-          exportObj = buildCurvedNightlightMesh(img, p.photoW, p.photoH, p, targetRes, true);
-          rotX = Math.PI / 2;
-        } else if (p.shape === 'cylinder') {
-          exportObj = buildCylinderLithoMesh(getSourceImage(1, p), getSourceImage(2, p), p.photoW, p.photoH, p, targetRes, true);
-          rotX = Math.PI / 2;
-        } else {
-          const hTarget = p.shape === 'cube' ? p.photoW : p.photoH;
-          const mesh = buildFlatLithoMesh(img, p.photoW, hTarget, p, targetRes, true);
-          if (p.standUprightStab) {
-            exportObj = attachBreakawayStabilizers(mesh, p.photoW + 5.2, hTarget + 5.2, p.maxThick);
-            rotX = Math.PI / 2; // stands vertically upright at Z = 0
-          } else {
-            exportObj = mesh;
-          }
-        }
-
-        downloadSTLObject(exportObj, `tinytusk-${p.shape}-${tag}-litho${isSecond ? '2' : '1'}.stl`, rotX);
-        exportObj.traverse(c => {
-          if (c.isMesh) {
-            if (c.geometry) c.geometry.dispose();
-            if (c.material) c.material.dispose();
-          }
+    // Instant LED Mode Switching without rebuilding mesh!
+    document.querySelectorAll('.preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ledMode = btn.dataset.led;
+        document.querySelectorAll('.preview-btn').forEach((b) => b.classList.toggle('active', b.dataset.led === ledMode));
+        lithoMeshes.forEach((m) => {
+          if (!m.userData.grayCanvas) return;
+          if (m.material && m.material.map) m.material.map.dispose();
+          if (m.material) m.material.dispose();
+          m.material = makeLithoMaterial(m.userData.grayCanvas);
         });
       });
+    });
+
+    // Shape & Standard Size Pickers
+    document.querySelectorAll('.shape-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentShape = btn.dataset.shape;
+        if (currentShape === 'nightlight') {
+          document.getElementById('lithoW').value = 80;
+          document.getElementById('lithoH').value = 105;
+          activeSizeKey = 'custom';
+        } else if (currentShape === 'cylinder') {
+          document.getElementById('lithoW').value = 96;
+          document.getElementById('lithoH').value = 132;
+          activeSizeKey = 'custom';
+        }
+        regenerate();
+      });
+    });
+
+    function applySizeChip(key) {
+      activeSizeKey = key;
+      const spec = STANDARD_SIZES[key];
+      if (spec) {
+        const isLand = currentShape === 'flat' && document.getElementById('orientSelect').value === 'landscape';
+        document.getElementById('lithoW').value = isLand ? spec.h : spec.w;
+        document.getElementById('lithoH').value = isLand ? spec.w : spec.h;
+      }
+      regenerate();
     }
 
-    document.getElementById('exportLithoBtn').addEventListener('click', e => exportLithophanePart(e.currentTarget, false));
-    document.getElementById('exportLitho2Btn').addEventListener('click', e => exportLithophanePart(e.currentTarget, true));
-
-    document.getElementById('exportBoxBtn').addEventListener('click', e => {
-      if (!partBox) return;
-      const sh = readParams().shape;
-      const rotX = (sh === 'cube' || sh === 'nightlight') ? Math.PI / 2 : 0;
-      runAsyncExport(e.currentTarget, 'Frame / Box', () => downloadSTLObject(partBox, `tinytusk-${sh}-housing.stl`, rotX));
+    document.querySelectorAll('.size-chip').forEach((btn) => {
+      btn.addEventListener('click', () => applySizeChip(btn.dataset.sz));
     });
 
-    document.getElementById('exportBezelBtn').addEventListener('click', e => {
-      if (!partBezel) return;
-      runAsyncExport(e.currentTarget, 'Front Bezel', () => downloadSTLObject(partBezel, `tinytusk-${readParams().shape}-bezel.stl`, Math.PI));
+    document.getElementById('orientSelect').addEventListener('change', () => {
+      if (activeSizeKey !== 'custom') applySizeChip(activeSizeKey);
+      else {
+        const w = document.getElementById('lithoW').value, h = document.getElementById('lithoH').value;
+        document.getElementById('lithoW').value = h; document.getElementById('lithoH').value = w;
+        regenerate();
+      }
     });
 
-    document.getElementById('exportBaseBtn').addEventListener('click', e => {
-      if (!partBase) return;
-      runAsyncExport(e.currentTarget, 'Base Stand', () => downloadSTLObject(partBase, `tinytusk-${readParams().shape}-base.stl`, Math.PI / 2));
-    });
-
-    document.getElementById('exportExtraBtn').addEventListener('click', e => {
-      if (!partExtra) return;
-      const sh = readParams().shape;
-      const rotX = sh === 'cylinder' ? Math.PI / 2 : 0;
-      runAsyncExport(e.currentTarget, sh === 'cylinder' ? 'Top Cover' : 'Kickstand', () =>
-        downloadSTLObject(partExtra, `tinytusk-${sh}-${sh === 'cylinder' ? 'top-cover' : 'kickstand'}.stl`, rotX)
-      );
-    });
-
-    // ================= EVENT LISTENERS =================
-    document.querySelectorAll('.preview-btn').forEach(btn => btn.addEventListener('click', () => {
-      previewMode = btn.dataset.mode;
-      applyPreviewMode();
-    }));
-
-    document.getElementById('imgInput').addEventListener('change', e => {
+    document.getElementById('photo1Input').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const img = new Image();
-      img.onload = () => {
-        loadedImage = img;
-        setExportStatus('✅ Photo 1 loaded — ready to export STL.');
+      photo1Name = f.name;
+      const im = new Image();
+      im.onload = () => {
+        img1 = im;
+        // Auto-fit 360 cylinder height to uploaded photo aspect ratio!
+        if (currentShape === 'cylinder') {
+          const dia = parseFloat(document.getElementById('lithoW').value);
+          const halfCirc = (Math.PI * dia) / 2;
+          const idealH = Math.max(80, Math.min(200, Math.round(halfCirc * (im.height / Math.max(1, im.width)))));
+          document.getElementById('lithoH').value = idealH;
+        }
         regenerate();
       };
-      img.src = URL.createObjectURL(f);
+      im.src = URL.createObjectURL(f);
     });
 
-    document.getElementById('imgInput2').addEventListener('change', e => {
+    document.getElementById('photo2Input').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const img = new Image();
-      img.onload = () => {
-        loadedImage2 = img;
-        setExportStatus('✅ Photo 2 loaded — ready to export STL.');
-        regenerate();
-      };
-      img.src = URL.createObjectURL(f);
+      photo2Name = f.name;
+      const im = new Image();
+      im.onload = () => { img2 = im; regenerate(); };
+      im.src = URL.createObjectURL(f);
     });
 
-    document.getElementById('resetCropBtn').addEventListener('click', () => {
-      document.getElementById('photoZoom').value = '1.0';
-      document.getElementById('photoOffX').value = '0';
-      document.getElementById('photoOffY').value = '0';
-      regenerate();
+    // =========================================================================
+    // ADMIN BINARY STL EXPORTERS (Upright Z-Up + Breakaway Side Stabilizers!)
+    // =========================================================================
+    function addBreakawayStabilizers(targetGroup, widthMM, heightMM, maxT) {
+      // Tapered vertical fins (28mm base -> 8mm top, 0.25mm snap-off contact + 0.6mm flat bed pads)
+      const mat = new THREE.MeshBasicMaterial();
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-14, 0); finShape.lineTo(14, 0);
+      finShape.lineTo(4, heightMM * 0.92); finShape.lineTo(-4, heightMM * 0.92);
+      finShape.closePath();
+
+      [-1, 1].forEach((side) => {
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 1.6, bevelEnabled: false });
+        finGeo.rotateY(Math.PI / 2);
+        const fin = new THREE.Mesh(finGeo, mat);
+        fin.position.set(side * (widthMM / 2 + 0.25) - (side < 0 ? 1.6 : 0), -heightMM / 2, maxT / 2);
+        targetGroup.add(fin);
+
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 32), mat);
+        pad.position.set(side * (widthMM / 2 + 4.5), -heightMM / 2 + 0.3, maxT / 2);
+        targetGroup.add(pad);
+      });
+    }
+
+    function downloadBinarySTL(obj, filename, standUprightZUp = false) {
+      if (!obj || obj.children.length === 0) return;
+      const wrapper = new THREE.Group();
+      const clone = obj.clone();
+      if (standUprightZUp) {
+        // Rotate Three.js Y-up -> Slicer Z-up standing vertically with bottom flush at Z = 0!
+        clone.rotation.x = Math.PI / 2;
+      }
+      wrapper.add(clone);
+      wrapper.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(wrapper);
+      if (!box.isEmpty()) clone.position.z -= box.min.z;
+      wrapper.updateMatrixWorld(true);
+
+      const exporter = new STLExporter();
+      const blob = new Blob([exporter.parse(wrapper, { binary: true })], { type: 'application/octet-stream' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById('exportLithoBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('exportLithoBtn');
+      const p = getParams();
+      const expRes = parseInt(document.getElementById('stlExportRes').value, 10) || p.res;
+      const upright = document.getElementById('uprightStab').checked;
+      const orig = btn.textContent;
+      btn.disabled = true; btn.textContent = `Building ${expRes}px STL...`;
+      await new Promise((r) => setTimeout(r, 40));
+      try {
+        const res = buildFullLithophane({ ...p, slideOut: false }, null, expRes, true);
+        if (upright && p.shape === 'flat') addBreakawayStabilizers(res.lGroup, p.w, p.h, p.maxT);
+        downloadBinarySTL(res.lGroup, `tinytusk-lithophane-${p.shape}-${expRes}px.stl`, upright);
+        res.lGroup.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
+      } catch (_) {
+        alert(`Export failed at ${expRes}px (browser RAM limit). Try 600px or 1000px.`);
+      } finally {
+        btn.disabled = false; btn.textContent = orig;
+      }
     });
-    document.getElementById('resetCrop2Btn').addEventListener('click', () => {
-      document.getElementById('photo2Zoom').value = '1.0';
-      document.getElementById('photo2OffX').value = '0';
-      document.getElementById('photo2OffY').value = '0';
-      regenerate();
+
+    document.getElementById('exportFrameBtn').addEventListener('click', async () => {
+      const p = getParams();
+      const font = p.frameText ? await ensureFont() : null;
+      const res = buildFullLithophane({ ...p, slideOut: false, showFrame: true }, font, 60, true);
+      downloadBinarySTL(res.fGroup, `tinytusk-lithophane-${p.shape}-frame.stl`, false);
+    });
+
+    document.getElementById('exportBezelBtn').addEventListener('click', async () => {
+      const p = getParams();
+      const font = p.frameText ? await ensureFont() : null;
+      const res = buildFullLithophane({ ...p, slideOut: false, showFrame: true }, font, 60, true);
+      downloadBinarySTL(res.bGroup, `tinytusk-lithophane-${p.shape}-bezel-or-lid.stl`, false);
+    });
+
+    // WhatsApp Order Form + Magic Settings Link
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const custName = document.getElementById('custName').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      if (!custName || !address || !pincode) {
+        alert('Please fill in your Name, Delivery Address, and Pincode before ordering.');
+        return;
+      }
+      const p = getParams();
+      const link = buildConfigURL();
+      const msg = [
+        'Hi Tiny Tusk! I want to order a Custom 3D Photo Lithophane:',
+        '',
+        '*LITHOPHANE DESIGN*',
+        `• Shape: ${SHAPE_LABELS[p.shape]}`,
+        `• Size: ${p.shape === 'round' ? 'Ø' + p.w + ' mm' : (p.shape === 'cube' ? p.w + '×' + p.w + '×' + p.w + ' mm' : p.w + '×' + p.h + ' mm')}`,
+        `• Photo 1: ${photo1Name}`,
+        (p.shape === 'cylinder' && p.usePhoto2 && photo2Name) ? `• Photo 2: ${photo2Name}` : '',
+        p.showFrame ? `• Frame Color: ${p.frameColor}` : '• Lithophane Plate Only',
+        p.frameText ? `• 3D Frame Text: "${p.frameText}" (${p.frameTextPos})` : '',
+        notes ? `• Notes: ${notes}` : '',
+        '',
+        '*DESIGN SETTINGS LINK*',
+        link,
+        '',
+        '*DELIVERY DETAILS*',
+        `• Name: ${custName}`,
+        `• Address: ${address}`,
+        `• Pincode: ${pincode}`,
+        '',
+        '_(I am attaching my photo(s) right here in this chat)_'
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
     [
-      'lithoShape','displaySides','photoSizePreset','photoOrientation','customWidthMM','customHeightMM',
-      'nlRadius','nlBorder','nlSpacing','nlSlotW','nlSlotD','nlAdapterT',
-      'lithoContent','lithoTextInput','lithoTextScale',
-      'backPhotoMode','photoZoom','photoOffX','photoOffY','photo2Zoom','photo2OffX','photo2OffY',
-      'minThick','maxThick','resolution','invert','enableFrame','frameWidth','boxDepth',
-      'mountStyle','topCoverStyle','lightHoleDia',
-      'frameText','frameTextPos','frameTextSize','frameTextOffX','frameTextOffY',
-      'frameColor','fitClearance','addWire','explodeView'
-    ].forEach(id => {
-      document.getElementById(id).addEventListener('input', scheduleRegenerate);
-      document.getElementById(id).addEventListener('change', scheduleRegenerate);
+      'lithoW', 'lithoH', 'zoom1', 'panX1', 'panY1', 'usePhoto2', 'zoom2', 'panX2', 'panY2',
+      'minThick', 'maxThick', 'resSlider', 'showFrame', 'slideOut', 'frameColor', 'textColor',
+      'boxDepth', 'addTopHook', 'addDeskStand', 'addWireSlot', 'nlSeparateFrame', 'nlRadius',
+      'nlBorder', 'nlSpacing', 'nlSlotW', 'nlSlotD', 'cylTopStyle', 'cylBaseHole',
+      'frameText', 'frameTextPos', 'frameTextSize', 'frameTextOffX', 'frameTextOffY'
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (id === 'lithoW' || id === 'lithoH') activeSizeKey = 'custom';
+        scheduleRegenerate();
+      });
+      el.addEventListener('change', scheduleRegenerate);
     });
-
-    // Apply URL query parameters if opened via link
-    const urlP = new URLSearchParams(window.location.search);
-    if (urlP.get('s') && ['flat','round','cube','nightlight','cylinder'].includes(urlP.get('s'))) {
-      document.getElementById('lithoShape').value = urlP.get('s');
-    }
-    if (urlP.get('sz') && ['4x4','4x6','5x7','6x8','custom'].includes(urlP.get('sz'))) {
-      document.getElementById('photoSizePreset').value = urlP.get('sz');
-    }
-
-    // Build immediately so STL buttons work right away without waiting for external Font CDN!
-    regenerate();
-
-    // Load 3D font with dual-CDN fallback, then refresh frame text cleanly
-    const fontLoader = new FontLoader();
-    const fontUrls = [
-      'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
-      'https://unpkg.com/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json'
-    ];
-    function loadFontWithFallback(idx = 0) {
-      if (idx >= fontUrls.length) return;
-      fontLoader.load(
-        fontUrls[idx],
-        font => { loadedFont = font; regenerate(); },
-        undefined,
-        () => loadFontWithFallback(idx + 1)
-      );
-    }
-    loadFontWithFallback(0);
 
     window.addEventListener('resize', () => {
-      camera.aspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight);
+      camera.aspect = container.clientWidth / Math.max(1, container.clientHeight);
       camera.updateProjectionMatrix();
-      renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
+      renderer.setSize(container.clientWidth, container.clientHeight);
     });
 
+    regenerate();
     function animate() {
       requestAnimationFrame(animate);
       controls.update();
@@ -2103,4 +2036,3 @@ TinyTusk</textarea>
   </script>
 </body>
 </html>
-Displaying lithophane.html.
