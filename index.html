@@ -3,13 +3,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiny Tusk | Custom 3D Printed Gifts, Photo Organizers, Lithophanes, Magnets &amp; Keychains</title>
-  <meta name="description" content="Tiny Tusk crafts personalized 3D printed gifts in India — Photo Frame Desk Organizers, Classic White 3D Photo Lithophanes, Cloud Name Organizers, Fridge Magnets, Keychains &amp; Shadow Lamps." />
+  <meta name="description" content="Tiny Tusk crafts personalized 3D printed gifts in India — Photo Frame Desk Organizers, Classic White 3D Photo Lithophanes, Cloud Name Organizers, Fridge Magnets, 13-style Custom Keychains &amp; Shadow Lamps." />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" id="siteFaviconPng" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon" />
   <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Cherry+Swash:wght@400;700&family=Chewy&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Nunito:wght@800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
   <script>
     window.LOGO_CANDIDATES = [
       'logo.jpg', 'logo.png', 'logo.jpeg', 'Logo.jpg', 'Logo.png', 'logo.JPG', 'logo.PNG'
@@ -1661,6 +1661,369 @@
     }
 
     /* ================= RESPONSIVE & MOBILE STICKY PREVIEW ================= */
+    /* ================= KEYCHAIN 13-STYLE LIVE PREVIEW STUDIO (IN-MODAL) ================= */
+    .modal-box.kc-wide { max-width: 920px; }
+
+    .kc-studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .kc-tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .kc-tpl-btn {
+      padding: 7px 4px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #d7cbb6;
+      background: #fdfbf7;
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      line-height: 1.15;
+      transition: all 0.14s;
+    }
+
+    .kc-tpl-btn span.kc-ico { font-size: 1rem; line-height: 1; }
+    .kc-tpl-btn:hover { border-color: var(--terra); background: #fcf3eb; }
+    .kc-tpl-btn.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #ffffff;
+    }
+
+    .kc-sub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kc-sub-title {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+    }
+
+    .kc-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .kc-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .kc-trio-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.68fr 30px 30px;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .kc-trio-row input[type="color"] {
+      width: 100%;
+      height: 30px;
+      padding: 1px;
+      border-radius: 6px;
+      border: 1px solid #d4c6ae;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .kc-compact-in {
+      padding: 7px 9px !important;
+      font-size: 0.8rem !important;
+      border-radius: 8px !important;
+    }
+
+    .kc-seg-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #d7cbb6;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+
+    .kc-seg-btn.active {
+      border-color: var(--olive);
+      background: #eef3ea;
+      color: var(--olive-dark);
+    }
+
+    .kc-slot-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.24);
+      flex-shrink: 0;
+    }
+
+    .kc-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .kc-ico-btn {
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1.5px solid #d7cbb6;
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.13s;
+    }
+    .kc-ico-btn.active { background: var(--olive); border-color: var(--olive); color: #fff; }
+
+    .kc-pla-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+
+    .kc-pla-dot {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(36, 42, 32, 0.26);
+      cursor: pointer;
+      transition: transform 0.13s, box-shadow 0.13s;
+    }
+    .kc-pla-dot:hover { transform: scale(1.12); box-shadow: 0 0 0 2px var(--terra); }
+
+    .kc-stage-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .kc-toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .kc-toggle-chip input { accent-color: var(--olive); width: 15px; height: 15px; cursor: pointer; }
+
+    .kc-dim-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(63, 77, 55, 0.11);
+      color: var(--olive-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Keychain Mode Switcher (Customize vs Browse All 13 Live Gallery) */
+    .kc-top-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .kc-mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--olive-dark);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kc-mode-tab.active {
+      background: var(--olive);
+      color: #ffffff;
+      box-shadow: 0 3px 10px -4px rgba(36, 42, 32, 0.35);
+    }
+
+    .kc-gallery-view {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 4px 0 8px;
+    }
+
+    .kc-gal-card {
+      background: #fdfbf7;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .kc-gal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--terra);
+      box-shadow: 0 10px 22px -12px rgba(36, 42, 32, 0.25);
+    }
+
+    .kc-gal-card.active {
+      border-color: var(--olive);
+      background: #eef3ea;
+      box-shadow: 0 0 0 1.5px var(--olive);
+    }
+
+    .kc-gal-card canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: block;
+      background: #f3ecdf;
+    }
+
+    .kc-gal-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kc-gal-meta strong {
+      font-size: 0.8rem;
+      color: var(--olive-dark);
+      line-height: 1.2;
+    }
+
+    .kc-gal-meta small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--terra);
+      white-space: nowrap;
+    }
+
+    .kc-gal-cta {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kc-unit-strip {
+      display: inline-flex;
+      background: rgba(63, 77, 55, 0.1);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .kc-unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--olive-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .kc-unit-btn.active {
+      background: var(--olive);
+      color: #ffffff;
+    }
+
+    .kc-dim-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .kc-trio-note {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .kc-gallery-view { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    }
+
+    @media (max-width: 820px) {
+      .modal-box.kc-wide .live-stage-card {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+        gap: 9px;
+      }
+      .modal-box.kc-wide #livePreviewCanvas {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+      }
+      .modal-box.kc-wide .stage-info-wrap { align-items: center; }
+      .modal-box.kc-wide .stage-caption { text-align: center; }
+      .modal-box.kc-wide .photo-test-row,
+      .modal-box.kc-wide .kc-stage-tools { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .kc-tpl-grid { grid-template-columns: repeat(3, 1fr); }
+      .kc-icon-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
     @media (max-width: 960px) {
       .catalog-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-slide { grid-template-columns: 1fr; padding: 28px 28px 64px; text-align: center; gap: 22px; }
@@ -1949,7 +2312,7 @@
         <div>
           <h2>Crafted with Care by Tiny Tusk</h2>
           <p>
-            At Tiny Tusk, we turn everyday memories into tactile 3D-printed keepsakes — from standard-size Photo Frame Desk Organizers and Classic White 3D Photo Lithophanes (Rectangle, Round &amp; 5-Sided Cube Lamps) to Scalloped Cloud Name Organizers, 14 mm Fridge Magnets, Clean Contour Name Keychains, and Wall Shadow Projectors. Every piece is printed to order with crisp detail and packed with care.
+            At Tiny Tusk, we turn everyday memories into tactile 3D-printed keepsakes — from standard-size Photo Frame Desk Organizers and Classic White 3D Photo Lithophanes (Rectangle, Round &amp; 5-Sided Cube Lamps) to Scalloped Cloud Name Organizers, 14 mm Fridge Magnets, 13-style Custom 3D Keychains (Names, Football Jerseys, Pet &amp; Dog Tags, Backpacks &amp; more), and Wall Shadow Projectors. Every piece is printed to order with crisp detail and packed with care.
           </p>
         </div>
       </div>
@@ -2004,11 +2367,35 @@
         <button type="button" class="close-x" onclick="closeOverlay('previewModal')" aria-label="Close">&times;</button>
       </div>
 
-      <div class="preview-modal-grid">
+      <!-- Keychain Top Switcher (Customize Studio vs All 13 Live Gallery) -->
+      <div class="kc-top-switch hidden" id="kcTopSwitch" role="tablist" aria-label="Keychain preview modes">
+        <button type="button" class="kc-mode-tab active" id="kcTabCustomize" onclick="setKcPanelMode('custom')" role="tab" aria-selected="true">Customize Selected</button>
+        <button type="button" class="kc-mode-tab" id="kcTabGallery" onclick="setKcPanelMode('gallery')" role="tab" aria-selected="false">All 13 Styles Live</button>
+      </div>
+
+      <!-- Live Gallery of ALL 13 Keychain Types -->
+      <div id="kcGalleryView" class="kc-gallery-view hidden" aria-label="All 13 keychain styles live preview gallery"></div>
+
+      <div class="preview-modal-grid" id="previewModalGrid">
         <div class="live-stage-card" id="liveStageCard">
-          <canvas id="livePreviewCanvas" width="560" height="560"></canvas>
+          <canvas id="livePreviewCanvas" width="720" height="720"></canvas>
           <div class="stage-info-wrap">
             <div class="stage-caption" id="pmStageCaption">Live visual preview — printed in crisp PLA layers.</div>
+            <div class="kc-dim-row hidden" id="kcDimRow">
+              <div class="kc-dim-pill" id="kcDimPill">~55 × 49 × 4.2 mm</div>
+              <div class="kc-unit-strip" id="kcUnitStrip" role="group" aria-label="Dimension units">
+                <button type="button" class="kc-unit-btn active" data-kcunit="mm" onclick="setKcUnit('mm')">mm</button>
+                <button type="button" class="kc-unit-btn" data-kcunit="cm" onclick="setKcUnit('cm')">cm</button>
+                <button type="button" class="kc-unit-btn" data-kcunit="in" onclick="setKcUnit('in')">in</button>
+              </div>
+            </div>
+            <div class="kc-stage-tools hidden" id="kcStageTools">
+              <button type="button" class="photo-test-btn" id="kcView3dBtn" onclick="setKcViewMode('tilt')">3D Depth</button>
+              <button type="button" class="photo-test-btn" id="kcViewFlatBtn" onclick="setKcViewMode('flat')">Top View</button>
+              <button type="button" class="photo-test-btn" id="kcViewSizeBtn" onclick="setKcViewMode('size')">📏 Size</button>
+              <button type="button" class="photo-test-btn" id="kcSavePngBtn" onclick="downloadKcPreviewPng()">⬇ Save PNG</button>
+            </div>
+            <label class="kc-toggle-chip hidden" id="kcRingPreviewWrap"><input type="checkbox" id="kcShowChain" checked />Show Keyring &amp; Chain Preview</label>
             <div class="photo-test-row" id="pmPhotoRow">
               <input type="file" id="pmTestPhotoInput" accept="image/*" class="hidden" />
               <button type="button" class="photo-test-btn" onclick="document.getElementById('pmTestPhotoInput').click()">📷 Test Photo</button>
@@ -2018,6 +2405,260 @@
         </div>
 
         <form id="previewConfigForm" class="form-stack" onsubmit="submitConfiguredItem(event)">
+
+          <!-- KEYCHAIN 13-STYLE LIVE STUDIO CONTROLS (SHOWN ONLY FOR KEYCHAIN) -->
+          <div id="kcStudioPanel" class="kc-studio-controls hidden">
+            <div class="modal-field">
+              <span>Choose Keychain Style (13 Available) *</span>
+              <div class="kc-tpl-grid" id="kcTplGrid"></div>
+            </div>
+
+            <!-- Dynamic Style-Specific Inputs -->
+            <div class="kc-sub-card" id="kcStyleFieldsCard">
+              <!-- Names / Articulated / Couple / Music -->
+              <div id="kcGrpNames">
+                <div class="kc-sub-title" id="kcNamesTitle">Name &amp; Optional Side Icon</div>
+                <label class="modal-field" style="margin-top:4px;">
+                  <span style="font-size:0.76rem;" id="kcNamesLabel">Name / Text to Print *</span>
+                  <input type="text" id="kcNameText" class="kc-compact-in" maxlength="20" value="Tiny Tusk" placeholder="e.g. Tiny Tusk, Mia, Aarav" />
+                </label>
+                <div id="kcIconControls" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.74rem;font-weight:700;color:var(--muted);">Side Icon (Optional)</span>
+                    <select id="kcIconSide" class="kc-compact-in" style="width:auto;padding:4px 8px !important;">
+                      <option value="right">Right</option>
+                      <option value="left">Left</option>
+                    </select>
+                  </div>
+                  <div class="kc-icon-grid" id="kcIconGrid"></div>
+                </div>
+              </div>
+
+              <!-- Initial + Name / v2 -->
+              <div id="kcGrpInitial" class="hidden">
+                <div class="kc-sub-title">Initial + Name Settings</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Big Initial (Auto)</span><input type="text" id="kcInitChar" class="kc-compact-in" maxlength="1" placeholder="N" /></label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Full Name</span><input type="text" id="kcInitName" class="kc-compact-in" maxlength="14" value="Noah" /></label>
+                </div>
+                <label class="modal-field" id="kcInitBadgeWrap" style="margin-top:6px;">
+                  <span style="font-size:0.74rem;">Badge Style</span>
+                  <select id="kcInitBadge" class="kc-compact-in">
+                    <option value="circle">Circle Ring Badge</option>
+                    <option value="outline">Hollow Ring + Bridge</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Football Jersey (Team Trio & Single) -->
+              <div id="kcGrpJersey" class="hidden">
+                <div class="kc-sub-title">Football Jersey Kit</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <button type="button" class="kc-seg-btn active" id="kcJModeTrio" onclick="setKcJerseyMode('trio')">Team Trio (3)</button>
+                  <button type="button" class="kc-seg-btn" id="kcJModeSingle" onclick="setKcJerseyMode('single')">Single Jersey</button>
+                </div>
+                <div id="kcJerseyTrioRows" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;">
+                  <div class="kc-trio-row">
+                    <input type="text" id="kcJtName1" class="kc-compact-in" maxlength="12" value="AARAV" placeholder="Name 1" />
+                    <input type="text" id="kcJtNum1" class="kc-compact-in" maxlength="3" value="10" placeholder="#" />
+                    <input type="color" id="kcJtBase1" value="#d32f2f" title="Jersey 1 Color" />
+                    <input type="color" id="kcJtText1" value="#f8fafc" title="Trim/Text 1" />
+                  </div>
+                  <div class="kc-trio-row">
+                    <input type="text" id="kcJtName2" class="kc-compact-in" maxlength="12" value="KABIR" placeholder="Name 2" />
+                    <input type="text" id="kcJtNum2" class="kc-compact-in" maxlength="3" value="7" placeholder="#" />
+                    <input type="color" id="kcJtBase2" value="#1e5cb3" title="Jersey 2 Color" />
+                    <input type="color" id="kcJtText2" value="#facc15" title="Trim/Text 2" />
+                  </div>
+                  <div class="kc-trio-row">
+                    <input type="text" id="kcJtName3" class="kc-compact-in" maxlength="12" value="ROHAN" placeholder="Name 3" />
+                    <input type="text" id="kcJtNum3" class="kc-compact-in" maxlength="3" value="18" placeholder="#" />
+                    <input type="color" id="kcJtBase3" value="#279b4d" title="Jersey 3 Color" />
+                    <input type="color" id="kcJtText3" value="#f8fafc" title="Trim/Text 3" />
+                  </div>
+                </div>
+                <div id="kcJerseySingleRow" class="hidden" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+                  <div class="kc-row-2">
+                    <label class="modal-field"><span style="font-size:0.74rem;">Player Name</span><input type="text" id="kcJName" class="kc-compact-in" maxlength="12" value="AARAV" /></label>
+                    <label class="modal-field"><span style="font-size:0.74rem;">Number</span><input type="text" id="kcJNum" class="kc-compact-in" maxlength="3" value="10" /></label>
+                  </div>
+                  <div class="swatch-strip">
+                    <button type="button" class="color-chip-btn" onclick="applyKcKitPreset('#d32f2f','#f8fafc','AARAV','10')"><span class="chip-dot" style="background:#d32f2f"></span>Red/White</button>
+                    <button type="button" class="color-chip-btn" onclick="applyKcKitPreset('#1e5cb3','#facc15','KABIR','7')"><span class="chip-dot" style="background:#1e5cb3"></span>Blue/Yellow</button>
+                    <button type="button" class="color-chip-btn" onclick="applyKcKitPreset('#279b4d','#f8fafc','ROHAN','18')"><span class="chip-dot" style="background:#279b4d"></span>Green/White</button>
+                  </div>
+                </div>
+                <div class="kc-row-2" style="margin-top:6px;align-items:center;">
+                  <select id="kcJStripes" class="kc-compact-in">
+                    <option value="none">Solid (No Stripes)</option>
+                    <option value="vertical">Vertical Stripes</option>
+                    <option value="hoops">Horizontal Hoops</option>
+                    <option value="sash">Diagonal Sash</option>
+                  </select>
+                  <label class="kc-toggle-chip"><input type="checkbox" id="kcJSeams" checked />Seam Grooves</label>
+                </div>
+                <label class="kc-toggle-chip"><input type="checkbox" id="kcJRim" />Outer White Rim Flange</label>
+              </div>
+
+              <!-- Pet Tag -->
+              <div id="kcGrpPet" class="hidden">
+                <div class="kc-sub-title">Pet Tag Shape &amp; Name</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Shape</span>
+                    <select id="kcPetShape" class="kc-compact-in">
+                      <option value="bone">Bone</option>
+                      <option value="circle">Round Disc</option>
+                      <option value="heart">Heart</option>
+                      <option value="house">Hexagon Tag</option>
+                    </select>
+                  </label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Pet Name</span><input type="text" id="kcPetName" class="kc-compact-in" maxlength="14" value="MAX" /></label>
+                </div>
+              </div>
+
+              <!-- Dog Tag (Up to 5 lines) -->
+              <div id="kcGrpDogtag" class="hidden">
+                <div class="kc-sub-title">Dog Tag Lines (Up to 5)</div>
+                <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+                  <input type="text" id="kcDt1" class="kc-compact-in" maxlength="20" value="ALEX MILLER" placeholder="Line 1" />
+                  <input type="text" id="kcDt2" class="kc-compact-in" maxlength="20" value="EST. 2010" placeholder="Line 2" />
+                  <input type="text" id="kcDt3" class="kc-compact-in" maxlength="20" value="STAY STRONG" placeholder="Line 3" />
+                  <div class="kc-row-2">
+                    <input type="text" id="kcDt4" class="kc-compact-in" maxlength="20" value="" placeholder="Line 4 (opt.)" />
+                    <input type="text" id="kcDt5" class="kc-compact-in" maxlength="20" value="" placeholder="Line 5 (opt.)" />
+                  </div>
+                  <label class="kc-toggle-chip"><input type="checkbox" id="kcDtRim" checked />Raised Border Rim</label>
+                </div>
+              </div>
+
+              <!-- Christmas Bauble -->
+              <div id="kcGrpBauble" class="hidden">
+                <div class="kc-sub-title">Christmas Bauble Ornament</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Name</span><input type="text" id="kcBaubleName" class="kc-compact-in" maxlength="12" value="Sai" /></label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Diameter: <strong id="kcBaubleDiaLbl">80 mm</strong></span><input type="range" id="kcBaubleDia" min="55" max="110" step="1" value="80" style="margin-top:8px;" /></label>
+                </div>
+                <label class="kc-toggle-chip" style="margin-top:4px;"><input type="checkbox" id="kcBaubleSolid" checked />1-Color Solid Print</label>
+              </div>
+
+              <!-- Couple Heart -->
+              <div id="kcGrpCouple" class="hidden">
+                <div class="kc-sub-title">Couple Heart Names</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Name 1</span><input type="text" id="kcCouple1" class="kc-compact-in" maxlength="12" value="Aarav" /></label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Name 2</span><input type="text" id="kcCouple2" class="kc-compact-in" maxlength="12" value="Isha" /></label>
+                </div>
+              </div>
+
+              <!-- Licence Plate -->
+              <div id="kcGrpPlate" class="hidden">
+                <div class="kc-sub-title">Mini Licence Plate</div>
+                <div class="kc-row-2" style="margin-top:4px;align-items:end;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Plate Number</span><input type="text" id="kcPlateTxt" class="kc-compact-in" maxlength="16" value="MH 12 QN8697" /></label>
+                  <label class="kc-toggle-chip" style="padding-bottom:8px;"><input type="checkbox" id="kcPlateRim" checked />Raised Rim</label>
+                </div>
+              </div>
+
+              <!-- Music Player -->
+              <div id="kcGrpMusic" class="hidden">
+                <div class="kc-sub-title">Music Player Tag</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Song Title</span><input type="text" id="kcMusicTitle" class="kc-compact-in" maxlength="18" value="Our Song" /></label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Artist / Subtitle</span><input type="text" id="kcMusicSub" class="kc-compact-in" maxlength="18" value="Tiny Tusk" /></label>
+                </div>
+              </div>
+
+              <!-- Business Card (86 × 54 mm) -->
+              <div id="kcGrpCard" class="hidden">
+                <div class="kc-sub-title">Business Card (86 × 54 mm)</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <input type="text" id="kcBcName" class="kc-compact-in" maxlength="22" value="Jane Smith" placeholder="Full Name" />
+                  <input type="text" id="kcBcTitle" class="kc-compact-in" maxlength="24" value="Graphic Designer" placeholder="Title" />
+                </div>
+                <div class="kc-row-2" style="margin-top:5px;">
+                  <input type="text" id="kcBcPhone" class="kc-compact-in" maxlength="22" value="+91 90211 70724" placeholder="Phone" />
+                  <input type="text" id="kcBcEmail" class="kc-compact-in" maxlength="26" value="hello@tinytusk.in" placeholder="Email" />
+                </div>
+                <div class="kc-row-2" style="margin-top:5px;">
+                  <input type="text" id="kcBcWeb" class="kc-compact-in" maxlength="26" value="tinytusk.in" placeholder="Website" />
+                  <select id="kcBcEmblem" class="kc-compact-in">
+                    <option value="mountain">Mountain &amp; Sun</option>
+                    <option value="elephant">Tiny Tusk Elephant</option>
+                    <option value="star">Star</option>
+                    <option value="crown">Crown</option>
+                    <option value="none">No Emblem</option>
+                  </select>
+                </div>
+                <label class="kc-toggle-chip" style="margin-top:4px;"><input type="checkbox" id="kcBcStripe" checked />Bottom Accent Stripe</label>
+              </div>
+
+              <!-- Backpack -->
+              <div id="kcGrpBackpack" class="hidden">
+                <div class="kc-sub-title">Mini Backpack Bag Tag</div>
+                <div class="kc-row-2" style="margin-top:4px;">
+                  <label class="modal-field"><span style="font-size:0.74rem;">Line 1</span><input type="text" id="kcBp1" class="kc-compact-in" maxlength="12" value="EMMA" /></label>
+                  <label class="modal-field"><span style="font-size:0.74rem;">Line 2 (Optional)</span><input type="text" id="kcBp2" class="kc-compact-in" maxlength="14" value="" placeholder="e.g. Class 3" /></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shared Typography, Finish & Ring/Magnet Options -->
+            <div class="kc-row-2">
+              <label class="modal-field">
+                <span style="font-size:0.76rem;">Font (11 Styles)</span>
+                <select id="kcFontSelect" class="kc-compact-in">
+                  <option value="Cherry Swash">Cherry Swash (Logo)</option>
+                  <option value="Fraunces">Fraunces (Brand)</option>
+                  <option value="Pacifico">Pacifico (Script)</option>
+                  <option value="Nunito" selected>Nunito (Rounded Bold)</option>
+                  <option value="Anton">Anton (Tall Block)</option>
+                  <option value="Lilita One">Lilita One (Bubble)</option>
+                  <option value="Chewy">Chewy (Playful)</option>
+                  <option value="Fredoka">Fredoka (Boutique)</option>
+                  <option value="Titan One">Titan One (Heavy)</option>
+                  <option value="Lobster">Lobster (Bold Script)</option>
+                  <option value="Bungee">Bungee (Heavy Caps)</option>
+                </select>
+              </label>
+              <label class="modal-field">
+                <span style="font-size:0.76rem;">Keyring / Magnet Back</span>
+                <select id="kcRingOption" class="kc-compact-in">
+                  <option value="left">Left Hole (Keyring)</option>
+                  <option value="top">Top Hole (Keyring)</option>
+                  <option value="right">Right Hole (Keyring)</option>
+                  <option value="mag14">No Hole — 14 mm Magnet</option>
+                  <option value="mag10">No Hole — 10 mm Magnet</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="modal-field">
+              <span style="font-size:0.76rem;">Text Finish</span>
+              <div class="kc-row-3">
+                <button type="button" class="kc-seg-btn active" data-kcts="raised" onclick="setKcTextFinish('raised')">Raised</button>
+                <button type="button" class="kc-seg-btn" data-kcts="inlay" onclick="setKcTextFinish('inlay')">Inlay (Flush)</button>
+                <button type="button" class="kc-seg-btn" data-kcts="engraved" onclick="setKcTextFinish('engraved')">Engraved</button>
+              </div>
+            </div>
+
+            <!-- 4-Slot 13 Stocked PLA Colors -->
+            <div class="kc-sub-card" id="kcColorCard">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="kc-sub-title">13 Stocked PLA Colours</span>
+                <span id="kcActiveColorName" style="font-size:0.71rem;font-weight:700;color:var(--muted);">Base: White</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;" id="kcColorSlotBtns">
+                <button type="button" class="kc-seg-btn active" data-kcslot="base" onclick="setKcColorSlot('base')"><span class="kc-slot-dot" id="kcChipBase" style="background:#2e3192"></span>Base</button>
+                <button type="button" class="kc-seg-btn" data-kcslot="text" onclick="setKcColorSlot('text')"><span class="kc-slot-dot" id="kcChipText" style="background:#facc15"></span>Text</button>
+                <button type="button" class="kc-seg-btn" data-kcslot="icon" onclick="setKcColorSlot('icon')"><span class="kc-slot-dot" id="kcChipIcon" style="background:#f472b6"></span>Icon</button>
+                <button type="button" class="kc-seg-btn" data-kcslot="trim" onclick="setKcColorSlot('trim')"><span class="kc-slot-dot" id="kcChipTrim" style="background:#f8fafc"></span>Rim</button>
+              </div>
+              <div class="kc-pla-grid" id="kcPlaGrid"></div>
+            </div>
+            <div class="kc-trio-note hidden" id="kcTrioColorNote">
+              Each jersey in Team Trio uses its own color pickers right above. Switch to <strong>Single Jersey</strong> to pick from all 13 PLA swatches.
+            </div>
+          </div>
           <label class="modal-field hidden" id="pmVariantWrap">
             <span id="pmVariantLabel">Design Style *</span>
             <select id="pmVariantSelect"></select>
@@ -2361,12 +3002,12 @@
       },
       {
         id: 'name-keychains',
-        title: 'Custom 3D Name Keychains',
+        title: 'Custom 3D Keychains',
         category: 'keychains',
         previewType: 'keychain',
         price: 149,
         bestSeller: false,
-        desc: 'Signature Clean Contour tags, Puffy Cloud, Cursive Script, Locking Flexi hinged & Cutout Charm two-tone keychains.',
+        desc: '13 custom 3D printed styles — Names, Football Jerseys, Pet & Dog Tags, Backpacks, Licence Plates & more in 13 PLA colours with live preview.',
         sizes: [
           { label: '1 Single Keychain', price: 149 },
           { label: 'Couple / Pair (2 pcs)', price: 269 },
@@ -2837,11 +3478,1088 @@
       }
     };
 
+    // ================= KEYCHAIN 13-STYLE LIVE PREVIEW DATA & ENGINE =================
+    const KC_TEMPLATES = [
+      { id: 'names',        name: 'Names',            ico: '🏷️' },
+      { id: 'initial',      name: 'Initial + name',   ico: '🅝' },
+      { id: 'initialv2',    name: 'Initial v2',       ico: '🅰️' },
+      { id: 'jersey',       name: 'Football jersey',  ico: '👕' },
+      { id: 'pet',          name: 'Pet tag',          ico: '🦴' },
+      { id: 'dogtag',       name: 'Dog tag',          ico: '🪪' },
+      { id: 'bauble',       name: 'Bauble',           ico: '🎄' },
+      { id: 'articulated',  name: 'Articulated',      ico: '🔗' },
+      { id: 'couple',       name: 'Couple heart',     ico: '💖' },
+      { id: 'plate',        name: 'Licence plate',    ico: '🚗' },
+      { id: 'music',        name: 'Music player',     ico: '🎵' },
+      { id: 'businesscard', name: 'Business card',    ico: '💼' },
+      { id: 'backpack',     name: 'Backpack',         ico: '🎒' }
+    ];
+
+    const KC_ICONS = [
+      { id: 'none',      lbl: 'None',      glyph: '∅' },
+      { id: 'flower',    lbl: 'Flower',    glyph: '🌸' },
+      { id: 'heart',     lbl: 'Heart',     glyph: '❤️' },
+      { id: 'star',      lbl: 'Star',      glyph: '⭐' },
+      { id: 'paw',       lbl: 'Paw',       glyph: '🐾' },
+      { id: 'crown',     lbl: 'Crown',     glyph: '👑' },
+      { id: 'butterfly', lbl: 'Wing',      glyph: '🦋' },
+      { id: 'bolt',      lbl: 'Bolt',      glyph: '⚡' },
+      { id: 'music',     lbl: 'Note',      glyph: '🎵' },
+      { id: 'smiley',    lbl: 'Smile',     glyph: '😊' },
+      { id: 'elephant',  lbl: 'Tusk',      glyph: '🐘' }
+    ];
+
+    const kcState = {
+      tpl: 'names',
+      textFinish: 'raised', // 'raised' | 'inlay' | 'engraved'
+      icon: 'flower',
+      colorSlot: 'base',
+      jerseyMode: 'trio',
+      viewMode: 'tilt',     // 'tilt' | 'flat' | 'size'
+      panelMode: 'custom',  // 'custom' | 'gallery'
+      unit: 'mm',           // 'mm' | 'cm' | 'in'
+      colors: { base: '#2563eb', text: '#facc15', icon: '#f472b6', trim: '#f8fafc' }
+    };
+
+    const KC_CURATED_PRESETS = {
+      names:        { font: 'Nunito',     ring: 'left',  colors: { base: '#2563eb', text: '#facc15', icon: '#f472b6', trim: '#f8fafc' }, dims: '68 × 24' },
+      initial:      { font: 'Pacifico',   ring: 'top',   colors: { base: '#2563eb', text: '#f8fafc', icon: '#facc15', trim: '#facc15' }, dims: '46 × 52' },
+      initialv2:    { font: 'Pacifico',   ring: 'top',   colors: { base: '#d4af37', text: '#f8fafc', icon: '#facc15', trim: '#f8fafc' }, dims: '48 × 54' },
+      jersey:       { font: 'Nunito',     ring: 'top',   colors: { base: '#d32f2f', text: '#f8fafc', icon: '#f8fafc', trim: '#f8fafc' }, dims: '180 × 49 (3)' },
+      pet:          { font: 'Lilita One', ring: 'top',   colors: { base: '#2563eb', text: '#f8fafc', icon: '#facc15', trim: '#f8fafc' }, dims: '50 × 28' },
+      dogtag:       { font: 'Anton',      ring: 'left',  colors: { base: '#9ca3af', text: '#1f2321', icon: '#1f2321', trim: '#1f2321' }, dims: '54 × 30' },
+      bauble:       { font: 'Pacifico',   ring: 'top',   colors: { base: '#2563eb', text: '#facc15', icon: '#facc15', trim: '#f8fafc' }, dims: '80 × 92' },
+      articulated:  { font: 'Lilita One', ring: 'left',  colors: { base: '#0d9488', text: '#facc15', icon: '#facc15', trim: '#f8fafc' }, dims: '122 × 22' },
+      couple:       { font: 'Pacifico',   ring: 'top',   colors: { base: '#dc2626', text: '#f8fafc', icon: '#fbcfe8', trim: '#f8fafc' }, dims: '62 × 56' },
+      plate:        { font: 'Anton',      ring: 'left',  colors: { base: '#f8fafc', text: '#1f2321', icon: '#1f2321', trim: '#1f2321' }, dims: '80 × 18' },
+      music:        { font: 'Fredoka',    ring: 'top',   colors: { base: '#1f2321', text: '#22c55e', icon: '#f8fafc', trim: '#f8fafc' }, dims: '54 × 38' },
+      businesscard: { font: 'Nunito',     ring: 'mag14', colors: { base: '#1f2321', text: '#facc15', icon: '#facc15', trim: '#facc15' }, dims: '86 × 54' },
+      backpack:     { font: 'Lilita One', ring: 'top',   colors: { base: '#db2777', text: '#f8fafc', icon: '#facc15', trim: '#f8fafc' }, dims: '53 × 56' }
+    };
+
+    function kcFmtDim(mm, withUnit = true) {
+      if (kcState.unit === 'cm') return `${(mm / 10).toFixed(2)}${withUnit ? ' cm' : ''}`;
+      if (kcState.unit === 'in') return `${(mm / 25.4).toFixed(2)}${withUnit ? ' in' : ''}`;
+      return `${mm.toFixed(1)}${withUnit ? ' mm' : ''}`;
+    }
+
+    function kcColorName(hex) {
+      const m = PLA_COLORS.find((c) => c.hex.toLowerCase() === (hex || '').toLowerCase());
+      return m ? m.name : (hex || '').toUpperCase();
+    }
+
+    function kcFontStack(name, weight = '700') {
+      const map = {
+        'Cherry Swash': `${weight} {SZ}px "Cherry Swash", Georgia, serif`,
+        'Fraunces':     `${weight} {SZ}px "Fraunces", Georgia, serif`,
+        'Pacifico':     `400 {SZ}px "Pacifico", Georgia, cursive`,
+        'Nunito':       `800 {SZ}px "Nunito", "Plus Jakarta Sans", sans-serif`,
+        'Anton':        `400 {SZ}px "Anton", Impact, sans-serif`,
+        'Lilita One':   `400 {SZ}px "Lilita One", "Fredoka", sans-serif`,
+        'Chewy':        `400 {SZ}px "Chewy", cursive`,
+        'Fredoka':      `700 {SZ}px "Fredoka", "Plus Jakarta Sans", sans-serif`,
+        'Titan One':    `400 {SZ}px "Titan One", Impact, sans-serif`,
+        'Lobster':      `400 {SZ}px "Lobster", cursive`,
+        'Bungee':       `400 {SZ}px "Bungee", Impact, sans-serif`
+      };
+      return map[name] || map['Nunito'];
+    }
+
+    function kcFitFontSize(ctx, text, fontName, maxW, maxH) {
+      const tmpl = kcFontStack(fontName);
+      let sz = Math.max(12, maxH);
+      for (let i = 0; i < 10; i++) {
+        ctx.font = tmpl.replace('{SZ}', String(Math.round(sz)));
+        const w = ctx.measureText(text).width;
+        if (w <= maxW || sz <= 11) break;
+        sz = Math.max(11, sz * (maxW / Math.max(1, w)) * 0.96);
+      }
+      return Math.round(sz);
+    }
+
+    function shadeHex(hex, amt) {
+      const c = (hex || '#888888').replace('#', '');
+      if (c.length !== 6) return hex;
+      const num = parseInt(c, 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + amt));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amt));
+      let b = Math.min(255, Math.max(0, (num & 0xff) + amt));
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function initKcControlsOnce() {
+      const tplGrid = document.getElementById('kcTplGrid');
+      if (tplGrid && !tplGrid.dataset.init) {
+        tplGrid.dataset.init = '1';
+        tplGrid.innerHTML = KC_TEMPLATES.map((t) =>
+          `<button type="button" class="kc-tpl-btn ${t.id === kcState.tpl ? 'active' : ''}" data-kctpl="${t.id}" onclick="selectKcTemplate('${t.id}')"><span class="kc-ico">${t.ico}</span><span>${t.name}</span></button>`
+        ).join('');
+      }
+      const icoGrid = document.getElementById('kcIconGrid');
+      if (icoGrid && !icoGrid.dataset.init) {
+        icoGrid.dataset.init = '1';
+        icoGrid.innerHTML = KC_ICONS.map((ic) =>
+          `<button type="button" class="kc-ico-btn ${ic.id === kcState.icon ? 'active' : ''}" data-kcico="${ic.id}" title="${ic.lbl}" onclick="selectKcIcon('${ic.id}')">${ic.glyph}</button>`
+        ).join('');
+      }
+      const plaGrid = document.getElementById('kcPlaGrid');
+      if (plaGrid && !plaGrid.dataset.init) {
+        plaGrid.dataset.init = '1';
+        plaGrid.innerHTML = PLA_COLORS.map((c) =>
+          `<button type="button" class="kc-pla-dot" style="background:${c.hex}" title="${c.name}" aria-label="${c.name}" onclick="pickKcPlaColor('${c.hex}')"></button>`
+        ).join('');
+      }
+    }
+
+    function syncKcUI() {
+      document.querySelectorAll('#kcTplGrid .kc-tpl-btn').forEach((b) => b.classList.toggle('active', b.dataset.kctpl === kcState.tpl));
+      document.querySelectorAll('#kcIconGrid .kc-ico-btn').forEach((b) => b.classList.toggle('active', b.dataset.kcico === kcState.icon));
+      document.querySelectorAll('[data-kcts]').forEach((b) => b.classList.toggle('active', b.dataset.kcts === kcState.textFinish));
+      document.querySelectorAll('[data-kcslot]').forEach((b) => b.classList.toggle('active', b.dataset.kcslot === kcState.colorSlot));
+
+      const t = kcState.tpl;
+      document.getElementById('kcGrpNames').classList.toggle('hidden', !['names', 'articulated'].includes(t));
+      document.getElementById('kcIconControls').classList.toggle('hidden', t !== 'names');
+      document.getElementById('kcNamesTitle').textContent = t === 'articulated' ? 'Flexi Articulated Letters' : 'Name & Optional Side Icon';
+      document.getElementById('kcNamesLabel').textContent = t === 'articulated' ? 'Name (Each Letter Hinged) *' : 'Name / Text to Print *';
+
+      document.getElementById('kcGrpInitial').classList.toggle('hidden', !['initial', 'initialv2'].includes(t));
+      document.getElementById('kcInitBadgeWrap').classList.toggle('hidden', t !== 'initial');
+      document.getElementById('kcGrpJersey').classList.toggle('hidden', t !== 'jersey');
+      document.getElementById('kcJerseyTrioRows').classList.toggle('hidden', kcState.jerseyMode !== 'trio');
+      document.getElementById('kcJerseySingleRow').classList.toggle('hidden', kcState.jerseyMode !== 'single');
+      document.getElementById('kcJModeTrio').classList.toggle('active', kcState.jerseyMode === 'trio');
+      document.getElementById('kcJModeSingle').classList.toggle('active', kcState.jerseyMode === 'single');
+      document.getElementById('kcGrpPet').classList.toggle('hidden', t !== 'pet');
+      document.getElementById('kcGrpDogtag').classList.toggle('hidden', t !== 'dogtag');
+      document.getElementById('kcGrpBauble').classList.toggle('hidden', t !== 'bauble');
+      document.getElementById('kcGrpCouple').classList.toggle('hidden', t !== 'couple');
+      document.getElementById('kcGrpPlate').classList.toggle('hidden', t !== 'plate');
+      document.getElementById('kcGrpMusic').classList.toggle('hidden', t !== 'music');
+      document.getElementById('kcGrpCard').classList.toggle('hidden', t !== 'businesscard');
+      document.getElementById('kcGrpBackpack').classList.toggle('hidden', t !== 'backpack');
+
+      document.getElementById('kcBaubleDiaLbl').textContent = document.getElementById('kcBaubleDia').value + ' mm';
+      document.getElementById('kcChipBase').style.background = kcState.colors.base;
+      document.getElementById('kcChipText').style.background = kcState.colors.text;
+      document.getElementById('kcChipIcon').style.background = kcState.colors.icon;
+      document.getElementById('kcChipTrim').style.background = kcState.colors.trim;
+      const slotLbl = { base: 'Base', text: 'Text', icon: 'Icon', trim: 'Rim' }[kcState.colorSlot] || 'Base';
+      document.getElementById('kcActiveColorName').textContent = `${slotLbl}: ${kcColorName(kcState.colors[kcState.colorSlot])}`;
+      document.getElementById('kcView3dBtn').style.background = kcState.viewMode === 'tilt' ? 'var(--olive)' : '';
+      document.getElementById('kcView3dBtn').style.color = kcState.viewMode === 'tilt' ? '#fff' : '';
+      document.getElementById('kcViewFlatBtn').style.background = kcState.viewMode === 'flat' ? 'var(--olive)' : '';
+      document.getElementById('kcViewFlatBtn').style.color = kcState.viewMode === 'flat' ? '#fff' : '';
+      document.getElementById('kcViewSizeBtn').style.background = kcState.viewMode === 'size' ? 'var(--olive)' : '';
+      document.getElementById('kcViewSizeBtn').style.color = kcState.viewMode === 'size' ? '#fff' : '';
+
+      const isTrioNow = (t === 'jersey' && kcState.jerseyMode === 'trio');
+      document.getElementById('kcColorCard').classList.toggle('hidden', isTrioNow);
+      document.getElementById('kcTrioColorNote').classList.toggle('hidden', !isTrioNow);
+
+      const isGal = kcState.panelMode === 'gallery';
+      document.getElementById('kcTabCustomize').classList.toggle('active', !isGal);
+      document.getElementById('kcTabGallery').classList.toggle('active', isGal);
+      document.getElementById('kcTabCustomize').setAttribute('aria-selected', String(!isGal));
+      document.getElementById('kcTabGallery').setAttribute('aria-selected', String(isGal));
+      document.getElementById('kcGalleryView').classList.toggle('hidden', !isGal);
+      document.getElementById('previewModalGrid').classList.toggle('hidden', isGal);
+
+      document.querySelectorAll('#kcUnitStrip .kc-unit-btn').forEach((b) => b.classList.toggle('active', b.dataset.kcunit === kcState.unit));
+      const ringVal = document.getElementById('kcRingOption').value || 'left';
+      document.getElementById('kcRingPreviewWrap').classList.toggle('hidden', ringVal.startsWith('mag'));
+    }
+
+    function applyKcTemplatePreset(tpl) {
+      const pr = KC_CURATED_PRESETS[tpl] || KC_CURATED_PRESETS.names;
+      if (tpl === 'jersey') kcState.jerseyMode = 'trio';
+      document.getElementById('kcFontSelect').value = pr.font;
+      document.getElementById('kcRingOption').value = pr.ring;
+      kcState.colors = { ...pr.colors };
+    }
+
+    window.setKcPanelMode = function(mode) {
+      kcState.panelMode = mode;
+      syncKcUI();
+      if (mode === 'gallery') renderKcAll13Gallery();
+      else drawLivePreview();
+    };
+
+    window.setKcUnit = function(u) {
+      kcState.unit = u;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.downloadKcPreviewPng = function() {
+      const c = document.getElementById('livePreviewCanvas');
+      if (!c) return;
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `tinytusk-${kcState.tpl}-preview.png`;
+      a.click();
+      showToast('Saved live preview PNG — attach it on WhatsApp if needed!');
+    };
+
+    function renderKcAll13Gallery() {
+      const box = document.getElementById('kcGalleryView');
+      if (!box) return;
+      box.innerHTML = KC_TEMPLATES.map((t) => {
+        const pr = KC_CURATED_PRESETS[t.id] || KC_CURATED_PRESETS.names;
+        return `
+          <button type="button" class="kc-gal-card ${t.id === kcState.tpl ? 'active' : ''}" onclick="pickFromKcGallery('${t.id}')">
+            <canvas width="360" height="360" id="kcGalCan_${t.id}"></canvas>
+            <div class="kc-gal-meta">
+              <strong>${t.ico} ${t.name}</strong>
+              <small>~${pr.dims} mm</small>
+            </div>
+            <span class="kc-gal-cta">Tap to customize &rarr;</span>
+          </button>
+        `;
+      }).join('');
+      KC_TEMPLATES.forEach((t) => {
+        const can = document.getElementById(`kcGalCan_${t.id}`);
+        if (!can) return;
+        const cctx = can.getContext('2d');
+        const bg = cctx.createRadialGradient(180, 150, 20, 180, 180, 260);
+        bg.addColorStop(0, '#fdfaf4'); bg.addColorStop(1, '#e8decb');
+        cctx.fillStyle = bg; cctx.fillRect(0, 0, 360, 360);
+        cctx.save();
+        cctx.scale(0.5, 0.5);
+        const pr = KC_CURATED_PRESETS[t.id] || KC_CURATED_PRESETS.names;
+        drawKeychainLivePreview(cctx, 720, 720, {
+          tpl: t.id,
+          fontName: pr.font,
+          ringOpt: pr.ring,
+          colors: pr.colors,
+          viewMode: 'tilt',
+          finish: 'raised',
+          showChain: true,
+          isMiniGallery: true
+        });
+        cctx.restore();
+      });
+    }
+
+    window.pickFromKcGallery = function(tpl) {
+      kcState.tpl = tpl;
+      kcState.panelMode = 'custom';
+      applyKcTemplatePreset(tpl);
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.selectKcTemplate = function(tpl) {
+      kcState.tpl = tpl;
+      applyKcTemplatePreset(tpl);
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.selectKcIcon = function(ico) {
+      kcState.icon = ico;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.setKcTextFinish = function(fin) {
+      kcState.textFinish = fin;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.setKcColorSlot = function(slot) {
+      kcState.colorSlot = slot;
+      syncKcUI();
+    };
+
+    window.pickKcPlaColor = function(hex) {
+      kcState.colors[kcState.colorSlot] = hex;
+      if (kcState.tpl === 'jersey' && kcState.jerseyMode === 'single') {
+        // already uses kcState.colors
+      }
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.setKcJerseyMode = function(mode) {
+      kcState.jerseyMode = mode;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.applyKcKitPreset = function(baseHex, textHex, name, num) {
+      kcState.colors.base = baseHex;
+      kcState.colors.text = textHex;
+      kcState.colors.icon = textHex;
+      document.getElementById('kcJName').value = name;
+      document.getElementById('kcJNum').value = num;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    window.setKcViewMode = function(mode) {
+      kcState.viewMode = mode;
+      syncKcUI();
+      drawLivePreview();
+    };
+
+    // Draw realistic silver split ring + short chain links on 2D canvas
+    function drawSilverKeyring(ctx, hx, hy, angleRad = -2.2, scale = 1) {
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(angleRad);
+      // Small jump loop
+      ctx.lineWidth = 4.5 * scale;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath(); ctx.ellipse(9 * scale, 0, 10 * scale, 5.5 * scale, 0, 0, Math.PI * 2); ctx.stroke();
+      // 2 chain links
+      ctx.lineWidth = 4.2 * scale;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.beginPath(); ctx.ellipse(25 * scale, 0, 11 * scale, 6 * scale, 0.08, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath(); ctx.ellipse(41 * scale, 0, 11 * scale, 5.5 * scale, -0.05, 0, Math.PI * 2); ctx.stroke();
+      // Main double-coil split ring
+      ctx.lineWidth = 7.5 * scale;
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath(); ctx.arc(72 * scale, 0, 26 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 4.5 * scale;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.arc(71 * scale, -1 * scale, 26 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw crisp styled 3D-feel text (Raised / Inlay / Engraved)
+    function drawKcStyledText(ctx, txt, x, y, fontStr, fillCol, baseCol, finish, strokeW = 0) {
+      ctx.save();
+      ctx.font = fontStr;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (finish === 'raised') {
+        // Soft extruded 3D side layer
+        ctx.fillStyle = shadeHex(fillCol, -52);
+        for (let d = 5; d >= 1; d--) {
+          ctx.fillText(txt, x + d * 0.6, y + d * 0.85);
+        }
+        ctx.fillStyle = fillCol;
+        if (strokeW > 0) { ctx.strokeStyle = fillCol; ctx.lineWidth = strokeW; ctx.lineJoin = 'round'; ctx.strokeText(txt, x, y); }
+        ctx.fillText(txt, x, y);
+      } else if (finish === 'engraved') {
+        ctx.fillStyle = shadeHex(baseCol, -68);
+        ctx.fillText(txt, x, y + 1.5);
+        ctx.fillStyle = shadeHex(baseCol, -42);
+        ctx.fillText(txt, x, y);
+      } else {
+        // Flush Inlay
+        ctx.fillStyle = fillCol;
+        ctx.fillText(txt, x, y);
+      }
+      ctx.restore();
+    }
+
+    // Vector icons for Names side charm & Business Card emblem
+    function drawKcVectorIcon(ctx, id, cx, cy, r, col, baseCol, finish) {
+      if (!id || id === 'none') return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      const drawBody = (color, dy = 0) => {
+        ctx.save();
+        ctx.translate(0, dy);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = color;
+        if (id === 'flower') {
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+            ctx.beginPath(); ctx.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.44, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = finish === 'engraved' ? baseCol : shadeHex(baseCol, 12);
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.27, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'heart') {
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const t = (i / 60) * Math.PI * 2;
+            const px = (16 * Math.pow(Math.sin(t), 3)) / 16 * r * 0.96;
+            const py = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * r * 0.96;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill();
+        } else if (id === 'star') {
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.46;
+            const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+            if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath(); ctx.fill();
+        } else if (id === 'paw') {
+          ctx.beginPath(); ctx.ellipse(0, r * 0.28, r * 0.52, r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+          [[-0.6, -0.2], [-0.22, -0.58], [0.22, -0.58], [0.6, -0.2]].forEach(([tx, ty]) => {
+            ctx.beginPath(); ctx.arc(tx * r, ty * r, r * 0.23, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (id === 'crown') {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.88, r * 0.52); ctx.lineTo(r * 0.88, r * 0.52); ctx.lineTo(r * 0.96, -r * 0.42);
+          ctx.lineTo(r * 0.42, r * 0.08); ctx.lineTo(0, -r * 0.68); ctx.lineTo(-r * 0.42, r * 0.08);
+          ctx.lineTo(-r * 0.96, -r * 0.42); ctx.closePath(); ctx.fill();
+        } else if (id === 'bolt') {
+          ctx.beginPath();
+          ctx.moveTo(r * 0.2, -r * 0.96); ctx.lineTo(-r * 0.65, r * 0.06); ctx.lineTo(-r * 0.02, r * 0.06);
+          ctx.lineTo(-r * 0.22, r * 0.96); ctx.lineTo(r * 0.65, -r * 0.08); ctx.lineTo(r * 0.04, -r * 0.08);
+          ctx.closePath(); ctx.fill();
+        } else if (id === 'butterfly') {
+          [[-0.46, -0.34, 0.52, 0.42, -0.4], [0.46, -0.34, 0.52, 0.42, 0.4], [-0.36, 0.34, 0.38, 0.32, 0.4], [0.36, 0.34, 0.38, 0.32, -0.4]].forEach(([x, y, rx, ry, rot]) => {
+            ctx.beginPath(); ctx.ellipse(x * r, y * r, rx * r, ry * r, rot, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (id === 'music') {
+          ctx.beginPath(); ctx.ellipse(-r * 0.45, r * 0.48, r * 0.33, r * 0.24, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(r * 0.42, r * 0.34, r * 0.33, r * 0.24, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(-r * 0.22, -r * 0.68, r * 0.18, r * 1.15);
+          ctx.fillRect(r * 0.60, -r * 0.82, r * 0.18, r * 1.15);
+          ctx.beginPath(); ctx.moveTo(-r * 0.22, -r * 0.68); ctx.lineTo(r * 0.78, -r * 0.84); ctx.lineTo(r * 0.78, -r * 0.58); ctx.lineTo(-r * 0.22, -r * 0.42); ctx.closePath(); ctx.fill();
+        } else if (id === 'smiley') {
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = shadeHex(baseCol, 10);
+          ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.22, r * 0.14, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(r * 0.3, -r * 0.22, r * 0.14, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = shadeHex(baseCol, 10); ctx.lineWidth = r * 0.17; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(0, r * 0.04, r * 0.45, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
+        } else if (id === 'mountain') {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.95, r * 0.65); ctx.lineTo(-r * 0.22, -r * 0.48); ctx.lineTo(r * 0.15, r * 0.06);
+          ctx.lineTo(r * 0.52, -r * 0.74); ctx.lineTo(r * 0.95, r * 0.65); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.arc(r * 0.18, -r * 0.68, r * 0.22, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Tiny Tusk Elephant
+          ctx.beginPath(); ctx.ellipse(-r * 0.22, r * 0.15, r * 0.54, r * 0.44, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(r * 0.35, -r * 0.1, r * 0.39, 0, Math.PI * 2); ctx.fill();
+          ctx.lineWidth = r * 0.24; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(r * 0.62, -r * 0.05); ctx.quadraticCurveTo(r * 1.0, r * 0.0, r * 0.92, -r * 0.55); ctx.stroke();
+        }
+        ctx.restore();
+      };
+      if (finish === 'raised') {
+        drawBody(shadeHex(col, -52), 4.5);
+        drawBody(col, 0);
+      } else if (finish === 'engraved') {
+        drawBody(shadeHex(baseCol, -48), 1);
+      } else {
+        drawBody(col, 0);
+      }
+      ctx.restore();
+    }
+
+    // Draw one sculpted photo-matched Football Jersey directly onto 2D canvas
+    function drawOneFootballJersey(ctx, cx, cy, scale, playerName, playerNum, baseCol, trimCol, stripes, seams, outerRim, fontName, finish) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const traceBody = (inflate = 0) => {
+        ctx.beginPath();
+        const k = 1 + inflate * 0.045;
+        ctx.moveTo(0, 62 * k);
+        ctx.quadraticCurveTo(32 * k, 66 * k, 52 * k, 58 * k);
+        ctx.quadraticCurveTo(49 * k, 18 * k, 53 * k, -18 * k);
+        ctx.lineTo(72 * k, -8 * k);
+        ctx.lineTo(88 * k, -38 * k);
+        ctx.quadraticCurveTo(58 * k, -57 * k, 30 * k, -66 * k);
+        ctx.quadraticCurveTo(0, -45 * k, -30 * k, -66 * k);
+        ctx.quadraticCurveTo(-58 * k, -57 * k, -88 * k, -38 * k);
+        ctx.lineTo(-72 * k, -8 * k);
+        ctx.lineTo(-53 * k, -18 * k);
+        ctx.quadraticCurveTo(-49 * k, 18 * k, -52 * k, 58 * k);
+        ctx.quadraticCurveTo(-32 * k, 66 * k, 0, 62 * k);
+        ctx.closePath();
+      };
+
+      // Optional white outer rim flange
+      if (outerRim) {
+        traceBody(2.4);
+        ctx.fillStyle = shadeHex('#f8fafc', -46);
+        ctx.save(); ctx.translate(3, 10); ctx.fill(); ctx.restore();
+        traceBody(2.4);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+      }
+
+      // Integrated top keyring loop tab (matching body color)
+      ctx.fillStyle = shadeHex(baseCol, -56);
+      ctx.beginPath(); ctx.arc(0, -68, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = baseCol;
+      ctx.beginPath(); ctx.arc(0, -72, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#ede4d3';
+      ctx.beginPath(); ctx.arc(0, -72, 7.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // 3D extruded shirt slab depth
+      for (let d = 9; d >= 1; d -= 2) {
+        ctx.save(); ctx.translate(0, d * 1.15);
+        traceBody(0);
+        ctx.fillStyle = shadeHex(baseCol, -52);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Main flat beveled jersey face
+      traceBody(0);
+      const grad = ctx.createLinearGradient(-50, -60, 50, 60);
+      grad.addColorStop(0, shadeHex(baseCol, 18));
+      grad.addColorStop(1, shadeHex(baseCol, -12));
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Optional stripes clipped inside shirt
+      if (stripes && stripes !== 'none') {
+        ctx.save();
+        traceBody(0); ctx.clip();
+        ctx.fillStyle = trimCol;
+        ctx.globalAlpha = 0.25;
+        if (stripes === 'vertical') {
+          [-35, -12, 11, 34].forEach((sx) => ctx.fillRect(sx - 5, -75, 10, 150));
+        } else if (stripes === 'hoops') {
+          [-44, -14, 16, 44].forEach((sy) => ctx.fillRect(-95, sy - 6, 190, 12));
+        } else {
+          ctx.rotate(-0.62); ctx.fillRect(-13, -120, 26, 240);
+        }
+        ctx.restore();
+      }
+
+      // Subtle sculpted recessed armhole & curved bottom hem seams
+      if (seams) {
+        ctx.save();
+        ctx.strokeStyle = shadeHex(baseCol, -48);
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        // Armhole grooves
+        ctx.beginPath(); ctx.moveTo(-49, -18); ctx.quadraticCurveTo(-46, -42, -39, -60); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(49, -18); ctx.quadraticCurveTo(46, -42, 39, -60); ctx.stroke();
+        // Curved stitched hem groove
+        ctx.beginPath(); ctx.moveTo(-50, 48); ctx.quadraticCurveTo(0, 55, 50, 48); ctx.stroke();
+        // Soft highlight right above hem groove
+        ctx.strokeStyle = shadeHex(baseCol, 24);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-49, 46); ctx.quadraticCurveTo(0, 53, 49, 46); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Raised crew-neck collar band
+      const colGradPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(-32, -63);
+        ctx.quadraticCurveTo(0, -34, 32, -63);
+        ctx.lineTo(27, -66);
+        ctx.quadraticCurveTo(0, -44, -27, -66);
+        ctx.closePath();
+      };
+      ctx.save(); ctx.translate(0, 3); colGradPath(); ctx.fillStyle = shadeHex(trimCol, -45); ctx.fill(); ctx.restore();
+      colGradPath(); ctx.fillStyle = trimCol; ctx.fill();
+
+      // Flush angled sleeve cuff bands on both sleeves
+      [-1, 1].forEach((side) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(side * 72, -8);
+        ctx.lineTo(side * 88, -38);
+        ctx.lineTo(side * 79, -43);
+        ctx.lineTo(side * 64, -14);
+        ctx.closePath();
+        ctx.fillStyle = shadeHex(trimCol, -45);
+        ctx.save(); ctx.translate(0, 3); ctx.fill(); ctx.restore();
+        ctx.fillStyle = trimCol;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Player Name & Big Number
+      const nm = (playerName || 'AARAV').toUpperCase();
+      const nu = (playerNum || '10').slice(0, 3);
+      const nSz = kcFitFontSize(ctx, nm, fontName, 74, 21);
+      drawKcStyledText(ctx, nm, 0, -24, kcFontStack(fontName).replace('{SZ}', String(nSz)), trimCol, baseCol, finish);
+      const numSz = kcFitFontSize(ctx, nu, fontName, 68, 56);
+      drawKcStyledText(ctx, nu, 0, 18, kcFontStack(fontName).replace('{SZ}', String(numSz)), trimCol, baseCol, finish);
+
+      ctx.restore();
+    }
+
+    function drawDimensionLines(ctx, x, y, w, h, wTxt, hTxt, tTxt, W = 720, H = 720) {
+      ctx.save();
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = 'rgba(154, 78, 40, 0.72)';
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(x, y, w, h);
+      ctx.setLineDash([]);
+
+      const drawPill = (tx, ty, label, bg = '#2f3a29') => {
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        const mw = ctx.measureText(label).width + 24;
+        const cx = Math.min(W - mw / 2 - 12, Math.max(mw / 2 + 12, tx));
+        const cy = Math.min(H - 22, Math.max(22, ty));
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.roundRect(cx - mw / 2, cy - 15, mw, 30, 15); ctx.fill();
+        ctx.fillStyle = '#faf6ee';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, cx, cy + 1);
+      };
+
+      ctx.strokeStyle = '#3f4d37';
+      ctx.lineWidth = 2.4;
+      const wy = Math.min(H - 28, y + h + 30);
+      ctx.beginPath(); ctx.moveTo(x, Math.min(wy, y + h + 6)); ctx.lineTo(x, wy + 7);
+      ctx.moveTo(x + w, Math.min(wy, y + h + 6)); ctx.lineTo(x + w, wy + 7);
+      ctx.moveTo(x, wy); ctx.lineTo(x + w, wy); ctx.stroke();
+      drawPill(x + w / 2, wy, wTxt);
+
+      const hx = Math.min(W - 58, x + w + 26);
+      ctx.beginPath(); ctx.moveTo(Math.min(hx, x + w + 6), y); ctx.lineTo(hx + 7, y);
+      ctx.moveTo(Math.min(hx, x + w + 6), y + h); ctx.lineTo(hx + 7, y + h);
+      ctx.moveTo(hx, y); ctx.lineTo(hx, y + h); ctx.stroke();
+      drawPill(hx, y + h / 2, hTxt);
+
+      drawPill(x + 56, Math.max(30, y - 26), tTxt, '#9a4e28');
+      ctx.restore();
+    }
+
+    function drawKeychainLivePreview(ctx, W, H, opts = null) {
+      const tpl = (opts && opts.tpl) || kcState.tpl;
+      const col = (opts && opts.colors) || kcState.colors;
+      const fin = (opts && opts.finish) || kcState.textFinish;
+      const fontName = (opts && opts.fontName) || document.getElementById('kcFontSelect').value || 'Nunito';
+      const ringOpt = (opts && opts.ringOpt) || document.getElementById('kcRingOption').value || 'left';
+      const vMode = (opts && opts.viewMode) || kcState.viewMode;
+      const chainChk = document.getElementById('kcShowChain');
+      const showChain = opts ? !!opts.showChain : (chainChk ? chainChk.checked : true);
+      const isMini = !!(opts && opts.isMiniGallery);
+      const hasRing = !ringOpt.startsWith('mag');
+      const drawChain = hasRing && showChain;
+      const isMag = ringOpt.startsWith('mag');
+      const magLbl = ringOpt === 'mag10' ? '10 mm Magnet Back' : '14 mm Magnet Back';
+
+      ctx.save();
+      if (vMode === 'tilt') {
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.075);
+        ctx.scale(1, 0.92);
+        ctx.translate(-W / 2, -H / 2);
+      }
+
+      let dimW = 68, dimH = 24, dimT = fin === 'raised' ? 4.0 : 2.8;
+      let bbox = { x: 110, y: 240, w: 500, h: 240 };
+
+      if (tpl === 'names') {
+        const txt = (document.getElementById('kcNameText').value.trim() || 'Tiny Tusk');
+        const hasIco = kcState.icon !== 'none';
+        const icoSide = document.getElementById('kcIconSide').value;
+        const maxTW = hasIco ? 320 : 410;
+        const fSz = kcFitFontSize(ctx, txt, fontName, maxTW, 112);
+        const fStr = kcFontStack(fontName).replace('{SZ}', String(fSz));
+        ctx.font = fStr;
+        const tw = ctx.measureText(txt).width;
+        const icoW = hasIco ? 72 : 0;
+        const totalW = tw + icoW + (hasIco ? 18 : 0);
+        const tx = W / 2 + (hasIco ? (icoSide === 'right' ? -icoW / 2 - 6 : icoW / 2 + 6) : 0);
+        const ty = H / 2 + 4;
+        const ix = icoSide === 'right' ? (tx + tw / 2 + 42) : (tx - tw / 2 - 42);
+
+        const basePad = 60;
+        const leftX = Math.min(tx - tw / 2, hasIco ? ix - 36 : tx - tw / 2);
+        const holeX = ringOpt === 'right' ? (leftX + totalW + 30) : (ringOpt === 'top' ? W / 2 : (leftX - 30));
+        const holeY = ringOpt === 'top' ? (ty - fSz * 0.78) : ty;
+
+        if (drawChain) drawSilverKeyring(ctx, holeX, holeY, ringOpt === 'right' ? -0.8 : (ringOpt === 'top' ? -1.55 : -2.25), 0.95);
+
+        // Organic contour base silhouette (stroke text + icon thickly for real hugged contour feel!)
+        const drawContour = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy);
+          ctx.strokeStyle = c; ctx.fillStyle = c;
+          ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+          ctx.font = fStr; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = basePad; ctx.strokeText(txt, tx, ty); ctx.fillText(txt, tx, ty);
+          if (hasIco) { ctx.beginPath(); ctx.arc(ix, ty, 52, 0, Math.PI * 2); ctx.fill(); }
+          if (hasRing) { ctx.beginPath(); ctx.arc(holeX, holeY, 27, 0, Math.PI * 2); ctx.fill(); }
+          ctx.restore();
+        };
+        for (let d = 14; d >= 2; d -= 3) drawContour(shadeHex(col.base, -54), d);
+        drawContour(col.base, 0);
+
+        if (hasRing) {
+          ctx.fillStyle = '#e8decb';
+          ctx.beginPath(); ctx.arc(holeX, holeY, 13, 0, Math.PI * 2); ctx.fill();
+        }
+        drawKcStyledText(ctx, txt, tx, ty, fStr, col.text, col.base, fin);
+        if (hasIco) drawKcVectorIcon(ctx, kcState.icon, ix, ty, 30, col.icon, col.base, fin);
+
+        dimW = Math.max(48, Math.round(totalW * 0.165 + (hasRing && ringOpt !== 'top' ? 12 : 8)));
+        dimH = Math.max(20, Math.round(fSz * 0.24 + 8));
+        bbox = { x: leftX - 42, y: ty - fSz * 0.72, w: totalW + 84, h: fSz * 1.44 };
+
+      } else if (tpl === 'initial') {
+        const nm = document.getElementById('kcInitName').value.trim() || 'Noah';
+        const ch = (document.getElementById('kcInitChar').value.trim() || nm[0] || 'N').toUpperCase();
+        const isHollow = document.getElementById('kcInitBadge').value === 'outline';
+        const R = 175, cx = W / 2, cy = H / 2 + 22;
+
+        if (drawChain) drawSilverKeyring(ctx, cx, cy - R - 18, -1.52, 0.92);
+
+        const drawDisc = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy);
+          ctx.fillStyle = c; ctx.strokeStyle = c;
+          if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - R - 16, 34, 0, Math.PI * 2); ctx.fill(); }
+          if (isHollow) {
+            ctx.lineWidth = 30; ctx.beginPath(); ctx.arc(cx, cy, R - 15, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillRect(cx - R + 12, cy - 22, (R - 12) * 2, 44);
+          } else {
+            ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        };
+        for (let d = 14; d >= 2; d -= 3) drawDisc(shadeHex(col.base, -54), d);
+        drawDisc(col.base, 0);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(cx, cy - R - 16, 14, 0, Math.PI * 2); ctx.fill(); }
+        if (!isHollow) {
+          ctx.strokeStyle = col.trim; ctx.lineWidth = 14;
+          ctx.beginPath(); ctx.arc(cx, cy, R - 18, 0, Math.PI * 2); ctx.stroke();
+        }
+        drawKcStyledText(ctx, ch, cx, cy + 6, kcFontStack('Bungee').replace('{SZ}', '210'), col.icon, col.base, fin);
+        const nSz = kcFitFontSize(ctx, nm, fontName, 290, 96);
+        drawKcStyledText(ctx, nm, cx, cy + 8, kcFontStack(fontName).replace('{SZ}', String(nSz)), col.text, col.base, 'raised');
+        dimW = 46; dimH = 52; dimT = 4.6;
+        bbox = { x: cx - R, y: cy - R - (hasRing ? 48 : 0), w: R * 2, h: R * 2 + (hasRing ? 48 : 0) };
+
+      } else if (tpl === 'initialv2') {
+        const nm = document.getElementById('kcInitName').value.trim() || 'Noah';
+        const ch = (document.getElementById('kcInitChar').value.trim() || nm[0] || 'N').toUpperCase();
+        const cx = W / 2, cy = H / 2 + 26;
+        if (drawChain) drawSilverKeyring(ctx, cx, cy - 178, -1.5, 0.9);
+        const bigFont = kcFontStack('Bungee').replace('{SZ}', '340');
+        ctx.font = bigFont; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let d = 22; d >= 2; d -= 3) {
+          ctx.fillStyle = shadeHex(col.base, -54);
+          if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - 168 + d, 32, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillText(ch, cx, cy + d);
+        }
+        ctx.fillStyle = col.base;
+        if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - 168, 32, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillText(ch, cx, cy);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(cx, cy - 168, 13, 0, Math.PI * 2); ctx.fill(); }
+        const nSz = kcFitFontSize(ctx, nm, fontName, 430, 128);
+        drawKcStyledText(ctx, nm, cx, cy + 6, kcFontStack(fontName).replace('{SZ}', String(nSz)), col.text, col.base, fin);
+        dimW = 48; dimH = 54; dimT = 5.2;
+        bbox = { x: cx - 180, y: cy - 196, w: 360, h: 360 };
+
+      } else if (tpl === 'jersey') {
+        const stripes = document.getElementById('kcJStripes').value;
+        const seams = document.getElementById('kcJSeams').checked;
+        const rim = document.getElementById('kcJRim').checked;
+        if (isMini || kcState.jerseyMode === 'trio') {
+          const players = [
+            { n: document.getElementById('kcJtName1').value.trim() || 'AARAV', u: document.getElementById('kcJtNum1').value.trim() || '10', b: document.getElementById('kcJtBase1').value, t: document.getElementById('kcJtText1').value },
+            { n: document.getElementById('kcJtName2').value.trim() || 'KABIR', u: document.getElementById('kcJtNum2').value.trim() || '7',  b: document.getElementById('kcJtBase2').value, t: document.getElementById('kcJtText2').value },
+            { n: document.getElementById('kcJtName3').value.trim() || 'ROHAN', u: document.getElementById('kcJtNum3').value.trim() || '18', b: document.getElementById('kcJtBase3').value, t: document.getElementById('kcJtText3').value }
+          ];
+          const pos = [[164, 384], [360, 356], [556, 384]];
+          players.forEach((pl, i) => {
+            if (drawChain) drawSilverKeyring(ctx, pos[i][0], pos[i][1] - 78, -1.25, 0.48);
+            drawOneFootballJersey(ctx, pos[i][0], pos[i][1], 1.04, pl.n, pl.u, pl.b, pl.t, stripes, seams, rim, fontName, fin);
+          });
+          dimW = 180; dimH = 49; dimT = 4.2;
+          bbox = { x: 70, y: 274, w: 580, h: 192 };
+        } else {
+          const nm = document.getElementById('kcJName').value.trim() || 'AARAV';
+          const nu = document.getElementById('kcJNum').value.trim() || '10';
+          if (drawChain) drawSilverKeyring(ctx, W / 2, H / 2 - 148, -1.25, 0.96);
+          drawOneFootballJersey(ctx, W / 2, H / 2 + 26, 2.28, nm, nu, col.base, col.text, stripes, seams, rim, fontName, fin);
+          dimW = 55; dimH = 49; dimT = 4.2;
+          bbox = { x: 158, y: 196, w: 404, h: 358 };
+        }
+
+      } else if (tpl === 'pet') {
+        const shape = document.getElementById('kcPetShape').value;
+        const nm = (document.getElementById('kcPetName').value.trim() || 'MAX').toUpperCase();
+        const cx = W / 2, cy = H / 2 + 24;
+        if (drawChain) drawSilverKeyring(ctx, cx, cy - 118, -1.52, 0.88);
+        const drawPet = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy); ctx.fillStyle = c;
+          if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - (shape === 'bone' ? 92 : 128), 34, 0, Math.PI * 2); ctx.fill(); }
+          if (shape === 'bone') {
+            ctx.beginPath(); ctx.roundRect(cx - 190, cy - 72, 380, 144, 34); ctx.fill();
+            [[-188, -56], [-188, 56], [188, -56], [188, 56]].forEach(([dx, dy2]) => { ctx.beginPath(); ctx.arc(cx + dx, cy + dy2, 74, 0, Math.PI * 2); ctx.fill(); });
+          } else if (shape === 'circle') {
+            ctx.beginPath(); ctx.arc(cx, cy, 152, 0, Math.PI * 2); ctx.fill();
+          } else if (shape === 'heart') {
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+              const t = (i / 60) * Math.PI * 2;
+              const px = cx + (16 * Math.pow(Math.sin(t), 3)) / 16 * 172;
+              const py = cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * 168;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath(); ctx.fill();
+          } else {
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; const px = cx + Math.cos(a) * 200; const py = cy + Math.sin(a) * 140; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+        };
+        for (let d = 14; d >= 2; d -= 3) drawPet(shadeHex(col.base, -54), d);
+        drawPet(col.base, 0);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(cx, cy - (shape === 'bone' ? 92 : 128), 14, 0, Math.PI * 2); ctx.fill(); }
+        const pSz = kcFitFontSize(ctx, nm, fontName, shape === 'heart' ? 210 : 280, 108);
+        drawKcStyledText(ctx, nm, cx, cy + 4, kcFontStack(fontName).replace('{SZ}', String(pSz)), col.text, col.base, fin);
+        dimW = shape === 'circle' ? 37 : 50; dimH = shape === 'bone' ? 28 : 37; dimT = 4.0;
+        bbox = { x: cx - 260, y: cy - 135, w: 520, h: 270 };
+
+      } else if (tpl === 'dogtag') {
+        const lines = ['kcDt1', 'kcDt2', 'kcDt3', 'kcDt4', 'kcDt5'].map((id) => document.getElementById(id).value.trim()).filter(Boolean);
+        const rim = document.getElementById('kcDtRim').checked;
+        const w = 500, h = 278, x = (W - w) / 2, y = (H - h) / 2;
+        if (drawChain) drawSilverKeyring(ctx, x + 56, y + h / 2, -2.55, 0.92);
+        for (let d = 14; d >= 2; d -= 3) { ctx.fillStyle = shadeHex(col.base, -52); ctx.beginPath(); ctx.roundRect(x, y + d, w, h, 48); ctx.fill(); }
+        ctx.fillStyle = col.base; ctx.beginPath(); ctx.roundRect(x, y, w, h, 48); ctx.fill();
+        if (rim) { ctx.strokeStyle = col.trim; ctx.lineWidth = 14; ctx.beginPath(); ctx.roundRect(x + 20, y + 20, w - 40, h - 40, 34); ctx.stroke(); }
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(x + 56, y + h / 2, 18, 0, Math.PI * 2); ctx.fill(); }
+        if (lines.length) {
+          const areaX = hasRing ? (x + 104) : (x + 40);
+          const areaW = (x + w - 40) - areaX;
+          const step = (h - 78) / lines.length;
+          lines.forEach((ln, idx) => {
+            const ly = y + 39 + step * (idx + 0.5);
+            const ls = kcFitFontSize(ctx, ln, fontName, areaW, Math.min(54, step * 0.78));
+            drawKcStyledText(ctx, ln, areaX + areaW / 2, ly, kcFontStack(fontName).replace('{SZ}', String(ls)), col.text, col.base, fin);
+          });
+        }
+        dimW = 54; dimH = 30; dimT = 3.2;
+        bbox = { x, y, w, h };
+
+      } else if (tpl === 'bauble') {
+        const nm = document.getElementById('kcBaubleName').value.trim() || 'Sai';
+        const dia = parseInt(document.getElementById('kcBaubleDia').value, 10) || 80;
+        const solid = document.getElementById('kcBaubleSolid').checked;
+        const R = Math.round(132 + ((dia - 55) / 55) * 58), cx = W / 2, cy = H / 2 + 28;
+        if (drawChain) drawSilverKeyring(ctx, cx, cy - R - 48, -1.5, 0.85);
+        const drawRing = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy);
+          ctx.strokeStyle = c; ctx.fillStyle = c;
+          ctx.lineWidth = 28; ctx.beginPath(); ctx.arc(cx, cy, R - 14, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(cx - 42, cy - R - 26, 84, 38, 10); ctx.fill();
+          if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - R - 44, 24, 0, Math.PI * 2); ctx.fill(); }
+          const nSz = kcFitFontSize(ctx, nm, fontName, R * 1.96, Math.round(R * 0.82));
+          ctx.font = kcFontStack(fontName).replace('{SZ}', String(nSz));
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(nm, cx, cy + 4);
+          ctx.restore();
+        };
+        for (let d = 18; d >= 2; d -= 3) drawRing(shadeHex(col.base, -54), d);
+        drawRing(col.base, 0);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(cx, cy - R - 44, 10, 0, Math.PI * 2); ctx.fill(); }
+        if (!solid) {
+          const nSz = kcFitFontSize(ctx, nm, fontName, R * 1.96, Math.round(R * 0.82));
+          drawKcStyledText(ctx, nm, cx, cy + 4, kcFontStack(fontName).replace('{SZ}', String(nSz)), col.text, col.base, 'raised');
+        }
+        dimW = dia; dimH = Math.round(dia * 1.15); dimT = 5.0;
+        bbox = { x: cx - R, y: cy - R - 68, w: R * 2, h: R * 2 + 68 };
+
+      } else if (tpl === 'articulated') {
+        const chars = (document.getElementById('kcNameText').value.trim() || 'TINYTUSK').toUpperCase().replace(/\s+/g, '').slice(0, 9).split('');
+        const n = chars.length || 1;
+        const step = Math.min(72, 480 / n);
+        const startX = W / 2 - ((n - 1) * step) / 2;
+        const cy = H / 2;
+        if (drawChain) drawSilverKeyring(ctx, startX - 44, cy, -2.35, 0.85);
+        chars.forEach((ch, idx) => {
+          const lx = startX + idx * step;
+          if (idx < n - 1) {
+            ctx.fillStyle = shadeHex(col.base, -32);
+            ctx.fillRect(lx + 10, cy - 12, step - 20, 24);
+            ctx.fillStyle = shadeHex(col.base, 16);
+            ctx.beginPath(); ctx.arc(lx + step / 2, cy, 9, 0, Math.PI * 2); ctx.fill();
+          }
+          if (idx === 0 && hasRing) {
+            ctx.fillStyle = col.base; ctx.beginPath(); ctx.arc(lx - 42, cy, 24, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(lx - 42, cy, 10, 0, Math.PI * 2); ctx.fill();
+          }
+          const fStr = kcFontStack(fontName).replace('{SZ}', String(Math.round(step * 1.18)));
+          drawKcStyledText(ctx, ch, lx, cy, fStr, col.base, col.base, 'raised');
+          drawKcStyledText(ctx, ch, lx, cy - 2, fStr, col.text, col.base, fin);
+        });
+        dimW = Math.round(n * 14 + 10); dimH = 22; dimT = 6.2;
+        bbox = { x: startX - 66, y: cy - 58, w: (n - 1) * step + 114, h: 116 };
+
+      } else if (tpl === 'couple') {
+        const c1 = document.getElementById('kcCouple1').value.trim() || 'Aarav';
+        const c2 = document.getElementById('kcCouple2').value.trim() || 'Isha';
+        const cx = W / 2, cy = H / 2 + 24;
+        if (drawChain) drawSilverKeyring(ctx, cx, cy - 118, -1.5, 0.9);
+        const drawHeart = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy); ctx.fillStyle = c;
+          if (hasRing) { ctx.beginPath(); ctx.arc(cx, cy - 112, 30, 0, Math.PI * 2); ctx.fill(); }
+          ctx.beginPath();
+          for (let i = 0; i <= 72; i++) {
+            const t = (i / 72) * Math.PI * 2;
+            const px = cx + (16 * Math.pow(Math.sin(t), 3)) / 16 * 214;
+            const py = cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * 198;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill(); ctx.restore();
+        };
+        for (let d = 14; d >= 2; d -= 3) drawHeart(shadeHex(col.base, -54), d);
+        drawHeart(col.base, 0);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(cx, cy - 112, 12, 0, Math.PI * 2); ctx.fill(); }
+        const f1 = kcFitFontSize(ctx, c1, fontName, 220, 62);
+        const f2 = kcFitFontSize(ctx, c2, fontName, 210, 62);
+        drawKcStyledText(ctx, c1, cx, cy - 42, kcFontStack(fontName).replace('{SZ}', String(f1)), col.text, col.base, fin);
+        drawKcStyledText(ctx, '&', cx, cy + 8, kcFontStack('Fraunces').replace('{SZ}', '38'), col.icon, col.base, fin);
+        drawKcStyledText(ctx, c2, cx, cy + 56, kcFontStack(fontName).replace('{SZ}', String(f2)), col.text, col.base, fin);
+        dimW = 62; dimH = 56; dimT = 4.0;
+        bbox = { x: cx - 216, y: cy - 175, w: 432, h: 350 };
+
+      } else if (tpl === 'plate') {
+        const txt = (document.getElementById('kcPlateTxt').value.trim() || 'MH 12 QN8697').toUpperCase();
+        const rim = document.getElementById('kcPlateRim').checked;
+        const w = 516, h = 128, x = (W - w) / 2 + (hasRing ? 18 : 0), y = (H - h) / 2;
+        if (hasRing) {
+          if (drawChain) drawSilverKeyring(ctx, x - 20, y + h / 2, -2.6, 0.9);
+          for (let d = 12; d >= 2; d -= 3) { ctx.fillStyle = shadeHex(col.base, -54); ctx.beginPath(); ctx.arc(x - 16, y + h / 2 + d, 30, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = col.base; ctx.beginPath(); ctx.arc(x - 16, y + h / 2, 30, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let d = 12; d >= 2; d -= 3) { ctx.fillStyle = shadeHex(col.base, -54); ctx.beginPath(); ctx.roundRect(x, y + d, w, h, 16); ctx.fill(); }
+        ctx.fillStyle = col.base; ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill();
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(x - 16, y + h / 2, 13, 0, Math.PI * 2); ctx.fill(); }
+        if (rim) { ctx.strokeStyle = col.trim; ctx.lineWidth = 10; ctx.beginPath(); ctx.roundRect(x + 9, y + 9, w - 18, h - 18, 12); ctx.stroke(); }
+        const pSz = kcFitFontSize(ctx, txt, fontName, w - 58, 68);
+        drawKcStyledText(ctx, txt, x + w / 2, y + h / 2 + 2, kcFontStack(fontName).replace('{SZ}', String(pSz)), col.text, col.base, fin);
+        dimW = hasRing ? 80 : 74; dimH = 18; dimT = 4.0;
+        bbox = { x: x - (hasRing ? 44 : 0), y, w: w + (hasRing ? 44 : 0), h };
+
+      } else if (tpl === 'music') {
+        const title = document.getElementById('kcMusicTitle').value.trim() || 'Our Song';
+        const sub = document.getElementById('kcMusicSub').value.trim() || 'Tiny Tusk';
+        const w = 440, h = 236, x = (W - w) / 2, y = (H - h) / 2 + 18;
+        if (drawChain) drawSilverKeyring(ctx, W / 2, y + 18, -1.5, 0.85);
+        for (let d = 14; d >= 2; d -= 3) { ctx.fillStyle = shadeHex(col.base, -54); ctx.beginPath(); ctx.roundRect(x, y + d, w, h, 36); ctx.fill(); }
+        ctx.fillStyle = col.base; ctx.beginPath(); ctx.roundRect(x, y, w, h, 36); ctx.fill();
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(W / 2, y + 26, 13, 0, Math.PI * 2); ctx.fill(); }
+        const tSz = kcFitFontSize(ctx, title, fontName, w - 68, 48);
+        drawKcStyledText(ctx, title, W / 2, y + 86, kcFontStack(fontName).replace('{SZ}', String(tSz)), col.text, col.base, fin);
+        drawKcStyledText(ctx, sub, W / 2, y + 124, '600 22px "Plus Jakarta Sans", sans-serif', col.icon, col.base, 'inlay');
+        // Progress bar + controls
+        ctx.fillStyle = shadeHex(col.base, 50); ctx.beginPath(); ctx.roundRect(x + 56, y + 152, w - 112, 8, 4); ctx.fill();
+        ctx.fillStyle = col.text; ctx.beginPath(); ctx.roundRect(x + 56, y + 152, (w - 112) * 0.62, 8, 4); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 56 + (w - 112) * 0.62, y + 156, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col.icon;
+        ctx.beginPath(); ctx.arc(W / 2, y + 194, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col.base;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 5, y + 184); ctx.lineTo(W / 2 + 10, y + 194); ctx.lineTo(W / 2 - 5, y + 204); ctx.closePath(); ctx.fill();
+        dimW = 54; dimH = 38; dimT = 3.8;
+        bbox = { x, y, w, h };
+
+      } else if (tpl === 'businesscard') {
+        const w = 524, h = 328, x = (W - w) / 2, y = (H - h) / 2;
+        const emb = document.getElementById('kcBcEmblem').value;
+        const stripe = document.getElementById('kcBcStripe').checked;
+        if (drawChain) drawSilverKeyring(ctx, x + 40, y + 40, -2.4, 0.72);
+        for (let d = 10; d >= 2; d -= 2) { ctx.fillStyle = shadeHex(col.base, -40); ctx.beginPath(); ctx.roundRect(x, y + d, w, h, 24); ctx.fill(); }
+        ctx.fillStyle = col.base; ctx.beginPath(); ctx.roundRect(x, y, w, h, 24); ctx.fill();
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.arc(x + 40, y + 40, 14, 0, Math.PI * 2); ctx.fill(); }
+        if (stripe) {
+          ctx.fillStyle = col.trim;
+          ctx.fillRect(x, y + h - 54, w, 26);
+        }
+        const hasEmb = emb !== 'none';
+        if (hasEmb) drawKcVectorIcon(ctx, emb, x + 112, y + h * 0.43, 68, col.icon, col.base, fin);
+        const tx = hasEmb ? (x + 216) : (x + 46);
+        const mw = (x + w - 34) - tx;
+        const rows = [
+          { t: document.getElementById('kcBcName').value.trim(),  s: 36, dy: 72 },
+          { t: document.getElementById('kcBcTitle').value.trim(), s: 20, dy: 108 },
+          { t: document.getElementById('kcBcPhone').value.trim(), s: 18, dy: 146 },
+          { t: document.getElementById('kcBcEmail').value.trim(), s: 18, dy: 176 },
+          { t: document.getElementById('kcBcWeb').value.trim(),   s: 18, dy: 206 }
+        ];
+        rows.forEach((rw, idx) => {
+          if (!rw.t) return;
+          ctx.save();
+          const fs = kcFitFontSize(ctx, rw.t, idx === 0 ? fontName : 'Nunito', mw, rw.s);
+          ctx.font = kcFontStack(idx === 0 ? fontName : 'Nunito').replace('{SZ}', String(fs));
+          ctx.fillStyle = col.text; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText(rw.t, tx, y + rw.dy);
+          ctx.restore();
+        });
+        dimW = 86; dimH = 54; dimT = 2.6;
+        bbox = { x, y, w, h };
+
+      } else if (tpl === 'backpack') {
+        const l1 = document.getElementById('kcBp1').value.trim() || 'EMMA';
+        const l2 = document.getElementById('kcBp2').value.trim();
+        const cx = W / 2, cy = H / 2 + 26;
+        const bw = 310, bh = 326, x0 = cx - bw / 2, y0 = cy - bh / 2;
+        if (drawChain) drawSilverKeyring(ctx, cx, y0 - 44, -1.5, 0.85);
+        const drawBag = (c, dy = 0) => {
+          ctx.save(); ctx.translate(0, dy); ctx.fillStyle = c;
+          if (hasRing) { ctx.beginPath(); ctx.roundRect(cx - 58, y0 - 52, 116, 74, 34); ctx.fill(); }
+          ctx.beginPath(); ctx.roundRect(x0 - 34, y0 + 162, 68, 120, 26); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(x0 + bw - 34, y0 + 162, 68, 120, 26); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(x0, y0, bw, bh, [118, 118, 42, 42]); ctx.fill();
+          ctx.restore();
+        };
+        for (let d = 14; d >= 2; d -= 3) drawBag(shadeHex(col.base, -54), d);
+        drawBag(col.base, 0);
+        if (hasRing) { ctx.fillStyle = '#e8decb'; ctx.beginPath(); ctx.roundRect(cx - 32, y0 - 30, 64, 30, 14); ctx.fill(); }
+        // Raised light trim outlines + curved zipper pocket
+        ctx.strokeStyle = col.trim; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.roundRect(x0 + 18, y0 + 18, bw - 36, bh - 36, [100, 100, 30, 30]); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(cx - 102, y0 + 178, 204, 114, [58, 58, 22, 22]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 98, y0 + 232); ctx.quadraticCurveTo(cx, y0 + 210, cx + 98, y0 + 232); ctx.stroke();
+        ctx.fillStyle = col.trim; ctx.beginPath(); ctx.arc(cx, y0 + 221, 18, 0, Math.PI * 2); ctx.fill();
+        if (l2) {
+          const s1 = kcFitFontSize(ctx, l1, fontName, 210, 62);
+          const s2 = kcFitFontSize(ctx, l2, fontName, 190, 36);
+          drawKcStyledText(ctx, l1, cx, y0 + 100, kcFontStack(fontName).replace('{SZ}', String(s1)), col.text, col.base, fin);
+          drawKcStyledText(ctx, l2, cx, y0 + 148, kcFontStack(fontName).replace('{SZ}', String(s2)), col.text, col.base, fin);
+        } else {
+          const s1 = kcFitFontSize(ctx, l1, fontName, 220, 78);
+          drawKcStyledText(ctx, l1, cx, y0 + 114, kcFontStack(fontName).replace('{SZ}', String(s1)), col.text, col.base, fin);
+        }
+        dimW = 53; dimH = 56; dimT = 4.0;
+        bbox = { x: x0 - 34, y: y0 - 52, w: bw + 68, h: bh + 52 };
+      }
+
+      ctx.restore();
+
+      // Magnet pocket callout pill when No Keyring is selected
+      if (isMag && !isMini) {
+        ctx.save();
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        const mw = ctx.measureText(`🧲 ${magLbl}`).width + 26;
+        ctx.fillStyle = 'rgba(47,58,41,0.9)';
+        ctx.beginPath(); ctx.roundRect(W - mw - 20, 20, mw, 34, 17); ctx.fill();
+        ctx.fillStyle = '#faf6ee'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`🧲 ${magLbl}`, W - mw / 2 - 20, 38);
+        ctx.restore();
+      }
+
+      // Dimension overlay when Size View active
+      if (vMode === 'size' && !isMini) {
+        drawDimensionLines(ctx, bbox.x, bbox.y, bbox.w, bbox.h, `W ~${kcFmtDim(dimW)}`, `H ~${kcFmtDim(dimH)}`, `T ~${kcFmtDim(dimT)}`, W, H);
+      }
+
+      if (!isMini) {
+        const tMeta = KC_TEMPLATES.find((x) => x.id === tpl);
+        document.getElementById('kcDimPill').textContent = `~${kcFmtDim(dimW, false)} × ${kcFmtDim(dimH, false)} × ${kcFmtDim(dimT)}`;
+        const capColor = (tpl === 'jersey' && kcState.jerseyMode === 'trio')
+          ? 'Team Trio (3 Custom Kits)'
+          : `${kcColorName(col.base)} / ${kcColorName(col.text)}`;
+        document.getElementById('pmStageCaption').textContent = `${tMeta ? tMeta.name : tpl} • ${fontName} • ${capColor}`;
+      }
+    }
+
     window.openPreviewById = function(pid) {
       const prod = products.find((x) => x.id === pid);
       if (!prod) return;
       pmProduct = prod;
-      pmSelectedSizeIdx = Math.min(1, (prod.sizes || []).length - 1);
+      pmSelectedSizeIdx = prod.previewType === 'keychain' ? 0 : Math.min(1, (prod.sizes || []).length - 1);
       if (pmSelectedSizeIdx < 0) pmSelectedSizeIdx = 0;
       const cardPicked = cardColorChoice[pid];
       pmSelectedColorIdx = (typeof cardPicked === 'number' && PLA_COLORS[cardPicked])
@@ -2913,6 +4631,44 @@
       `).join('');
       document.getElementById('pmCustomColorPair').classList.add('hidden');
 
+      // Show full 13-style Keychain Live Studio ONLY when opening Keychains
+      const isKc = prod.previewType === 'keychain';
+      const modalBox = document.querySelector('#previewModal .modal-box');
+      if (modalBox) modalBox.classList.toggle('kc-wide', isKc);
+      document.getElementById('kcTopSwitch').classList.toggle('hidden', !isKc);
+      document.getElementById('kcStudioPanel').classList.toggle('hidden', !isKc);
+      document.getElementById('kcDimRow').classList.toggle('hidden', !isKc);
+      document.getElementById('kcStageTools').classList.toggle('hidden', !isKc);
+      document.getElementById('kcRingPreviewWrap').classList.toggle('hidden', !isKc);
+      if (isKc) {
+        kcState.panelMode = 'custom';
+        initKcControlsOnce();
+        varWrap.classList.add('hidden');
+        extWrap.classList.add('hidden');
+        overallWrap.classList.add('hidden');
+        noteWrap.classList.add('hidden');
+        photoRow.classList.add('hidden');
+        document.getElementById('pmNameWrap').classList.add('hidden');
+        document.getElementById('pmColorWrap').classList.add('hidden');
+        if (typeof cardPicked === 'number' && PLA_COLORS[cardPicked] && !(kcState.tpl === 'jersey' && kcState.jerseyMode === 'trio')) {
+          kcState.colors.base = PLA_COLORS[cardPicked].hex;
+        }
+        syncKcUI();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (pmProduct && pmProduct.previewType === 'keychain') {
+              if (kcState.panelMode === 'gallery') renderKcAll13Gallery();
+              else drawLivePreview();
+            }
+          });
+        }
+      } else {
+        document.getElementById('kcGalleryView').classList.add('hidden');
+        document.getElementById('previewModalGrid').classList.remove('hidden');
+        document.getElementById('pmNameWrap').classList.remove('hidden');
+        document.getElementById('pmColorWrap').classList.remove('hidden');
+      }
+
       updatePmLivePrice();
       drawLivePreview();
       openOverlay('previewModal');
@@ -2923,8 +4679,13 @@
       document.querySelectorAll('#pmSizeGrid .size-pill-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
       const sizes = pmProduct.sizes || [];
       const chosen = sizes[idx];
-      const isCust = chosen && chosen.label.toLowerCase().includes('custom');
-      document.getElementById('pmCustomSize').classList.toggle('hidden', !isCust);
+      const lblLow = chosen ? chosen.label.toLowerCase() : '';
+      const isCust = lblLow.includes('custom') || lblLow.includes('bulk');
+      const custEl = document.getElementById('pmCustomSize');
+      custEl.classList.toggle('hidden', !isCust);
+      custEl.placeholder = lblLow.includes('bulk')
+        ? 'Enter quantity & names (e.g. 15 pcs: Aarav, Mia, Sara...)'
+        : 'Enter custom dimensions (e.g. 5x5 in or 140×140 mm)';
       updatePmLivePrice();
       drawLivePreview();
     };
@@ -2966,9 +4727,25 @@
       drawLivePreview();
     });
 
-    ['pmVariantSelect', 'pmExtraSelect', 'pmNameInput', 'pmNoteInput', 'pmColorA', 'pmColorB'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', drawLivePreview);
-      document.getElementById(id).addEventListener('change', drawLivePreview);
+    [
+      'pmVariantSelect', 'pmExtraSelect', 'pmNameInput', 'pmNoteInput', 'pmColorA', 'pmColorB',
+      'kcNameText', 'kcIconSide', 'kcInitChar', 'kcInitName', 'kcInitBadge',
+      'kcJtName1', 'kcJtNum1', 'kcJtBase1', 'kcJtText1',
+      'kcJtName2', 'kcJtNum2', 'kcJtBase2', 'kcJtText2',
+      'kcJtName3', 'kcJtNum3', 'kcJtBase3', 'kcJtText3',
+      'kcJName', 'kcJNum', 'kcJStripes', 'kcJSeams', 'kcJRim',
+      'kcPetShape', 'kcPetName',
+      'kcDt1', 'kcDt2', 'kcDt3', 'kcDt4', 'kcDt5', 'kcDtRim',
+      'kcBaubleName', 'kcBaubleDia', 'kcBaubleSolid',
+      'kcCouple1', 'kcCouple2', 'kcPlateTxt', 'kcPlateRim',
+      'kcMusicTitle', 'kcMusicSub',
+      'kcBcName', 'kcBcTitle', 'kcBcPhone', 'kcBcEmail', 'kcBcWeb', 'kcBcEmblem', 'kcBcStripe',
+      'kcBp1', 'kcBp2', 'kcFontSelect', 'kcRingOption', 'kcShowChain'
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => { syncKcUI(); drawLivePreview(); });
+      el.addEventListener('change', () => { syncKcUI(); drawLivePreview(); });
     });
 
     function getActiveColors() {
@@ -3033,8 +4810,16 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
+      if (pType === 'keychain') {
+        drawKeychainLivePreview(ctx, W, H);
+        return;
+      }
+
+      ctx.save();
+      ctx.scale(W / 560, H / 560);
+      const vW = 560, vH = 560;
       ctx.fillStyle = isDarkScene ? 'rgba(255,255,255,0.06)' : 'rgba(63, 77, 55, 0.08)';
-      ctx.fillRect(0, H - 94, W, 94);
+      ctx.fillRect(0, vH - 94, vW, 94);
 
       if (pType === 'organizer') {
         const isSquare = sizeLbl.includes('4x4') || sizeLbl.includes('5x5');
@@ -3045,8 +4830,8 @@
         const overall = document.getElementById('pmOverallSelect').value;
         const caddyW = isStandalone ? 0 : (overall.includes('Large') ? 196 : (overall.includes('Compact') ? 136 : 168));
         const totalW = fw + caddyW + (isStandalone ? 0 : 12);
-        const startX = (W - totalW) / 2;
-        const baseY = H - 98;
+        const startX = (vW - totalW) / 2;
+        const baseY = vH - 98;
 
         const fx = isFrameRight ? (startX + caddyW + 12) : startX;
         const cx = isFrameRight ? startX : (startX + fw + 12);
@@ -3119,11 +4904,11 @@
         document.getElementById('pmStageCaption').textContent = `${sizeLbl} • ${col.name}`;
 
       } else if (pType === 'lithophane') {
-        const glow = ctx.createRadialGradient(W / 2, H / 2 - 20, 20, W / 2, H / 2 - 20, 235);
+        const glow = ctx.createRadialGradient(vW / 2, vH / 2 - 20, 20, vW / 2, vH / 2 - 20, 235);
         glow.addColorStop(0, 'rgba(255, 224, 152, 0.52)');
         glow.addColorStop(1, 'rgba(255, 224, 152, 0)');
         ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, vW, vH);
 
         const isRound = variant.includes('Round');
         const isCube = variant.includes('Cube');
@@ -3131,38 +4916,38 @@
 
         if (isRound) {
           ctx.fillStyle = col.body;
-          ctx.beginPath(); ctx.arc(W / 2, 245, 136, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(vW / 2, 245, 136, 0, Math.PI * 2); ctx.fill();
           if (pmTestImg) {
-            ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 245, 118, 0, Math.PI * 2); ctx.clip();
-            drawCoverImg(ctx, pmTestImg, W / 2 - 118, 245 - 118, 236, 236, true);
+            ctx.save(); ctx.beginPath(); ctx.arc(vW / 2, 245, 118, 0, Math.PI * 2); ctx.clip();
+            drawCoverImg(ctx, pmTestImg, vW / 2 - 118, 245 - 118, 236, 236, true);
             ctx.restore();
           } else {
             ctx.fillStyle = '#fff3d4';
-            ctx.beginPath(); ctx.arc(W / 2, 245, 118, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(vW / 2, 245, 118, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#785a2d'; ctx.font = '700 20px "Fraunces", serif'; ctx.textAlign = 'center';
-            ctx.fillText('Warm White Lithophane', W / 2, 248);
+            ctx.fillText('Warm White Lithophane', vW / 2, 248);
           }
         } else if (isCube) {
           ctx.fillStyle = col.body;
-          ctx.beginPath(); ctx.roundRect(W / 2 - 120, 392, 240, 36, 10); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(vW / 2 - 120, 392, 240, 36, 10); ctx.fill();
           ctx.fillStyle = '#fff3d4';
           ctx.strokeStyle = col.body; ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.roundRect(W / 2 - 102, 188, 204, 204, 10); ctx.fill(); ctx.stroke();
-          if (pmTestImg) drawCoverImg(ctx, pmTestImg, W / 2 - 96, 194, 192, 192, true);
+          ctx.beginPath(); ctx.roundRect(vW / 2 - 102, 188, 204, 204, 10); ctx.fill(); ctx.stroke();
+          if (pmTestImg) drawCoverImg(ctx, pmTestImg, vW / 2 - 96, 194, 192, 192, true);
           ctx.fillStyle = '#ffe9b8';
           ctx.beginPath();
-          ctx.moveTo(W / 2 - 102, 188); ctx.lineTo(W / 2 - 64, 132);
-          ctx.lineTo(W / 2 + 132, 132); ctx.lineTo(W / 2 + 102, 188);
+          ctx.moveTo(vW / 2 - 102, 188); ctx.lineTo(vW / 2 - 64, 132);
+          ctx.lineTo(vW / 2 + 132, 132); ctx.lineTo(vW / 2 + 102, 188);
           ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#f8dfa4';
           ctx.beginPath();
-          ctx.moveTo(W / 2 + 102, 188); ctx.lineTo(W / 2 + 132, 132);
-          ctx.lineTo(W / 2 + 132, 336); ctx.lineTo(W / 2 + 102, 392);
+          ctx.moveTo(vW / 2 + 102, 188); ctx.lineTo(vW / 2 + 132, 132);
+          ctx.lineTo(vW / 2 + 132, 336); ctx.lineTo(vW / 2 + 102, 392);
           ctx.closePath(); ctx.fill(); ctx.stroke();
         } else {
           const fw = isSquare ? 236 : 210;
           const fh = isSquare ? 236 : 282;
-          const fx = (W - fw) / 2, fy = 112;
+          const fx = (vW - fw) / 2, fy = 112;
           ctx.fillStyle = col.body;
           ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 16); ctx.fill();
           if (pmTestImg) {
@@ -3171,9 +4956,9 @@
             ctx.fillStyle = '#fff3d4';
             ctx.beginPath(); ctx.roundRect(fx + 16, fy + 16, fw - 32, fh - 32, 8); ctx.fill();
             ctx.fillStyle = '#785a2d'; ctx.font = '700 20px "Fraunces", serif'; ctx.textAlign = 'center';
-            ctx.fillText('Warm Backlit Photo', W / 2, fy + fh / 2);
+            ctx.fillText('Warm Backlit Photo', vW / 2, fy + fh / 2);
             ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(sizeLbl, W / 2, fy + fh / 2 + 24);
+            ctx.fillText(sizeLbl, vW / 2, fy + fh / 2 + 24);
           }
           ctx.fillStyle = col.body;
           ctx.beginPath(); ctx.roundRect(fx - 14, fy + fh - 4, fw + 28, 36, 10); ctx.fill();
@@ -3184,7 +4969,7 @@
           ctx.fillStyle = col.accent;
           ctx.font = '700 20px "Fraunces", serif';
           ctx.textAlign = 'center';
-          ctx.fillText(bText, W / 2, 434);
+          ctx.fillText(bText, vW / 2, 434);
         }
         document.getElementById('pmStageCaption').textContent = `${variant} • ${sizeLbl}`;
 
@@ -3204,18 +4989,18 @@
         ctx.fillStyle = col.accent;
         ctx.font = '800 54px "Fraunces", serif';
         ctx.textAlign = 'center';
-        ctx.fillText(nameTxt || 'Jiyaansh', W / 2, by + 135);
+        ctx.fillText(nameTxt || 'Jiyaansh', vW / 2, by + 135);
         document.getElementById('pmStageCaption').textContent = `${variant} • ${sizeLbl}`;
 
       } else if (pType === 'magnet') {
-        const fw = 248, fh = 296, fx = (W - fw) / 2, fy = 112;
+        const fw = 248, fh = 296, fx = (vW - fw) / 2, fy = 112;
         ctx.fillStyle = col.body;
         ctx.strokeStyle = col.accent;
         ctx.lineWidth = 7;
         ctx.beginPath();
         if (extra.includes('Arch')) {
           ctx.moveTo(fx, fy + fh); ctx.lineTo(fx, fy + fw / 2);
-          ctx.arc(W / 2, fy + fw / 2, fw / 2, Math.PI, 0);
+          ctx.arc(vW / 2, fy + fw / 2, fw / 2, Math.PI, 0);
           ctx.lineTo(fx + fw, fy + fh); ctx.closePath();
         } else {
           ctx.roundRect(fx, fy, fw, fh, 20);
@@ -3229,67 +5014,54 @@
           ctx.fillStyle = col.accent;
           ctx.font = '800 32px "Fraunces", serif';
           ctx.textAlign = 'center';
-          ctx.fillText(noteTxt || 'Good Vibes', W / 2, wy + 92);
+          ctx.fillText(noteTxt || 'Good Vibes', vW / 2, wy + 92);
           ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('3D Relief Cover', W / 2, wy + 132);
+          ctx.fillText('3D Relief Cover', vW / 2, wy + 132);
         } else if (pmTestImg) {
           drawCoverImg(ctx, pmTestImg, wx, wy, ww, wh, variant.includes('Relief'));
         } else {
           ctx.fillStyle = '#faf6ee';
           ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 10); ctx.fill();
           ctx.fillStyle = '#3f4d37'; ctx.font = '700 18px "Fraunces", serif'; ctx.textAlign = 'center';
-          ctx.fillText(variant.includes('Relief') ? '3D Photo Relief' : 'Slide-In Photo Slot', W / 2, wy + 96);
+          ctx.fillText(variant.includes('Relief') ? '3D Photo Relief' : 'Slide-In Photo Slot', vW / 2, wy + 96);
         }
 
         if (nameTxt) {
           ctx.fillStyle = col.accent;
           ctx.font = '700 24px "Fraunces", serif';
           ctx.textAlign = 'center';
-          ctx.fillText(nameTxt, W / 2, fy + fh - 26);
+          ctx.fillText(nameTxt, vW / 2, fy + fh - 26);
         }
         document.getElementById('pmStageCaption').textContent = `${extra} • 14 mm Recessed Magnet`;
 
       } else if (pType === 'keychain') {
-        const txt = nameTxt || 'Tinytusk.in';
-        ctx.strokeStyle = '#8b95a5'; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(112, 182, 42, 0, Math.PI * 2); ctx.stroke();
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(112, 224); ctx.lineTo(112, 276); ctx.stroke();
-
-        ctx.fillStyle = col.body;
-        ctx.strokeStyle = 'rgba(36,42,32,0.18)';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(86, 250, 396, 86, 43); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#e8decb';
-        ctx.beginPath(); ctx.arc(118, 293, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = col.accent;
-        ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(txt, 300, 308);
-        document.getElementById('pmStageCaption').textContent = `${variant} • ${col.name}`;
+        ctx.save();
+        ctx.scale(vW / 720, vH / 720);
+        drawKeychainLivePreview(ctx, 720, 720);
+        ctx.restore();
 
       } else if (pType === 'shadow') {
         const ledCol = extra.includes('Blue') ? '#72b7ff' : (extra.includes('Saffron') ? '#ff6433' : '#ffae42');
-        const glow = ctx.createRadialGradient(W / 2, 225, 18, W / 2, 225, 250);
+        const glow = ctx.createRadialGradient(vW / 2, 225, 18, vW / 2, 225, 250);
         glow.addColorStop(0, ledCol);
         glow.addColorStop(0.55, 'rgba(255, 174, 66, 0.25)');
         glow.addColorStop(1, 'rgba(20, 24, 19, 0)');
         ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, vW, vH);
 
         ctx.fillStyle = 'rgba(16, 18, 16, 0.86)';
         ctx.font = '800 108px Georgia, serif';
         ctx.textAlign = 'center';
         const icon = extra.includes('Shiva') ? '🔱' : (extra.includes('Stars') ? '🌙' : (extra.includes('Om') ? '🕉️' : '🙏'));
-        ctx.fillText(icon, W / 2, 255);
+        ctx.fillText(icon, vW / 2, 255);
 
         ctx.fillStyle = '#181b18';
         ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(W / 2 - 58, 368, 116, 98, 10); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(vW / 2 - 58, 368, 116, 98, 10); ctx.fill(); ctx.stroke();
         if (noteTxt || nameTxt) {
           ctx.fillStyle = '#faf6ee';
           ctx.font = '700 16px "Fraunces", serif';
-          ctx.fillText(noteTxt || nameTxt, W / 2, 424);
+          ctx.fillText(noteTxt || nameTxt, vW / 2, 424);
         }
         document.getElementById('pmStageCaption').textContent = `${variant} • ${extra}`;
 
@@ -3306,15 +5078,81 @@
           ctx.fillStyle = '#3f4d37';
           ctx.font = '700 22px "Fraunces", serif';
           ctx.textAlign = 'center';
-          ctx.fillText(nameTxt, W / 2, 495);
+          ctx.fillText(nameTxt, vW / 2, 495);
         }
         document.getElementById('pmStageCaption').textContent = `${pmProduct.title} • ${sizeLbl}`;
       }
+          ctx.restore();
     }
 
     function collectConfiguredItem() {
       const sizes = (pmProduct.sizes && pmProduct.sizes.length) ? pmProduct.sizes : [{ label: 'Standard', price: pmProduct.price || 0 }];
       const chosen = sizes[pmSelectedSizeIdx] || sizes[0];
+      if (pmProduct.previewType === 'keychain') {
+        const t = kcState.tpl;
+        const tObj = KC_TEMPLATES.find((x) => x.id === t);
+        const fontName = document.getElementById('kcFontSelect').value;
+        const ringMap = {
+          left: 'Left Hole (Keyring)', top: 'Top Hole (Keyring)', right: 'Right Hole (Keyring)',
+          mag14: 'No Keyring — 14 mm Magnet Back', mag10: 'No Keyring — 10 mm Magnet Back'
+        };
+        const ringLbl = ringMap[document.getElementById('kcRingOption').value] || 'Left Hole (Keyring)';
+        let customTxt = '';
+        if (t === 'names') {
+          const ico = kcState.icon !== 'none' ? ` + ${kcState.icon} icon (${document.getElementById('kcIconSide').value})` : '';
+          customTxt = `${document.getElementById('kcNameText').value.trim() || 'Tiny Tusk'}${ico}`;
+        } else if (t === 'initial' || t === 'initialv2') {
+          const nm = document.getElementById('kcInitName').value.trim() || 'Noah';
+          const ch = (document.getElementById('kcInitChar').value.trim() || nm[0] || 'N').toUpperCase();
+          customTxt = `Initial "${ch}" + "${nm}"${t === 'initial' ? ' (' + document.getElementById('kcInitBadge').value + ')' : ''}`;
+        } else if (t === 'jersey') {
+          if (kcState.jerseyMode === 'trio') {
+            customTxt = [1, 2, 3].map((k) => `${document.getElementById('kcJtName' + k).value.trim()} #${document.getElementById('kcJtNum' + k).value.trim()}`).join(' | ');
+          } else {
+            customTxt = `${document.getElementById('kcJName').value.trim()} #${document.getElementById('kcJNum').value.trim()} (Stripes: ${document.getElementById('kcJStripes').value})`;
+          }
+        } else if (t === 'pet') {
+          customTxt = `${document.getElementById('kcPetName').value.trim() || 'MAX'} (${document.getElementById('kcPetShape').value})`;
+        } else if (t === 'dogtag') {
+          customTxt = ['kcDt1','kcDt2','kcDt3','kcDt4','kcDt5'].map((id) => document.getElementById(id).value.trim()).filter(Boolean).join(' / ');
+        } else if (t === 'bauble') {
+          customTxt = `${document.getElementById('kcBaubleName').value.trim() || 'Sai'} (Ø${document.getElementById('kcBaubleDia').value} mm, ${document.getElementById('kcBaubleSolid').checked ? '1-Color' : '2-Color'})`;
+        } else if (t === 'articulated') {
+          customTxt = `${document.getElementById('kcNameText').value.trim() || 'TINYTUSK'} (Flexi Hinged)`;
+        } else if (t === 'couple') {
+          customTxt = `${document.getElementById('kcCouple1').value.trim() || 'Aarav'} & ${document.getElementById('kcCouple2').value.trim() || 'Isha'}`;
+        } else if (t === 'plate') {
+          customTxt = `${document.getElementById('kcPlateTxt').value.trim() || 'MH 12 QN8697'}`;
+        } else if (t === 'music') {
+          customTxt = `${document.getElementById('kcMusicTitle').value.trim()} — ${document.getElementById('kcMusicSub').value.trim()}`;
+        } else if (t === 'businesscard') {
+          customTxt = [document.getElementById('kcBcName').value, document.getElementById('kcBcTitle').value, document.getElementById('kcBcPhone').value, document.getElementById('kcBcEmail').value, document.getElementById('kcBcWeb').value].map((s) => s.trim()).filter(Boolean).join(' | ');
+        } else if (t === 'backpack') {
+          customTxt = [document.getElementById('kcBp1').value.trim(), document.getElementById('kcBp2').value.trim()].filter(Boolean).join(' / ');
+        }
+        const sizeLbl = chosen.label.toLowerCase().includes('bulk')
+          ? ('Bulk / Return Gifts: ' + (document.getElementById('pmCustomSize').value.trim() || '10+ pcs'))
+          : chosen.label;
+        const cStr = (t === 'jersey' && kcState.jerseyMode === 'trio')
+          ? [1, 2, 3].map((k) => `#${k}: ${kcColorName(document.getElementById('kcJtBase' + k).value)}/${kcColorName(document.getElementById('kcJtText' + k).value)}`).join(' • ')
+          : `Base: ${kcColorName(kcState.colors.base)}, Text: ${kcColorName(kcState.colors.text)}, Icon: ${kcColorName(kcState.colors.icon)}, Rim: ${kcColorName(kcState.colors.trim)}`;
+        return {
+          id: pmProduct.id,
+          title: pmProduct.title,
+          image: (pmProduct.images && pmProduct.images[0]) ? pmProduct.images[0] : '',
+          unitPrice: Number(chosen.price) || 0,
+          qty: pmQty,
+          size: sizeLbl,
+          overall: '',
+          variant: `${tObj ? tObj.name : t} • ${fontName} • ${kcState.textFinish}`,
+          extra: ringLbl,
+          name: customTxt,
+          note: '',
+          color: cStr,
+          hasPhoto: false,
+          cartKey: [pmProduct.id, sizeLbl, t, fontName, kcState.textFinish, customTxt.toLowerCase(), ringLbl, cStr].join('|')
+        };
+      }
       const sizeLbl = chosen.label.toLowerCase().includes('custom')
         ? ('Custom: ' + (document.getElementById('pmCustomSize').value.trim() || 'Will share on WhatsApp'))
         : chosen.label;
