@@ -688,7 +688,11 @@
       </label>
       <label class="checkbox-row">
         <input type="checkbox" id="uprightStab" checked />
-        Stand Upright (Z-Up) + Breakaway Side Stabilizers
+        Stand Upright (Z-Up) + Breakaway Print Supports
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="previewSupports" checked />
+        Preview Print Supports in 3D Viewer
       </label>
       <div class="admin-btn-grid">
         <button type="button" id="exportLithoBtn" class="btn-stl full-span">⬇️ Download Lithophane STL</button>
@@ -751,10 +755,12 @@
     function unlockAdmin(save = true) {
       adminPanel.classList.remove('hidden');
       if (save) { try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {} }
+      if (lithoGroup) scheduleRegenerate();
     }
     function lockAdmin() {
       adminPanel.classList.add('hidden');
       try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+      if (lithoGroup) scheduleRegenerate();
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1788,15 +1794,33 @@
       const res = buildFullLithophane(p, font, 0, false);
       lithoGroup = res.lGroup; frameGroup = res.fGroup; bezelGroup = res.bGroup;
       lithoMeshes = res.builtMeshes;
+
+      const isAdminVisible = !adminPanel.classList.contains('hidden');
+      const uprightOn = document.getElementById('uprightStab').checked;
+      const previewSupOn = document.getElementById('previewSupports').checked;
+      if (isAdminVisible && uprightOn && previewSupOn) {
+        addStandAndPrintSupports(lithoGroup, p, true);
+      }
+
       scene.add(lithoGroup, frameGroup, bezelGroup);
 
       const dimStr = (p.shape === 'round')
         ? `Ø${p.w} mm`
         : (p.shape === 'cube' ? `${p.w} × ${p.w} × ${p.w} mm` : `${p.w} × ${p.h} mm`);
       document.getElementById('dimsBadge').textContent = `${SHAPE_LABELS[p.shape]} · ${dimStr}`;
+
+      const supSummary = {
+        flat: '2 tapered side fins + snap-off bridges + full bottom brim',
+        round: 'Curved underside support cradle + 2 side fins + snap-off bridges',
+        nightlight: 'Hollow curved bottom brim + twin edge fins + snap-off bridges',
+        cylinder: '360° bottom bed-adhesion brim ring (0.6 mm)',
+        cube: '4-wall bottom brim + 5th top face stood upright beside cube with fins'
+      }[p.shape] || 'Upright Z-Up supports';
+
       document.getElementById('adminSpec').innerHTML =
         `<strong>${SHAPE_LABELS[p.shape]} (${dimStr}):</strong> Min ${p.minT} mm / Max ${p.maxT} mm.<br>` +
-        `Print lithophane vertically upright in <strong>Pure White PLA</strong> (100% infill, 0.12–0.16 mm layers).`;
+        `<strong>Baked STL Supports:</strong> ${uprightOn ? supSummary : 'OFF (No supports)'}.<br>` +
+        `Slice in <strong>Pure White PLA</strong> (100% infill, 0.12–0.16 mm layers, slicer supports OFF).`;
     }
 
     function scheduleRegenerate() {
@@ -1887,27 +1911,259 @@
     });
 
     // =========================================================================
-    // ADMIN BINARY STL EXPORTERS (Upright Z-Up + Breakaway Side Stabilizers!)
+    // ADMIN BINARY STL EXPORTERS (Upright Z-Up + Connected Breakaway Supports!)
     // =========================================================================
-    function addBreakawayStabilizers(targetGroup, widthMM, heightMM, maxT) {
-      // Tapered vertical fins (28mm base -> 8mm top, 0.25mm snap-off contact + 0.6mm flat bed pads)
-      const mat = new THREE.MeshBasicMaterial();
+    function createFlatStabilizerSubGroup(widthMM, heightMM, maxT, mat) {
+      // Tapered vertical side fins (30mm base -> 6mm top) + spaced snap-off bridges + 0.6mm bed pads + bottom brim
+      const sg = new THREE.Group();
+      const finH = heightMM * 0.94;
+      const finThick = 1.8;
+      const gap = 0.35;
+
       const finShape = new THREE.Shape();
-      finShape.moveTo(-14, 0); finShape.lineTo(14, 0);
-      finShape.lineTo(4, heightMM * 0.92); finShape.lineTo(-4, heightMM * 0.92);
+      finShape.moveTo(-15, 0);
+      finShape.lineTo(15, 0);
+      finShape.lineTo(3, finH);
+      finShape.lineTo(-3, finH);
+      finShape.closePath();
+
+      const bridgeCount = Math.max(4, Math.round(heightMM / 20));
+
+      [-1, 1].forEach((side) => {
+        // Tapered vertical stabilizer fin
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
+        finGeo.rotateY(Math.PI / 2);
+        const fin = new THREE.Mesh(finGeo, mat);
+        const finX = side > 0 ? (widthMM / 2 + gap) : -(widthMM / 2 + gap + finThick);
+        fin.position.set(finX, -heightMM / 2, maxT / 2);
+        sg.add(fin);
+
+        // Spaced snap-off breakaway bridges physically linking fin -> lithophane edge
+        for (let i = 0; i < bridgeCount; i++) {
+          const frac = 0.12 + (i / Math.max(1, bridgeCount - 1)) * 0.78;
+          const by = -heightMM / 2 + finH * frac;
+          const tabW = gap + 0.9; // 0.45mm bite into border + 0.35mm span + 0.45mm bite into fin
+          const tab = new THREE.Mesh(new THREE.BoxGeometry(tabW, 1.4, 0.55), mat);
+          tab.position.set(side * (widthMM / 2 + gap / 2), by, maxT / 2);
+          sg.add(tab);
+        }
+
+        // Wide flat bed-adhesion foot pad under each fin (flush at bottom y = -heightMM/2)
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(12, 0.6, 34), mat);
+        pad.position.set(side * (widthMM / 2 + 5.2), -heightMM / 2 + 0.3, maxT / 2);
+        sg.add(pad);
+      });
+
+      // Full-width bottom adhesion brim strip so tall flat lithophane never lifts off bed
+      const bottomBrim = new THREE.Mesh(new THREE.BoxGeometry(widthMM + 16, 0.6, 10), mat);
+      bottomBrim.position.set(0, -heightMM / 2 + 0.3, maxT / 2);
+      sg.add(bottomBrim);
+
+      return sg;
+    }
+
+    function createRoundStabilizerSubGroup(diaMM, maxT, mat) {
+      // Curved underside cradle + snap-off support ribs + twin side stabilizer fins so circle stands upright on Z=0!
+      const sg = new THREE.Group();
+      const R = diaMM / 2;
+      const bedY = -R;
+
+      // 1. Wide flat bottom cradle base pad resting flush on bed (Z=0 in slicer)
+      const cradleSpan = R * 1.44;
+      const basePad = new THREE.Mesh(new THREE.BoxGeometry(cradleSpan + 12, 0.6, 26), mat);
+      basePad.position.set(0, bedY + 0.3, maxT / 2);
+      sg.add(basePad);
+
+      // 2. Vertical snap-off support ribs rising from flat bed to kiss the lower curved edge of the circle
+      const ribStep = 9.5;
+      const maxX = R * 0.68;
+      for (let x = -maxX; x <= maxX + 0.01; x += ribStep) {
+        const arcY = -Math.sqrt(Math.max(0, R * R - x * x));
+        const ribH = arcY - bedY;
+        if (ribH < 1.2) continue;
+        // Main support rib (1.6mm thick, stops 0.35mm below circle rim)
+        const mainH = Math.max(0.6, ribH - 0.35);
+        const rib = new THREE.Mesh(new THREE.BoxGeometry(1.6, mainH, Math.max(8, maxT + 7)), mat);
+        rib.position.set(x, bedY + mainH / 2, maxT / 2);
+        sg.add(rib);
+
+        // Thin snap-off contact tip touching the lower rim
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 0.65), mat);
+        tip.position.set(x, arcY - 0.15, maxT / 2);
+        sg.add(tip);
+      }
+
+      // 3. Twin tapered vertical side stabilizer fins hugging left/right sides of the circle
+      const finH = R * 1.55;
+      const finThick = 1.8;
+      const gap = 0.35;
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-14, 0);
+      finShape.lineTo(14, 0);
+      finShape.lineTo(3, finH);
+      finShape.lineTo(-3, finH);
       finShape.closePath();
 
       [-1, 1].forEach((side) => {
-        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 1.6, bevelEnabled: false });
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: finThick, bevelEnabled: false });
         finGeo.rotateY(Math.PI / 2);
         const fin = new THREE.Mesh(finGeo, mat);
-        fin.position.set(side * (widthMM / 2 + 0.25) - (side < 0 ? 1.6 : 0), -heightMM / 2, maxT / 2);
-        targetGroup.add(fin);
+        const finX = side > 0 ? (R + gap) : -(R + gap + finThick);
+        fin.position.set(finX, bedY, maxT / 2);
+        sg.add(fin);
 
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 32), mat);
-        pad.position.set(side * (widthMM / 2 + 4.5), -heightMM / 2 + 0.3, maxT / 2);
-        targetGroup.add(pad);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(12, 0.6, 32), mat);
+        pad.position.set(side * (R + 5.0), bedY + 0.3, maxT / 2);
+        sg.add(pad);
+
+        // Horizontal snap-off reach arms linking each side fin cleanly into the circle rim at 3 heights
+        [-0.30, 0.0, 0.32].forEach((yFrac) => {
+          const cy = R * yFrac;
+          const rimX = Math.sqrt(Math.max(1, R * R - cy * cy));
+          const finInnerX = R + gap;
+          const armLen = Math.max(1.0, (finInnerX - rimX) + 0.9);
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 1.4, 0.6), mat);
+          arm.position.set(side * (rimX + (finInnerX - rimX) / 2), cy, maxT / 2);
+          sg.add(arm);
+        });
       });
+
+      return sg;
+    }
+
+    function createNightLightStabilizerSubGroup(p, mat) {
+      // Hollow curved bottom brim ribbon (8mm wide) + twin tapered side stabilizer fins at both vertical arc edges
+      const sg = new THREE.Group();
+      const R = p.nlRadius;
+      const arcAngle = Math.min(Math.PI * 0.85, p.w / Math.max(40, R));
+      const zOff = -R * 0.72;
+      const bedY = -p.h / 2;
+
+      // Hollow curved bottom brim ribbon flush at bedY (no solid center pie-wedge!)
+      const rBrimOut = R + p.maxT + 4.0;
+      const rBrimIn = Math.max(10, R - 4.0);
+      const a0 = -arcAngle / 2 - 0.04;
+      const a1 = arcAngle / 2 + 0.04;
+      const segs = 48;
+      const brimShape = new THREE.Shape();
+      for (let i = 0; i <= segs; i++) {
+        const a = a0 + (a1 - a0) * (i / segs);
+        const px = rBrimOut * Math.sin(a), py = rBrimOut * Math.cos(a);
+        if (i === 0) brimShape.moveTo(px, py); else brimShape.lineTo(px, py);
+      }
+      for (let i = segs; i >= 0; i--) {
+        const a = a0 + (a1 - a0) * (i / segs);
+        brimShape.lineTo(rBrimIn * Math.sin(a), rBrimIn * Math.cos(a));
+      }
+      brimShape.closePath();
+      const brimGeo = new THREE.ExtrudeGeometry(brimShape, { depth: 0.6, bevelEnabled: false });
+      brimGeo.rotateX(Math.PI / 2);
+      const brim = new THREE.Mesh(brimGeo, mat);
+      brim.position.set(0, bedY + 0.6, zOff);
+      sg.add(brim);
+
+      // Twin tapered vertical fins aligned cleanly at left & right edges of the curved shield
+      const finH = p.h * 0.92;
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-12, 0);
+      finShape.lineTo(12, 0);
+      finShape.lineTo(3, finH);
+      finShape.lineTo(-3, finH);
+      finShape.closePath();
+
+      const rMid = R + p.maxT / 2;
+      const bridgeCount = Math.max(4, Math.round(p.h / 22));
+
+      [-1, 1].forEach((side) => {
+        const theta = side * (arcAngle / 2);
+        const edgeX = rMid * Math.sin(theta);
+        const edgeZ = rMid * Math.cos(theta) + zOff;
+
+        const finHolder = new THREE.Group();
+        finHolder.position.set(edgeX, bedY, edgeZ);
+        finHolder.rotation.y = theta;
+
+        const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 1.8, bevelEnabled: false });
+        finGeo.rotateY(Math.PI / 2);
+        const fin = new THREE.Mesh(finGeo, mat);
+        fin.position.set(side > 0 ? 0.35 : -(0.35 + 1.8), 0, 0);
+        finHolder.add(fin);
+
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 28), mat);
+        pad.position.set(side * 4.8, 0.3, 0);
+        finHolder.add(pad);
+
+        for (let i = 0; i < bridgeCount; i++) {
+          const frac = 0.14 + (i / Math.max(1, bridgeCount - 1)) * 0.76;
+          const tab = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.4, 0.55), mat);
+          tab.position.set(side * 0.18, finH * frac, 0);
+          finHolder.add(tab);
+        }
+
+        sg.add(finHolder);
+      });
+
+      return sg;
+    }
+
+    function createCylinderBrimSubGroup(p, mat) {
+      // 0.6mm breakaway bed-adhesion brim ring around cylinder base so tall 360° prints never warp
+      const sg = new THREE.Group();
+      const R = p.w / 2;
+      const brimShape = new THREE.Shape();
+      brimShape.absarc(0, 0, R + p.maxT + 5.5, 0, Math.PI * 2, false);
+      brimShape.holes.push(new THREE.Path().absarc(0, 0, Math.max(4, R - 4.5), 0, Math.PI * 2, true));
+      const brim = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(brimShape, { depth: 0.6, bevelEnabled: false, curveSegments: 64 }),
+        mat
+      );
+      brim.rotation.x = Math.PI / 2;
+      brim.position.y = -p.h / 2 + 0.6;
+      sg.add(brim);
+      return sg;
+    }
+
+    function addStandAndPrintSupports(targetGroup, p, isPreview = false) {
+      const mat = isPreview
+        ? new THREE.MeshStandardMaterial({ color: 0xc87d4b, roughness: 0.6, transparent: true, opacity: 0.78 })
+        : new THREE.MeshBasicMaterial();
+
+      let supportObj = null;
+      if (p.shape === 'flat') {
+        supportObj = createFlatStabilizerSubGroup(p.w, p.h, p.maxT, mat);
+      } else if (p.shape === 'round') {
+        supportObj = createRoundStabilizerSubGroup(p.w, p.maxT, mat);
+      } else if (p.shape === 'nightlight') {
+        supportObj = createNightLightStabilizerSubGroup(p, mat);
+      } else if (p.shape === 'cylinder') {
+        supportObj = createCylinderBrimSubGroup(p, mat);
+      } else if (p.shape === 'cube') {
+        // Cube: add 0.6mm bottom brim ring under the 4 vertical cube walls;
+        // on STL export (non-preview), stand the 5th top face vertically beside the cube with stabilizers so nothing prints in mid-air!
+        supportObj = new THREE.Group();
+        const S = p.w;
+        const brimShape = createRoundedRect(S + 12, S + 12, 3.0);
+        brimShape.holes.push(createRoundedRectHole(Math.max(8, S - 10), Math.max(8, S - 10), 2.0));
+        const brim = new THREE.Mesh(new THREE.ExtrudeGeometry(brimShape, { depth: 0.6, bevelEnabled: false }), mat);
+        brim.rotation.x = Math.PI / 2;
+        brim.position.y = -(S - 4.0) / 2 + 0.6;
+        supportObj.add(brim);
+
+        if (!isPreview && targetGroup.children.length >= 5) {
+          const topFace = targetGroup.children[4];
+          topFace.rotation.set(0, 0, 0);
+          topFace.position.set(S + 22, 0, 0);
+          const lidStabs = createFlatStabilizerSubGroup(S - 4.0, S - 4.0, p.maxT, mat);
+          lidStabs.position.set(S + 22, 0, 0);
+          supportObj.add(lidStabs);
+        }
+      }
+
+      if (supportObj) {
+        supportObj.userData.isSupport = true;
+        targetGroup.add(supportObj);
+      }
+      return supportObj;
     }
 
     function downloadBinarySTL(obj, filename, standUprightZUp = false) {
@@ -1942,8 +2198,8 @@
       await new Promise((r) => setTimeout(r, 40));
       try {
         const res = buildFullLithophane({ ...p, slideOut: false }, null, expRes, true);
-        if (upright && p.shape === 'flat') addBreakawayStabilizers(res.lGroup, p.w, p.h, p.maxT);
-        downloadBinarySTL(res.lGroup, `tinytusk-lithophane-${p.shape}-${expRes}px.stl`, upright);
+        if (upright) addStandAndPrintSupports(res.lGroup, p, false);
+        downloadBinarySTL(res.lGroup, `tinytusk-lithophane-${p.shape}-${expRes}px${upright ? '-upright-supported' : ''}.stl`, upright);
         res.lGroup.traverse((c) => { if (c.isMesh) c.geometry.dispose(); });
       } catch (_) {
         alert(`Export failed at ${expRes}px (browser RAM limit). Try 600px or 1000px.`);
@@ -2009,7 +2265,7 @@
       'minThick', 'maxThick', 'resSlider', 'showFrame', 'slideOut', 'frameColor', 'textColor',
       'boxDepth', 'addTopHook', 'addDeskStand', 'addWireSlot', 'nlSeparateFrame', 'nlRadius',
       'nlBorder', 'nlSpacing', 'nlSlotW', 'nlSlotD', 'cylTopStyle', 'cylBaseHole',
-      'frameText', 'frameTextPos', 'frameTextSize', 'frameTextOffX', 'frameTextOffY'
+      'frameText', 'frameTextPos', 'frameTextSize', 'frameTextOffX', 'frameTextOffY', 'uprightStab', 'previewSupports'
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
