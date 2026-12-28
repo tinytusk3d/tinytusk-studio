@@ -1843,7 +1843,7 @@
               <option value="lithophane">Classic White Lithophane (Rect / Round / Cube)</option>
               <option value="cloud">Cloud Name Desk Organizer</option>
               <option value="magnet">Fridge Magnet (Photo / Themed)</option>
-              <option value="keychain">3D Name Keychain</option>
+              <option value="keychain">Craft Your Keychain (3D Name Keychain)</option>
               <option value="shadow">Shadow Lamp / Stencil Projector</option>
               <option value="cutout">Paint / Colouring Cutout Kit</option>
               <option value="ready">Ready-Made / Direct Order</option>
@@ -2606,7 +2606,7 @@
               <h1>${p.title}</h1>
               <p>${p.desc}</p>
               <div class="hero-cta-row">
-                <button type="button" class="hero-btn" onclick="openPreviewById('${p.id}')">Preview &amp; Order &rarr;</button>
+                <button type="button" class="hero-btn" onclick="openPreviewById('${p.id}')">${p.previewType === 'keychain' ? 'Craft Your Keychain &rarr;' : 'Preview &amp; Order &rarr;'}</button>
                 <div class="hero-price-meta">${priceHtml}</div>
               </div>
             </div>
@@ -2737,7 +2737,7 @@
             </div>
           </div>
 
-          <button type="button" class="btn-primary" style="width:100%;" onclick="openPreviewById('${p.id}')">Preview &amp; Order &rarr;</button>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="openPreviewById('${p.id}')">${p.previewType === 'keychain' ? 'Craft Your Keychain &rarr;' : 'Preview &amp; Order &rarr;'}</button>
         `;
 
         if (hasMulti) {
@@ -3416,7 +3416,7 @@
               <h4>${p.title}</h4>
               <p>${lowP > 0 ? 'Starts from ₹' + lowP : 'Custom Quote'} • Final price varies based on size</p>
               <div style="display:flex;gap:6px;">
-                <button type="button" class="btn-primary" style="padding:7px 12px;font-size:0.78rem;" onclick="openPreviewById('${p.id}')">Preview &amp; Order</button>
+                <button type="button" class="btn-primary" style="padding:7px 12px;font-size:0.78rem;" onclick="openPreviewById('${p.id}')">${p.previewType === 'keychain' ? 'Craft Your Keychain' : 'Preview &amp; Order'}</button>
                 <button type="button" class="btn-outline" style="padding:6px 11px;font-size:0.78rem;" onclick="toggleShortlist('${p.id}')">Remove</button>
               </div>
             </div>
@@ -3628,7 +3628,7 @@
       const makers = [
         ['💡 Lithophane STL', 'lithophane' + '.html?admin=' + ADMIN_PIN],
         ['🧲 Magnet STL', 'magnet' + '.html?admin=' + ADMIN_PIN],
-        ['🔑 Keychain STL', 'keychain' + '.html?admin=' + ADMIN_PIN],
+        ['🔑 Craft Your Keychain (3MF/STL)', 'keychain' + '.html?admin=' + ADMIN_PIN],
         ['🪔 Shadow Lamp STL', 'shadow-lamp' + '.html?admin=' + ADMIN_PIN],
         ['📦 Stencil Box STL', 'projector-box' + '.html?admin=' + ADMIN_PIN],
         ['⚡ Prompt-to-STL', 'custom' + '.html?admin=' + ADMIN_PIN]
