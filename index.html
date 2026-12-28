@@ -696,11 +696,25 @@
       flex: 1;
     }
 
+    .prod-card.popover-open {
+      z-index: 40;
+      border-color: rgba(154, 78, 40, 0.55);
+    }
+
     .prod-price-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .prod-price-left {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin-bottom: 14px;
+      min-width: 0;
     }
 
     .prod-price-main {
@@ -708,12 +722,199 @@
       font-size: 1.06rem;
       font-weight: 800;
       color: var(--olive-dark);
+      line-height: 1.2;
     }
 
     .prod-price-note {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--terra);
       font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Option 4: Compact Mini Color Pill + Floating 13-Color Popover (Uniform Card Height) */
+    .card-color-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-color-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #d4c6ae;
+      background: var(--bg);
+      color: var(--olive-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+
+    .card-color-trigger:hover,
+    .card-color-trigger[aria-expanded="true"] {
+      border-color: var(--terra);
+      background: #f9ebe1;
+      color: var(--terra-dark);
+    }
+
+    .mini-dot-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(36, 42, 32, 0.22);
+      flex-shrink: 0;
+    }
+
+    .mini-dot + .mini-dot { margin-left: -4px; }
+
+    .card-color-caret {
+      font-size: 0.68rem;
+      opacity: 0.8;
+      transition: transform 0.16s;
+    }
+
+    .card-color-trigger[aria-expanded="true"] .card-color-caret {
+      transform: rotate(180deg);
+    }
+
+    .card-color-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 9px);
+      width: 248px;
+      background: var(--surface);
+      border: 1px solid #d4c6ae;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 40px -10px rgba(24, 30, 21, 0.28);
+      z-index: 45;
+      animation: popIn 0.15s ease-out;
+    }
+
+    .popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popover-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .popover-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pop-swatch {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(36, 42, 32, 0.24);
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+
+    .pop-swatch:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px var(--terra);
+    }
+
+    .pop-swatch.active {
+      box-shadow: 0 0 0 2.5px var(--olive);
+      transform: scale(1.08);
+    }
+
+    .pop-swatch.active::after {
+      content: '✓';
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .pop-swatch.light-shade.active::after {
+      color: var(--olive-dark);
+      text-shadow: none;
+    }
+
+    .popover-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+    }
+
+    .popover-selected-name {
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .popover-preview-btn {
+      border: none;
+      background: transparent;
+      color: var(--terra);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 2px 0;
+    }
+
+    .popover-preview-btn:hover { text-decoration: underline; }
+
+    @media (max-width: 420px) {
+      .card-color-popover {
+        width: 232px;
+        right: -4px;
+      }
     }
 
     .btn-primary {
@@ -2037,16 +2238,38 @@
     const BAG_LOCAL_KEY = 'tinytusk_bag_spa_v1';
     const LOVE_LOCAL_KEY = 'tinytusk_love_spa_v1';
 
+    const PLA_COLORS = [
+      { name: 'White',           hex: '#f8fafc', light: true,  comboIdx: 0 },
+      { name: 'Black',           hex: '#1f2321', light: false, comboIdx: 2 },
+      { name: 'Baby Pink',       hex: '#fbcfe8', light: true,  comboIdx: 1 },
+      { name: 'Orange',          hex: '#f97316', light: false, comboIdx: 3 },
+      { name: 'Yellow',          hex: '#facc15', light: true,  comboIdx: 4 },
+      { name: 'Magenta',         hex: '#db2777', light: false, comboIdx: 5 },
+      { name: 'Red',             hex: '#dc2626', light: false, comboIdx: 6 },
+      { name: 'Green',           hex: '#22c55e', light: false, comboIdx: 7 },
+      { name: 'Sky Blue',        hex: '#38bdf8', light: true,  comboIdx: 8 },
+      { name: 'Grey',            hex: '#9ca3af', light: false, comboIdx: 9 },
+      { name: 'Teal',            hex: '#0d9488', light: false, comboIdx: 10 },
+      { name: 'Royal Blue',      hex: '#2563eb', light: false, comboIdx: 11 },
+      { name: 'Chocolate Brown', hex: '#6b3e26', light: false, comboIdx: 12 }
+    ];
+
     const COLOR_COMBOS = [
-      { name: 'White + Orange + Sky Blue', body: '#f8fafc', accent: '#f97316', trim: '#38bdf8' },
-      { name: 'Baby Pink + Magenta + White', body: '#fbcfe8', accent: '#db2777', trim: '#ffffff' },
-      { name: 'Black + Yellow + White', body: '#1f2321', accent: '#facc15', trim: '#ffffff' },
-      { name: 'Sky Blue + Yellow + White', body: '#7dd3fc', accent: '#facc15', trim: '#ffffff' },
-      { name: 'Grey + Orange + White', body: '#9ca3af', accent: '#f97316', trim: '#ffffff' },
-      { name: 'Red + White', body: '#dc2626', accent: '#ffffff', trim: '#fecaca' },
-      { name: 'White + Charcoal', body: '#f7f5f0', accent: '#272a28', trim: '#9ca3af' },
-      { name: 'Green + White', body: '#22c55e', accent: '#ffffff', trim: '#bbf7d0' },
-      { name: 'Custom Colors', body: '#faf6ee', accent: '#9a4e28', trim: '#3f4d37', isCustom: true }
+      { name: 'White + Orange + Sky Blue',      body: '#f8fafc', accent: '#f97316', trim: '#38bdf8' },
+      { name: 'Baby Pink + Magenta + White',    body: '#fbcfe8', accent: '#db2777', trim: '#ffffff' },
+      { name: 'Black + Yellow + White',         body: '#1f2321', accent: '#facc15', trim: '#ffffff' },
+      { name: 'Orange + White',                 body: '#f97316', accent: '#ffffff', trim: '#fed7aa' },
+      { name: 'Yellow + Black',                 body: '#facc15', accent: '#1f2321', trim: '#fef08a' },
+      { name: 'Magenta + White',                body: '#db2777', accent: '#ffffff', trim: '#fbcfe8' },
+      { name: 'Red + White',                    body: '#dc2626', accent: '#ffffff', trim: '#fecaca' },
+      { name: 'Green + White',                  body: '#22c55e', accent: '#ffffff', trim: '#bbf7d0' },
+      { name: 'Sky Blue + Yellow + White',      body: '#7dd3fc', accent: '#facc15', trim: '#ffffff' },
+      { name: 'Grey + Orange + White',          body: '#9ca3af', accent: '#f97316', trim: '#ffffff' },
+      { name: 'Teal + Yellow + White',          body: '#0d9488', accent: '#facc15', trim: '#ffffff' },
+      { name: 'Royal Blue + White + Sky Blue',  body: '#2563eb', accent: '#ffffff', trim: '#7dd3fc' },
+      { name: 'Chocolate Brown + Yellow',       body: '#6b3e26', accent: '#facc15', trim: '#faf6ee' },
+      { name: 'White + Charcoal',               body: '#f7f5f0', accent: '#272a28', trim: '#9ca3af' },
+      { name: 'Custom Colors',                  body: '#faf6ee', accent: '#9a4e28', trim: '#3f4d37', isCustom: true }
     ];
 
     function makeProductSvg(bg, accent, emoji, subtitle) {
@@ -2198,6 +2421,8 @@
     let heroTimer = null;
     let heroPaused = false;
     let cardImgIdx = {};
+    let cardColorChoice = {};
+    let openColorPopoverId = null;
     let pendingPhotoProdIdx = -1;
     let activeOverlayId = null;
 
@@ -2446,7 +2671,7 @@
         ` : '';
 
         const card = document.createElement('article');
-        card.className = 'prod-card';
+        card.className = 'prod-card' + (openColorPopoverId === p.id ? ' popover-open' : '');
         card.innerHTML = `
           <div class="prod-slider-wrap" data-pid="${p.id}" data-total="${imgs.length}" onclick="openPreviewById('${p.id}')">
             ${p.bestSeller ? '<span class="card-bestseller-tag">★ Best Seller</span>' : ''}
@@ -2466,8 +2691,50 @@
           <p class="prod-desc">${p.desc}</p>
 
           <div class="prod-price-row">
-            <span class="prod-price-main">${lowP > 0 ? `Starts from ₹${lowP}` : 'Custom Quote'}</span>
-            <span class="prod-price-note">Final price varies based on size</span>
+            <div class="prod-price-left">
+              <span class="prod-price-main">${lowP > 0 ? `Starts from ₹${lowP}` : 'Custom Quote'}</span>
+              <span class="prod-price-note">Final price varies based on size</span>
+            </div>
+            <div class="card-color-wrap" onclick="event.stopPropagation()">
+              ${(() => {
+                const chosenIdx = cardColorChoice[p.id];
+                const hasChoice = typeof chosenIdx === 'number' && PLA_COLORS[chosenIdx];
+                const chosenCol = hasChoice ? PLA_COLORS[chosenIdx] : null;
+                const isOpen = openColorPopoverId === p.id;
+                const popTitle = p.previewType === 'lithophane' ? 'Frame Colors (13)' : '13 Stocked PLA Colors';
+                const triggerDots = hasChoice
+                  ? `<span class="mini-dot-stack"><span class="mini-dot" style="background:${chosenCol.hex}"></span></span><span>${chosenCol.name}</span>`
+                  : `<span class="mini-dot-stack"><span class="mini-dot" style="background:#f8fafc"></span><span class="mini-dot" style="background:#f97316"></span><span class="mini-dot" style="background:#fbcfe8"></span><span class="mini-dot" style="background:#0d9488"></span></span><span>13 Colors</span>`;
+                const popHtml = isOpen ? `
+                  <div class="card-color-popover" role="dialog" aria-label="${p.title} PLA colors">
+                    <div class="popover-head">
+                      <span class="popover-title">${popTitle}</span>
+                      <button type="button" class="popover-close" onclick="closeColorPopovers()" aria-label="Close colors">&times;</button>
+                    </div>
+                    <div class="popover-grid">
+                      ${PLA_COLORS.map((c, ci) => `
+                        <button type="button"
+                          class="pop-swatch ${c.light ? 'light-shade' : ''} ${chosenIdx === ci ? 'active' : ''}"
+                          style="background:${c.hex}"
+                          title="${c.name}"
+                          aria-label="${c.name}"
+                          onclick="selectCardColor('${p.id}', ${ci})"></button>
+                      `).join('')}
+                    </div>
+                    <div class="popover-foot">
+                      <span class="popover-selected-name">${hasChoice ? chosenCol.name : 'Tap any PLA shade'}</span>
+                      <button type="button" class="popover-preview-btn" onclick="openPreviewById('${p.id}')">Preview &rarr;</button>
+                    </div>
+                  </div>
+                ` : '';
+                return `
+                  <button type="button" class="card-color-trigger" aria-expanded="${isOpen ? 'true' : 'false'}" aria-label="View 13 available PLA colors for ${p.title}" onclick="toggleCardColorPopover('${p.id}')">
+                    ${triggerDots}<span class="card-color-caret">▾</span>
+                  </button>
+                  ${popHtml}
+                `;
+              })()}
+            </div>
           </div>
 
           <button type="button" class="btn-primary" style="width:100%;" onclick="openPreviewById('${p.id}')">Preview &amp; Order &rarr;</button>
@@ -2495,6 +2762,28 @@
       cardImgIdx[pid] = ((cardImgIdx[pid] || 0) + dir + total) % total;
       renderCatalog();
     };
+
+    window.toggleCardColorPopover = function(pid) {
+      openColorPopoverId = (openColorPopoverId === pid) ? null : pid;
+      renderCatalog();
+    };
+
+    window.selectCardColor = function(pid, colorIdx) {
+      cardColorChoice[pid] = colorIdx;
+      const shade = PLA_COLORS[colorIdx];
+      renderCatalog();
+      if (shade) showToast(`${shade.name} selected — tap Preview & Order to customize`);
+    };
+
+    window.closeColorPopovers = function() {
+      if (!openColorPopoverId) return;
+      openColorPopoverId = null;
+      renderCatalog();
+    };
+
+    document.addEventListener('click', () => {
+      if (openColorPopoverId) closeColorPopovers();
+    });
 
     const VARIANT_CONFIGS = {
       lithophane: {
@@ -2554,7 +2843,11 @@
       pmProduct = prod;
       pmSelectedSizeIdx = Math.min(1, (prod.sizes || []).length - 1);
       if (pmSelectedSizeIdx < 0) pmSelectedSizeIdx = 0;
-      pmSelectedColorIdx = 0;
+      const cardPicked = cardColorChoice[pid];
+      pmSelectedColorIdx = (typeof cardPicked === 'number' && PLA_COLORS[cardPicked])
+        ? PLA_COLORS[cardPicked].comboIdx
+        : 0;
+      openColorPopoverId = null;
       pmQty = 1;
       pmTestImg = null;
       document.getElementById('pmTestPhotoInput').value = '';
@@ -3633,7 +3926,10 @@
     };
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && activeOverlayId) closeOverlay(activeOverlayId);
+      if (e.key === 'Escape') {
+        if (activeOverlayId) closeOverlay(activeOverlayId);
+        else if (openColorPopoverId) closeColorPopovers();
+      }
     });
 
     initStoreData();
