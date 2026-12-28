@@ -1,9 +1,5 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-    (function(){try{var t=localStorage.getItem('tinytusk_theme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:'light');}catch(_){}})();
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Wall Shadow Lamp Studio | TinyTusk</title>
@@ -712,186 +708,30 @@
     }
 
   
-    /* === Concept 1 Luxury Craft Atelier (Light) + Obsidian Gold (Dark Mode) === */
-    :root,
-    html[data-theme="light"] {
-      --bg: #faf8f4;
-      --bg-header: #f7f4ee;
-      --bg-soft: #f1ece4;
-      --surface: #ffffff;
-      --text: #1c1f1a;
-      --muted: #5c6157;
-      --olive: #384532;
-      --olive-dark: #283324;
-      --terra: #9a5534;
+    /* === Tiny Tusk Design Audit Polish (WCAG AA + Focus + Mobile Sticky Viewport) === */
+    :root {
+      --text: #242a20;
+      --muted: #525b4d;
+      --olive: #3f4d37;
+      --olive-dark: #2f3a29;
+      --terra: #9a4e28;
       --terra-dark: #7d3e1e;
-      --wa: #2b5c44;
-      --wa-dark: #1f4633;
-      --border: #e5dfd5;
+      --wa: #2d6a4f;
+      --wa-dark: #21513c;
+      --border: #e3d8c4;
     }
-
-    html[data-theme="dark"] {
-      --bg: #111210;
-      --bg-header: #161815;
-      --bg-soft: #1b1d19;
-      --surface: #1c1e1a;
-      --text: #f3eee5;
-      --muted: #a6a196;
-      --olive: #d8bc7e;
-      --olive-dark: #f3eee5;
-      --terra: #d8bc7e;
-      --terra-dark: #c4a664;
-      --wa: #3a7c5a;
-      --wa-dark: #2f664a;
-      --border: #2a2c27;
-    }
-
-    body {
-      background: var(--bg) !important;
-      color: var(--text) !important;
-      transition: background-color 0.22s ease, color 0.22s ease;
-    }
-
-    html[data-theme="dark"] #sidebar,
-    html[data-theme="dark"] .pub-header,
-    html[data-theme="dark"] .card-box,
-    html[data-theme="dark"] .req-card,
-    html[data-theme="dark"] .guide-modal,
-    html[data-theme="dark"] .metric-pill {
-      background: var(--surface) !important;
-      border-color: var(--border) !important;
-      color: var(--text) !important;
-    }
-
-    html[data-theme="dark"] #sidebar {
-      background: var(--bg) !important;
-    }
-
-    html[data-theme="dark"] .sub-panel,
-    html[data-theme="dark"] .sub-box,
-    html[data-theme="dark"] .upload-drop,
-    html[data-theme="dark"] .settings-tabs,
-    html[data-theme="dark"] .seg-bar {
-      background: var(--bg-soft) !important;
-      border-color: var(--border) !important;
-    }
-
-    html[data-theme="dark"] input[type="text"],
-    html[data-theme="dark"] input[type="file"],
-    html[data-theme="dark"] input[type="number"],
-    html[data-theme="dark"] textarea,
-    html[data-theme="dark"] select {
-      background: #141612 !important;
-      color: #f3eee5 !important;
-      border-color: #363932 !important;
-    }
-
-    html[data-theme="dark"] .style-card,
-    html[data-theme="dark"] .type-card,
-    html[data-theme="dark"] .mode-card,
-    html[data-theme="dark"] .preset-card,
-    html[data-theme="dark"] .preset-btn,
-    html[data-theme="dark"] .seg-card,
-    html[data-theme="dark"] .swatch-btn,
-    html[data-theme="dark"] .led-btn,
-    html[data-theme="dark"] .led-dot-btn,
-    html[data-theme="dark"] .charm-pill,
-    html[data-theme="dark"] .motif-btn,
-    html[data-theme="dark"] .req-chip,
-    html[data-theme="dark"] .soft-btn,
-    html[data-theme="dark"] .mini-reset {
-      background: #161814 !important;
-      color: #f3eee5 !important;
-      border-color: #353831 !important;
-    }
-
-    html[data-theme="dark"] .style-card.active,
-    html[data-theme="dark"] .type-card.active,
-    html[data-theme="dark"] .mode-card.active,
-    html[data-theme="dark"] .preset-card.active,
-    html[data-theme="dark"] .preset-btn.active,
-    html[data-theme="dark"] .seg-card.active,
-    html[data-theme="dark"] .seg-btn.active,
-    html[data-theme="dark"] .tab-btn.active,
-    html[data-theme="dark"] .charm-pill.active,
-    html[data-theme="dark"] .motif-btn.active,
-    html[data-theme="dark"] .req-chip.active,
-    html[data-theme="dark"] .view-btn.active,
-    html[data-theme="dark"] .preview-btn.active {
-      background: #d8bc7e !important;
-      border-color: #d8bc7e !important;
-      color: #141612 !important;
-    }
-
-    html[data-theme="dark"] .btn-stl,
-    html[data-theme="dark"] .btn-gen {
-      background: #d8bc7e !important;
-      color: #141612 !important;
-    }
-
-    html[data-theme="dark"] .btn-stl-sec {
-      background: #2b3027 !important;
-      color: #f3eee5 !important;
-    }
-
-    html[data-theme="dark"] .tip-box,
-    html[data-theme="dark"] .info-chip,
-    html[data-theme="dark"] .note-box,
-    html[data-theme="dark"] .guide-note,
-    html[data-theme="dark"] .loaded-banner {
-      background: rgba(216, 188, 126, 0.12) !important;
-      border-color: rgba(216, 188, 126, 0.32) !important;
-      color: #ebd6a7 !important;
-    }
-
-    html[data-theme="dark"] .eyebrow,
-    html[data-theme="dark"] .guide-pill-btn {
-      background: rgba(216, 188, 126, 0.14) !important;
-      border-color: rgba(216, 188, 126, 0.32) !important;
-      color: #e9d19c !important;
-    }
-
-    .atelier-theme-fab {
-      position: fixed;
-      top: 12px;
-      right: 14px;
-      z-index: 220;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(17, 18, 16, 0.84);
-      color: #f3eee5;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.18s, transform 0.15s;
-    }
-
-    .atelier-theme-fab:hover {
-      background: rgba(216, 188, 126, 0.92);
-      color: #141612;
-      border-color: transparent;
-    }
-
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--terra) !important;
+      outline: 2.5px solid #9a4e28 !important;
       outline-offset: 2px;
     }
-
     @media (max-width: 820px) {
       #viewport, #stageWrap, #adminViewport {
         position: sticky !important;
         top: 0 !important;
         z-index: 35 !important;
-        border-bottom: 1px solid #2b2e28;
+        border-bottom: 1px solid #2b3228;
       }
     }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3082,25 +2922,5 @@
     }
     animate();
   </script>
-
-  <button type="button" class="atelier-theme-fab" id="atelierThemeFab" aria-label="Toggle Light or Dark Mode">☾ Dark</button>
-  <script>
-    (function() {
-      var btn = document.getElementById('atelierThemeFab');
-      if (!btn) return;
-      function sync() {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        btn.textContent = dark ? '☀ Light' : '☾ Dark';
-      }
-      btn.addEventListener('click', function() {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('tinytusk_theme', next); } catch (_) {}
-        sync();
-      });
-      sync();
-    })();
-  </script>
-
 </body>
 </html>
