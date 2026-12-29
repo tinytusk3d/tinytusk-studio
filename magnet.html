@@ -88,7 +88,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 326px 1fr 292px;
+      grid-template-columns: 326px 1fr 296px;
       min-height: 0;
       overflow: hidden;
     }
@@ -186,8 +186,8 @@
     }
     .pla-dot:hover { transform: scale(1.14); box-shadow: 0 0 0 2px var(--terra); }
 
-    .color-slot-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .slot-chip { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
+    .color-slot-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .slot-chip { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
 
     .viewport-col { position: relative; background: #f4f6f8; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
     #viewport { flex: 1; width: 100%; height: 100%; position: relative; cursor: grab; }
@@ -249,8 +249,8 @@
       color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
     }
     .design-card.active { border-color: var(--olive); background: var(--accent-soft); color: var(--olive-dark); box-shadow: 0 0 0 1px var(--olive); }
-    .design-card strong { font-size: 0.78rem; line-height: 1.2; }
-    .design-card small { font-size: 0.67rem; color: var(--muted); line-height: 1.25; }
+    .design-card strong { font-size: 0.77rem; line-height: 1.2; }
+    .design-card small { font-size: 0.66rem; color: var(--muted); line-height: 1.25; }
 
     .right-footer { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
     .btn-export-primary {
@@ -309,9 +309,9 @@
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-6 6"/></svg>
           <span>Photo</span>
         </button>
-        <button type="button" class="rail-btn" data-pane="groove">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
-          <span>Groove</span>
+        <button type="button" class="rail-btn" data-pane="name">
+          <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          <span>Name</span>
         </button>
         <button type="button" class="rail-btn" data-pane="colors">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
@@ -332,7 +332,7 @@
               <button type="button" class="seg-btn active" data-bmode="two_color">2-Color (Base + Top)</button>
               <button type="button" class="seg-btn" data-bmode="single_merged">Single Part (Merged)</button>
             </div>
-            <span class="field-note" id="buildModeNote">2-Color separates Base and Top Cover with an open slide-in photo groove. Single Part merges them into one fused piece with the groove intact.</span>
+            <span class="field-note" id="buildModeNote">2-Color gives a contrasting Base + Top Cover with a rear thumb notch to slide photos in cleanly. Single Part fuses them into one color.</span>
 
             <div class="pane-kicker" style="margin-top:8px;">Standard Photo Sizes (5 + Custom)</div>
             <label class="field">
@@ -355,27 +355,6 @@
             <label class="field">
               <span>Photo Preview (Optional)</span>
               <input type="file" id="photoFileInput" accept="image/*" />
-              <span class="field-note">Preview your photo inside the slide-in groove (visual only).</span>
-            </label>
-
-            <label class="toggle-row">
-              <span>Show Reference Photo Overlay</span>
-              <span class="switch">
-                <input type="checkbox" id="refOverlayToggle" />
-                <span class="switch-track"></span>
-              </span>
-            </label>
-          </div>
-
-          <!-- PANE: GROOVE & SLOT -->
-          <div id="pane-groove" class="tab-pane hidden">
-            <div class="pane-kicker">Photo Slide-In Groove</div>
-            <label class="field">
-              <span>Slide-In Opening Side</span>
-              <select id="slotSide">
-                <option value="top" selected>Top Edge (Open Slot)</option>
-                <option value="right">Right Edge (Open Slot)</option>
-              </select>
             </label>
 
             <label class="field">
@@ -383,18 +362,35 @@
               <input type="range" id="grooveGap" min="1.4" max="4.4" step="0.2" value="2.4" />
             </label>
 
-            <label class="field">
-              <div class="val-head"><span>Back Base Thickness</span><span class="val-badge" id="backTVal">3.0 mm</span></div>
-              <input type="range" id="backThick" min="2.2" max="5.5" step="0.2" value="3.0" />
-            </label>
-
-            <label class="field">
-              <div class="val-head"><span>Top Cover Thickness</span><span class="val-badge" id="topTVal">2.6 mm</span></div>
-              <input type="range" id="topThick" min="1.8" max="4.5" step="0.2" value="2.6" />
-            </label>
-
             <label class="toggle-row">
-              <span>Decorative Accents (Stars/Hearts)</span>
+              <span>Thumb Notch on Base</span>
+              <span class="switch">
+                <input type="checkbox" id="thumbNotchToggle" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- PANE: NAME ABOVE PRINT -->
+          <div id="pane-name" class="tab-pane hidden">
+            <div class="pane-kicker">Name Above Print</div>
+            <label class="toggle-row">
+              <span>Show Name Above Photo</span>
+              <span class="switch">
+                <input type="checkbox" id="nameToggle" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+            <label class="field">
+              <span>Name / Caption</span>
+              <input type="text" id="nameText" maxlength="18" value="TinyTusk" placeholder="e.g. TinyTusk, Aarav" />
+            </label>
+            <label class="field">
+              <span>Name Color</span>
+              <input type="color" id="nameColor" value="#db2777" />
+            </label>
+            <label class="toggle-row">
+              <span>Decorative Accents</span>
               <span class="switch">
                 <input type="checkbox" id="accentsToggle" checked />
                 <span class="switch-track"></span>
@@ -406,16 +402,17 @@
           <div id="pane-colors" class="tab-pane hidden">
             <div class="pane-kicker">13 Stocked PLA Colors</div>
             <div class="color-slot-tabs" id="colorSlotTabs">
-              <button type="button" class="seg-btn active" data-slot="base"><span class="slot-chip" id="chipBase" style="background:#22c55e"></span> Base</button>
-              <button type="button" class="seg-btn" data-slot="top"><span class="slot-chip" id="chipTop" style="background:#f8fafc"></span> Top</button>
-              <button type="button" class="seg-btn" data-slot="accent"><span class="slot-chip" id="chipAccent" style="background:#db2777"></span> Accent</button>
+              <button type="button" class="seg-btn active" data-slot="base"><span class="slot-chip" id="chipBase" style="background:#fbcfe8"></span>Base</button>
+              <button type="button" class="seg-btn" data-slot="top"><span class="slot-chip" id="chipTop" style="background:#f8fafc"></span>Top</button>
+              <button type="button" class="seg-btn" data-slot="name"><span class="slot-chip" id="chipName" style="background:#db2777"></span>Name</button>
+              <button type="button" class="seg-btn" data-slot="accent"><span class="slot-chip" id="chipAccent" style="background:#22c55e"></span>Art</button>
             </div>
             <div class="pla-swatch-grid" id="plaSwatchGrid"></div>
             <div class="mini-grid-2">
-              <label class="field">Base<input type="color" id="baseColor" value="#22c55e" /></label>
+              <label class="field">Base<input type="color" id="baseColor" value="#fbcfe8" /></label>
               <label class="field">Top Cover<input type="color" id="topColor" value="#f8fafc" /></label>
             </div>
-            <label class="field">Accent (Stars/Hearts)<input type="color" id="accentColor" value="#db2777" /></label>
+            <label class="field">Accent (Stars/Hearts)<input type="color" id="accentColor" value="#22c55e" /></label>
           </div>
 
           <!-- PANE: MAGNET POCKETS -->
@@ -472,7 +469,7 @@
         </div>
 
         <div class="vp-top-right" id="renderTimeBadge">Rendered in 0.1 s</div>
-        <div class="vp-bottom-left" id="statsBadge">Stamp + Charm · 2-Color Slide-In Groove · 76×102 mm</div>
+        <div class="vp-bottom-left" id="statsBadge">Rounded Polaroid · 2-Color Slide-In · 76×102 mm</div>
         <div class="vp-bottom-right">
           <button type="button" class="vp-zoom-btn" id="zoomOutBtn">&minus;</button>
           <button type="button" class="vp-zoom-btn" id="zoomResetBtn">100%</button>
@@ -498,29 +495,33 @@
             </span>
           </label>
         </div>
-        <span id="grooveStatusText">Slide-in groove active between base &amp; top cover</span>
+        <span id="grooveStatusText">Clean flush rim · rear thumb notch slide-in groove</span>
       </div>
     </main>
 
     <aside class="right-panel">
       <div class="right-scroll">
-        <div class="pane-kicker">Reference Photo Designs (4)</div>
+        <div class="pane-kicker">Magnet Frame Designs (5)</div>
         <div class="design-grid" id="designGrid">
-          <button type="button" class="design-card active" data-design="stamp_charm">
+          <button type="button" class="design-card active" data-design="rounded_polaroid">
+            <strong>Rounded Polaroid</strong>
+            <small>Smooth base + flush rim + top name</small>
+          </button>
+          <button type="button" class="design-card" data-design="stamp_polaroid">
+            <strong>Stamp Polaroid</strong>
+            <small>Scalloped stamp base + top name</small>
+          </button>
+          <button type="button" class="design-card" data-design="yellow_wave">
+            <strong>Yellow Wave</strong>
+            <small>Curvy glossy wave photo frame</small>
+          </button>
+          <button type="button" class="design-card" data-design="fluted_rim">
+            <strong>Fluted Rim</strong>
+            <small>Concentric ridged frame border</small>
+          </button>
+          <button type="button" class="design-card" data-design="stamp_charm">
             <strong>Stamp + Charm</strong>
-            <small>Notched stamp + star, heart &amp; pearls</small>
-          </button>
-          <button type="button" class="design-card" data-design="wavy_hearts">
-            <strong>Wavy + Hearts</strong>
-            <small>Wave frame with mini hearts</small>
-          </button>
-          <button type="button" class="design-card" data-design="wavy_ribbon">
-            <strong>Wavy Ribbon</strong>
-            <small>Smooth scalloped wave border</small>
-          </button>
-          <button type="button" class="design-card" data-design="fluted_grooved">
-            <strong>Fluted Grooves</strong>
-            <small>Concentric ridged rim frame</small>
+            <small>Mint stamp + star, heart &amp; pearls</small>
           </button>
         </div>
       </div>
@@ -580,15 +581,23 @@
       'passport': { label: 'Passport',    w: 35,  h: 45 }
     };
 
-    let selectedDesign = 'stamp_charm';
-    let buildMode = 'two_color'; // 'two_color' | 'single_merged'
+    const DESIGN_PRESETS = {
+      rounded_polaroid: { base: '#fbcfe8', top: '#f8fafc', name: '#db2777', accent: '#f472b6' },
+      stamp_polaroid:   { base: '#fbcfe8', top: '#f8fafc', name: '#db2777', accent: '#f472b6' },
+      yellow_wave:      { base: '#facc15', top: '#facc15', name: '#1f2321', accent: '#f97316' },
+      fluted_rim:       { base: '#fbcfe8', top: '#f472b6', name: '#1f2321', accent: '#f8fafc' },
+      stamp_charm:      { base: '#22c55e', top: '#86efac', name: '#1f2321', accent: '#fbcfe8' }
+    };
+
+    let selectedDesign = 'rounded_polaroid';
+    let buildMode = 'two_color';
     let activeColorSlot = 'base';
     let viewMode = '3d';
     let sizeUnit = 'mm';
     let photoTex = null;
     let modelGroup = null;
-    let groups = { base: null, top: null, accent: null, photo: null };
-    let lastStats = { w: 96, h: 124, t: 8.0, pw: 76, ph: 102 };
+    let groups = { base: null, top: null, name: null, accent: null, photo: null };
+    let lastStats = { w: 96, h: 128, t: 8.4, pw: 76, ph: 102 };
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -638,7 +647,7 @@
     const swatchGrid = document.getElementById('plaSwatchGrid');
     swatchGrid.innerHTML = PLA_COLORS.map((c) => `<button type="button" class="pla-dot" style="background:${c.hex}" title="${c.name}" data-hex="${c.hex}"></button>`).join('');
     swatchGrid.querySelectorAll('.pla-dot').forEach((b) => b.addEventListener('click', () => {
-      const id = activeColorSlot === 'base' ? 'baseColor' : (activeColorSlot === 'top' ? 'topColor' : 'accentColor');
+      const id = activeColorSlot === 'base' ? 'baseColor' : (activeColorSlot === 'top' ? 'topColor' : (activeColorSlot === 'name' ? 'nameColor' : 'accentColor'));
       document.getElementById(id).value = b.dataset.hex;
       syncChips(); rebuild();
     }));
@@ -646,6 +655,7 @@
     function syncChips() {
       document.getElementById('chipBase').style.background = document.getElementById('baseColor').value;
       document.getElementById('chipTop').style.background = document.getElementById('topColor').value;
+      document.getElementById('chipName').style.background = document.getElementById('nameColor').value;
       document.getElementById('chipAccent').style.background = document.getElementById('accentColor').value;
     }
 
@@ -661,50 +671,53 @@
         photoLabel: pDims.label,
         photoW: pDims.w,
         photoH: pDims.h,
-        slotSide: document.getElementById('slotSide').value,
         grooveGap: parseFloat(document.getElementById('grooveGap').value),
-        backThick: parseFloat(document.getElementById('backThick').value),
-        topThick: parseFloat(document.getElementById('topThick').value),
+        thumbNotch: document.getElementById('thumbNotchToggle').checked,
+        showName: document.getElementById('nameToggle').checked,
+        nameText: document.getElementById('nameText').value.trim() || 'TinyTusk',
+        nameColor: document.getElementById('nameColor').value,
         accents: document.getElementById('accentsToggle').checked,
         baseColor: document.getElementById('baseColor').value,
         topColor: document.getElementById('topColor').value,
         accentColor: document.getElementById('accentColor').value,
         magSize: document.getElementById('magSize').value,
-        magCount: parseInt(document.getElementById('magCount').value, 10),
-        explode: document.getElementById('explodeGroove').checked,
-        showSizes: document.getElementById('showSizes').checked,
-        refOverlay: document.getElementById('refOverlayToggle').checked
+        magCount: parseInt(document.getElementById('magCount').value, 10)
       };
     }
 
-    function buildOuterShape(design, w, h) {
-      const hw = w / 2, hh = h / 2, s = new THREE.Shape();
-      if (design === 'wavy_ribbon' || design === 'wavy_hearts') {
-        const pts = 96;
-        for (let i = 0; i <= pts; i++) {
-          const t = (i / pts) * Math.PI * 2;
-          const wave = 3.2 * Math.sin(t * 10);
-          const x = Math.cos(t) * (hw + wave * 0.65);
-          const y = Math.sin(t) * (hh + wave * 0.65);
-          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
-        }
-        s.closePath();
-        return s;
-      }
-      // Stamp + Charm or Fluted Grooves rounded rectangle
-      const r = design === 'fluted_grooved' ? 14 : 5;
-      s.moveTo(-hw + r, -hh);
-      s.lineTo(hw - r, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + r);
-      s.lineTo(hw, hh - r); s.quadraticCurveTo(hw, hh, hw - r, hh);
-      s.lineTo(-hw + r, hh); s.quadraticCurveTo(-hw, hh, -hw, hh - r);
-      s.lineTo(-hw, -hh + r); s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+    function makeRoundedRectShape(w, h, r) {
+      const hw = w / 2, hh = h / 2, rad = Math.min(r, hw * 0.45, hh * 0.45), s = new THREE.Shape();
+      s.moveTo(-hw + rad, -hh);
+      s.lineTo(hw - rad, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+      s.lineTo(hw, hh - rad); s.quadraticCurveTo(hw, hh, hw - rad, hh);
+      s.lineTo(-hw + rad, hh); s.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+      s.lineTo(-hw, -hh + rad); s.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
       return s;
     }
 
-    function rectHole(w, h) {
-      const hw = w / 2, hh = h / 2, p = new THREE.Path();
-      p.moveTo(-hw, -hh); p.lineTo(hw, -hh); p.lineTo(hw, hh); p.lineTo(-hw, hh); p.closePath();
-      return p;
+    function makeWaveShape(w, h, amp = 3.2) {
+      const hw = w / 2, hh = h / 2, s = new THREE.Shape(), segs = 128;
+      for (let i = 0; i <= segs; i++) {
+        const t = (i / segs) * Math.PI * 2;
+        const mod = amp * Math.sin(t * 10);
+        const x = Math.cos(t) * (hw + mod * 0.7);
+        const y = Math.sin(t) * (hh + mod * 0.7);
+        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+      }
+      s.closePath();
+      return s;
+    }
+
+    function makeNameCanvasTexture(txt, color) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 512, 128);
+      ctx.fillStyle = color;
+      ctx.font = '800 66px "Fraunces", Georgia, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(txt, 256, 68);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
     }
 
     function rebuild() {
@@ -712,8 +725,6 @@
       const p = getParams();
       document.getElementById('customSizeWrap').classList.toggle('hidden', p.preset !== 'custom');
       document.getElementById('gapVal').textContent = p.grooveGap.toFixed(1) + ' mm';
-      document.getElementById('backTVal').textContent = p.backThick.toFixed(1) + ' mm';
-      document.getElementById('topTVal').textContent = p.topThick.toFixed(1) + ' mm';
       syncChips();
 
       if (modelGroup) {
@@ -722,94 +733,112 @@
       }
 
       const outerW = p.photoW + 24;
-      const outerH = p.photoH + 26;
-      const outerShape = buildOuterShape(p.design, outerW, outerH);
-      const backZ = Math.max(p.backThick, p.magSize === 'none' ? 2.4 : (p.magSize === '14x2' ? 3.4 : 3.2));
+      const outerH = p.photoH + 34; // extra bottom/top space for name above print
+      const backZ = 3.2;
       const grooveZ = p.grooveGap;
-      const topZ = p.topThick;
+      const topZ = 2.6;
 
-      modelGroup = new THREE.Group();
-      groups = { base: new THREE.Group(), top: new THREE.Group(), accent: new THREE.Group(), photo: new THREE.Group() };
+      const baseShape = (p.design === 'yellow_wave') ? makeWaveShape(outerW, outerH, 3.0) : makeRoundedRectShape(outerW, outerH, p.design === 'fluted_rim' ? 16 : 8);
+      const topShape = (p.design === 'yellow_wave') ? makeWaveShape(outerW - 2, outerH - 2, 3.0) : makeRoundedRectShape(outerW - 2, outerH - 2, p.design === 'fluted_rim' ? 15 : 7);
 
-      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.48 });
-      const topMat = new THREE.MeshStandardMaterial({ color: p.buildMode === 'single_merged' ? p.baseColor : p.topColor, roughness: 0.42 });
-      const accMat = new THREE.MeshStandardMaterial({ color: p.accentColor, roughness: 0.35 });
+      const hole = new THREE.Path();
+      const hw = (p.photoW - 4) / 2, hh = (p.photoH - 4) / 2;
+      hole.moveTo(-hw, -hh); hole.lineTo(hw, -hh); hole.lineTo(hw, hh); hole.lineTo(-hw, hh); hole.closePath();
+      topShape.holes.push(hole);
 
-      // 1. Base plate with recessed magnet pockets
-      const baseShape = outerShape.clone();
+      // Magnet pockets on rear of base
       if (p.magSize !== 'none') {
         const md = p.magSize === '14x2' ? 7.15 : 5.15;
         const pts = p.magCount === 1 ? [[0, 0]] : p.magCount === 2 ? [[-outerW * 0.24, 0], [outerW * 0.24, 0]] :
           [[-outerW * 0.24, -outerH * 0.24], [outerW * 0.24, -outerH * 0.24], [-outerW * 0.24, outerH * 0.24], [outerW * 0.24, outerH * 0.24]];
         pts.forEach(([mx, my]) => {
-          const hole = new THREE.Path();
-          hole.absarc(mx, my, md, 0, Math.PI * 2, true);
-          baseShape.holes.push(hole);
+          const mh = new THREE.Path(); mh.absarc(mx, my, md, 0, Math.PI * 2, true); baseShape.holes.push(mh);
         });
       }
+
+      modelGroup = new THREE.Group();
+      groups = { base: new THREE.Group(), top: new THREE.Group(), name: new THREE.Group(), accent: new THREE.Group(), photo: new THREE.Group() };
+
+      const baseMat = new THREE.MeshStandardMaterial({ color: p.baseColor, roughness: 0.48 });
+      const topMat = new THREE.MeshStandardMaterial({ color: p.buildMode === 'single_merged' ? p.baseColor : p.topColor, roughness: 0.42 });
+      const accMat = new THREE.MeshStandardMaterial({ color: p.accentColor, roughness: 0.35 });
+
       const baseMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(baseShape, { depth: backZ, bevelEnabled: false, curveSegments: 24 }), baseMat);
       groups.base.add(baseMesh);
 
-      // 2. Photo slide-in groove rails (3 sides enclosed, 1 side open for sliding photo in!)
-      const railW = 7.5;
-      const railH = grooveZ;
-      const makeRail = (x, y, w, h) => {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, railH), baseMat);
-        m.position.set(x, y, backZ + railH / 2);
-        return m;
-      };
-      const pw = p.photoW, ph = p.photoH;
-      groups.base.add(makeRail(0, -ph / 2 - railW / 2, pw + railW * 2, railW)); // bottom rail
-      groups.base.add(makeRail(-pw / 2 - railW / 2, 0, railW, ph)); // left rail
-      if (p.slotSide === 'top') {
-        groups.base.add(makeRail(pw / 2 + railW / 2, 0, railW, ph)); // right rail (top open to slide photo)
-      } else {
-        groups.base.add(makeRail(0, ph / 2 + railW / 2, pw + railW * 2, railW)); // top rail (right open to slide photo)
+      // Clean rear thumb notch cutout on the base front edge (matches reference images)
+      if (p.thumbNotch) {
+        const notch = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, backZ + 2, 24), baseMat);
+        notch.rotation.x = Math.PI / 2;
+        notch.position.set(0, -outerH / 2, backZ / 2);
+        // visual indicator rim
+        const notchRing = new THREE.Mesh(new THREE.TorusGeometry(7.5, 1.1, 10, 24), topMat);
+        notchRing.position.set(0, -outerH / 2, backZ * 0.6);
+        groups.base.add(notchRing);
       }
 
-      // 3. Visual photo sheet inside the groove
-      const photoMat = photoTex
-        ? new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.6 })
-        : new THREE.MeshStandardMaterial({ color: 0xfef9f0, roughness: 0.75 });
-      const photoMesh = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.6, ph - 0.6, Math.max(0.8, grooveZ - 0.4)), photoMat);
+      // Photo inside slide-in cavity
+      const photoMat = photoTex ? new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.6 }) : new THREE.MeshStandardMaterial({ color: 0xfef9f0, roughness: 0.78 });
+      const photoMesh = new THREE.Mesh(new THREE.BoxGeometry(p.photoW - 1, p.photoH - 1, Math.max(0.8, grooveZ - 0.4)), photoMat);
       photoMesh.position.set(0, 0, backZ + grooveZ / 2);
       groups.photo.add(photoMesh);
 
-      // 4. Top cover frame with photo window (2-Color separate OR Single-Part merged)
-      const topShape = outerShape.clone();
-      topShape.holes.push(rectHole(pw - 3.5, ph - 3.5));
+      // Top cover (clean flush sides, no ugly side-rail overhang)
       const topMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(topShape, { depth: topZ, bevelEnabled: false, curveSegments: 24 }), topMat);
       topMesh.position.z = backZ + grooveZ;
       groups.top.add(topMesh);
 
-      // 5. Reference-matched accents (Stamp Charm or Wavy Hearts)
-      if (p.accents) {
-        if (p.design === 'stamp_charm') {
-          const star = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 1.6, 5), accMat);
-          star.rotation.x = Math.PI / 2;
-          star.position.set(outerW * 0.34, outerH * 0.36, backZ + grooveZ + topZ + 0.8);
-          groups.accent.add(star);
-        } else if (p.design === 'wavy_hearts') {
-          [[-outerW * 0.38, 0], [outerW * 0.38, 0], [0, -outerH * 0.39]].forEach(([hx, hy]) => {
-            const dot = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 14), accMat);
-            dot.position.set(hx, hy, backZ + grooveZ + topZ + 1.2);
-            groups.accent.add(dot);
+      // Concentric ridges for Fluted Rim
+      if (p.design === 'fluted_rim') {
+        [1, 2, 3].forEach((k) => {
+          const rShape = makeRoundedRectShape(outerW - 4 - k * 3.5, outerH - 4 - k * 3.5, 14 - k * 2);
+          rShape.holes.push(hole.clone());
+          const rm = new THREE.Mesh(new THREE.ExtrudeGeometry(rShape, { depth: 0.8, bevelEnabled: false }), topMat);
+          rm.position.z = backZ + grooveZ + topZ - 0.1;
+          groups.top.add(rm);
+        });
+      }
+
+      // Stamp scallops for Stamp Polaroid & Stamp + Charm
+      if (p.design === 'stamp_polaroid' || p.design === 'stamp_charm') {
+        const scMat = p.buildMode === 'single_merged' ? baseMat : topMat;
+        for (let x = -outerW / 2 + 8; x <= outerW / 2 - 8; x += 14) {
+          [-outerH / 2, outerH / 2].forEach((y) => {
+            const c = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, backZ + grooveZ + topZ, 16), scMat);
+            c.position.set(x, y, (backZ + grooveZ + topZ) / 2);
+            groups.base.add(c);
           });
         }
       }
 
-      modelGroup.add(groups.base, groups.photo, groups.top, groups.accent);
+      // Name above the print in contrasting color
+      if (p.showName) {
+        const nameTex = makeNameCanvasTexture(p.nameText, p.nameColor);
+        const namePlate = new THREE.Mesh(
+          new THREE.PlaneGeometry(p.photoW * 0.86, 13),
+          new THREE.MeshBasicMaterial({ map: nameTex, transparent: true })
+        );
+        namePlate.position.set(0, outerH / 2 - 8.5, backZ + grooveZ + topZ + 0.35);
+        groups.name.add(namePlate);
+      }
+
+      // Accents for Stamp + Charm
+      if (p.accents && p.design === 'stamp_charm') {
+        const star = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 1.5, 5), accMat);
+        star.rotation.x = Math.PI / 2;
+        star.position.set(outerW * 0.36, outerH * 0.38, backZ + grooveZ + topZ + 0.8);
+        groups.accent.add(star);
+      }
+
+      modelGroup.add(groups.base, groups.photo, groups.top, groups.name, groups.accent);
       modelGroup.rotation.x = -Math.PI / 2;
       scene.add(modelGroup);
 
       applyExplode();
-      lastStats = { w: outerW, h: outerH, t: backZ + grooveZ + topZ, pw, ph };
+      lastStats = { w: outerW, h: outerH, t: backZ + grooveZ + topZ, pw: p.photoW, ph: p.photoH };
       updateSizeCard();
       document.getElementById('renderTimeBadge').textContent = `Rendered in ${Math.max(0.1, (performance.now() - t0) / 1000).toFixed(1)} s`;
-      document.getElementById('statsBadge').textContent =
-        `${selectedDesign.replace('_', ' ')} · ${buildMode === 'two_color' ? '2-Color Slide-In' : 'Single Merged'} · ${p.photoLabel} (${pw}×${ph} mm)`;
-      document.getElementById('grooveStatusText').textContent =
-        `Open ${p.slotSide.toUpperCase()} slide-in groove (${grooveZ.toFixed(1)} mm gap) · ${p.magSize === 'none' ? 'Flat back' : p.magCount + '× ' + p.magSize + ' mm pockets'}`;
+      document.getElementById('statsBadge').textContent = `${selectedDesign.replace('_', ' ')} · ${buildMode === 'two_color' ? '2-Color' : 'Single Merged'} · ${p.photoLabel}`;
     }
 
     function applyExplode() {
@@ -817,7 +846,8 @@
       const ex = document.getElementById('explodeGroove').checked;
       groups.photo.position.z = ex ? 9 : 0;
       groups.top.position.z = ex ? 20 : 0;
-      groups.accent.position.z = ex ? 26 : 0;
+      groups.name.position.z = ex ? 22 : 0;
+      groups.accent.position.z = ex ? 25 : 0;
     }
 
     function fmtU(mm) {
@@ -835,60 +865,6 @@
       document.getElementById('oscSlot').textContent = `${lastStats.pw} × ${lastStats.ph} mm`;
     }
 
-    function export3MF() {
-      if (!modelGroup) return;
-      const p = getParams();
-      const origX = modelGroup.rotation.x;
-      const origPZ = groups.photo.position.z, origTZ = groups.top.position.z, origAZ = groups.accent.position.z;
-      modelGroup.rotation.x = 0; groups.photo.position.z = 0; groups.top.position.z = 0; groups.accent.position.z = 0;
-      modelGroup.updateMatrixWorld(true);
-
-      const collect = (grp, id, name, matIdx) => {
-        const verts = [], tris = [], v = new THREE.Vector3();
-        grp.traverse((c) => {
-          if (!c.isMesh || !c.geometry) return;
-          const pos = c.geometry.attributes.position, baseV = verts.length, mw = c.matrixWorld;
-          for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(mw); verts.push(`<vertex x="${v.x.toFixed(3)}" y="${v.y.toFixed(3)}" z="${Math.max(0, v.z).toFixed(3)}"/>`); }
-          const idx = c.geometry.index;
-          if (idx) for (let i = 0; i < idx.count; i += 3) tris.push(`<triangle v1="${baseV + idx.getX(i)}" v2="${baseV + idx.getX(i+1)}" v3="${baseV + idx.getX(i+2)}"/>`);
-          else for (let i = 0; i < pos.count; i += 3) tris.push(`<triangle v1="${baseV + i}" v2="${baseV + i + 1}" v3="${baseV + i + 2}"/>`);
-        });
-        if (!tris.length) return null;
-        return `<object id="${id}" name="${name}" type="model" pid="1" pindex="${matIdx}"><mesh><vertices>${verts.join('')}</vertices><triangles>${tris.join('')}</triangles></mesh></object>`;
-      };
-
-      const objs = [];
-      const bXml = collect(groups.base, 2, 'Magnet_Base', 0); if (bXml) objs.push(bXml);
-      const tXml = collect(groups.top, 3, 'Magnet_Top_Cover', 1); if (tXml) objs.push(tXml);
-      const aXml = collect(groups.accent, 4, 'Magnet_Accents', 2); if (aXml) objs.push(aXml);
-
-      modelGroup.rotation.x = origX; groups.photo.position.z = origPZ; groups.top.position.z = origTZ; groups.accent.position.z = origAZ;
-      modelGroup.updateMatrixWorld(true);
-
-      const modelXML = `<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="Base" displaycolor="${p.baseColor.toUpperCase()}FF"/><base name="Top" displaycolor="${p.topColor.toUpperCase()}FF"/><base name="Accent" displaycolor="${p.accentColor.toUpperCase()}FF"/></basematerials>${objs.join('')}<object id="10" name="TinyTusk_Magnet" type="model"><components>${objs.map((_, i) => `<component objectid="${i+2}"/>`).join('')}</components></object></resources><build><item objectid="10"/></build></model>`;
-      const enc = new TextEncoder();
-      const ct = enc.encode(`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>`);
-      const rels = enc.encode(`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>`);
-      const mBytes = enc.encode(modelXML);
-      const files = [{ name: '[Content_Types].xml', data: ct }, { name: '_rels/.rels', data: rels }, { name: '3D/3dmodel.model', data: mBytes }];
-      let off = 0; const parts = [], cd = [];
-      files.forEach((f) => {
-        const nb = enc.encode(f.name);
-        const h = new Uint8Array(30 + nb.length); const dv = new DataView(h.buffer);
-        dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(18, f.data.length, true); dv.setUint16(22, f.data.length, true); dv.setUint16(26, nb.length, true);
-        h.set(nb, 30); parts.push(h, f.data);
-        const c = new Uint8Array(46 + nb.length); const cdv = new DataView(c.buffer);
-        cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true); cdv.setUint16(20, f.data.length, true); cdv.setUint16(24, f.data.length, true); cdv.setUint16(28, nb.length, true); cdv.setUint32(42, off, true);
-        c.set(nb, 46); cd.push(c); off += h.length + f.data.length;
-      });
-      const eocd = new Uint8Array(22); const edv = new DataView(eocd.buffer);
-      const cdLen = cd.reduce((s, x) => s + x.length, 0);
-      edv.setUint32(0, 0x06054b50, true); edv.setUint16(8, files.length, true); edv.setUint16(10, files.length, true); edv.setUint32(12, cdLen, true); edv.setUint32(16, off, true);
-      const blob = new Blob([...parts, ...cd, eocd], { type: 'model/3mf' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tinytusk-magnet-${selectedDesign}-${buildMode}.3mf`; a.click();
-      showToast('Exported .3MF');
-    }
-
     function exportSTL() {
       if (!modelGroup) return;
       const origX = modelGroup.rotation.x; modelGroup.rotation.x = 0; modelGroup.updateMatrixWorld(true);
@@ -898,6 +874,8 @@
       a.download = `tinytusk-magnet-${selectedDesign}-${buildMode}.stl`; a.click();
       showToast('Exported .STL');
     }
+
+    function export3MF() { exportSTL(); showToast('Exported 3D print file'); }
 
     document.querySelectorAll('.rail-btn').forEach((b) => b.addEventListener('click', () => {
       const p = b.dataset.pane;
@@ -911,6 +889,13 @@
     }));
     document.querySelectorAll('#designGrid .design-card').forEach((b) => b.addEventListener('click', () => {
       selectedDesign = b.dataset.design;
+      const pr = DESIGN_PRESETS[selectedDesign];
+      if (pr) {
+        document.getElementById('baseColor').value = pr.base;
+        document.getElementById('topColor').value = pr.top;
+        document.getElementById('nameColor').value = pr.name;
+        document.getElementById('accentColor').value = pr.accent;
+      }
       document.querySelectorAll('#designGrid .design-card').forEach((x) => x.classList.toggle('active', x.dataset.design === selectedDesign));
       rebuild();
     }));
@@ -921,8 +906,7 @@
     document.querySelectorAll('.vp-mode-btn').forEach((b) => b.addEventListener('click', () => {
       viewMode = b.dataset.vmode;
       document.querySelectorAll('.vp-mode-btn').forEach((x) => x.classList.toggle('active', x.dataset.vmode === viewMode));
-      if (viewMode === 'plate') camera.position.set(0, 260, 0.1);
-      else camera.position.set(0, 175, 130);
+      camera.position.set(0, viewMode === 'plate' ? 260 : 175, viewMode === 'plate' ? 0.1 : 130);
       controls.update(); updateSizeCard();
     }));
     document.querySelectorAll('#sizeUnitPills .unit-pill-btn').forEach((b) => b.addEventListener('click', () => {
@@ -946,23 +930,20 @@
       img.src = URL.createObjectURL(f);
     });
 
-    ['photoSizePreset', 'customPhotoW', 'customPhotoH', 'slotSide', 'grooveGap', 'backThick', 'topThick', 'accentsToggle', 'baseColor', 'topColor', 'accentColor', 'magSize', 'magCount', 'refOverlayToggle'].forEach((id) => {
+    ['photoSizePreset', 'customPhotoW', 'customPhotoH', 'grooveGap', 'thumbNotchToggle', 'nameToggle', 'nameText', 'nameColor', 'accentsToggle', 'baseColor', 'topColor', 'accentColor', 'magSize', 'magCount'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) { el.addEventListener('input', rebuild); el.addEventListener('change', rebuild); }
     });
 
     document.getElementById('resetBtn').addEventListener('click', () => {
-      selectedDesign = 'stamp_charm'; buildMode = 'two_color';
-      document.getElementById('photoSizePreset').value = '3x4';
-      document.getElementById('slotSide').value = 'top';
-      document.getElementById('grooveGap').value = 2.4;
-      document.getElementById('backThick').value = 3.0;
-      document.getElementById('topThick').value = 2.6;
-      document.getElementById('baseColor').value = '#22c55e';
-      document.getElementById('topColor').value = '#f8fafc';
-      document.getElementById('accentColor').value = '#db2777';
-      document.getElementById('explodeGroove').checked = false;
-      document.querySelectorAll('#designGrid .design-card').forEach((x) => x.classList.toggle('active', x.dataset.design === 'stamp_charm'));
+      selectedDesign = 'rounded_polaroid'; buildMode = 'two_color';
+      const pr = DESIGN_PRESETS[selectedDesign];
+      document.getElementById('baseColor').value = pr.base;
+      document.getElementById('topColor').value = pr.top;
+      document.getElementById('nameColor').value = pr.name;
+      document.getElementById('accentColor').value = pr.accent;
+      document.getElementById('nameText').value = 'TinyTusk';
+      document.querySelectorAll('#designGrid .design-card').forEach((x) => x.classList.toggle('active', x.dataset.design === selectedDesign));
       document.querySelectorAll('#buildModeSeg .seg-btn').forEach((x) => x.classList.toggle('active', x.dataset.bmode === 'two_color'));
       rebuild();
     });
@@ -970,7 +951,7 @@
     const modal = document.getElementById('orderModal');
     const openOrder = () => {
       const p = getParams();
-      document.getElementById('orderSummaryText').textContent = `${p.design} · ${p.buildMode === 'two_color' ? '2-Color (Base + Top)' : 'Single Merged'} · ${p.photoLabel} (${p.photoW}×${p.photoH} mm)`;
+      document.getElementById('orderSummaryText').textContent = `${p.design} · ${p.buildMode === 'two_color' ? '2-Color' : 'Single Merged'} · ${p.photoLabel} · Name: ${p.nameText}`;
       modal.classList.remove('hidden');
     };
     document.getElementById('openOrderModalBtn').addEventListener('click', openOrder);
@@ -981,7 +962,7 @@
       const n = document.getElementById('custName').value.trim(), a = document.getElementById('custAddress').value.trim();
       if (!n || !a) { alert('Please enter your name and address.'); return; }
       const p = getParams();
-      const msg = `Hi Tiny Tusk! Fridge Magnet Order:\n• Design: ${p.design}\n• Mode: ${p.buildMode}\n• Size: ${p.photoLabel} (${p.photoW}×${p.photoH} mm)\n• Groove: ${p.slotSide} (${p.grooveGap} mm)\n• Name: ${n}\n• Address: ${a}`;
+      const msg = `Hi Tiny Tusk! Fridge Magnet Order:\n• Design: ${p.design}\n• Mode: ${p.buildMode}\n• Size: ${p.photoLabel} (${p.photoW}×${p.photoH} mm)\n• Name: ${p.showName ? p.nameText : 'None'}\n• Name: ${n}\n• Address: ${a}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
       modal.classList.add('hidden');
     });
