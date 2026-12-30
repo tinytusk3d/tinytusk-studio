@@ -2,131 +2,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Describe Your Requirement | TinyTusk Custom 3D Printing</title>
+  <title>Prompt-to-STL Studio | Tiny Tusk</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf6ee;
-      --bg-header: #f7f1e5;
-      --bg-soft: #efe6d6;
+      --bg: #ffffff;
       --surface: #ffffff;
+      --bg-soft: #f4f6f9;
       --text: #242a20;
-      --muted: #525b4d;
+      --muted: #5c6556;
       --olive: #3f4d37;
       --olive-dark: #2f3a29;
       --terra: #9a4e28;
       --terra-dark: #7d3e1e;
-      --wa: #2d6a4f;
-      --wa-dark: #21513c;
-      --border: #e3d8c4;
+      --accent-soft: #eef3ea;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
-    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; }
-    .hidden { display: none !important; }
-
-    .pub-header { background: var(--bg-header); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .back-link { color: var(--terra); text-decoration: none; font-size: 0.88rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .back-link:hover { text-decoration: underline; }
-    .brand-mini { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.3rem; color: var(--olive); text-decoration: none; }
-    .brand-mini span { color: var(--terra); }
-
-    .pub-wrap { max-width: 680px; margin: 0 auto; padding: 32px 18px 64px; }
-    .pub-hero { text-align: center; margin-bottom: 24px; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--terra); background: #f8ece3; border: 1px solid rgba(154,78,40,0.25); padding: 4px 13px; border-radius: 999px; margin-bottom: 10px; }
-    #publicHeading { font-size: clamp(1.85rem, 4vw, 2.4rem); color: var(--olive-dark); letter-spacing: -0.5px; margin-bottom: 8px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-    .pub-hero p { color: var(--muted); font-size: 0.94rem; max-width: 540px; margin: 0 auto; }
-
-    .req-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: 0 12px 32px -14px rgba(36,42,32,0.14); display: flex; flex-direction: column; gap: 16px; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .req-chip { padding: 7px 13px; border-radius: 999px; border: 1.5px solid #d4c6ae; background: #fdfbf7; color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .req-chip.active { background: var(--olive); border-color: var(--olive); color: #fff; }
-    label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
-    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    input[type="text"], input[type="file"], textarea, select { background: #fdfbf7; border: 1px solid #d4c6ae; border-radius: 11px; padding: 10px 12px; font-size: 0.9rem; color: var(--text); font-family: inherit; width: 100%; }
-    textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
-    .upload-drop { background: #faf6ee; border: 1.5px dashed #cbbca2; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .ref-preview-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-    .ref-thumb { width: 82px; height: 82px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); background: #fff; }
-    .note-box { background: #f9ebe3; border: 1px solid rgba(154,78,40,0.28); color: #5c2a10; font-size: 0.8rem; padding: 10px 12px; border-radius: 11px; line-height: 1.45; }
-    .wa-btn { background: var(--wa); color: #fff; border: none; border-radius: 14px; padding: 14px 18px; font-size: 0.98rem; font-weight: 700; font-family: inherit; cursor: pointer; width: 100%; }
-    .wa-btn:hover { background: var(--wa-dark); }
-
-    #adminWorkspace { display: flex; height: 100vh; overflow: hidden; background: var(--bg); }
-    #adminSidebar { width: 410px; background: #1f261c; color: #eff4ec; border-right: 1px solid #354030; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-    #adminViewport { flex: 1; position: relative; background: #141813; min-height: 320px; }
-    .admin-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .admin-badge { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 800; color: #b7d1a8; background: #2d3828; border: 1px solid #45563e; padding: 4px 10px; border-radius: 999px; }
-    .admin-btn-xs { background: #33402e; color: #e4ece0; border: none; border-radius: 8px; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; }
-    #adminSidebar h2 { font-size: 1.3rem; color: #f6efe2; }
-    .admin-card { background: #283124; border: 1px solid #3b4836; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .admin-sec-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.8px; color: #e29b74; font-weight: 800; }
-    #adminSidebar label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: #dce4d8; }
-    #adminSidebar input[type="text"], #adminSidebar textarea, #adminSidebar select { background: #1b2218; color: #f8fafc; border: 1px solid #41503b; padding: 8px 10px; border-radius: 9px; font-size: 0.85rem; }
-    #adminSidebar textarea { min-height: 78px; }
-    #adminSidebar input[type="range"] { width: 100%; accent-color: #d97b4c; }
-    .val-row { display: flex; justify-content: space-between; align-items: center; }
-    .val-row span { color: #f0a47c; font-weight: 700; }
-    .prompt-examples { display: flex; flex-wrap: wrap; gap: 5px; }
-    .ex-chip { background: #323e2d; color: #d8e5d1; border: 1px solid #475740; border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .btn-gen { background: var(--olive); color: #fff; border: none; border-radius: 10px; padding: 11px; font-weight: 700; font-size: 0.9rem; cursor: pointer; width: 100%; font-family: inherit; }
-    .btn-stl { background: var(--terra); color: #fff; border: none; border-radius: 10px; padding: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; width: 100%; font-family: inherit; }
-    .parsed-summary { background: #1a2117; border-left: 3px solid #82b37d; padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; color: #cfe0c7; line-height: 1.45; }
-    .check-inline { flex-direction: row !important; align-items: center; gap: 8px !important; cursor: pointer; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ai-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .ai-link-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px; border-radius: 8px; background: #33402e; color: #e8f0e4; text-decoration: none; font-size: 0.78rem; font-weight: 700; border: 1px solid #485941; }
-    .dims-badge { position: absolute; top: 14px; left: 14px; background: rgba(20,24,19,0.92); color: #f4efe6; border: 1px solid rgba(255,255,255,0.14); padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; z-index: 10; pointer-events: none; }
-    .preview-bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(20,24,19,0.92); border: 1px solid rgba(255,255,255,0.14); padding: 5px; border-radius: 12px; z-index: 10; white-space: nowrap; }
-    .preview-btn { background: transparent; color: #d6ddd1; border: none; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .preview-btn.active { background: var(--terra); color: #fff; }
-
-    @media (max-width: 820px) {
-      .field-row-2 { grid-template-columns: 1fr; }
-      #adminWorkspace { flex-direction: column; height: auto; min-height: 100vh; overflow-y: auto; }
-      #adminViewport { order: 1; height: 42vh; min-height: 270px; width: 100%; }
-      #adminSidebar { order: 2; width: 100%; border-right: none; border-top: 1px solid #354030; overflow-y: visible; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-
-  
-    /* === Tiny Tusk Design Audit Polish (WCAG AA + Focus + Mobile Sticky Viewport) === */
-    :root {
-      --text: #242a20;
-      --muted: #525b4d;
-      --olive: #3f4d37;
-      --olive-dark: #2f3a29;
-      --terra: #9a4e28;
-      --terra-dark: #7d3e1e;
-      --wa: #2d6a4f;
-      --wa-dark: #21513c;
-      --border: #e3d8c4;
+    header {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2.5px solid #9a4e28 !important;
-      outline-offset: 2px;
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    @media (max-width: 820px) {
-      #viewport, #stageWrap, #adminViewport {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 35 !important;
-        border-bottom: 1px solid #2b3228;
-      }
+    .brand span { color: var(--terra); }
+    .back-link {
+      text-decoration: none;
+      color: var(--terra);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr 340px;
+      min-height: 0;
     }
-
+    .panel {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .chat-panel {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .chat-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .chat-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1rem;
+      color: var(--olive-dark);
+    }
+    .chat-head p {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chat-log {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+    }
+    .msg.user {
+      background: var(--olive);
+      color: #fff;
+      border-color: var(--olive);
+      align-self: flex-end;
+      max-width: 90%;
+    }
+    .msg.sys {
+      background: var(--surface);
+      color: var(--text);
+      align-self: flex-start;
+      max-width: 95%;
+    }
+    .msg-meta {
+      font-size: 0.68rem;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--olive-dark);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--terra); color: var(--terra); background: var(--bg-soft); }
+    .chat-form {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-form textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .chat-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--bg);
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--terra); background: var(--bg-soft); }
+    .dropzone strong { display: block; font-size: 0.88rem; color: var(--olive-dark); }
+    .dropzone small { color: var(--muted); font-size: 0.76rem; }
+    .field { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; font-weight: 600; }
+    .val-head { display: flex; justify-content: space-between; align-items: center; }
+    .badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"], select { width: 100%; accent-color: var(--olive); }
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--olive);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--olive-dark); }
+    .btn-terra { background: var(--terra); }
+    .btn-terra:hover { background: var(--terra-dark); }
+    .btn-sec {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--olive-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sec:hover { background: var(--bg-soft); }
+    .stage-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #f4f6f9;
+      min-height: 420px;
+    }
+    #viewport { flex: 1; width: 100%; height: 100%; }
+    .hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+    .thumb-preview {
+      max-height: 100px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    @media (max-width: 1040px) {
+      .workspace { grid-template-columns: 1fr; }
+      .panel, .chat-panel { border: none; border-bottom: 1px solid var(--border); max-height: 420px; }
+      .stage-col { height: 52vh; }
+    }
   </style>
   <script type="importmap">
     {
@@ -138,142 +281,92 @@
   </script>
 </head>
 <body>
+  <header>
+    <div class="brand">Tiny <span>Tusk</span> · Prompt-to-STL Studio</div>
+    <a href="index.html" class="back-link">&larr; Back to Shop</a>
+  </header>
 
-  <div id="publicView">
-    <header class="pub-header">
-      <a href="index.html" class="back-link">&larr; Back to TinyTusk Shop</a>
-      <a href="index.html" class="brand-mini">Tiny<span>Tusk</span></a>
-    </header>
-
-    <main class="pub-wrap">
-      <div class="pub-hero">
-        <span class="eyebrow">Custom 3D Print Request</span>
-        <h1 id="publicHeading">Describe Your Requirement</h1>
-        <p>Have a unique idea, custom part, or personalized gift in mind? Tell us what you need and share a reference picture—our team will reply with a quote.</p>
+  <div class="workspace">
+    <aside class="panel">
+      <div class="dropzone" id="dropzone">
+        <strong>Upload Picture (PNG / JPG / WebP)</strong>
+        <small>Click or drag &amp; drop an image or assembly sketch</small>
+        <input type="file" id="fileInput" accept="image/*" hidden />
       </div>
+      <img id="thumbImg" class="thumb-preview" alt="Uploaded picture preview" />
 
-      <div class="req-card">
-        <div>
-          <label class="field" style="margin-bottom:8px;">What type of item do you need?</label>
-          <div class="chip-group" id="reqCategoryChips">
-            <button type="button" class="req-chip active" data-cat="Personalized Gift">🎁 Personalized Gift</button>
-            <button type="button" class="req-chip" data-cat="Name Sign / Logo">🏷️ Name Sign / Logo</button>
-            <button type="button" class="req-chip" data-cat="Home / Desk Organizer">🪴 Home / Desk Decor</button>
-            <button type="button" class="req-chip" data-cat="Replacement / Custom Part">⚙️ Replacement Part</button>
-            <button type="button" class="req-chip" data-cat="Bulk / Return Gifts">🎉 Bulk Return Gifts</button>
-            <button type="button" class="req-chip" data-cat="Other Custom Idea">💡 Other Idea</button>
-          </div>
-        </div>
+      <label class="field">
+        <span>STL Mode</span>
+        <select id="modeSelect">
+          <option value="relief" selected>3D Relief / Lithophane Heightmap</option>
+          <option value="silhouette">Silhouette Cutout (Thresholded)</option>
+        </select>
+      </label>
 
-        <label class="field">Describe What Is Required *<textarea id="reqDesc" placeholder="Tell us shape, text/name to include, how you will use it, or any special instructions..."></textarea></label>
+      <label class="field">
+        <div class="val-head"><span>Width</span><span class="badge" id="wVal">100 mm</span></div>
+        <input type="range" id="widthRange" min="40" max="220" step="2" value="100" />
+      </label>
 
-        <div class="upload-drop">
-          <label class="field">Reference Picture / Sketch (Optional)<input type="file" id="reqPhotos" accept="image/*" multiple /></label>
-          <div id="refPreviewGrid" class="ref-preview-grid hidden"></div>
-          <div class="note-box"><strong>Tip:</strong> Selecting your reference photo here previews it before sending—once WhatsApp opens, tap the attach icon (📎) to share it in our chat.</div>
-        </div>
+      <label class="field">
+        <div class="val-head"><span>Base Thickness</span><span class="badge" id="baseVal">2.0 mm</span></div>
+        <input type="range" id="baseRange" min="0.8" max="6.0" step="0.2" value="2.0" />
+      </label>
 
-        <div class="field-row-2">
-          <label class="field">Approximate Size (Optional)<input type="text" id="reqSize" placeholder="e.g. 10 cm tall" /></label>
-          <label class="field">Preferred Colors (Optional)<input type="text" id="reqColors" placeholder="e.g. Cream &amp; Olive" /></label>
-        </div>
+      <label class="field">
+        <div class="val-head"><span>Relief Height</span><span class="badge" id="heightVal">4.0 mm</span></div>
+        <input type="range" id="heightRange" min="0.6" max="12.0" step="0.2" value="4.0" />
+      </label>
 
-        <div class="field-row-2">
-          <label class="field">Quantity<select id="reqQty"><option value="1 Piece" selected>1 Piece</option><option value="2–5 Pieces">2–5 Pieces</option><option value="10+ Pieces (Return Gifts)">10+ Pieces (Return Gifts)</option><option value="25+ Pieces (Bulk Order)">25+ Pieces (Bulk Order)</option></select></label>
-          <label class="field">City / Pincode (Optional)<input type="text" id="reqLocation" placeholder="e.g. Pune 411015" /></label>
-        </div>
+      <label class="field">
+        <div class="val-head"><span>Mesh Detail (Grid)</span><span class="badge" id="resVal">120 px</span></div>
+        <input type="range" id="resRange" min="48" max="220" step="4" value="120" />
+      </label>
 
-        <label class="field">Your Name *<input type="text" id="reqCustName" placeholder="Enter your full name" /></label>
-        <button type="button" id="sendReqBtn" class="wa-btn">Send Requirement to Contact Us &rarr;</button>
-      </div>
-    </main>
-  </div>
+      <label class="field">
+        <div class="val-head"><span>Cutoff Threshold</span><span class="badge" id="threshVal">128</span></div>
+        <input type="range" id="threshRange" min="20" max="235" step="1" value="128" />
+      </label>
 
-  <div id="adminWorkspace" class="hidden">
-    <aside id="adminSidebar">
-      <div class="admin-top-bar">
-        <span class="admin-badge">🛠️ Admin Prompt-to-STL</span>
-        <div style="display:flex; gap:6px;">
-          <button type="button" id="switchPublicBtn" class="admin-btn-xs">Public View</button>
-          <button type="button" id="adminLockBtn" class="admin-btn-xs">Lock</button>
-        </div>
-      </div>
+      <label class="toggle-row">
+        <span>Invert Brightness (Dark = High)</span>
+        <input type="checkbox" id="invertChk" checked />
+      </label>
 
-      <h2>Prompt-to-3D STL Studio</h2>
-
-      <div class="admin-card">
-        <div class="admin-sec-label">1. Write Model Prompt</div>
-        <label>Describe model, size (mm/cm), text &amp; features<textarea id="stlPrompt" placeholder='e.g. "Hollow pen holder 80x80x95 mm with text TinyTusk"'></textarea></label>
-        <div class="prompt-examples" id="promptExamples">
-          <button type="button" class="ex-chip" data-p='Hollow desk pen holder 80x80x95mm with text "TinyTusk"'>Pen Holder</button>
-          <button type="button" class="ex-chip" data-p="Phone stand 76x85x105mm">Phone Stand</button>
-          <button type="button" class="ex-chip" data-p="Ribbed planter 90mm diameter 85mm tall">Ribbed Planter</button>
-          <button type="button" class="ex-chip" data-p="20 teeth gear 64mm diameter 8mm thick with 8mm bore">Spur Gear</button>
-          <button type="button" class="ex-chip" data-p='Nameplate "Aarav" 105x36mm with 14mm magnet'>Nameplate + Magnet</button>
-          <button type="button" class="ex-chip" data-p="Heart cookie cutter 75mm wide 16mm tall">Cookie Cutter</button>
-          <button type="button" class="ex-chip" data-p="L-bracket 55x35x55mm with screw holes">L-Bracket</button>
-          <button type="button" class="ex-chip" data-p="Wall hook 34x75mm">Wall Hook</button>
-        </div>
-        <button type="button" id="generateFromPromptBtn" class="btn-gen">⚡ Generate 3D Model from Prompt</button>
-        <div id="parsedSummary" class="parsed-summary">Ready — write a prompt or tap an example above to generate a watertight STL.</div>
-      </div>
-
-      <div class="admin-card">
-        <div class="admin-sec-label">2. Fine-Tune Generated Geometry</div>
-        <label>
-          Model Archetype
-          <select id="modelType">
-            <option value="box">Hollow Box / Organizer / Pen Holder</option>
-            <option value="planter">Ribbed Vase / Planter (Round)</option>
-            <option value="stand">Ergonomic Phone / Desk Stand</option>
-            <option value="plaque">Custom 3D Nameplate / Sign / Coaster</option>
-            <option value="gear">Mechanical Spur Gear</option>
-            <option value="bracket">Reinforced L-Bracket Mount</option>
-            <option value="hook">Heavy-Duty Wall J-Hook</option>
-            <option value="cutter">Cookie Cutter (Flanged)</option>
-            <option value="cylinder">Solid / Hollow Cylinder / Spacer Ring</option>
-            <option value="pedestal">Tiered Display Pedestal</option>
-          </select>
-        </label>
-        <div class="grid-2">
-          <label><div class="val-row">Width / Ø (mm) <span id="wVal">80</span></div><input type="range" id="paramW" min="20" max="200" step="1" value="80" /></label>
-          <label><div class="val-row">Depth (mm) <span id="dVal">80</span></div><input type="range" id="paramD" min="15" max="200" step="1" value="80" /></label>
-        </div>
-        <div class="grid-2">
-          <label><div class="val-row">Height Z (mm) <span id="hVal">95</span></div><input type="range" id="paramH" min="3" max="180" step="1" value="95" /></label>
-          <label><div class="val-row">Wall / Thick <span id="tVal">3.2</span></div><input type="range" id="paramWall" min="1.2" max="12" step="0.2" value="3.2" /></label>
-        </div>
-        <div class="grid-2">
-          <label><div class="val-row">Bore / Hole Ø <span id="holeVal">8.0</span></div><input type="range" id="paramHole" min="0" max="60" step="0.5" value="8.0" /></label>
-          <label><div class="val-row">Teeth / Ribs <span id="countVal">20</span></div><input type="range" id="paramCount" min="6" max="48" step="1" value="20" /></label>
-        </div>
-        <label>Optional Raised 3D Text<input type="text" id="paramText" maxlength="18" value="TinyTusk" /></label>
-        <div class="grid-2">
-          <label class="check-inline"><input type="checkbox" id="paramHollow" checked />Hollow Cavity</label>
-          <label class="check-inline"><input type="checkbox" id="paramMagnet" />14mm Magnet Pocket</label>
-        </div>
-        <label class="check-inline"><input type="checkbox" id="paramKeyring" />Add Keyring Loop (Ø5mm)</label>
-        <button type="button" id="downloadStlBtn" class="btn-stl">⬇️ Download Print-Ready STL (Flat Z-Up)</button>
-      </div>
-
-      <div class="admin-card">
-        <div class="admin-sec-label">3. Organic AI 3D Sculpt (Characters / Animals)</div>
-        <button type="button" id="copyAiPromptBtn" class="admin-btn-xs" style="width:100%; padding:8px;">📋 Copy Optimized 3D-Print AI Prompt</button>
-        <div class="ai-links">
-          <a href="https://studio.tripo3d.ai/" target="_blank" class="ai-link-btn">Open Tripo3D &rarr;</a>
-          <a href="https://makerworld.com/en/makerlab" target="_blank" class="ai-link-btn">MakerWorld Lab &rarr;</a>
-        </div>
-      </div>
+      <button type="button" class="btn" id="rebuildBtn">Update 3D Preview</button>
+      <button type="button" class="btn btn-terra" id="exportBtn">Download Binary .STL</button>
     </aside>
 
-    <div id="adminViewport">
-      <div class="dims-badge" id="dimsBadge">Building 3D Model...</div>
-      <div class="preview-bar">
-        <button type="button" class="preview-btn active" data-cam="iso">🧊 3D View</button>
-        <button type="button" class="preview-btn" data-cam="bottom">🧲 Inspect Bottom</button>
-        <button type="button" class="preview-btn" id="wireToggleBtn" data-cam="wire">🕸️ Wireframe</button>
+    <section class="stage-col">
+      <div id="viewport"></div>
+      <div class="hud" id="hudText">v1 · Drag to orbit · Scroll to zoom · Ready</div>
+    </section>
+
+    <aside class="chat-panel">
+      <div class="chat-head">
+        <h2>Prompt &amp; Revision Chat</h2>
+        <p>Describe changes in plain words (e.g. "make height 6mm", "width 140mm", "cutout mode", "undo")</p>
       </div>
-    </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg sys">
+          Preview ready (v1). Give instructions to revise the model—such as dimensions, relief height, threshold, invert, or <strong>undo</strong>—or export a revision brief to paste back here for deeper CAD edits.
+        </div>
+      </div>
+      <div class="quick-chips">
+        <button type="button" class="chip" data-cmd="make width 140mm">Width 140mm</button>
+        <button type="button" class="chip" data-cmd="increase height by 2mm">+2mm Height</button>
+        <button type="button" class="chip" data-cmd="switch to silhouette cutout">Cutout Mode</button>
+        <button type="button" class="chip" data-cmd="invert brightness">Invert</button>
+        <button type="button" class="chip" data-cmd="undo">Undo</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <textarea id="chatInput" placeholder="Example: add 1.5mm base thickness, set width to 120mm, sharper detail..."></textarea>
+        <div class="chat-actions">
+          <button type="submit" class="btn">Apply Revision</button>
+          <button type="button" class="btn-sec" id="copySpecBtn" title="Copy revision notes">Copy Brief</button>
+        </div>
+      </form>
+    </aside>
   </div>
 
   <script type="module">
@@ -281,246 +374,337 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 
-    const ADMIN_PIN = '6039', ADMIN_KEY = 'tinytusk_custom_admin', WHATSAPP_NUMBER = '919021170724';
-    let selectedReqCat = 'Personalized Gift', refFileNames = [];
+    const vp = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf4f6f9);
 
-    document.querySelectorAll('.req-chip').forEach((btn) => btn.addEventListener('click', () => {
-      document.querySelectorAll('.req-chip').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); selectedReqCat = btn.dataset.cat;
-    }));
-    document.getElementById('reqPhotos').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []); refFileNames = files.map((f) => f.name);
-      const grid = document.getElementById('refPreviewGrid'); grid.innerHTML = '';
-      grid.classList.toggle('hidden', files.length === 0);
-      files.slice(0, 6).forEach((file) => { const img = document.createElement('img'); img.className = 'ref-thumb'; img.alt = file.name; img.src = URL.createObjectURL(file); grid.appendChild(img); });
-    });
-    document.getElementById('sendReqBtn').addEventListener('click', () => {
-      const desc = document.getElementById('reqDesc').value.trim(), custName = document.getElementById('reqCustName').value.trim();
-      if (!desc) { alert('Please describe what you need 3D printed.'); return; }
-      if (!custName) { alert('Please enter your name.'); return; }
-      const reqLink = `${window.location.origin}${window.location.pathname}?req=${encodeURIComponent(desc.slice(0, 260))}`;
-      const msg = ['Hi TinyTusk! I have a custom 3D print requirement:', '', '*CUSTOM REQUIREMENT DETAILS*', `• Category: ${selectedReqCat}`, `• What is Required: ${desc}`, document.getElementById('reqSize').value.trim() ? `• Approx. Size: ${document.getElementById('reqSize').value.trim()}` : '', document.getElementById('reqColors').value.trim() ? `• Colors: ${document.getElementById('reqColors').value.trim()}` : '', `• Quantity: ${document.getElementById('reqQty').value}`, refFileNames.length ? `• Reference Image(s): ${refFileNames.join(', ')}` : '', '', '*CUSTOMER DETAILS*', `• Name: ${custName}`, document.getElementById('reqLocation').value.trim() ? `• City/Pincode: ${document.getElementById('reqLocation').value.trim()}` : '', '', `Ref Link: ${reqLink}`].filter(Boolean).join('\n');
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
+    const camera = new THREE.PerspectiveCamera(40, vp.clientWidth / Math.max(1, vp.clientHeight), 0.5, 2000);
+    camera.position.set(0, -140, 130);
 
-    const publicView = document.getElementById('publicView'), adminWorkspace = document.getElementById('adminWorkspace');
-    let threeInitialized = false, scene, camera, renderer, controls, modelGroup, wireframeOn = false, loadedFont = null;
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
 
-    async function unlockAdmin(save = true) {
-      if (save) { try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {} }
-      publicView.classList.add('hidden'); adminWorkspace.classList.remove('hidden');
-      if (!threeInitialized) { initThreeScene(); threeInitialized = true; }
-      resizeViewport();
-      const reqText = urlParams.get('req');
-      if (reqText && !document.getElementById('stlPrompt').value.trim()) { document.getElementById('stlPrompt').value = reqText; applyPromptAndBuild(); }
-      else if (!modelGroup) { document.getElementById('stlPrompt').value = 'Hollow desk pen holder 80x80x95mm with text "TinyTusk"'; applyPromptAndBuild(); }
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.1));
+    const dir = new THREE.DirectionalLight(0xffffff, 1.0);
+    dir.position.set(80, -120, 180);
+    scene.add(dir);
+
+    const grid = new THREE.GridHelper(320, 32, 0xd0d7e2, 0xe4e8ef);
+    grid.rotation.x = Math.PI / 2;
+    grid.position.z = -0.15;
+    scene.add(grid);
+
+    let meshObj = null;
+    let currentImage = null;
+    let version = 1;
+    const historyStack = [];
+    const chatLog = document.getElementById('chatLog');
+
+    function snapshotState() {
+      return {
+        mode: document.getElementById('modeSelect').value,
+        width: parseFloat(document.getElementById('widthRange').value),
+        base: parseFloat(document.getElementById('baseRange').value),
+        height: parseFloat(document.getElementById('heightRange').value),
+        res: parseInt(document.getElementById('resRange').value, 10),
+        thresh: parseInt(document.getElementById('threshRange').value, 10),
+        invert: document.getElementById('invertChk').checked
+      };
     }
-    function lockAdmin() { try { localStorage.removeItem(ADMIN_KEY); } catch (_) {} adminWorkspace.classList.add('hidden'); publicView.classList.remove('hidden'); }
-    document.getElementById('adminLockBtn').addEventListener('click', lockAdmin);
-    document.getElementById('switchPublicBtn').addEventListener('click', () => { adminWorkspace.classList.add('hidden'); publicView.classList.remove('hidden'); });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('admin') === ADMIN_PIN || window.location.hash === '#admin=' + ADMIN_PIN) unlockAdmin(true);
-    else { try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN && urlParams.has('req')) unlockAdmin(false); } catch (_) {} }
+    function applyState(st) {
+      document.getElementById('modeSelect').value = st.mode;
+      document.getElementById('widthRange').value = st.width;
+      document.getElementById('baseRange').value = st.base;
+      document.getElementById('heightRange').value = st.height;
+      document.getElementById('resRange').value = st.res;
+      document.getElementById('threshRange').value = st.thresh;
+      document.getElementById('invertChk').checked = st.invert;
+    }
 
-    let headingTaps = 0, tapTimer = null;
-    document.getElementById('publicHeading').addEventListener('click', () => {
-      headingTaps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { headingTaps = 0; }, 3500);
-      if (headingTaps >= 5) { headingTaps = 0; const entered = prompt('Enter TinyTusk Admin PIN:'); if (entered === ADMIN_PIN) unlockAdmin(true); else if (entered !== null) alert('Incorrect PIN.'); }
-    });
-
-    async function ensureFont() {
-      if (loadedFont) return loadedFont; if (!window.opentype) return null;
-      for (const u of ['https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff', 'https://unpkg.com/@fontsource/fredoka/files/fredoka-latin-700-normal.woff']) {
-        try { const r = await fetch(u); if (!r.ok) continue; loadedFont = window.opentype.parse(await r.arrayBuffer()); if (loadedFont) return loadedFont; } catch (_) {}
+    function appendMsg(role, text, meta = '') {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'msg-meta';
+        m.textContent = meta;
+        div.appendChild(m);
       }
-      return null;
-    }
-    function initThreeScene() {
-      const vp = document.getElementById('adminViewport');
-      scene = new THREE.Scene(); scene.background = new THREE.Color(0x141813);
-      camera = new THREE.PerspectiveCamera(40, vp.clientWidth / Math.max(1, vp.clientHeight), 0.5, 1600); camera.position.set(115, 105, 145);
-      renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(vp.clientWidth, vp.clientHeight); renderer.outputColorSpace = THREE.SRGBColorSpace; vp.appendChild(renderer.domElement);
-      controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.target.set(0, 30, 0); controls.update();
-      scene.add(new THREE.HemisphereLight(0xfffaf2, 0x3b4238, 0.95));
-      const key = new THREE.DirectionalLight(0xfff6e8, 1.25); key.position.set(100, 180, 140); scene.add(key);
-      const fill = new THREE.DirectionalLight(0xd2e6ce, 0.55); fill.position.set(-110, -60, -120); scene.add(fill);
-      const grid = new THREE.GridHelper(220, 22, 0x566649, 0x263022); grid.position.y = -0.2; scene.add(grid);
-      function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); } animate();
-    }
-    function resizeViewport() { if (!renderer || !camera) return; const vp = document.getElementById('adminViewport'); camera.aspect = Math.max(100, vp.clientWidth) / Math.max(100, vp.clientHeight); camera.updateProjectionMatrix(); renderer.setSize(Math.max(100, vp.clientWidth), Math.max(100, vp.clientHeight)); }
-    window.addEventListener('resize', resizeViewport);
-
-    function parsePrompt(rawPrompt) {
-      const text = (rawPrompt || '').trim(), lower = text.toLowerCase();
-      const spec = { type: 'box', w: 80, d: 80, h: 70, wall: 3.2, hole: 8.0, count: 20, text: '', hollow: true, magnet: false, keyring: false, cutterShape: 'heart' };
-      if (/\b(phone\s*stand|mobile\s*stand|tablet\s*stand|desk\s*stand)\b/.test(lower)) { spec.type = 'stand'; spec.w = 76; spec.d = 85; spec.h = 105; spec.wall = 4.0; }
-      else if (/\b(gear|cog|sprocket|pinion)\b/.test(lower)) { spec.type = 'gear'; spec.w = 64; spec.d = 64; spec.h = 8; spec.hole = 8; spec.count = 20; spec.hollow = false; }
-      else if (/\b(cookie\s*cutter|cutter|fondant)\b/.test(lower)) { spec.type = 'cutter'; spec.w = 75; spec.d = 75; spec.h = 16; spec.wall = 1.4; spec.cutterShape = lower.includes('star') ? 'star' : (lower.includes('circle') || lower.includes('round') ? 'circle' : (lower.includes('hex') ? 'hex' : 'heart')); }
-      else if (/\b(bracket|l-bracket|angle|corner\s*mount|shelf\s*support)\b/.test(lower)) { spec.type = 'bracket'; spec.w = 55; spec.d = 35; spec.h = 55; spec.wall = 5.0; spec.hole = 5.0; }
-      else if (/\b(hook|hanger|wall\s*hook|coat\s*hook)\b/.test(lower)) { spec.type = 'hook'; spec.w = 24; spec.d = 42; spec.h = 74; spec.wall = 5.0; spec.hole = 4.5; }
-      else if (/\b(planter|vase|pot|flower\s*pot|cup)\b/.test(lower)) { spec.type = 'planter'; spec.w = 90; spec.d = 90; spec.h = 88; spec.wall = 3.2; spec.count = 24; spec.hollow = true; }
-      else if (/\b(nameplate|sign|plaque|coaster|badge|tag|keychain|door\s*plate|magnet)\b/.test(lower)) { spec.type = 'plaque'; spec.w = 105; spec.d = 38; spec.h = 4.0; spec.wall = 2.0; spec.hollow = false; if (lower.includes('coaster')) { spec.w = 95; spec.d = 95; spec.h = 5.0; } }
-      else if (/\b(pedestal|trophy|display\s*base|figurine\s*base)\b/.test(lower)) { spec.type = 'pedestal'; spec.w = 76; spec.d = 76; spec.h = 18; spec.hollow = false; }
-      else if (/\b(cylinder|ring|washer|spacer|tube|pipe|bushing)\b/.test(lower)) { spec.type = 'cylinder'; spec.w = 50; spec.d = 50; spec.h = 20; spec.hollow = /\b(ring|washer|spacer|tube|pipe|hollow|bore|hole)\b/.test(lower); spec.hole = spec.hollow ? 20 : 0; }
-      else if (/\b(tray|dish|bowl|organizer|box|case|pen\s*holder|container|holder)\b/.test(lower)) { spec.type = 'box'; if (lower.includes('tray')) { spec.w = 130; spec.d = 85; spec.h = 18; } else if (lower.includes('pen')) { spec.w = 80; spec.d = 80; spec.h = 95; } else { spec.w = 90; spec.d = 65; spec.h = 45; } spec.hollow = !lower.includes('solid'); }
-
-      const unitScale = (u) => (u && u.toLowerCase() === 'cm' ? 10 : 1);
-      const tM = lower.match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(mm|cm)?/);
-      const dM = !tM && lower.match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(mm|cm)?/);
-      if (tM) { const m = unitScale(tM[4]); spec.w = parseFloat(tM[1]) * m; spec.d = parseFloat(tM[2]) * m; spec.h = parseFloat(tM[3]) * m; }
-      else if (dM) { const m = unitScale(dM[3]); spec.w = parseFloat(dM[1]) * m; if (spec.type === 'hook' || spec.type === 'stand') spec.h = parseFloat(dM[2]) * m; else spec.d = parseFloat(dM[2]) * m; }
-      const grabNum = (rx) => { const m = lower.match(rx); return m ? parseFloat(m[1]) * unitScale(m[2]) : null; };
-      const diaVal = grabNum(/(?:diameter|dia|ø)\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(mm|cm)?/) || grabNum(/(\d+(?:\.\d+)?)\s*(mm|cm)?\s*(?:diameter|dia|round)/);
-      if (diaVal) { spec.w = diaVal; spec.d = diaVal; }
-      const wVal = grabNum(/(?:width|wide)\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(mm|cm)?/) || grabNum(/(\d+(?:\.\d+)?)\s*(mm|cm)?\s*wide/); if (wVal) spec.w = wVal;
-      const dVal = grabNum(/(?:depth|deep|length|long)\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(mm|cm)?/) || grabNum(/(\d+(?:\.\d+)?)\s*(mm|cm)?\s*(?:deep|long)/); if (dVal) spec.d = dVal;
-      const hVal = grabNum(/(?:height|tall|thick|thickness)\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(mm|cm)?/) || grabNum(/(\d+(?:\.\d+)?)\s*(mm|cm)?\s*(?:tall|high|thick)/); if (hVal) spec.h = hVal;
-      const boreVal = grabNum(/(?:bore|inner|hole|screw)\s*(?:diameter|dia|size)?\s*(\d+(?:\.\d+)?)\s*(mm|cm)?/) || grabNum(/(\d+(?:\.\d+)?)\s*(mm|cm)?\s*(?:bore|hole|inner)/);
-      if (boreVal && !lower.includes('magnet')) spec.hole = boreVal;
-      const tm = lower.match(/(\d+)\s*(?:teeth|tooth|ribs|flutes)/); if (tm) spec.count = parseInt(tm[1], 10);
-      if (lower.includes('magnet')) spec.magnet = true; if (lower.includes('keychain') || lower.includes('keyring') || lower.includes('loop')) spec.keyring = true;
-      if (lower.includes('solid')) spec.hollow = false; if (lower.includes('hollow')) spec.hollow = true;
-      const quoted = text.match(/["“']([^"”']{1,18})["”']/);
-      if (quoted) spec.text = quoted[1].trim(); else { const named = text.match(/(?:text|name|word|saying|label)\s+([A-Za-z0-9 &!-]{1,16})/i); if (named) spec.text = named[1].trim(); }
-      spec.w = Math.max(20, Math.min(200, Math.round(spec.w))); spec.d = Math.max(15, Math.min(200, Math.round(spec.d))); spec.h = Math.max(3, Math.min(180, Math.round(spec.h)));
-      spec.wall = Math.max(1.2, Math.min(12, Number(spec.wall.toFixed(1)))); spec.hole = Math.max(0, Math.min(60, Number(spec.hole.toFixed(1)))); spec.count = Math.max(6, Math.min(48, spec.count));
-      return spec;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
-    function createRoundedRect(w, h, r, cx = 0, cy = 0) { const s = new THREE.Shape(), rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1), x = cx - w / 2, y = cy - h / 2; s.moveTo(x + rad, y); s.lineTo(x + w - rad, y); s.quadraticCurveTo(x + w, y, x + w, y + rad); s.lineTo(x + w, y + h - rad); s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h); s.lineTo(x + rad, y + h); s.quadraticCurveTo(x, y + h, x, y + h - rad); s.lineTo(x, y + rad); s.quadraticCurveTo(x, y, x + rad, y); return s; }
-    function createRoundedRectHole(w, h, r, cx = 0, cy = 0) { const p = new THREE.Path(), rad = Math.min(r, w / 2 - 0.1, h / 2 - 0.1), x = cx - w / 2, y = cy - h / 2; p.moveTo(x + rad, y); p.quadraticCurveTo(x, y, x, y + rad); p.lineTo(x, y + h - rad); p.quadraticCurveTo(x, y + h, x + rad, y + h); p.lineTo(x + w - rad, y + h); p.quadraticCurveTo(x + w, y + h, x + w, y + h - rad); p.lineTo(x + w, y + rad); p.quadraticCurveTo(x + w, y, x + w - rad, y); p.closePath(); return p; }
-    function polygonArea(pts) { let a = 0; for (let i = 0, n = pts.length; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; a += p.x * q.y - q.x * p.y; } return a * 0.5; }
-    function pointInPoly(pt, poly) { let inside = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y; if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside; } return inside; }
-    function buildVectorTextGroup(font, str, targetH, maxW, depth, mat) {
-      if (!font || !str) return null;
-      const sbb = font.getPath('H', 0, 0, 100).getBoundingBox(); let fontSize = (targetH / Math.max(28, sbb.y2 - sbb.y1)) * 100;
-      const tbb = font.getPath(str, 0, 0, fontSize).getBoundingBox(); if (Math.max(1, tbb.x2 - tbb.x1) > maxW) fontSize *= (maxW / Math.max(1, tbb.x2 - tbb.x1));
-      const g = new THREE.Group(), glyphs = font.stringToGlyphs(str); let cursorX = 0;
-      for (let i = 0; i < glyphs.length; i++) {
-        const gl = glyphs[i]; if (i > 0) cursorX += (font.getKerningValue(glyphs[i - 1], gl) / font.unitsPerEm) * fontSize;
-        const contours = []; let cur = null;
-        for (const cmd of gl.getPath(cursorX, 0, fontSize).commands) {
-          if (cmd.type === 'M') { if (cur && cur.curves.length) contours.push(cur); cur = new THREE.Path(); cur.moveTo(cmd.x, -cmd.y); }
-          else if (!cur) continue; else if (cmd.type === 'L') cur.lineTo(cmd.x, -cmd.y); else if (cmd.type === 'Q') cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y); else if (cmd.type === 'C') cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y); else if (cmd.type === 'Z') { cur.closePath(); if (cur.curves.length) contours.push(cur); cur = null; }
+    function makeDefaultImage() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = '#242a20'; ctx.beginPath(); ctx.arc(128, 128, 86, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#9a4e28'; ctx.beginPath(); ctx.arc(128, 128, 42, 0, Math.PI * 2); ctx.fill();
+      const img = new Image();
+      img.onload = () => { currentImage = img; buildMesh(); };
+      img.src = c.toDataURL('image/png');
+    }
+
+    function syncLabels() {
+      document.getElementById('wVal').textContent = document.getElementById('widthRange').value + ' mm';
+      document.getElementById('baseVal').textContent = Number(document.getElementById('baseRange').value).toFixed(1) + ' mm';
+      document.getElementById('heightVal').textContent = Number(document.getElementById('heightRange').value).toFixed(1) + ' mm';
+      document.getElementById('resVal').textContent = document.getElementById('resRange').value + ' px';
+      document.getElementById('threshVal').textContent = document.getElementById('threshRange').value;
+    }
+
+    function buildMesh() {
+      syncLabels();
+      if (!currentImage) return;
+
+      const widthMM = parseFloat(document.getElementById('widthRange').value);
+      const baseMM = parseFloat(document.getElementById('baseRange').value);
+      const heightMM = parseFloat(document.getElementById('heightRange').value);
+      const res = parseInt(document.getElementById('resRange').value, 10);
+      const thresh = parseInt(document.getElementById('threshRange').value, 10);
+      const invert = document.getElementById('invertChk').checked;
+      const mode = document.getElementById('modeSelect').value;
+
+      const aspect = currentImage.height / Math.max(1, currentImage.width);
+      const segX = res;
+      const segY = Math.max(16, Math.round(res * aspect));
+      const heightMMTotal = widthMM * aspect;
+
+      const c = document.createElement('canvas');
+      c.width = segX; c.height = segY;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(currentImage, 0, 0, segX, segY);
+      const data = ctx.getImageData(0, 0, segX, segY).data;
+
+      const heights = new Float32Array(segX * segY);
+      for (let y = 0; y < segY; y++) {
+        for (let x = 0; x < segX; x++) {
+          const i = y * segX + x;
+          const lum = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+          const norm = invert ? (255 - lum) / 255 : lum / 255;
+          if (mode === 'silhouette') {
+            const on = invert ? (lum <= thresh) : (lum >= thresh);
+            heights[i] = on ? (baseMM + heightMM) : 0;
+          } else {
+            heights[i] = baseMM + norm * heightMM;
+          }
         }
-        if (cur && cur.curves.length) { cur.closePath(); contours.push(cur); }
-        const sampled = contours.map((p) => { const pts = p.getSpacedPoints(Math.min(54, Math.max(16, p.curves.length * 6))); return { p, pts, absArea: Math.abs(polygonArea(pts)) }; }).filter((c) => c.absArea > 0.04);
-        const shapeMap = new Map();
-        sampled.forEach((c, idx) => { let d = 0, pI = -1, pA = Infinity; for (let j = 0; j < sampled.length; j++) { if (j === idx || sampled[j].absArea <= c.absArea) continue; if (pointInPoly(c.pts[0], sampled[j].pts)) { d++; if (sampled[j].absArea < pA) { pA = sampled[j].absArea; pI = j; } } } c.d = d; c.pI = pI; if (d % 2 === 0) { const sh = new THREE.Shape(); sh.curves = c.p.curves.slice(); sh.currentPoint.copy(c.p.currentPoint); shapeMap.set(idx, sh); } });
-        sampled.forEach((c) => { if (c.d % 2 === 1 && shapeMap.has(c.pI)) shapeMap.get(c.pI).holes.push(c.p); });
-        shapeMap.forEach((sh) => g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 14 }), mat)));
-        cursorX += ((gl.advanceWidth || 0) / font.unitsPerEm) * fontSize;
       }
-      const box = new THREE.Box3().setFromObject(g); if (box.isEmpty()) return null;
-      const ctr = new THREE.Vector3(); box.getCenter(ctr); g.children.forEach((m) => { m.position.x -= ctr.x; m.position.y -= ctr.y; }); return g;
-    }
-    function addBaseSlabWithOptionalMagnet(group, shapeFn, slabH, addMagnet, mat) {
-      if (addMagnet && slabH >= 2.8) {
-        const pocketShape = shapeFn(); pocketShape.holes.push(new THREE.Path().absarc(0, 0, 7.15, 0, Math.PI * 2, true));
-        group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(pocketShape, { depth: 2.30, bevelEnabled: false, curveSegments: 32 }), mat));
-        const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(shapeFn(), { depth: slabH - 2.20, bevelEnabled: false, curveSegments: 32 }), mat); cap.position.z = 2.25; group.add(cap);
-      } else group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shapeFn(), { depth: slabH, bevelEnabled: false, curveSegments: 32 }), mat));
-    }
-    function buildParametricModel(p, font) {
-      const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: 0xd6c3a5, roughness: 0.44, metalness: 0.06, wireframe: wireframeOn }), accentMat = new THREE.MeshStandardMaterial({ color: 0x9a4e28, roughness: 0.38, metalness: 0.06, wireframe: wireframeOn });
-      const W = p.w, D = p.d, H = p.h, wall = p.wall;
-      if (p.type === 'box') {
-        const r = Math.min(8, W * 0.14, D * 0.14), floorH = p.magnet ? Math.max(wall, 3.2) : wall;
-        addBaseSlabWithOptionalMagnet(g, () => createRoundedRect(W, D, r), p.hollow ? floorH : H, p.magnet, mat);
-        if (p.hollow && H > floorH + 1) { const ws = createRoundedRect(W, D, r); ws.holes.push(createRoundedRectHole(Math.max(6, W - wall * 2), Math.max(6, D - wall * 2), Math.max(1.5, r - wall))); const wm = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: H - floorH + 0.1, bevelEnabled: false, curveSegments: 24 }), mat); wm.position.z = floorH - 0.1; g.add(wm); }
-        if (p.text && font) { const tg = buildVectorTextGroup(font, p.text, Math.min(14, H * 0.28), W * 0.78, 1.8, accentMat); if (tg) { if (p.hollow) { tg.rotation.x = Math.PI / 2; tg.position.set(0, -D / 2 + 0.25, H * 0.52); } else tg.position.set(0, 0, H - 0.2); g.add(tg); } }
-      } else if (p.type === 'planter') {
-        const R = W / 2, ribs = Math.max(8, p.count), amp = Math.min(2.6, R * 0.055), steps = ribs * 8;
-        const makeFluted = () => { const s = new THREE.Shape(); for (let i = 0; i < steps; i++) { const a = (i / steps) * Math.PI * 2, rc = Math.max(5, R + Math.cos(ribs * a) * amp); i === 0 ? s.moveTo(Math.cos(a) * rc, Math.sin(a) * rc) : s.lineTo(Math.cos(a) * rc, Math.sin(a) * rc); } s.closePath(); return s; };
-        const floorH = Math.max(3.2, wall), bs = makeFluted(); if (p.hole > 2) bs.holes.push(new THREE.Path().absarc(0, 0, Math.min(p.hole / 2, R * 0.35), 0, Math.PI * 2, true));
-        g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(bs, { depth: floorH + 0.1, bevelEnabled: false }), mat));
-        if (p.hollow && H > floorH + 2) { const wr = makeFluted(); wr.holes.push(new THREE.Path().absarc(0, 0, Math.max(6, R - amp - wall), 0, Math.PI * 2, true)); const wm = new THREE.Mesh(new THREE.ExtrudeGeometry(wr, { depth: H - floorH, bevelEnabled: false }), mat); wm.position.z = floorH; g.add(wm); }
-      } else if (p.type === 'stand') {
-        const t = Math.max(3.2, Math.min(7.0, wall)), baseL = Math.max(55, D), backH = Math.max(65, H), xF = -baseL / 2, xB = baseL / 2, ttX = xF + 15 + backH * 0.36;
-        const s = new THREE.Shape(); s.moveTo(xF, 0); s.lineTo(xB, 0); s.lineTo(xB, t); s.lineTo(ttX + t * 0.8, backH * 0.52); s.lineTo(ttX + t * 1.1, backH); s.lineTo(ttX, backH); s.lineTo(xF + 15, t + 4); s.lineTo(xF + t, t + 4); s.lineTo(xF + t, 14); s.lineTo(xF, 14); s.closePath();
-        const geo = new THREE.ExtrudeGeometry(s, { depth: W, bevelEnabled: false }); geo.translate(0, 0, -W / 2); geo.rotateY(Math.PI / 2); geo.rotateX(Math.PI / 2); geo.computeBoundingBox(); geo.translate(0, -(geo.boundingBox.min.y + geo.boundingBox.max.y) / 2, -geo.boundingBox.min.z); g.add(new THREE.Mesh(geo, mat));
-      } else if (p.type === 'plaque') {
-        const baseH = p.magnet ? Math.max(3.4, H) : Math.max(2.6, H), r = Math.min(8, W * 0.16, D * 0.25);
-        addBaseSlabWithOptionalMagnet(g, () => createRoundedRect(W, D, r), baseH, p.magnet, mat);
-        const rimShape = createRoundedRect(W, D, r); rimShape.holes.push(createRoundedRectHole(W - 4, D - 4, Math.max(1.2, r - 2)));
-        const rm = new THREE.Mesh(new THREE.ExtrudeGeometry(rimShape, { depth: 1.6, bevelEnabled: false, curveSegments: 24 }), accentMat); rm.position.z = baseH - 0.15; g.add(rm);
-        if (p.text && font) { const tg = buildVectorTextGroup(font, p.text, Math.min(16, D * 0.44), W - 12, 1.8, accentMat); if (tg) { tg.position.set(0, 0, baseH - 0.15); g.add(tg); } }
-      } else if (p.type === 'gear') {
-        const teeth = Math.max(8, p.count), rOut = W / 2, rRoot = Math.max(4, rOut - Math.min(rOut * 0.24, (Math.PI * W) / (teeth * 1.45))), s = new THREE.Shape(), step = (Math.PI * 2) / teeth;
-        for (let i = 0; i < teeth; i++) { const a0 = i * step; [[a0, rRoot], [a0 + step * 0.18, rRoot], [a0 + step * 0.30, rOut], [a0 + step * 0.56, rOut], [a0 + step * 0.68, rRoot]].forEach(([a, r], idx) => (i === 0 && idx === 0) ? s.moveTo(Math.cos(a) * r, Math.sin(a) * r) : s.lineTo(Math.cos(a) * r, Math.sin(a) * r)); }
-        s.closePath(); if (p.hole > 0.5 && p.hole / 2 < rRoot - 2) s.holes.push(new THREE.Path().absarc(0, 0, p.hole / 2, 0, Math.PI * 2, true));
-        g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: H, bevelEnabled: false }), mat));
-      } else if (p.type === 'bracket') {
-        const t = Math.max(3.5, Math.min(10, wall)), armX = Math.max(25, W), armY = Math.max(25, H), widthZ = Math.max(16, D);
-        const ls = new THREE.Shape(); ls.moveTo(0, 0); ls.lineTo(armX, 0); ls.lineTo(armX, t); ls.lineTo(t, t); ls.lineTo(t, armY); ls.lineTo(0, armY); ls.closePath();
-        const lGeo = new THREE.ExtrudeGeometry(ls, { depth: widthZ, bevelEnabled: false }); lGeo.translate(-armX / 2, -armY / 2, 0); g.add(new THREE.Mesh(lGeo, mat));
-        const gusLen = Math.min(armX, armY) * 0.58, gus = new THREE.Shape(); gus.moveTo(t - 0.1, t - 0.1); gus.lineTo(gusLen, t - 0.1); gus.lineTo(t - 0.1, gusLen); gus.closePath();
-        const gusT = Math.max(2.6, t * 0.6); [0, widthZ - gusT].forEach((zPos) => { const gm = new THREE.Mesh(new THREE.ExtrudeGeometry(gus, { depth: gusT, bevelEnabled: false }), accentMat); gm.position.set(-armX / 2, -armY / 2, zPos); g.add(gm); });
-      } else if (p.type === 'hook') {
-        const t = Math.max(4.5, Math.min(10, wall)), hookThick = Math.max(10, Math.min(36, W)), hookH = Math.max(45, H), reach = Math.max(24, D);
-        const bp = createRoundedRect(t + 1.5, hookH, 2.0, t / 2, hookH / 2), rIn = Math.max(7, reach * 0.36), rOut = rIn + t, cx = t + rIn, cy = rOut + 4, ha = new THREE.Shape();
-        ha.moveTo(t - 0.5, cy); ha.absarc(cx, cy, rOut, Math.PI, 0, false); ha.lineTo(cx + rOut, cy + 12); ha.lineTo(cx + rIn, cy + 12); ha.lineTo(cx + rIn, cy); ha.absarc(cx, cy, rIn, 0, Math.PI, true); ha.closePath();
-        const bM = new THREE.Mesh(new THREE.ExtrudeGeometry(bp, { depth: hookThick, bevelEnabled: false }), mat), aM = new THREE.Mesh(new THREE.ExtrudeGeometry(ha, { depth: hookThick, bevelEnabled: false, curveSegments: 28 }), mat);
-        bM.position.set(-reach / 2, -hookH / 2, 0); aM.position.set(-reach / 2, -hookH / 2, 0); g.add(bM, aM);
-      } else if (p.type === 'cutter') {
-        const R = W / 2, makeOut = (sc, asHole = false) => {
-          const obj = asHole ? new THREE.Path() : new THREE.Shape(), pts = [];
-          if (p.cutterShape === 'star') for (let i = 0; i < 10; i++) { const rad = (i % 2 === 0 ? R : R * 0.46) * sc, a = (i / 10) * Math.PI * 2 + Math.PI / 2; pts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad }); }
-          else if (p.cutterShape === 'hex') for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; pts.push({ x: Math.cos(a) * R * sc, y: Math.sin(a) * R * sc }); }
-          else if (p.cutterShape === 'circle') for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2; pts.push({ x: Math.cos(a) * R * sc, y: Math.sin(a) * R * sc }); }
-          else for (let i = 0; i < 64; i++) { const t = (i / 64) * Math.PI * 2; pts.push({ x: (16 * Math.pow(Math.sin(t), 3)) / 16 * R * sc, y: (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2) / 16 * R * sc }); }
-          if (asHole) pts.reverse(); obj.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) obj.lineTo(pts[i].x, pts[i].y); obj.closePath(); return obj;
-        };
-        const fl = makeOut(1.0); fl.holes.push(makeOut(0.82, true)); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(fl, { depth: 2.6, bevelEnabled: false }), mat));
-        const bl = makeOut(0.89); bl.holes.push(makeOut(0.82, true)); const bm = new THREE.Mesh(new THREE.ExtrudeGeometry(bl, { depth: Math.max(6, H - 2.4), bevelEnabled: false }), accentMat); bm.position.z = 2.4; g.add(bm);
-      } else if (p.type === 'cylinder') {
-        const R = W / 2, makeCyl = () => { const s = new THREE.Shape(); s.absarc(0, 0, R, 0, Math.PI * 2, false); if (p.hollow && p.hole > 0.5 && p.hole / 2 < R - 1) s.holes.push(new THREE.Path().absarc(0, 0, p.hole / 2, 0, Math.PI * 2, true)); return s; };
-        addBaseSlabWithOptionalMagnet(g, makeCyl, H, p.magnet && !p.hollow, mat);
-      } else if (p.type === 'pedestal') {
-        const R = W / 2, h1 = Math.max(4, H * 0.38), s1 = new THREE.Shape(); s1.absarc(0, 0, R, 0, Math.PI * 2, false); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s1, { depth: h1 + 0.1, bevelEnabled: false, curveSegments: 48 }), mat));
-        const s2 = new THREE.Shape(); s2.absarc(0, 0, R * 0.86, 0, Math.PI * 2, false); const m2 = new THREE.Mesh(new THREE.ExtrudeGeometry(s2, { depth: H - h1, bevelEnabled: false, curveSegments: 48 }), mat); m2.position.z = h1; g.add(m2);
-        if (p.text && font) { g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(createRoundedRect(W * 0.82, 16, 4.0, 0, -R * 0.72), { depth: Math.max(6, H * 0.55), bevelEnabled: false }), mat)); const tg = buildVectorTextGroup(font, p.text, 7.5, W * 0.72, 1.6, accentMat); if (tg) { tg.position.set(0, -R * 0.76, Math.max(6, H * 0.55) - 0.15); g.add(tg); } }
+
+      const positions = [];
+      const dx = widthMM / (segX - 1);
+      const dy = heightMMTotal / (segY - 1);
+      const pushTri = (a, b, cPt) => { positions.push(a[0], a[1], a[2], b[0], b[1], b[2], cPt[0], cPt[1], cPt[2]); };
+
+      for (let y = 0; y < segY - 1; y++) {
+        for (let x = 0; x < segX - 1; x++) {
+          const i00 = y * segX + x, i10 = i00 + 1, i01 = i00 + segX, i11 = i01 + 1;
+          const x0 = -widthMM / 2 + x * dx, x1 = x0 + dx;
+          const y0 = heightMMTotal / 2 - y * dy, y1 = y0 - dy;
+          const z00 = heights[i00], z10 = heights[i10], z01 = heights[i01], z11 = heights[i11];
+          if (mode === 'silhouette' && (z00 === 0 || z10 === 0 || z01 === 0 || z11 === 0)) continue;
+          pushTri([x0, y0, z00], [x0, y1, z01], [x1, y0, z10]);
+          pushTri([x1, y0, z10], [x0, y1, z01], [x1, y1, z11]);
+          pushTri([x0, y0, 0], [x1, y0, 0], [x0, y1, 0]);
+          pushTri([x1, y0, 0], [x1, y1, 0], [x0, y1, 0]);
+        }
       }
-      if (p.keyring) { const ear = new THREE.Shape(); ear.absarc(-W / 2 - 2.6, 0, 5.2, 0, Math.PI * 2, false); ear.holes.push(new THREE.Path().absarc(-W / 2 - 2.6, 0, 2.5, 0, Math.PI * 2, true)); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ear, { depth: Math.min(H, 4.0), bevelEnabled: false, curveSegments: 28 }), mat)); }
-      return g;
+
+      for (let x = 0; x < segX - 1; x++) {
+        const x0 = -widthMM / 2 + x * dx, x1 = x0 + dx;
+        const zTop0 = heights[x], zTop1 = heights[x + 1];
+        if (zTop0 > 0 && zTop1 > 0) {
+          pushTri([x0, heightMMTotal / 2, 0], [x1, heightMMTotal / 2, 0], [x1, heightMMTotal / 2, zTop1]);
+          pushTri([x0, heightMMTotal / 2, 0], [x1, heightMMTotal / 2, zTop1], [x0, heightMMTotal / 2, zTop0]);
+        }
+        const rowB = (segY - 1) * segX;
+        const zBot0 = heights[rowB + x], zBot1 = heights[rowB + x + 1];
+        if (zBot0 > 0 && zBot1 > 0) {
+          pushTri([x0, -heightMMTotal / 2, 0], [x1, -heightMMTotal / 2, zBot1], [x1, -heightMMTotal / 2, 0]);
+          pushTri([x0, -heightMMTotal / 2, 0], [x0, -heightMMTotal / 2, zBot0], [x1, -heightMMTotal / 2, zBot1]);
+        }
+      }
+
+      for (let y = 0; y < segY - 1; y++) {
+        const y0 = heightMMTotal / 2 - y * dy, y1 = y0 - dy;
+        const zL0 = heights[y * segX], zL1 = heights[(y + 1) * segX];
+        if (zL0 > 0 && zL1 > 0) {
+          pushTri([-widthMM / 2, y0, 0], [-widthMM / 2, y1, zL1], [-widthMM / 2, y1, 0]);
+          pushTri([-widthMM / 2, y0, 0], [-widthMM / 2, y0, zL0], [-widthMM / 2, y1, zL1]);
+        }
+        const zR0 = heights[y * segX + segX - 1], zR1 = heights[(y + 1) * segX + segX - 1];
+        if (zR0 > 0 && zR1 > 0) {
+          pushTri([widthMM / 2, y0, 0], [widthMM / 2, y1, 0], [widthMM / 2, y1, zR1]);
+          pushTri([widthMM / 2, y0, 0], [widthMM / 2, y1, zR1], [widthMM / 2, y0, zR0]);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.computeVertexNormals();
+
+      if (meshObj) { scene.remove(meshObj); meshObj.geometry.dispose(); meshObj.material.dispose(); }
+      meshObj = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55, metalness: 0.05 }));
+      scene.add(meshObj);
+
+      document.getElementById('hudText').textContent =
+        `v${version} · ${widthMM.toFixed(0)} × ${heightMMTotal.toFixed(0)} mm · ${(positions.length / 9).toLocaleString()} tris`;
     }
 
-    function getAdminParams() { return { type: document.getElementById('modelType').value, w: parseFloat(document.getElementById('paramW').value), d: parseFloat(document.getElementById('paramD').value), h: parseFloat(document.getElementById('paramH').value), wall: parseFloat(document.getElementById('paramWall').value), hole: parseFloat(document.getElementById('paramHole').value), count: parseInt(document.getElementById('paramCount').value, 10), text: document.getElementById('paramText').value.trim(), hollow: document.getElementById('paramHollow').checked, magnet: document.getElementById('paramMagnet').checked, keyring: document.getElementById('paramKeyring').checked, cutterShape: window._cutterShape || 'heart' }; }
-    function updateSliderLabels() { document.getElementById('wVal').textContent = document.getElementById('paramW').value; document.getElementById('dVal').textContent = document.getElementById('paramD').value; document.getElementById('hVal').textContent = document.getElementById('paramH').value; document.getElementById('tVal').textContent = parseFloat(document.getElementById('paramWall').value).toFixed(1); document.getElementById('holeVal').textContent = parseFloat(document.getElementById('paramHole').value).toFixed(1); document.getElementById('countVal').textContent = document.getElementById('paramCount').value; }
-    async function rebuildAdminModel() {
-      if (!threeInitialized) return; updateSliderLabels(); const p = getAdminParams(), font = p.text ? await ensureFont() : null;
-      if (modelGroup) { scene.remove(modelGroup); modelGroup.traverse((c) => { if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); } }); }
-      modelGroup = buildParametricModel(p, font); modelGroup.rotation.x = -Math.PI / 2; scene.add(modelGroup);
-      const sz = new THREE.Vector3(); new THREE.Box3().setFromObject(modelGroup).getSize(sz);
-      document.getElementById('dimsBadge').textContent = `Print Size: ${sz.x.toFixed(1)} × ${sz.z.toFixed(1)} × ${sz.y.toFixed(1)} mm (Flat Z-Up)`;
+    function runRevisionInstruction(raw) {
+      const text = raw.trim();
+      if (!text) return;
+      appendMsg('user', text);
+      const q = text.toLowerCase();
+
+      if (q === 'undo' || q.includes('revert') || q.includes('previous')) {
+        const prev = historyStack.pop();
+        if (!prev) { appendMsg('sys', 'Nothing to undo yet.'); return; }
+        applyState(prev);
+        version += 1;
+        buildMesh();
+        appendMsg('sys', `Reverted to previous settings (v${version}).`);
+        return;
+      }
+
+      historyStack.push(snapshotState());
+      const changes = [];
+      const numMatch = (re) => { const m = q.match(re); return m ? parseFloat(m[1]) : null; };
+
+      const wSet = numMatch(/(?:width|wide|w)\s*(?:to|=|of)?\s*(\d+(?:\.\d+)?)/);
+      if (wSet !== null) {
+        document.getElementById('widthRange').value = Math.min(220, Math.max(40, wSet));
+        changes.push(`width=${document.getElementById('widthRange').value}mm`);
+      }
+
+      const hDelta = numMatch(/(?:increase|add|raise|\+)\s*height\s*(?:by)?\s*(\d+(?:\.\d+)?)/);
+      const hSet = numMatch(/(?:height|relief|depth|tall)\s*(?:to|=|of)?\s*(\d+(?:\.\d+)?)/);
+      if (hDelta !== null) {
+        const cur = parseFloat(document.getElementById('heightRange').value);
+        document.getElementById('heightRange').value = Math.min(12, Math.max(0.6, cur + hDelta));
+        changes.push(`height=${document.getElementById('heightRange').value}mm`);
+      } else if (hSet !== null) {
+        document.getElementById('heightRange').value = Math.min(12, Math.max(0.6, hSet));
+        changes.push(`height=${document.getElementById('heightRange').value}mm`);
+      }
+
+      const bDelta = numMatch(/(?:increase|add|\+)\s*base(?:\s*thickness)?\s*(?:by)?\s*(\d+(?:\.\d+)?)/);
+      const bSet = numMatch(/base(?:\s*thickness)?\s*(?:to|=|of)?\s*(\d+(?:\.\d+)?)/);
+      if (bDelta !== null) {
+        const cur = parseFloat(document.getElementById('baseRange').value);
+        document.getElementById('baseRange').value = Math.min(6, Math.max(0.8, cur + bDelta));
+        changes.push(`base=${document.getElementById('baseRange').value}mm`);
+      } else if (bSet !== null) {
+        document.getElementById('baseRange').value = Math.min(6, Math.max(0.8, bSet));
+        changes.push(`base=${document.getElementById('baseRange').value}mm`);
+      }
+
+      if (q.includes('silhouette') || q.includes('cutout')) {
+        document.getElementById('modeSelect').value = 'silhouette';
+        changes.push('mode=silhouette');
+      } else if (q.includes('relief') || q.includes('lithophane')) {
+        document.getElementById('modeSelect').value = 'relief';
+        changes.push('mode=relief');
+      }
+
+      if (q.includes('invert')) {
+        const chk = document.getElementById('invertChk');
+        chk.checked = !chk.checked;
+        changes.push(`invert=${chk.checked}`);
+      }
+
+      if (q.includes('sharper') || q.includes('high detail') || q.includes('more detail')) {
+        const cur = parseInt(document.getElementById('resRange').value, 10);
+        document.getElementById('resRange').value = Math.min(220, cur + 32);
+        changes.push(`detail=${document.getElementById('resRange').value}px`);
+      }
+
+      if (!changes.length) {
+        historyStack.pop();
+        appendMsg('sys', 'Could not parse a direct parameter change. Try "width 140mm", "increase height by 2mm", "cutout mode", "invert", or "undo".');
+        return;
+      }
+
+      version += 1;
+      buildMesh();
+      appendMsg('sys', `Updated model to v${version}: ${changes.join(', ')}.`, 'Preview refreshed');
     }
-    function applyPromptAndBuild() {
-      const spec = parsePrompt(document.getElementById('stlPrompt').value.trim()); window._cutterShape = spec.cutterShape;
-      document.getElementById('modelType').value = spec.type; document.getElementById('paramW').value = spec.w; document.getElementById('paramD').value = spec.d; document.getElementById('paramH').value = spec.h; document.getElementById('paramWall').value = spec.wall; document.getElementById('paramHole').value = spec.hole; document.getElementById('paramCount').value = spec.count; document.getElementById('paramText').value = spec.text; document.getElementById('paramHollow').checked = spec.hollow; document.getElementById('paramMagnet').checked = spec.magnet; document.getElementById('paramKeyring').checked = spec.keyring;
-      document.getElementById('parsedSummary').innerHTML = `<strong>Detected:</strong> ${spec.type.toUpperCase()} • <strong>${spec.w} × ${spec.d} × ${spec.h} mm</strong>` + (spec.text ? ` • Text: "${spec.text}"` : '') + (spec.magnet ? ' • 14mm Magnet Pocket' : '');
-      rebuildAdminModel();
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      runRevisionInstruction(inp.value);
+      inp.value = '';
+    });
+
+    document.querySelectorAll('.chip').forEach((c) => {
+      c.addEventListener('click', () => runRevisionInstruction(c.dataset.cmd));
+    });
+
+    document.getElementById('copySpecBtn').addEventListener('click', () => {
+      const s = snapshotState();
+      const brief = `Prompt-to-STL Revision Brief (v${version}): mode=${s.mode}, width=${s.width}mm, base=${s.base}mm, reliefHeight=${s.height}mm, grid=${s.res}px, threshold=${s.thresh}, invert=${s.invert}`;
+      navigator.clipboard?.writeText(brief).catch(() => {});
+      appendMsg('sys', brief, 'Copied to clipboard');
+    });
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('drag'); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); });
+
+    function loadFile(file) {
+      historyStack.push(snapshotState());
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        currentImage = img;
+        const thumb = document.getElementById('thumbImg');
+        thumb.src = url; thumb.style.display = 'block';
+        version += 1;
+        buildMesh();
+        appendMsg('sys', `Loaded "${file.name}" into v${version} preview.`);
+      };
+      img.src = url;
     }
-    document.getElementById('generateFromPromptBtn').addEventListener('click', applyPromptAndBuild);
-    document.querySelectorAll('.ex-chip').forEach((btn) => btn.addEventListener('click', () => { document.getElementById('stlPrompt').value = btn.dataset.p; applyPromptAndBuild(); }));
-    ['modelType', 'paramW', 'paramD', 'paramH', 'paramWall', 'paramHole', 'paramCount', 'paramText', 'paramHollow', 'paramMagnet', 'paramKeyring'].forEach((id) => { document.getElementById(id).addEventListener('input', rebuildAdminModel); document.getElementById(id).addEventListener('change', rebuildAdminModel); });
-    document.querySelectorAll('.preview-btn').forEach((btn) => btn.addEventListener('click', () => {
-      const mode = btn.dataset.cam;
-      if (mode === 'wire') { wireframeOn = !wireframeOn; btn.classList.toggle('active', wireframeOn); rebuildAdminModel(); return; }
-      document.querySelectorAll('.preview-btn[data-cam="iso"], .preview-btn[data-cam="bottom"]').forEach((b) => b.classList.toggle('active', b.dataset.cam === mode));
-      if (mode === 'bottom') { camera.position.set(20, -110, 95); controls.target.set(0, 10, 0); } else { camera.position.set(115, 105, 145); controls.target.set(0, 30, 0); }
+
+    ['modeSelect', 'widthRange', 'baseRange', 'heightRange', 'resRange', 'threshRange', 'invertChk'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', buildMesh);
+      document.getElementById(id).addEventListener('input', syncLabels);
+    });
+    document.getElementById('rebuildBtn').addEventListener('click', buildMesh);
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!meshObj) return;
+      const buf = new STLExporter().parse(meshObj, { binary: true });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
+      a.download = `prompt-to-stl-v${version}.stl`;
+      a.click();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = vp.clientWidth / Math.max(1, vp.clientHeight);
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
+
+    makeDefaultImage();
+    (function animate() {
+      requestAnimationFrame(animate);
       controls.update();
-    }));
-    document.getElementById('downloadStlBtn').addEventListener('click', () => {
-      if (!modelGroup) return; const p = getAdminParams(), origRotX = modelGroup.rotation.x; modelGroup.rotation.x = 0; modelGroup.updateMatrixWorld(true);
-      const blob = new Blob([new STLExporter().parse(modelGroup, { binary: true })], { type: 'application/octet-stream' });
-      modelGroup.rotation.x = origRotX; modelGroup.updateMatrixWorld(true);
-      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `tinytusk-${p.type}-${(p.text || p.type).toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${p.w}mm.stl`; link.click();
-    });
-    document.getElementById('copyAiPromptBtn').addEventListener('click', async () => {
-      const refined = `${document.getElementById('stlPrompt').value.trim() || 'cute custom 3D printed gift figurine'}, single solid watertight 3D printable model, flat stable standing bottom, thick sturdy features suitable for FDM 3D printing, minimal overhangs, clean matte clay surface`;
-      try { await navigator.clipboard.writeText(refined); alert('Optimized 3D-print prompt copied!'); } catch (_) { prompt('Copy optimized AI prompt:', refined); }
-    });
+      renderer.render(scene, camera);
+    })();
   </script>
 </body>
 </html>
