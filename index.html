@@ -2100,6 +2100,7 @@
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#bestsellers">Best Sellers</a>
         <a href="#products">Products</a>
+        <a href="photo-frame.html">Photo Frames</a>
         <a href="#how-it-works">How It Works</a>
         <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20custom%203D%20printed%20gifts." target="_blank">WhatsApp</a>
       </nav>
@@ -2333,7 +2334,7 @@
       <a href="https://instagram.com/Tinytusk.in" target="_blank">Instagram @Tinytusk.in</a>
       <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20would%20like%20to%20enquire%20about%20a%20custom%203D%20print." target="_blank">WhatsApp +91 90211 70724</a>
     </div>
-    <p id="copyrightTrigger">&copy; 2026 Tiny Tusk. Custom 3D Printing &amp; Personalized Gifting.</p>
+    <p id="copyrightTrigger">&copy; 2027 Tiny Tusk. Custom 3D Printing &amp; Personalized Gifting.</p>
   </footer>
 
   <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
@@ -2983,6 +2984,24 @@
           { label: 'Custom L × W × H', price: 0 }
         ],
         images: [makeProductSvg('#e9efe6', '#324836', '☁️', 'Cloud Name Organizer')]
+      },
+      {
+        id: 'tabletop-photo-frame',
+        title: 'Wavy Tabletop Photo Frame',
+        category: 'organizers',
+        previewType: 'organizer',
+        price: 649,
+        bestSeller: true,
+        desc: 'Sage-green wavy 3D-printed tabletop photo frame with sliding-rail or pasting backplates, dovetail/hinge stands, and Indian photo sizes.',
+        sizes: [
+          { label: '3x4 in Portrait', price: 499 },
+          { label: '4x6 in Portrait', price: 649 },
+          { label: '5x7 in Portrait', price: 799 },
+          { label: 'Instax Mini', price: 449 },
+          { label: 'Passport Pair', price: 399 },
+          { label: 'Custom Size', price: 0 }
+        ],
+        images: [makeProductSvg('#e9efe6', '#3f4d37', '🖼️', 'Wavy Photo Frame')]
       },
       {
         id: 'fridge-magnets',
@@ -5464,12 +5483,14 @@
 
     function renderAdminMakersBar() {
       const makers = [
-        ['💡 Lithophane STL', 'lithophane' + '.html?admin=' + ADMIN_PIN],
+        ['🖼️ Photo Frame STL', 'photo-frame' + '.html?admin=' + ADMIN_PIN],
         ['🧲 Magnet STL', 'magnet' + '.html?admin=' + ADMIN_PIN],
         ['🔑 Craft Your Keychain (3MF/STL)', 'keychain' + '.html?admin=' + ADMIN_PIN],
+        ['💡 Lithophane STL', 'lithophane' + '.html?admin=' + ADMIN_PIN],
         ['🪔 Shadow Lamp STL', 'shadow-lamp' + '.html?admin=' + ADMIN_PIN],
         ['📦 Stencil Box STL', 'projector-box' + '.html?admin=' + ADMIN_PIN],
-        ['⚡ Prompt-to-STL', 'custom' + '.html?admin=' + ADMIN_PIN]
+        ['⚡ Prompt-to-STL', 'Prompt-to-STL' + '.html?admin=' + ADMIN_PIN],
+        ['📝 Custom Form (legacy)', 'custom' + '.html?admin=' + ADMIN_PIN]
       ];
       document.getElementById('adminMakersBar').innerHTML = makers.map(([lbl, href]) =>
         `<a href="${href}" class="btn-adm adm-olive">${lbl}</a>`
