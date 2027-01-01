@@ -1,0 +1,942 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabletop Photo Frame Studio | Tiny Tusk</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --bg-soft: #f4f6f9;
+      --text: #242a20;
+      --muted: #5c6556;
+      --olive: #3f4d37;
+      --olive-dark: #2f3a29;
+      --terra: #9a4e28;
+      --terra-dark: #7d3e1e;
+      --accent-soft: #eef3ea;
+      --wa: #2d6a4f;
+      --wa-dark: #21513c;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2.5px solid var(--terra);
+      outline-offset: 2px;
+    }
+
+    .studio-topbar {
+      height: 54px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .back-link { text-decoration: none; color: var(--terra); font-size: 0.84rem; font-weight: 700; white-space: nowrap; }
+    .back-link:hover { text-decoration: underline; }
+    .topbar-divider { width: 1px; height: 20px; background: var(--border); }
+    #studioTitle {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .topbar-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--olive-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .topbar-pill:hover { border-color: var(--terra); color: var(--terra); }
+    .topbar-pill.admin-on { background: #222a1e; color: #d8e6cf; border-color: #6b805d; }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 332px 1fr 312px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* LEFT PANEL: Height, thickness, groove & PLA color adjustments */
+    .left-panel { display: flex; background: var(--surface); border-right: 1px solid var(--border); min-height: 0; overflow: hidden; }
+    .icon-rail {
+      width: 62px;
+      background: var(--bg-soft);
+      border-right: 1px solid var(--border);
+      padding: 10px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .rail-btn {
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+    .rail-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    .rail-btn.active { background: var(--accent-soft); color: var(--olive-dark); border-color: rgba(63, 77, 55, 0.28); }
+
+    .left-settings { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    .settings-scroll { flex: 1; overflow-y: auto; padding: 16px 15px; display: flex; flex-direction: column; gap: 13px; }
+    .settings-foot { padding: 10px 15px; border-top: 1px solid var(--border); background: var(--bg-soft); }
+    .reset-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--terra); color: var(--terra); }
+
+    .pane-kicker { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terra); margin-bottom: 4px; }
+    .field { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .field-note { font-size: 0.73rem; color: var(--muted); font-weight: 500; line-height: 1.4; }
+    .val-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .val-badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--olive-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: #cbd2dc; transition: background 0.18s; }
+    .switch-track::after {
+      content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.18s;
+    }
+    .switch input:checked + .switch-track { background: var(--olive); }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-size: 0.84rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--olive); cursor: pointer; }
+    input[type="color"] { width: 100%; height: 34px; border-radius: 7px; border: 1px solid var(--border-strong); background: #fff; padding: 2px; cursor: pointer; }
+
+    .mini-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .seg-btn {
+      padding: 8px 8px; border-radius: 9px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active { border-color: var(--olive); background: var(--accent-soft); color: var(--olive-dark); }
+
+    .pla-swatch-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .pla-dot {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(36, 42, 32, 0.28); cursor: pointer; transition: transform 0.14s;
+    }
+    .pla-dot:hover { transform: scale(1.14); box-shadow: 0 0 0 2px var(--terra); }
+    .color-slot-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .slot-chip { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; margin-right: 4px; }
+
+    /* CENTER VIEWPORT */
+    .viewport-col { position: relative; background: #f4f6f9; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    #viewport { flex: 1; width: 100%; height: 100%; position: relative; cursor: grab; }
+    #viewport:active { cursor: grabbing; }
+
+    .vp-top-left {
+      position: absolute; top: 14px; left: 14px; z-index: 12; display: inline-flex;
+      background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+    .vp-mode-btn { border: none; background: transparent; color: #4b5563; padding: 6px 13px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .vp-mode-btn.active { background: var(--olive); color: #fff; }
+
+    .vp-top-right {
+      position: absolute; top: 14px; right: 14px; z-index: 12; background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border); color: #4b5563; padding: 6px 11px; border-radius: 9px; font-size: 0.75rem; font-weight: 600;
+    }
+
+    .overall-size-card {
+      position: absolute; top: 56px; left: 14px; z-index: 12; width: 250px;
+      background: rgba(255,255,255,0.98); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 11px 12px; box-shadow: 0 10px 26px rgba(15,23,42,0.11); display: flex; flex-direction: column; gap: 8px; font-size: 0.76rem;
+    }
+    .osc-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .osc-title { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--olive-dark); }
+    .unit-pills { display: inline-flex; background: var(--bg-soft); border-radius: 6px; padding: 2px; gap: 1px; }
+    .unit-pill-btn { border: none; background: transparent; color: #4b5563; padding: 2px 6px; border-radius: 4px; font-size: 0.66rem; font-weight: 800; cursor: pointer; }
+    .unit-pill-btn.active { background: var(--olive); color: #fff; }
+    .osc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .osc-cell { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; text-align: center; }
+    .osc-cell small { display: block; font-size: 0.62rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .osc-cell strong { display: block; font-size: 0.78rem; font-weight: 800; color: var(--olive-dark); font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .osc-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .osc-row span:last-child { color: var(--text); font-weight: 700; }
+
+    .vp-bottom-left {
+      position: absolute; bottom: 46px; left: 14px; z-index: 12; background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border); color: #374151; padding: 6px 12px; border-radius: 9px; font-size: 0.76rem; font-weight: 600;
+    }
+    .vp-bottom-right {
+      position: absolute; bottom: 46px; right: 14px; z-index: 12; display: inline-flex; gap: 2px;
+      background: rgba(255,255,255,0.96); border: 1px solid var(--border); padding: 4px 6px; border-radius: 9px;
+    }
+    .vp-zoom-btn { border: none; background: transparent; color: #374151; padding: 4px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .vp-zoom-btn:hover { background: var(--bg-soft); }
+
+    .vp-status-footer {
+      height: 36px; background: var(--surface); border-top: 1px solid var(--border); padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.76rem; color: var(--muted); flex-shrink: 0;
+    }
+    .footer-switches { display: inline-flex; align-items: center; gap: 14px; }
+    .explode-bar { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text); cursor: pointer; white-space: nowrap; }
+
+    /* RIGHT PANEL: Photo Sizes (5 standard + custom) & Backside Styles */
+    .right-panel { background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .right-scroll { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .size-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .size-card {
+      padding: 9px 9px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    }
+    .size-card.active { border-color: var(--olive); background: var(--accent-soft); color: var(--olive-dark); box-shadow: 0 0 0 1px var(--olive); }
+    .size-card strong { font-size: 0.78rem; }
+    .size-card small { font-size: 0.67rem; color: var(--muted); }
+
+    .back-style-list { display: flex; flex-direction: column; gap: 7px; }
+    .back-card {
+      padding: 10px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    }
+    .back-card.active { border-color: var(--terra); background: #fdf6f2; color: var(--terra-dark); box-shadow: 0 0 0 1px var(--terra); }
+    .back-card strong { font-size: 0.8rem; }
+    .back-card small { font-size: 0.69rem; color: var(--muted); line-height: 1.3; }
+
+    .right-footer { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: var(--bg-soft); display: flex; flex-direction: column; gap: 8px; }
+    .btn-export-primary {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: none; background: var(--olive);
+      color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn-export-primary:hover { background: var(--olive-dark); }
+    .btn-export-wa { background: var(--wa); }
+    .btn-export-wa:hover { background: var(--wa-dark); }
+    .export-sub-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .btn-export-sec { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--olive-dark); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20,25,18,0.65); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 250; }
+    .modal-box { background: var(--surface); border-radius: 18px; width: 100%; max-width: 460px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .modal-head h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; color: var(--olive-dark); }
+    .close-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--bg-soft); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+    .summary-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.78rem; font-weight: 600; }
+    .toast { position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%); background: #22291f; color: #ffffff; padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 400; }
+
+    @media (max-width: 960px) {
+      body { height: auto; min-height: 100vh; overflow-y: auto; }
+      .workspace { display: flex; flex-direction: column; overflow: visible; }
+      .viewport-col { order: 1; position: sticky; top: 0; height: 44vh; min-height: 280px; z-index: 35; }
+      .right-panel { order: 2; overflow: visible; }
+      .left-panel { order: 3; overflow: visible; }
+      .settings-scroll, .right-scroll { overflow: visible; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="studio-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="back-link">&larr; Tiny Tusk Shop</a>
+      <span class="topbar-divider"></span>
+      <h1 id="studioTitle">Wavy Tabletop Photo Frame Studio</h1>
+    </div>
+    <div class="topbar-right">
+      <button type="button" id="adminStatusBtn" class="topbar-pill hidden" title="Lock Admin Mode">🔓 Admin STL Ready</button>
+      <a href="https://wa.me/919021170724?text=Hi%20TinyTusk!%20I%20want%20to%20order%20custom%20tabletop%20photo%20frames." target="_blank" class="topbar-pill">💬 WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT: HEIGHT, THICKNESS, RAIL & COLOR ADJUSTMENTS -->
+    <aside class="left-panel">
+      <nav class="icon-rail" id="iconRail" aria-label="Adjustment sections">
+        <button type="button" class="rail-btn active" data-pane="height">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
+          <span>Height</span>
+        </button>
+        <button type="button" class="rail-btn" data-pane="stand">
+          <svg viewBox="0 0 24 24"><path d="M6 20l6-14 6 14M9 15h6"/></svg>
+          <span>Stand</span>
+        </button>
+        <button type="button" class="rail-btn" data-pane="colors">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+          <span>Colors</span>
+        </button>
+      </nav>
+
+      <div class="left-settings">
+        <div class="settings-scroll">
+          <!-- PANE 1: HEIGHT & FRAME ADJUSTMENTS -->
+          <div id="pane-height" class="tab-pane">
+            <div class="pane-kicker">Height &amp; Frame Adjustments</div>
+
+            <label class="field">
+              <div class="val-head"><span>Frame Border Height</span><span class="val-badge" id="borderHVal">14.0 mm</span></div>
+              <input type="range" id="borderHeight" min="8" max="26" step="1" value="14" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Wavy Frame Thickness (Z)</span><span class="val-badge" id="frameZVal">8.0 mm</span></div>
+              <input type="range" id="frameThick" min="5.0" max="14.0" step="0.5" value="8.0" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Backplate Thickness</span><span class="val-badge" id="backZVal">3.2 mm</span></div>
+              <input type="range" id="backThick" min="2.0" max="6.0" step="0.2" value="3.2" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Top Photo Slot Gap</span><span class="val-badge" id="slotGapVal">2.2 mm</span></div>
+              <input type="range" id="slotGap" min="1.2" max="4.0" step="0.2" value="2.2" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Wave Depth</span><span class="val-badge" id="waveVal">4.2 mm</span></div>
+              <input type="range" id="waveDepth" min="1.5" max="8.0" step="0.5" value="4.2" />
+            </label>
+
+            <label class="field">
+              <span>Preview Photo (Optional)</span>
+              <input type="file" id="photoInput" accept="image/*" />
+            </label>
+          </div>
+
+          <!-- PANE 2: STAND & CLEARANCE -->
+          <div id="pane-stand" class="tab-pane hidden">
+            <div class="pane-kicker">Stand &amp; Fit Adjustments</div>
+
+            <label class="field">
+              <div class="val-head"><span>Stand Height</span><span class="val-badge" id="standHVal">82 mm</span></div>
+              <input type="range" id="standHeight" min="45" max="140" step="2" value="82" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Tilt Angle</span><span class="val-badge" id="tiltVal">22°</span></div>
+              <input type="range" id="tiltAngle" min="12" max="36" step="1" value="22" />
+            </label>
+
+            <label class="field">
+              <div class="val-head"><span>Slide / Fit Clearance</span><span class="val-badge" id="clrVal">0.30 mm</span></div>
+              <input type="range" id="fitClearance" min="0.15" max="0.60" step="0.05" value="0.30" />
+            </label>
+
+            <label class="toggle-row">
+              <span>Bottom Stop Lip (Slide Mode)</span>
+              <span class="switch">
+                <input type="checkbox" id="bottomLipToggle" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- PANE 3: COLORS -->
+          <div id="pane-colors" class="tab-pane hidden">
+            <div class="pane-kicker">13 Stocked PLA Colors</div>
+            <div class="color-slot-tabs" id="colorSlotTabs">
+              <button type="button" class="seg-btn active" data-slot="frame"><span class="slot-chip" id="chipFrame" style="background:#8fa185"></span>Frame</button>
+              <button type="button" class="seg-btn" data-slot="back"><span class="slot-chip" id="chipBack" style="background:#f5efe4"></span>Back</button>
+              <button type="button" class="seg-btn" data-slot="stand"><span class="slot-chip" id="chipStand" style="background:#7a8d70"></span>Stand</button>
+            </div>
+            <div class="pla-swatch-grid" id="plaSwatchGrid"></div>
+            <div class="mini-grid-2">
+              <label class="field">Wavy Frame<input type="color" id="frameColor" value="#8fa185" /></label>
+              <label class="field">Backplate<input type="color" id="backColor" value="#f5efe4" /></label>
+            </div>
+            <label class="field">Stand Leg<input type="color" id="standColor" value="#7a8d70" /></label>
+          </div>
+        </div>
+
+        <div class="settings-foot">
+          <button type="button" id="resetBtn" class="reset-btn">↺ Reset Defaults</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: 3D VIEWPORT -->
+    <main class="viewport-col">
+      <div id="viewport">
+        <div class="vp-top-left">
+          <button type="button" class="vp-mode-btn active" data-vmode="3d">3D Preview</button>
+          <button type="button" class="vp-mode-btn" data-vmode="plate">Print Plate</button>
+          <button type="button" class="vp-mode-btn" data-vmode="size">📏 Size View</button>
+        </div>
+
+        <div class="overall-size-card hidden" id="overallSizeCard">
+          <div class="osc-head">
+            <span class="osc-title">Frame Dimensions</span>
+            <div class="unit-pills" id="sizeUnitPills">
+              <button type="button" class="unit-pill-btn active" data-unit="mm">mm</button>
+              <button type="button" class="unit-pill-btn" data-unit="cm">cm</button>
+              <button type="button" class="unit-pill-btn" data-unit="in">in</button>
+            </div>
+          </div>
+          <div class="osc-grid">
+            <div class="osc-cell"><small>Width</small><strong id="oscW">130.0</strong></div>
+            <div class="osc-cell"><small>Height</small><strong id="oscH">180.0</strong></div>
+            <div class="osc-cell"><small>Thick</small><strong id="oscT">11.2</strong></div>
+          </div>
+          <div class="osc-row"><span>Photo Size</span><span id="oscPhoto">102 × 152 mm</span></div>
+        </div>
+
+        <div class="vp-top-right" id="renderTimeBadge">Rendered in 0.1 s</div>
+        <div class="vp-bottom-left" id="statsBadge">4×6 in · Sliding Rail Back + Dovetail Stand</div>
+        <div class="vp-bottom-right">
+          <button type="button" class="vp-zoom-btn" id="zoomOutBtn">&minus;</button>
+          <button type="button" class="vp-zoom-btn" id="zoomResetBtn">100%</button>
+          <button type="button" class="vp-zoom-btn" id="zoomInBtn">+</button>
+          <button type="button" class="vp-zoom-btn" id="fitCamBtn">⛶</button>
+        </div>
+      </div>
+
+      <div class="vp-status-footer">
+        <div class="footer-switches">
+          <label class="explode-bar">
+            <span>Explode parts</span>
+            <span class="switch">
+              <input type="checkbox" id="explodeParts" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+          <label class="explode-bar">
+            <span>Show size</span>
+            <span class="switch">
+              <input type="checkbox" id="showSizes" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
+        <span id="statusText">No glue lines · Top photo slot + removable stand</span>
+      </div>
+    </main>
+
+    <!-- RIGHT: 5 STANDARD INDIAN PHOTO SIZES + CUSTOM & BACKSIDE STYLE -->
+    <aside class="right-panel">
+      <div class="right-scroll">
+        <div class="pane-kicker">Indian Photo Sizes (5 + Custom)</div>
+        <div class="size-grid" id="sizeGrid">
+          <button type="button" class="size-card active" data-size="4x6"><strong>4×6 in</strong><small>102 × 152 mm</small></button>
+          <button type="button" class="size-card" data-size="5x7"><strong>5×7 in</strong><small>127 × 178 mm</small></button>
+          <button type="button" class="size-card" data-size="3x4"><strong>3×4 in</strong><small>76 × 102 mm</small></button>
+          <button type="button" class="size-card" data-size="instax"><strong>Instax Mini</strong><small>54 × 86 mm</small></button>
+          <button type="button" class="size-card" data-size="passport"><strong>Passport</strong><small>35 × 45 mm</small></button>
+          <button type="button" class="size-card" data-size="custom"><strong>Custom</strong><small>Enter mm size</small></button>
+        </div>
+
+        <div id="customSizeBox" class="mini-grid-2 hidden">
+          <label class="field"><span>Width (mm)</span><input type="number" id="customW" min="30" max="220" value="102" /></label>
+          <label class="field"><span>Height (mm)</span><input type="number" id="customH" min="40" max="260" value="152" /></label>
+        </div>
+
+        <div class="pane-kicker" style="margin-top:4px;">Backside Style</div>
+        <div class="back-style-list" id="backStyleList">
+          <button type="button" class="back-card active" data-back="slide_dovetail">
+            <strong>Sliding Rail + Dovetail Stand</strong>
+            <small>Backplate slides into inner rails; 1-piece stand slides in</small>
+          </button>
+          <button type="button" class="back-card" data-back="paste_dovetail">
+            <strong>Pasting / Flush Back + Dovetail</strong>
+            <small>Flat stepped plate for gluing/pasting onto wavy frame</small>
+          </button>
+          <button type="button" class="back-card" data-back="slide_hinge">
+            <strong>Sliding Rail + Folding Hinge Stand</strong>
+            <small>Slide-in backplate with angled rear easel support</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="right-footer">
+        <div id="adminExportStack" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+          <button type="button" id="exportStlBtn" class="btn-export-primary">⬇ Export Binary .STL</button>
+          <div class="export-sub-row">
+            <button type="button" id="exportPartsBtn" class="btn-export-sec">Separate Parts</button>
+            <button type="button" id="openOrderModalAdminBtn" class="btn-export-sec">WhatsApp Order</button>
+          </div>
+        </div>
+        <div id="publicOrderStack">
+          <button type="button" id="openOrderModalBtn" class="btn-export-primary btn-export-wa">Order Photo Frame on WhatsApp &rarr;</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="orderModal" class="modal-backdrop hidden">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Order Tabletop Photo Frame</h3>
+        <button type="button" class="close-x" id="closeOrderModalBtn">&times;</button>
+      </div>
+      <div id="orderSummaryText" class="summary-box"></div>
+      <label class="field"><span>Your Name *</span><input type="text" id="custName" placeholder="Full name" /></label>
+      <label class="field"><span>Delivery Address &amp; Pincode *</span><textarea id="custAddress" style="min-height:64px;" placeholder="Address & pincode"></textarea></label>
+      <button type="button" id="sendWaOrderBtn" class="btn-export-primary btn-export-wa">Send Order on WhatsApp &rarr;</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+
+    const ADMIN_PIN = '6039';
+    const ADMIN_KEY = 'tinytusk_frame_admin';
+    const WHATSAPP_NUMBER = '919021170724';
+
+    const PLA_COLORS = [
+      { name: 'Sage Green', hex: '#8fa185' }, { name: 'Warm Cream', hex: '#f5efe4' }, { name: 'White', hex: '#f8fafc' },
+      { name: 'Black', hex: '#1f2321' }, { name: 'Baby Pink', hex: '#fbcfe8' }, { name: 'Terracotta', hex: '#9a4e28' },
+      { name: 'Orange', hex: '#f97316' }, { name: 'Yellow', hex: '#facc15' }, { name: 'Magenta', hex: '#db2777' },
+      { name: 'Red', hex: '#dc2626' }, { name: 'Green', hex: '#22c55e' }, { name: 'Sky Blue', hex: '#38bdf8' },
+      { name: 'Grey', hex: '#9ca3af' }
+    ];
+
+    const PHOTO_SIZES = {
+      '4x6':      { label: '4×6 in',      w: 102, h: 152 },
+      '5x7':      { label: '5×7 in',      w: 127, h: 178 },
+      '3x4':      { label: '3×4 in',      w: 76,  h: 102 },
+      'instax':   { label: 'Instax Mini', w: 54,  h: 86 },
+      'passport': { label: 'Passport',    w: 35,  h: 45 }
+    };
+
+    let selectedSize = '4x6';
+    let selectedBack = 'slide_dovetail'; // slide_dovetail | paste_dovetail | slide_hinge
+    let activeColorSlot = 'frame';
+    let viewMode = '3d';
+    let sizeUnit = 'mm';
+    let photoTex = null;
+    let modelGroup = null;
+    let groups = { frame: null, back: null, stand: null, photo: null };
+    let lastStats = { w: 130, h: 180, t: 11.2, pw: 102, ph: 152 };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window._t); window._t = setTimeout(() => t.classList.add('hidden'), 2300);
+    }
+
+    function setAdminUI(on) {
+      document.getElementById('adminExportStack').classList.toggle('hidden', !on);
+      document.getElementById('publicOrderStack').classList.toggle('hidden', on);
+      const ab = document.getElementById('adminStatusBtn');
+      ab.classList.toggle('hidden', !on); ab.classList.toggle('admin-on', on);
+    }
+
+    const qp = new URLSearchParams(window.location.search);
+    if (window.location.protocol === 'file:' || qp.get('admin') === ADMIN_PIN) {
+      setAdminUI(true);
+      try { localStorage.setItem(ADMIN_KEY, ADMIN_PIN); } catch (_) {}
+    } else {
+      try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_PIN) setAdminUI(true); } catch (_) {}
+    }
+    document.getElementById('adminStatusBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+      setAdminUI(false);
+    });
+
+    const vpEl = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf4f6f9);
+    const camera = new THREE.PerspectiveCamera(36, vpEl.clientWidth / Math.max(1, vpEl.clientHeight), 0.5, 3000);
+    camera.position.set(120, 150, 230);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vpEl.clientWidth, vpEl.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    vpEl.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
+    dirLight.position.set(110, 240, 190);
+    scene.add(dirLight);
+    const grid = new THREE.GridHelper(420, 42, 0xd0d7e2, 0xe4e8ef);
+    grid.position.y = -0.2;
+    scene.add(grid);
+
+    const swatchGrid = document.getElementById('plaSwatchGrid');
+    swatchGrid.innerHTML = PLA_COLORS.map((c) => `<button type="button" class="pla-dot" style="background:${c.hex}" title="${c.name}" data-hex="${c.hex}"></button>`).join('');
+    swatchGrid.querySelectorAll('.pla-dot').forEach((b) => b.addEventListener('click', () => {
+      const id = activeColorSlot === 'frame' ? 'frameColor' : (activeColorSlot === 'back' ? 'backColor' : 'standColor');
+      document.getElementById(id).value = b.dataset.hex;
+      syncChips(); rebuild();
+    }));
+
+    function syncChips() {
+      document.getElementById('chipFrame').style.background = document.getElementById('frameColor').value;
+      document.getElementById('chipBack').style.background = document.getElementById('backColor').value;
+      document.getElementById('chipStand').style.background = document.getElementById('standColor').value;
+    }
+
+    function getPhotoDims() {
+      if (selectedSize === 'custom') {
+        return {
+          label: 'Custom',
+          w: Math.max(30, parseFloat(document.getElementById('customW').value) || 102),
+          h: Math.max(40, parseFloat(document.getElementById('customH').value) || 152)
+        };
+      }
+      return PHOTO_SIZES[selectedSize];
+    }
+
+    function makeWavyFrameShape(outerW, outerH, innerW, innerH, waveAmp) {
+      const s = new THREE.Shape();
+      const segs = 144;
+      const hw = outerW / 2, hh = outerH / 2;
+      for (let i = 0; i <= segs; i++) {
+        const t = (i / segs) * Math.PI * 2;
+        const cx = Math.cos(t), sy = Math.sin(t);
+        const p = 0.45;
+        const bx = Math.sign(cx) * Math.pow(Math.abs(cx), p) * hw;
+        const by = Math.sign(sy) * Math.pow(Math.abs(sy), p) * hh;
+        const wave = waveAmp * Math.sin(t * 12);
+        const len = Math.max(0.001, Math.hypot(bx, by));
+        const x = bx + (bx / len) * wave;
+        const y = by + (by / len) * wave;
+        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+      }
+      s.closePath();
+
+      const hole = new THREE.Path();
+      const ihw = innerW / 2, ihh = innerH / 2, r = 4;
+      hole.moveTo(-ihw + r, -ihh);
+      hole.lineTo(ihw - r, -ihh); hole.quadraticCurveTo(ihw, -ihh, ihw, -ihh + r);
+      hole.lineTo(ihw, ihh - r); hole.quadraticCurveTo(ihw, ihh, ihw - r, ihh);
+      hole.lineTo(-ihw + r, ihh); hole.quadraticCurveTo(-ihw, ihh, -ihw, ihh - r);
+      hole.lineTo(-ihw, -ihh + r); hole.quadraticCurveTo(-ihw, -ihh, -ihw + r, -ihh);
+      s.holes.push(hole);
+      return s;
+    }
+
+    function rebuild() {
+      const t0 = performance.now();
+      const pd = getPhotoDims();
+      const borderH = parseFloat(document.getElementById('borderHeight').value);
+      const frameThick = parseFloat(document.getElementById('frameThick').value);
+      const backThick = parseFloat(document.getElementById('backThick').value);
+      const slotGap = parseFloat(document.getElementById('slotGap').value);
+      const waveAmp = parseFloat(document.getElementById('waveDepth').value);
+      const standH = parseFloat(document.getElementById('standHeight').value);
+      const tiltDeg = parseFloat(document.getElementById('tiltAngle').value);
+      const clr = parseFloat(document.getElementById('fitClearance').value);
+      const bottomLip = document.getElementById('bottomLipToggle').checked;
+
+      document.getElementById('borderHVal').textContent = borderH.toFixed(1) + ' mm';
+      document.getElementById('frameZVal').textContent = frameThick.toFixed(1) + ' mm';
+      document.getElementById('backZVal').textContent = backThick.toFixed(1) + ' mm';
+      document.getElementById('slotGapVal').textContent = slotGap.toFixed(1) + ' mm';
+      document.getElementById('waveVal').textContent = waveAmp.toFixed(1) + ' mm';
+      document.getElementById('standHVal').textContent = standH.toFixed(0) + ' mm';
+      document.getElementById('tiltVal').textContent = tiltDeg.toFixed(0) + '°';
+      document.getElementById('clrVal').textContent = clr.toFixed(2) + ' mm';
+      syncChips();
+
+      if (modelGroup) {
+        scene.remove(modelGroup);
+        modelGroup.traverse((c) => { if (c.isMesh) { c.geometry.dispose(); c.material.dispose(); } });
+      }
+
+      const outerW = pd.w + borderH * 2;
+      const outerH = pd.h + borderH * 2;
+      const isSlide = selectedBack.startsWith('slide');
+      const isDovetail = selectedBack.endsWith('dovetail');
+
+      const frameMat = new THREE.MeshStandardMaterial({ color: document.getElementById('frameColor').value, roughness: 0.58 });
+      const backMat = new THREE.MeshStandardMaterial({ color: document.getElementById('backColor').value, roughness: 0.55 });
+      const standMat = new THREE.MeshStandardMaterial({ color: document.getElementById('standColor').value, roughness: 0.55 });
+
+      modelGroup = new THREE.Group();
+      groups = { frame: new THREE.Group(), back: new THREE.Group(), stand: new THREE.Group(), photo: new THREE.Group() };
+
+      // 1. Wavy Sage Green Outer Frame
+      const frameShape = makeWavyFrameShape(outerW, outerH, pd.w, pd.h, waveAmp);
+      const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: frameThick, bevelEnabled: false, curveSegments: 24 });
+      const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+      groups.frame.add(frameMesh);
+
+      // Inner slide-in side rails when in Sliding Rail mode (no glue needed!)
+      if (isSlide) {
+        const railW = Math.max(3.2, borderH * 0.28);
+        const railH = pd.h + 4;
+        const railDepth = backThick + slotGap + 1.2;
+        [-pd.w / 2 - railW / 2 - clr, pd.w / 2 + railW / 2 + clr].forEach((rx) => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(railW, railH, railDepth), frameMat);
+          rail.position.set(rx, 0, -railDepth / 2 + 0.5);
+          groups.frame.add(rail);
+        });
+        if (bottomLip) {
+          const lip = new THREE.Mesh(new THREE.BoxGeometry(pd.w + railW * 2, 4.5, railDepth), frameMat);
+          lip.position.set(0, -pd.h / 2 - 2.2, -railDepth / 2 + 0.5);
+          groups.frame.add(lip);
+        }
+      }
+
+      // 2. Backplate (Cream/White stepped plate)
+      const backW = isSlide ? (pd.w + borderH * 0.45) : (outerW - 2);
+      const backH = outerH - 4;
+      const backMesh = new THREE.Mesh(new THREE.BoxGeometry(backW, backH, backThick), backMat);
+      backMesh.position.set(0, 0, -backThick / 2 - (isSlide ? 0.6 : 0));
+      groups.back.add(backMesh);
+
+      // Dovetail pocket visual indicator on backplate
+      if (isDovetail) {
+        const pocket = new THREE.Mesh(new THREE.BoxGeometry(16, 46, 1.2), frameMat);
+        pocket.position.set(0, -6, -backThick - (isSlide ? 0.6 : 0) - 0.3);
+        groups.back.add(pocket);
+      }
+
+      // 3. Photo inside top-entry slot
+      const photoMat = photoTex
+        ? new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.65 })
+        : new THREE.MeshStandardMaterial({ color: 0xfef9f0, roughness: 0.8 });
+      const photoMesh = new THREE.Mesh(new THREE.BoxGeometry(pd.w - 0.8, pd.h - 0.8, Math.max(0.8, slotGap - 0.3)), photoMat);
+      photoMesh.position.set(0, 0, -slotGap / 2 - 0.1);
+      groups.photo.add(photoMesh);
+
+      // 4. Stand (1-piece Dovetail Slide-In OR Folding Hinge)
+      const standGroup = new THREE.Group();
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(14, standH, 5.2), standMat);
+      leg.position.set(0, -standH / 2 + 12, 0);
+      standGroup.add(leg);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(isDovetail ? 19 : 14, 14, 5.2), standMat);
+      foot.position.set(0, 12, 0);
+      standGroup.add(foot);
+      standGroup.rotation.x = THREE.MathUtils.degToRad(-tiltDeg);
+      standGroup.position.set(0, -6, -backThick - (isSlide ? 0.6 : 0) - 1.5);
+      groups.stand.add(standGroup);
+
+      modelGroup.add(groups.frame, groups.photo, groups.back, groups.stand);
+      modelGroup.rotation.x = -Math.PI / 2;
+      scene.add(modelGroup);
+
+      applyExplode();
+      lastStats = { w: outerW, h: outerH, t: frameThick + backThick + slotGap, pw: pd.w, ph: pd.h };
+      updateSizeCard();
+      document.getElementById('renderTimeBadge').textContent = `Rendered in ${Math.max(0.1, (performance.now() - t0) / 1000).toFixed(1)} s`;
+      document.getElementById('statsBadge').textContent = `${pd.label} · ${selectedBack.replace('_', ' ')}`;
+      document.getElementById('statusText').textContent = isSlide
+        ? 'Sliding rail assembly (no glue) · Top photo slot + removable stand'
+        : 'Pasting/flush backplate · Top photo slot + removable stand';
+    }
+
+    function applyExplode() {
+      if (!groups.back) return;
+      const ex = document.getElementById('explodeParts').checked;
+      groups.photo.position.z = ex ? 14 : 0;
+      groups.back.position.z = ex ? -28 : 0;
+      groups.stand.position.z = ex ? -56 : 0;
+    }
+
+    function fmtU(mm) {
+      if (sizeUnit === 'cm') return (mm / 10).toFixed(2) + ' cm';
+      if (sizeUnit === 'in') return (mm / 25.4).toFixed(2) + ' in';
+      return mm.toFixed(1) + ' mm';
+    }
+
+    function updateSizeCard() {
+      const show = viewMode === 'size' || document.getElementById('showSizes').checked;
+      document.getElementById('overallSizeCard').classList.toggle('hidden', !show);
+      document.getElementById('oscW').textContent = fmtU(lastStats.w);
+      document.getElementById('oscH').textContent = fmtU(lastStats.h);
+      document.getElementById('oscT').textContent = fmtU(lastStats.t);
+      document.getElementById('oscPhoto').textContent = `${lastStats.pw} × ${lastStats.ph} mm`;
+    }
+
+    function exportSTL(separate = false) {
+      if (!modelGroup) return;
+      const origX = modelGroup.rotation.x;
+      const origPZ = groups.photo.position.z, origBZ = groups.back.position.z, origSZ = groups.stand.position.z;
+      modelGroup.rotation.x = 0;
+      groups.photo.visible = false;
+      if (separate) {
+        groups.back.position.set(lastStats.w + 24, 0, 0);
+        groups.stand.position.set((lastStats.w + 24) * 2, 0, 0);
+      } else {
+        groups.photo.position.z = 0; groups.back.position.z = 0; groups.stand.position.z = 0;
+      }
+      modelGroup.updateMatrixWorld(true);
+      const buf = new STLExporter().parse(modelGroup, { binary: true });
+      groups.photo.visible = true;
+      groups.photo.position.z = origPZ; groups.back.position.z = origBZ; groups.stand.position.z = origSZ;
+      modelGroup.rotation.x = origX;
+      modelGroup.updateMatrixWorld(true);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
+      a.download = `tinytusk-frame-${selectedSize}-${selectedBack}${separate ? '-parts' : ''}.stl`;
+      a.click();
+      showToast(separate ? 'Exported separate parts .STL' : 'Exported .STL');
+    }
+
+    document.querySelectorAll('.rail-btn').forEach((b) => b.addEventListener('click', () => {
+      const p = b.dataset.pane;
+      document.querySelectorAll('.rail-btn').forEach((x) => x.classList.toggle('active', x.dataset.pane === p));
+      document.querySelectorAll('.tab-pane').forEach((x) => x.classList.toggle('hidden', x.id !== 'pane-' + p));
+    }));
+
+    document.querySelectorAll('#sizeGrid .size-card').forEach((b) => b.addEventListener('click', () => {
+      selectedSize = b.dataset.size;
+      document.querySelectorAll('#sizeGrid .size-card').forEach((x) => x.classList.toggle('active', x.dataset.size === selectedSize));
+      document.getElementById('customSizeBox').classList.toggle('hidden', selectedSize !== 'custom');
+      rebuild();
+    }));
+
+    document.querySelectorAll('#backStyleList .back-card').forEach((b) => b.addEventListener('click', () => {
+      selectedBack = b.dataset.back;
+      document.querySelectorAll('#backStyleList .back-card').forEach((x) => x.classList.toggle('active', x.dataset.back === selectedBack));
+      rebuild();
+    }));
+
+    document.querySelectorAll('#colorSlotTabs .seg-btn').forEach((b) => b.addEventListener('click', () => {
+      activeColorSlot = b.dataset.slot;
+      document.querySelectorAll('#colorSlotTabs .seg-btn').forEach((x) => x.classList.toggle('active', x.dataset.slot === activeColorSlot));
+    }));
+
+    document.querySelectorAll('.vp-mode-btn').forEach((b) => b.addEventListener('click', () => {
+      viewMode = b.dataset.vmode;
+      document.querySelectorAll('.vp-mode-btn').forEach((x) => x.classList.toggle('active', x.dataset.vmode === viewMode));
+      camera.position.set(viewMode === 'plate' ? 0 : 120, viewMode === 'plate' ? 320 : 150, viewMode === 'plate' ? 0.1 : 230);
+      controls.update(); updateSizeCard();
+    }));
+
+    document.querySelectorAll('#sizeUnitPills .unit-pill-btn').forEach((b) => b.addEventListener('click', () => {
+      sizeUnit = b.dataset.unit;
+      document.querySelectorAll('#sizeUnitPills .unit-pill-btn').forEach((x) => x.classList.toggle('active', x.dataset.unit === sizeUnit));
+      updateSizeCard();
+    }));
+
+    document.getElementById('explodeParts').addEventListener('change', applyExplode);
+    document.getElementById('showSizes').addEventListener('change', updateSizeCard);
+    document.getElementById('zoomInBtn').addEventListener('click', () => { camera.position.multiplyScalar(0.85); controls.update(); });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => { camera.position.multiplyScalar(1.18); controls.update(); });
+    document.getElementById('zoomResetBtn').addEventListener('click', () => { camera.position.set(120, 150, 230); controls.update(); });
+    document.getElementById('fitCamBtn').addEventListener('click', () => { camera.position.set(120, 150, 230); controls.update(); });
+    document.getElementById('exportStlBtn').addEventListener('click', () => exportSTL(false));
+    document.getElementById('exportPartsBtn').addEventListener('click', () => exportSTL(true));
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { photoTex = new THREE.CanvasTexture(img); photoTex.colorSpace = THREE.SRGBColorSpace; rebuild(); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    ['borderHeight', 'frameThick', 'backThick', 'slotGap', 'waveDepth', 'standHeight', 'tiltAngle', 'fitClearance', 'bottomLipToggle', 'frameColor', 'backColor', 'standColor', 'customW', 'customH'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('input', rebuild); el.addEventListener('change', rebuild); }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      selectedSize = '4x6'; selectedBack = 'slide_dovetail';
+      document.getElementById('borderHeight').value = 14;
+      document.getElementById('frameThick').value = 8.0;
+      document.getElementById('backThick').value = 3.2;
+      document.getElementById('slotGap').value = 2.2;
+      document.getElementById('waveDepth').value = 4.2;
+      document.getElementById('standHeight').value = 82;
+      document.getElementById('tiltAngle').value = 22;
+      document.getElementById('fitClearance').value = 0.30;
+      document.getElementById('frameColor').value = '#8fa185';
+      document.getElementById('backColor').value = '#f5efe4';
+      document.getElementById('standColor').value = '#7a8d70';
+      document.querySelectorAll('#sizeGrid .size-card').forEach((x) => x.classList.toggle('active', x.dataset.size === '4x6'));
+      document.querySelectorAll('#backStyleList .back-card').forEach((x) => x.classList.toggle('active', x.dataset.back === 'slide_dovetail'));
+      document.getElementById('customSizeBox').classList.add('hidden');
+      rebuild();
+    });
+
+    const modal = document.getElementById('orderModal');
+    const openOrder = () => {
+      const pd = getPhotoDims();
+      document.getElementById('orderSummaryText').textContent = `Wavy Frame · ${pd.label} (${pd.w}×${pd.h} mm) · ${selectedBack.replace('_', ' ')}`;
+      modal.classList.remove('hidden');
+    };
+    document.getElementById('openOrderModalBtn').addEventListener('click', openOrder);
+    document.getElementById('openOrderModalAdminBtn').addEventListener('click', openOrder);
+    document.getElementById('closeOrderModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('sendWaOrderBtn').addEventListener('click', () => {
+      const n = document.getElementById('custName').value.trim(), a = document.getElementById('custAddress').value.trim();
+      if (!n || !a) { alert('Please enter your name and address.'); return; }
+      const pd = getPhotoDims();
+      const msg = `Hi Tiny Tusk! Tabletop Photo Frame Order:\n• Size: ${pd.label} (${pd.w}×${pd.h} mm)\n• Backside: ${selectedBack}\n• Name: ${n}\n• Address: ${a}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      modal.classList.add('hidden');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = vpEl.clientWidth / Math.max(1, vpEl.clientHeight);
+      camera.updateProjectionMatrix();
+      renderer.setSize(vpEl.clientWidth, vpEl.clientHeight);
+    });
+
+    rebuild();
+    (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+  </script>
+</body>
+</html>
